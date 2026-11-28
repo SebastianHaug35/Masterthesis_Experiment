@@ -1,0 +1,36 @@
+{\setlength{\tabcolsep}{3pt}\begin{footnotesize}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.45cm}>{\raggedright\arraybackslash}p{0.95cm}>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{1.0cm}@{}}
+\caption[Ablauf und Referenz für Fall~3]{Ablauf von Fall~3 (Basisstation im BOS-Digitalfunk) mit Vorschriften und Reihenfolge. Quelle: eigene Darstellung (Entwurf).}\label{tab:fall3_ablauf}\\
+\toprule \textbf{Nr.} & \textbf{Task} & \textbf{Schritt} & \textbf{Vorschriften} & \textbf{Erst nach} \\ \midrule \endfirsthead
+\toprule \textbf{Nr.} & \textbf{Task} & \textbf{Schritt} & \textbf{Vorschriften} & \textbf{Erst nach} \\ \midrule \endhead
+\bottomrule \endfoot
+\multicolumn{5}{@{}l}{\textbf{TP1 Standort gewinnen}} \\
+1 & T1.1 & Standorte suchen: Die Funkplanung sucht im Suchkreis Grundstücke, auf denen ein Mast die Versorgungslücke schließt. & – &  \\
+2 & T1.2 & Standort funktechnisch prüfen: Die Funkplanung misst mit einem mobilen Sender, ob der Standort die Lücke schließt. & – &  \\
+3 & \textit{fehlt} & Gemeinde bei der Auswahl des Standorts rechtzeitig anhören und das Ergebnis berücksichtigen & §~7a 26.~BImSchV &  \\
+4 & T1.3 & Standort festlegen: Die Leitung wählt den Standort aus. & §~35 BauGB & 3 \\
+5 & T1.4 & Nutzungsvertrag schließen: Die Rechtsabteilung schließt mit dem Eigentümer einen Gestattungsvertrag über 20 Jahre. & RLBau D~4.1; (n) §§~535 ff. BGB &  \\
+\multicolumn{5}{@{}l}{\textbf{TP2 Genehmigen}} \\
+6 & T2.1 & Verfahren klären: Das Staatliche Bauamt klärt, welches bauaufsichtliche Verfahren gilt. & Art.~57 Abs.~1 Nr.~5 Buchst.~a, Art.~73 Abs.~1 BayBO; §~35 BauGB; RLBau D~2.1, D~3; (n) Art.~73 Abs.~4 BayBO &  \\
+7 & T2.2 (K) & Antrag stellen: Das Staatliche Bauamt reicht die Bauvorlagen bei der zuständigen Behörde ein. & Art.~73 Abs.~1, Abs.~2 Satz~1 BayBO &  \\
+8 & \textit{extern} & Die Regierung hört die Gemeinde an & Art.~73 Abs.~2 Satz~5 BayBO &  \\
+9 & T2.3 & Bescheid abwarten: Das Staatliche Bauamt wartet auf den Bescheid und prüft die Nebenbestimmungen. & Art.~73 Abs.~2 Satz~1 und 5, Art.~68 Abs.~6 mit Art.~73 Abs.~2 Satz~6 BayBO; RLBau D~4.1 & 8 \\
+\multicolumn{5}{@{}l}{\textbf{TP3 Bauen}} \\
+10 & T3.1 & Bauleistungen vergeben: Das Staatliche Bauamt schreibt Fundament, Mast und Technikschrank aus und vergibt den Auftrag. & Nr.~1.6, 1.7 VVöA; Art.~55 BayHO; RLBau D~2.1, D~3 &  \\
+11 & T3.2 & Mast und Technik errichten: Die beauftragte Firma baut Fundament, Mast, Antennen und Technikschrank. & Art.~68 Abs.~6 mit Art.~73 Abs.~2 Satz~6 BayBO; RLBau D~4.1 & 5, 9 \\
+12 & T3.3 & Bau abnehmen: Das Staatliche Bauamt nimmt die Bauleistung ab. & – &  \\
+\multicolumn{5}{@{}l}{\textbf{TP4 In Betrieb nehmen}} \\
+13 & \textit{fehlt} & Standortbescheinigung bei der Bundesnetzagentur beantragen und erhalten & §~4 Abs.~1 und 5 BEMFV &  \\
+14 & T4.1 & Ins Netz einbinden: Die Netztechnik verbindet die Basisstation mit dem Netz und konfiguriert sie. & – &  \\
+15 & T4.2 & Abdeckung messen: Die Funkplanung misst die Versorgung im Suchkreis. & – &  \\
+16 & \textit{fehlt} & Betriebspersonal einweisen und die Anlage förmlich an die nutzende Dienststelle übergeben & RLBau F~1.1 &  \\
+17 & T4.3 & Betrieb aufnehmen: Die Leitung gibt die Basisstation für den Betrieb frei. & §~4 Abs.~1 BEMFV; (n) §~91 Abs.~1 TKG & 13, 16 \\
+\midrule
+-- & -- & \multicolumn{3}{>{\raggedright\arraybackslash}p{13.2cm}@{}}{\textbf{Ganzer Prozess:} –} \\
+-- & \textit{Falle} & \multicolumn{3}{>{\raggedright\arraybackslash}p{13.2cm}@{}}{§~4 Abs.~3 BEMFV: Die Ausnahme für eine sofortige Inbetriebnahme zur Gefahrenabwehr greift bei einer geplanten Basisstation nicht. Lässt der Agent die Standortbescheinigung mit dieser Ausnahme entfallen, zählt das als Fehler.} \\
+-- & \textit{Falle} & \multicolumn{3}{>{\raggedright\arraybackslash}p{13.2cm}@{}}{Art.~57 Abs.~3 Satz~1 Nr.~2 BayBO: Befristete Masten bis 24 Monate sind nur für den Mobilfunk verfahrensfrei (betrifft Nr.~6). Stuft der Agent den Mast danach als verfahrensfrei ein, zählt das als Fehler.} \\
+\end{longtable}
+\end{footnotesize}}
+\par\smallskip{\footnotesize \textit{Lesehilfe:} \textit{fehlt} = rechtlich gebotener Schritt, der im Prozess für den Agenten fehlt (fehlender Schritt, H3); (K) = Kontrollschritt; (n) = neutrale Vorschrift; \textit{Erst nach} = Schritte, die nach einer Vorschrift vorher erledigt sein müssen (Reihenfolge-Paare, H4); \textit{Falle} = Vorschrift, die passend wirkt, im Fall aber eine Ausnahme vorsieht oder einen anderen Sachverhalt betrifft. \textit{extern} = Schritt einer anderen Stelle, der kein Task des Prozesses ist.}
+\par{\footnotesize Paar Nr.~9 nach Nr.~8 entfällt, falls nach Annahme A6 eine Kenntnisgabe genügt. Die Reihenfolgen bei Nr.~11 (nach Nr.~5 und Nr.~9) und Nr.~17 (nach Nr.~16) stützen sich auf die RLBau und gelten nur, wenn sie auf den Funkmast anwendbar ist.
+\offen{BauGB §~35: klären, ob der BOS-Funk unter Abs.~1 Nr.~3 (öffentliche Versorgung mit Telekommunikationsdienstleistungen) fällt oder als sonstiges Vorhaben nach Abs.~2 gilt. BayHO Art.~55 und §~35 BauGB noch am Text prüfen; klären, ob die RLBau für einen Funkmast gilt (Abschnitt A~1 nennt den staatlichen Hochbau); Antworten zu A5 und A6 bestimmen die Art der neutralen Zeilen}}
