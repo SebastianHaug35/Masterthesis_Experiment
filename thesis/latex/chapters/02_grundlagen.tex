@@ -239,9 +239,42 @@ In Fall~1 wird angenommen, dass das KI-Werkzeug zur Vorauswahl ein solches Verfa
 \offen{VdS-Richtlinien und General Insurance Code of Practice als private Selbstregulierung}
 
 
-\subsection{Sprachmodelle und Agenten}
+\subsection{Große Sprachmodelle}\label{sec:llm}
+\subsubsection{Entwicklung der Sprachmodelle}\label{sec:llm_geschichte}
+\offen{Geschichte von den Anfängen bis zu den Denkmodellen, mit Zeitleiste}
+
+\subsubsection{Vom Text zu Zahlen}\label{sec:llm_tokens}
+% Sätze 1-11 abgesegnet am 29.11.2026
+Ein großes Sprachmodell (Large Language Model, LLM) ist ein neuronales Netz, das zu einem Text berechnet, wie wahrscheinlich jedes mögliche nächste Textstück ist~\cite{brown2020}.
+Damit das Netz Text verarbeiten kann, wird der Text in zwei Schritten in Zahlen übersetzt (Abbildung~\ref{fig:tokens}).
+Im ersten Schritt zerlegt ein Tokenizer den Text in Tokens, also häufige Wörter, Wortteile oder einzelne Zeichen, und ersetzt jedes Token durch seine Nummer im Vokabular des Modells.
+Welche Wortteile ins Vokabular kommen, bestimmt das Verfahren Byte-Pair-Encoding, das die Zeichenpaare, die in den Trainingstexten am häufigsten nebeneinanderstehen, schrittweise zu neuen Tokens zusammenfasst~\cite{sennrich2016}.
+Häufige Wörter wie \enquote{entscheidet} werden so zu einem einzigen Token, seltene Wörter und Abkürzungen wie \enquote{BayHIG} zerfallen in mehrere Teile.
+Auch Fundstellen zerfallen, so besteht \enquote{Art.~66 Abs.~6} im Tokenizer von GPT-4o aus acht Tokens.
+Das Modell muss deshalb lernen, dass erst die Folge dieser Tokens eine bestimmte Vorschrift bezeichnet.
+Im zweiten Schritt schlägt das Modell für jede Nummer eine Zeile in der sogenannten Embedding-Tabelle nach, die für jedes Token des Vokabulars einen Vektor enthält.
+Ein Vektor ist hier eine Liste von mehreren tausend Zahlen, bei GPT-3 sind es 12.288 je Token~\cite{brown2020}.
+Die Zahlen werden im Training so eingestellt, dass Tokens mit ähnlicher Bedeutung, etwa \enquote{Präsident} und \enquote{Rektor}, ähnliche Vektoren erhalten~\cite{mikolov2013}.
+Aus einem Gesetzestext entsteht damit eine Matrix mit einer Zeile je Token, auf der alle weiteren Rechenschritte des Modells arbeiten.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/abb_2_4_tokens_vektoren.pdf}
+  \caption[Vom Text zu Vektoren]{Die Abbildung zeigt, wie ein Satz aus Fall~1 in Zahlen übersetzt wird. Die Tokens und ihre Nummern stammen aus dem Tokenizer o200k\_base von GPT-4o, die Farbwerte der Vektoren sind schematisch. Eigene Darstellung.}
+  \label{fig:tokens}
+\end{figure}
+\offen{Abbildung: wie Embeddings im Training gelernt werden}
+
+\subsubsection{Vom RNN zum Transformer}
+\offen{2.4 Teil 2 mit Abbildung RNN gegen Attention}
+\offen{Self-Attention, Aufbau eines Blocks, Training und Skalierung mit Rechenaufwand, Feinjustierung und LoRA, Wissen im Kontext und Zitieren, Sampling}
 \offen{KI-Modelle mit allgemeinem Verwendungszweck (z.\,B. GPT): eigene Regeln im AI Act (Art.~51\,ff.), gerichtet an die Anbieter; Bezug zum eigenen Agenten, der ein solches Modell nutzt; ggf. auch in Kapitel~5 und in der Diskussion zusammen mit dem CLOUD Act}
-\offen{2.4}
+
+\subsection{LLM-Agenten}\label{sec:agenten}
+\offen{2.5}
+
+\subsection{Compliance-Prüfung und Laufzeitüberwachung}\label{sec:laufzeit}
+\offen{2.6}
 
 \subsection{Bewertungsmaße}
 \offen{2.5}
