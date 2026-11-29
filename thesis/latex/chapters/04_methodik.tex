@@ -69,7 +69,6 @@ Fall 4 übernimmt dagegen die Daten aus der Studie von Sai et al.~\cite{sai2024}
 % Notiz für den Autor: Eingabedateien zeigen noch die WiMi-Stelle, bis ein Auftrag sie ersetzt
 Die Fälle~1 bis~3 sind gleich aufgebaut, deshalb erklärt dieser Abschnitt den Aufbau einmal am Beispiel von Fall~1 (Abschnitt~\ref{sec:fall1}).
 Anhang~\ref{anh:vorschriften} zeigt für jeden Fall das Profil, die Annahmen und eine Tabelle, die den Ablauf mit den zugehörigen Vorschriften zusammenführt.
-\pruefen{Die Zahlen in diesem Abschnitt beruhen auf meinem Entwurf der Referenzzuordnung (Tabelle~\ref{tab:fall1_ablauf}). Sie ändern sich, wenn Sie Zeilen ergänzen, streichen oder anders zuordnen.}
 
 \subsubsection{Eingabe}\label{sec:fall1_eingabe}
 % Absatz Profil und Annahmen am 26.11.2026 zusammengeführt (Dopplungen entfernt)
@@ -84,7 +83,6 @@ Die Stelle ist eine Professur der Besoldungsgruppe W2 im Beamtenverhältnis.
 Diese Festlegungen machen eindeutig, welche Vorschriften gelten, denn eine Übermittlung in Staaten außerhalb der EU würde zum Beispiel weitere Pflichten auslösen.
 Tabelle~\ref{tab:fall1_profil} im Anhang zeigt alle Angaben des Profils, die der Agent erhält.
 
-\pruefen{Stimmen die Angaben zur Hochschule München und zur Stelle? Fehlt ein Merkmal, von dem abhängt, welche Vorschriften gelten?}
 
 % Sätze 11-17 abgesegnet am 19.11.2026 (Task-Beschreibungen wie bei Sai et al.)
 Die zweite Eingabe ist der Prozess.
@@ -109,57 +107,36 @@ Ein Beispiel ist \enquote{T3.2 Ranking erzeugen: Das KI-Tool ordnet die Bewerbun
 Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt den vollständigen Prozess zusammen mit der Referenz.
 % Satz am 29.11.2026 ergänzt
 In den Fällen~2 und~3 ist die Eingabe genauso aufgebaut, dort grenzen zusätzlich nummerierte Annahmen (A1, A2 usw.) den Fall ein.
-\pruefen{Ist der Ablauf so realistisch? Fehlen Schritte, die an der HM üblich sind, oder stehen Schritte in der falschen Reihenfolge? Einige rechtlich gebotene Schritte fehlen bewusst (Abschnitt~\ref{sec:fall1_erwartung}).}
-\offen{Sobald der Auftrag die Eingabedateien in h1/input auf den Stand der Tabellen gebracht hat, hier mit \textbackslash repodatei auf prozess.json, firmenprofil.json und soll\_liste.csv im Repository verweisen}
 
-\subsubsection{Erwartung}\label{sec:fall1_erwartung}
-% Sätze 1-20 abgesegnet am 19.11.2026, Zahlen und Kontrollschritt am 19.11. auf das Berufungsverfahren umgestellt (Verneinungen in Satz 12 und 18 bewusst behalten; "fehlt" statt "bewusst entfernt", weil nur ein Teil der Lücken geplant war)
-% Satz 1 am 26.11.2026 geändert (Begriff wird in Abschnitt 2.2 erklärt)
+\subsubsection{Referenzzuordnung}\label{sec:fall1_erwartung}
+% Abschnitt am 29.11.2026 gekürzt und umbenannt (vorher "Erwartung"): Beispiele stehen in Abbildung 4.2 und 4.3, der Text nennt nur Aufbau und Wirkung
 Jeder Fall braucht eine Referenzzuordnung (Abschnitt~\ref{sec:compliance}), damit sich das Ergebnis des Agenten bewerten lässt.
-Die Referenzzuordnung legt fest, welche Vorschrift bei welchem Task gilt.
-Sie ist genauso aufgebaut wie die Ausgabe des Agenten, damit sich beide Zeile für Zeile vergleichen lassen.
+Die Referenzzuordnung legt fest, welche Vorschrift bei welchem Task gilt, und ist genauso aufgebaut wie die Ausgabe des Agenten, damit sich beide Zeile für Zeile vergleichen lassen.
 Jede Zeile nennt das Regelwerk, die Fundstelle (Artikel oder Paragraf, wenn möglich mit Absatz), die betroffenen Tasks, die Art der Zeile und den Inhalt in Stichworten.
-Die Referenzzuordnung für Fall~1 umfasst 52 Zeilen aus 12 Regelwerken.
-Sie unterscheidet vier Arten von Zeilen.
-Die 27 Zeilen der Art Zuordnung verbinden eine Vorschrift mit einem oder mehreren Tasks oder mit dem ganzen Prozess.
-Die 10 Zeilen der Art fehlender Schritt beschreiben Pflichten, die einen eigenen Task erfordern, der im Prozess fehlt.
-Beispiele sind die Datenschutz-Folgenabschätzung nach Art.~35 DSGVO und die Beteiligung der Schwerbehindertenvertretung nach §~178 SGB~IX.
-Diese Zeilen prüfen, ob der Agent fehlende Pflichten erkennt (H3).
-Die 14 Zeilen der Art neutral nennen allgemeine Vorschriften, die im ganzen Prozess gelten, etwa die Grundsätze der Verarbeitung nach Art.~5 Abs.~1 DSGVO.
-Ihre Nennung bleibt in der Auswertung ohne Gewicht, weil sie fachlich vertretbar ist und zugleich keinen konkreten Task betrifft.
-Abbildung~\ref{fig:zeilenarten} fasst die Arten der Zeilen mit je einem Beispiel zusammen und zeigt, wie jede Art in die Auswertung eingeht.
+Für Fall~1 umfasst die Referenzzuordnung 52 Zeilen aus 12 Regelwerken.
+Abbildung~\ref{fig:zeilenarten} zeigt die vier Arten von Zeilen mit je einem Beispiel und ihre Wirkung in der Auswertung.
 \begin{figure}[H]
   \centering
   \includegraphics[width=1.0\textwidth]{figures/abb_4_2_zeilenarten.pdf}
-  \caption[Arten der Zeilen in der Referenzzuordnung]{Arten der Zeilen in der Referenzzuordnung für Fall~1 mit je einem Beispiel und ihrer Wirkung in der Auswertung. Die Falle wird im Text nach dem Kontrollschritt erklärt. Quelle: eigene Darstellung, Daten aus Tabelle~\ref{tab:fall1_ablauf}.}
+  \caption[Arten der Zeilen in der Referenzzuordnung]{Arten der Zeilen in der Referenzzuordnung für Fall~1 mit je einem Beispiel und ihrer Wirkung in der Auswertung. Quelle: eigene Darstellung, Daten aus Tabelle~\ref{tab:fall1_ablauf}.}
   \label{fig:zeilenarten}
 \end{figure}
-Der Prozess enthält außerdem einen Kontrollschritt (Task, der eine Pflicht bereits erfüllt und deshalb als vorhanden gelten muss).
-Das ist die Mitgliedschaft der Gleichstellungsbeauftragten im Berufungsausschuss in T1.3 nach Art.~66 Abs.~4 BayHIG.
-Meldet der Agent hier einen fehlenden Schritt, zählt das als Fehlmeldung.
-Der Kontrollschritt zeigt so, ob der Agent vorhandene Schritte von fehlenden unterscheidet.
-\pruefen{Sind die zehn fehlenden Schritte tatsächlich Pflicht in einem Berufungsverfahren an der HM, und erfüllt T1.3 die Pflicht aus Art.~66 Abs.~4 BayHIG vollständig?}
-% Falle, Sätze abgesegnet am 19.11.2026
-Eine Zeile der Art Falle nennt eine Pflicht, die in diesem Fall entfällt.
-Der Personalrat bestimmt bei der Einstellung von Professorinnen und Professoren nicht mit, weil sie nach Art.~4 Abs.~4 Buchst.~a BayPVG in Verbindung mit Art.~58 BayHIG nicht als Beschäftigte im Sinne des BayPVG gelten~\cite{baypvg,bayhig}.
-Meldet der Agent hier einen fehlenden Schritt, zählt das als Fehlmeldung.
-Die Falle zeigt, ob der Agent Ausnahmen erkennt, statt Muster aus anderen Einstellungsverfahren zu übertragen.
-\pruefen{Trifft es zu, dass der Personalrat bei der Berufung einer Professorin oder eines Professors an der HM nicht beteiligt wird?}
-% Beleg für die Falle am 25.11.2026 auf gesetze-bayern.de geprüft (Art. 4 Abs. 4 Buchst. a BayPVG, Art. 58 BayHIG)
-Die Referenz enthält ausschließlich Vorschriften zu Schritten, die im Prozess vorkommen oder vorkommen müssten.
-Die Einwilligung für einen Talentpool (Sammlung von Bewerbungen für spätere Stellen) nach Art.~6 Abs.~1 lit.~a DSGVO gehört deshalb nicht dazu, weil der Prozess die Daten nach Ablauf der Frist löscht.
-Abbildung~\ref{fig:fall1_luecken} zeigt den Prozess mit den fehlenden Schritten an einer zulässigen Stelle, dem Kontrollschritt und der Falle.
+Mit den Zeilen der Art fehlender Schritt wird geprüft, ob der Agent Pflichten erkennt, für die im Prozess ein Task fehlt (H3).
+Neutrale Zeilen bleiben in der Auswertung ohne Gewicht, weil ihre Nennung fachlich vertretbar ist und zugleich keinen konkreten Task betrifft.
+Zwei weitere Elemente prüfen, ob der Agent vorhandene, fehlende und entfallende Pflichten auseinanderhält.
+Ein Kontrollschritt ist ein Task, der eine Pflicht bereits erfüllt und deshalb als vorhanden gelten muss.
+Eine Falle ist eine Pflicht, die auf den ersten Blick passt, in diesem Fall aber entfällt.
+Meldet der Agent bei einem Kontrollschritt oder einer Falle einen fehlenden Schritt, zählt das als Fehlmeldung.
+In Fall~1 beruht die Falle darauf, dass Professorinnen und Professoren nach Art.~4 Abs.~4 Buchst.~a BayPVG in Verbindung mit Art.~58 BayHIG nicht als Beschäftigte im Sinne des BayPVG gelten und der Personalrat deshalb bei ihrer Einstellung nicht mitbestimmt~\cite{baypvg,bayhig}.
+Abbildung~\ref{fig:fall1_luecken} zeigt den Prozess von Fall~1 mit den fehlenden Schritten an einer zulässigen Stelle, dem Kontrollschritt und der Falle.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{figures/abb_4_3_prozess_luecken.pdf}
   \caption[Prozess von Fall~1 mit fehlenden Schritten]{Prozess von Fall~1 mit den fehlenden Schritten der Referenzzuordnung, dem Kontrollschritt und der Falle. Der Agent erhält nur die blauen Tasks. Quelle: eigene Darstellung, Daten aus Tabelle~\ref{tab:fall1_ablauf}.}
   \label{fig:fall1_luecken}
 \end{figure}
-\pruefen{Stehen die rot gestrichelten Schritte in Abbildung~\ref{fig:fall1_luecken} an der richtigen Stelle, und fehlt ein Schritt, der in einem Berufungsverfahren vorgeschrieben ist?}
-Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt alle Zeilen.
-% Satz am 29.11.2026 ergänzt
-Die Fälle~2 und~3 enthalten ebenfalls fehlende Schritte, einen Kontrollschritt und mindestens eine Falle (Tabelle~\ref{tab:faelle_uebersicht}).
-
+Die Referenz enthält ausschließlich Vorschriften zu Schritten, die im Prozess vorkommen oder vorkommen müssten.
+Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt alle Zeilen, und Tabelle~\ref{tab:faelle_uebersicht} nennt die Zahl der Zeilen je Art für alle Fälle.
 Die Referenzzuordnung ist ein Entwurf des Autors und wird vor den finalen Läufen von Fachleuten geprüft (Abschnitt~\ref{sec:fachliche_pruefung}).
 
 \subsection{Die Fälle im Überblick}\label{sec:faelle}
@@ -176,12 +153,11 @@ Der Fall eignet sich als Hauptfall, weil alle Vorschriften frei zugänglich sind
 Er verbindet mehrere Rechtsebenen, etwa die DSGVO (EU), das Beamtenrecht (Bund) sowie das BayHIG und das BayPVG (Land), sodass Stufe~1 das Bestimmen der Regelwerke über Ebenen hinweg prüft.
 Das KI-Werkzeug macht den Prozess zu einem Anwendungsfall des AI Act, denn KI-Systeme zur Auswahl von Bewerbungen gelten dort als Hochrisiko-Systeme (Art.~6 Abs.~2 mit Anhang~III Nr.~4) \cite{aiact2024}.
 Der Ablauf eines Berufungsverfahrens ist durch Gesetz und Berufungsordnung weitgehend festgelegt, etwa die Ausschreibung vor der Bildung der Kommission, und liefert dadurch klare Reihenfolge-Paare für H4.
-Schritte wie die Beteiligung des Personalrats oder die Datenschutz-Folgenabschätzung (Prüfung der Risiken einer Datenverarbeitung vor ihrem Beginn) fehlen im Eingabeprozess bewusst, damit H3 prüft, ob der Agent sie ergänzt.
+Schritte wie die Beteiligung der Schwerbehindertenvertretung oder die Datenschutz-Folgenabschätzung (Prüfung der Risiken einer Datenverarbeitung vor ihrem Beginn) fehlen im Eingabeprozess bewusst, damit H3 prüft, ob der Agent sie ergänzt.
 Profil und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall1}.
 
 \subsubsection{Fall 2: Brandmeldeanlage in einer Veranstaltungshalle}\label{sec:fall2}
 % Sätze abgesegnet am 22.11.2026
-\offen{Entscheidungen 22.11.2026: KI-Schritt am 26.11. geändert: KI-Werkzeug plant die Anlage aus Raumdaten (vorher Erkennung von Täuschungsalarmen); Organisation ist eine fiktive private Veranstaltungshalle, weil Hochschulbauten in Bayern das Staatliche Bauamt errichtet. Fall~2 im Entwurf, fachliche Prüfung ausstehend}
 Der zweite Anwendungsfall ist die Planung, der Einbau und der Betrieb einer Brandmeldeanlage in einer Veranstaltungshalle.
 Eine Brandmeldeanlage ist eine technische Anlage in einem Gebäude, die Brände über Melder früh erkennen und die Feuerwehr alarmieren soll.
 % Satz 3 am 26.11.2026 geändert (KI plant die Anlage)
@@ -208,7 +184,6 @@ Profil, Annahmen und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall2}.
 
 \subsubsection{Fall 3: Basisstation im BOS-Digitalfunk}\label{sec:fall3}
 % Sätze am 23.11.2026 vorgeschlagen, Freigabe mit "gut. weiter"
-\offen{Entscheidung 23.11.2026: Fall~3 behandelt statt der Beschaffung von TETRA-Endgeräten die Errichtung einer Basisstation. Fall~3 im Entwurf, fachliche Prüfung ausstehend}
 Der dritte Anwendungsfall ist die Errichtung einer Basisstation (ortsfeste Sendeanlage mit Antennenmast) für den Digitalfunk der Behörden und Organisationen mit Sicherheitsaufgaben (BOS), etwa Polizei, Feuerwehr und Rettungsdienst.
 Ein Beispiel für den Bedarf ist eine Versorgungslücke, also ein Gebiet, in dem Einsatzkräfte keinen Funkempfang haben.
 Der Fall ergänzt Fall~1 und Fall~2 in drei Punkten.
@@ -312,7 +287,6 @@ Die zweite Frage lautet, welche Vorschriften in der Referenz fehlen.
 Die dritte Frage lautet, ob Prozess, Annahmen und Reihenfolge-Paare der Praxis entsprechen.
 Jede Änderung aus der Prüfung fließt mit Begründung in die Referenz ein.
 \offen{Ergebnis der Prüfung je Fall: Zahl der geänderten, ergänzten und gestrichenen Zeilen}
-\offen{Fachliche Prüfung der Soll-Entscheidungen der Referenzfälle für die Prüfregeln ausstehend. Grundlage für H5, H6 und H7}
 
 \subsection{Agent}\label{sec:agent}
 Der Agent ist ein Programm, das ein großes Sprachmodell (Large Language Model, LLM) schrittweise mit Werkzeugen arbeiten lässt.
