@@ -3,17 +3,18 @@
 % Sätze 1-4 abgesegnet am 27.10.2026, Sätze 5 bis 12 am 28.10.2026
 % "am nächsten an dieser Arbeit" wandert ans Ende von 3.1
 Sai et al.~\cite{sai2024} vergleichen vier Verfahren, mit denen sich für einen Geschäftsprozess die relevanten Absätze aus einer Sammlung von Rechtstexten bestimmen lassen.
-Beim ersten Verfahren ordnen Fachleute die Absätze von Hand zu: in der Studie drei Mitarbeitende eines australischen Versicherers und zwei Prozessexperten aus dem Bankwesen.
+Beim ersten Verfahren ordnen Fachleute die Absätze von Hand zu.
+In der Studie sind das drei Mitarbeitende eines australischen Versicherers und zwei Prozessexperten aus dem Bankwesen.
 Beim zweiten Verfahren bewerten viele Laien über die Online-Plattform Amazon Mechanical Turk gegen eine geringe Bezahlung, ob ein Absatz zu einem Prozessschritt passt.
 Das dritte Verfahren übersetzt Prozessschritte und Rechtsabsätze in Zahlenvektoren, sogenannte Embeddings, und sortiert die Absätze danach, wie ähnlich ihr Inhalt dem Prozessschritt ist (Abbildung~\ref{fig:embedding_karte}).
 Beim vierten Verfahren legt man dem Sprachmodell GPT-4 jeden Absatz einzeln zusammen mit der Prozessbeschreibung vor, und das Modell entscheidet, ob der Absatz relevant ist.
-Untersucht werden zwei Fallstudien: die Schadensbearbeitung einer Reiseversicherung und die Kundenprüfung einer Bank (\enquote{Know Your Customer}).
+Untersucht werden zwei Fallstudien, nämlich die Schadensbearbeitung einer Reiseversicherung und die Kundenprüfung einer Bank (\enquote{Know Your Customer}).
 Jede Fallstudie ist in drei Ebenen gegliedert.
 Die oberste Ebene ist der Prozess als Ganzes.
 Darunter liegen die Teilprozesse, in die sich der Prozess gliedert.
 Die unterste Ebene bilden die einzelnen Arbeitsschritte, die sogenannten Tasks.
 Für jeden Absatz wird auf jeder Ebene geprüft, ob er dort relevant ist.
-\offen{Beispiel für die drei Ebenen; später Übergang auf die gesamte Arbeit (nicht nur das Bewerbungsverfahren)}
+\offen{Beispiel für die drei Ebenen}
 Die Auswahl der Fachleute dient als Maßstab, mit dem die anderen drei Verfahren verglichen werden.
 Gemessen wird, welchen Anteil der relevanten Absätze ein Verfahren findet (\fb{trefferquote}, englisch \emph{Recall}) und welcher Anteil der gemeldeten Absätze tatsächlich relevant ist (\fb{genauigkeit}, englisch \emph{Precision}).
 Trefferquote und Genauigkeit werden für jede der drei Ebenen getrennt berechnet.
@@ -69,9 +70,8 @@ Diese Arbeit fragt zusätzlich, welche rechtlich gebotenen Schritte im Prozess f
   \label{fig:embedding_karte}
 \end{figure}
 
-\offen{weitere Sätze zu 3.1}
 
-\subsection{Rechtsinformationssuche mit Sprachmodellen}
+\subsection{Legal Information Retrieval mit Sprachmodellen}
 % Sätze abgesegnet am 22.11.2026
 Der Agent dieser Arbeit recherchiert die geltenden Vorschriften selbst, deshalb hängt sein Ergebnis davon ab, wie zuverlässig Sprachmodelle Rechtstexte finden und wiedergeben.
 Magesh et al.~\cite{magesh2025} prüfen dazu kommerzielle Recherche-Werkzeuge für Juristen, die selbst in ihren Rechtsdatenbanken suchen.

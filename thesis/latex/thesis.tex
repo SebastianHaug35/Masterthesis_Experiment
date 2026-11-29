@@ -1,7 +1,7 @@
 \documentclass[12pt,a4paper]{scrartcl}
 \input{preamble}
 
-\newif\ifentwurf\entwurftrue % vor Abgabe: \entwurffalse
+\newif\ifentwurf\entwurffalse % \entwurftrue zeigt Statusseite und Prüfkästen
 \begin{document}
 \ifentwurf\input{frontmatter/statusseite}\fi
 \input{frontmatter/titlepage}
@@ -10,7 +10,7 @@
 \simclearpage
 \pagenumbering{Roman}\setcounter{page}{1}
 \section*{Kurzfassung}\addcontentsline{toc}{section}{Kurzfassung}
-\offen{Kurzfassung wird zuletzt geschrieben (Deutsch und Englisch, je ca.\ 200 Wörter).}
+\offen{Kurzfassung (Deutsch und Englisch)}
 \simclearpage
 \tableofcontents
 \clearpage
