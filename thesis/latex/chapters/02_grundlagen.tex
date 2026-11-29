@@ -1,5 +1,7 @@
 \section{Grundlagen}
-\subsection{Geschäftsprozesse}\label{sec:geschaeftsprozesse}
+% 29.11.2026: Prozessteil mit der Compliance-Prüfung aus dem Informatik-Teil zusammengeführt
+\subsection{Geschäftsprozesse und ihre Compliance-Prüfung}\label{sec:geschaeftsprozesse}
+\subsubsection{Aufbau von Geschäftsprozessen}\label{sec:prozess_aufbau}
 % Plan 2.1 (Stand 28.10.2026), wird Satz für Satz abgesegnet:
 %  1. Was ist ein Geschäftsprozess (Definition mit Quelle)
 %  2. Prozesse werden hierarchisch zerlegt: Prozess -> Teilprozess -> Task
@@ -41,6 +43,12 @@ In BPMN-Modellen werden Rollen als sogenannte Lanes dargestellt, in die jeder Ta
 Wie viele Ebenen ein Prozessmodell hat, ist eine Konvention.
 Das Referenzmodell APQC unterscheidet zum Beispiel fünf Ebenen~\cite{apqc_pcf}.
 Diese Arbeit verwendet drei Ebenen, weil auch die Vergleichsstudie von Sai et al.~\cite{sai2024} drei Ebenen nutzt.
+
+\subsubsection{Compliance-Prüfung zur Entwurfszeit und zur Laufzeit}\label{sec:pruefzeitpunkt}
+\offen{Untertitel: Wann Verstöße erkannt werden (Bezug H1 bis H4 beim Entwurf, H5 bis H7 zur Laufzeit)}
+
+\subsubsection{Laufzeitüberwachung}\label{sec:monitor}
+\offen{Untertitel: Jede Aktion vor der Ausführung prüfen}
 
 \subsection{Regulatorische Compliance}\label{sec:compliance}
 % Sätze 1-22 abgesegnet am 30.10.2026 (Sprachchat); Satz 13 (Verfassungsgericht) am 30.10.2026 geändert; Bildunterschriften 2.1 und 2.2 abgesegnet am 30.10.2026
@@ -154,7 +162,7 @@ Zugleich lassen sich die Ergebnisse direkt mit denen von Sai et al.~\cite{sai202
     EU-Verordnung & \textbf{DSGVO}, \textbf{AI Act} & Bau\-produkten\-verordnung & -- & -- \\
     Umgesetzte EU-Richtlinie & \textbf{AGG} & -- & -- & -- \\
     Bundesrecht & GG Art.~33, SGB~IX, BeamtStG & Arbeits\-stätten\-verordnung & BauGB, 26.~BImSchV, BEMFV, TKG & Privacy Act, Fair Work Act, Disability Discrimination Act, Gesetz gegen Geldwäsche \\
-    Landesrecht & BayHIG, BayBesG, BayDSG, \textbf{BayPVG} & \textbf{Bayerische Bauordnung}, \textbf{Prüfverordnung}, Sonderbauverordnungen & Bayerische Bauordnung, BayHO & -- \\
+    Landesrecht & \textbf{BayHIG}, BayBesG, BayDSG, \textbf{BayPVG} & \textbf{Bayerische Bauordnung}, \textbf{Prüfverordnung}, Sonderbauverordnungen & Bayerische Bauordnung, BayHO & -- \\
     Satzung & Berufungsordnung der HM (sofern veröffentlicht) & -- & -- & -- \\
     Verwaltungs\-vorschrift & -- & -- & RLBau, VVöA & -- \\
     Technische Norm & -- & \textbf{DIN 14675}, DIN VDE 0833, \textbf{DIN EN 54} (harmonisiert) & -- & -- \\
@@ -176,7 +184,7 @@ Jede Verarbeitung braucht eine Rechtsgrundlage, zum Beispiel einen Vertrag oder 
 Betroffene Personen müssen informiert werden, welche Daten zu welchem Zweck verarbeitet werden (Art.~13).
 Entscheidungen, die ausschließlich automatisiert getroffen werden und die betroffene Person erheblich beeinträchtigen, sind grundsätzlich unzulässig (Art.~22).
 Birgt eine Verarbeitung ein hohes Risiko, muss vorher eine Datenschutz-Folgenabschätzung durchgeführt werden (Art.~35).
-Im Bewerbungsverfahren gelten die Grundsätze und die Informationspflicht in jedem Teilprozess, weil überall Bewerberdaten verarbeitet werden.
+Im Berufungsverfahren gelten die Grundsätze und die Informationspflicht in jedem Teilprozess, weil überall Bewerberdaten verarbeitet werden.
 Das Verbot automatisierter Entscheidungen und die Folgenabschätzung sind vor allem für die KI-gestützte Vorauswahl wichtig.
 
 \subsubsection[AI Act]{AI Act (Fall~1, Abschnitt~\ref{sec:fall1})}
@@ -209,14 +217,25 @@ Wer benachteiligt wird, kann Entschädigung verlangen und muss den Anspruch inne
 Legt die benachteiligte Person Indizien vor, muss der Arbeitgeber beweisen, dass keine Benachteiligung vorlag (§~22 AGG).
 Für KI-gestützte Verfahren ist das AGG besonders wichtig, weil ein KI-System Benachteiligungen aus seinen Trainingsdaten übernehmen kann~\cite{orwat2019}.
 
+\subsubsection[Bayerisches Hochschulinnovationsgesetz]{Bayerisches Hochschulinnovationsgesetz (Fall~1, Abschnitt~\ref{sec:fall1})}
+% Sätze 1-7 abgesegnet am 29.11.2026
+Das Bayerische Hochschulinnovationsgesetz (BayHIG) regelt Aufgaben, Organisation und Personal der staatlichen Hochschulen in Bayern~\cite{bayhig}.
+Für Fall~1 ist vor allem Art.~66 wichtig, weil er den Ablauf eines Berufungsverfahrens Schritt für Schritt festlegt.
+Bevor eine Professur ausgeschrieben wird, entscheidet die Hochschulleitung über ihre Besetzung und informiert das Staatsministerium (Art.~66 Abs.~1).
+Die Bewerbungen bewertet ein Berufungsausschuss, dem unter anderem die Gleichstellungsbeauftragte und ein auswärtiges Mitglied angehören (Art.~66 Abs.~4).
+Der Ausschuss holt vergleichende Gutachten auswärtiger Professorinnen und Professoren ein und beschließt eine begründete Berufungsliste (Art.~66 Abs.~5).
+Nach einer Stellungnahme des Senats entscheidet die Präsidentin oder der Präsident, wer den Ruf erhält (Art.~66 Abs.~5 Satz~8 und Abs.~6).
+Weil das Gesetz die Reihenfolge dieser Schritte vorgibt, liefert Fall~1 die Reihenfolge-Paare für H4.
+
 \subsubsection[Bayerisches Personalvertretungsgesetz]{Bayerisches Personalvertretungsgesetz (Fall~1, Abschnitt~\ref{sec:fall1})}
 % Sätze 1-6 abgesegnet am 03.11.2026
 Das Bayerische Personalvertretungsgesetz (BayPVG) regelt, wie die Beschäftigten bayerischer Behörden, Hochschulen und anderer öffentlicher Stellen durch einen Personalrat vertreten werden (Art.~1 BayPVG)~\cite{baypvg}.
 Der Personalrat entspricht dem Betriebsrat in privaten Unternehmen.
 Bei der Einstellung von Beschäftigten bestimmt er grundsätzlich mit (Art.~75 Abs.~1 Satz~1 Nr.~1 BayPVG).
-Bei wissenschaftlichen Mitarbeiterinnen und Mitarbeitern erhält er stattdessen nur eine Mitteilung über die Einstellung (Art.~78 Abs.~1 Satz~1 Nr.~6 und Abs.~3 BayPVG).
-Außerdem bestimmt er mit, wenn automatisierte Verfahren zur Personalverwaltung eingeführt, angewendet oder erheblich geändert werden (Art.~75a Abs.~1 Nr.~2 BayPVG).
-In Fall~1 wird angenommen, dass ein KI-Werkzeug zur Vorauswahl von Bewerbungen ein solches Verfahren ist.
+% Sätze 4-6 am 29.11.2026 an die Professur angepasst (Fundstelle Art. 4 Abs. 4 Buchst. a am Wortlaut prüfen)
+Professorinnen und Professoren nimmt das Gesetz von der Personalvertretung aus (Art.~4 Abs.~4 Buchst.~a BayPVG), sodass der Personalrat bei ihrer Berufung unbeteiligt bleibt.
+Er bestimmt aber mit, wenn automatisierte Verfahren zur Personalverwaltung eingeführt, angewendet oder erheblich geändert werden (Art.~75a Abs.~1 Nr.~2 BayPVG).
+In Fall~1 wird angenommen, dass das KI-Werkzeug zur Vorauswahl ein solches Verfahren ist, deshalb muss der Personalrat vor seiner Einführung beteiligt werden.
 
 \subsubsection[Bayerische Bauordnung und Prüfverordnung]{Bayerische Bauordnung und Prüfverordnung (Fall~2, Abschnitt~\ref{sec:fall2})}
 \offen{Bauordnungsrecht mit Verweis auf Normen}
@@ -228,9 +247,84 @@ In Fall~1 wird angenommen, dass ein KI-Werkzeug zur Vorauswahl von Bewerbungen e
 \offen{VdS-Richtlinien und General Insurance Code of Practice als private Selbstregulierung}
 
 
-\subsection{Sprachmodelle und Agenten}
-\offen{KI-Modelle mit allgemeinem Verwendungszweck (z.\,B. GPT): eigene Regeln im AI Act (Art.~51\,ff.), gerichtet an die Anbieter; Bezug zum eigenen Agenten, der ein solches Modell nutzt; ggf. auch in Kapitel~5 und in der Diskussion zusammen mit dem CLOUD Act}
-\offen{2.4}
+% Gliederung Informatik-Teil abgesegnet am 29.11.2026 (Überschriften mit Untertitel, Text folgt)
+\subsection{Maschinelles Lernen}\label{sec:ml}
+\subsubsection{Entwicklung künstlicher Intelligenz}\label{sec:ki_geschichte}
+\offen{Untertitel: Symbolische und neuronale Ansätze auf dem Weg zu allgemeiner Intelligenz (Entwurf mit 25 Sätzen und Zeitleiste liegt vor)}
 
-\subsection{Bewertungsmaße}
-\offen{2.5}
+\subsubsection{Neuronale Netze und Deep Learning}\label{sec:deep_learning}
+\offen{Untertitel: Lernen aus Beispielen mit Backpropagation}
+
+\subsubsection{Reinforcement Learning}\label{sec:rl}
+\offen{Untertitel: Lernen aus Belohnung, von TD-Gammon bis AlphaGo}
+
+\subsubsection{Grafikprozessoren}\label{sec:gpu}
+\offen{Untertitel: Warum GPUs Deep Learning möglich machten}
+
+\subsection{Große Sprachmodelle}\label{sec:llm}
+\subsubsection{Tokenisierung und Embeddings}\label{sec:llm_tokens}
+% Sätze 1-11 abgesegnet am 29.11.2026
+Ein großes Sprachmodell (Large Language Model, LLM) ist ein neuronales Netz, das zu einem Text berechnet, wie wahrscheinlich jedes mögliche nächste Textstück ist~\cite{brown2020}.
+Damit das Netz Text verarbeiten kann, wird der Text in zwei Schritten in Zahlen übersetzt (Abbildung~\ref{fig:tokens}).
+Im ersten Schritt zerlegt ein Tokenizer den Text in Tokens, also häufige Wörter, Wortteile oder einzelne Zeichen, und ersetzt jedes Token durch seine Nummer im Vokabular des Modells.
+Welche Wortteile ins Vokabular kommen, bestimmt das Verfahren Byte-Pair-Encoding, das die Zeichenpaare, die in den Trainingstexten am häufigsten nebeneinanderstehen, schrittweise zu neuen Tokens zusammenfasst~\cite{sennrich2016}.
+Häufige Wörter wie \enquote{entscheidet} werden so zu einem einzigen Token, seltene Wörter und Abkürzungen wie \enquote{BayHIG} zerfallen in mehrere Teile.
+Auch Fundstellen zerfallen, so besteht \enquote{Art.~66 Abs.~6} im Tokenizer von GPT-4o aus acht Tokens.
+Das Modell muss deshalb lernen, dass erst die Folge dieser Tokens eine bestimmte Vorschrift bezeichnet.
+Im zweiten Schritt schlägt das Modell für jede Nummer eine Zeile in der sogenannten Embedding-Tabelle nach, die für jedes Token des Vokabulars einen Vektor enthält.
+Ein Vektor ist hier eine Liste von mehreren tausend Zahlen, bei GPT-3 sind es 12.288 je Token~\cite{brown2020}.
+Die Zahlen werden im Training so eingestellt, dass Tokens mit ähnlicher Bedeutung, etwa \enquote{Präsident} und \enquote{Rektor}, ähnliche Vektoren erhalten~\cite{mikolov2013}.
+Aus einem Gesetzestext entsteht damit eine Matrix mit einer Zeile je Token, auf der alle weiteren Rechenschritte des Modells arbeiten.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/abb_2_4_tokens_vektoren.pdf}
+  \caption[Vom Text zu Vektoren]{Die Abbildung zeigt, wie ein Satz aus Fall~1 in Zahlen übersetzt wird. Die Tokens und ihre Nummern stammen aus dem Tokenizer o200k\_base von GPT-4o, die Farbwerte der Vektoren sind schematisch. Eigene Darstellung.}
+  \label{fig:tokens}
+\end{figure}
+\offen{Abbildung: wie Embeddings im Training gelernt werden}
+
+\subsubsection{Rekurrente Netze und Transformer}\label{sec:rnn_transformer}
+\offen{Untertitel: Attention ersetzt die Rekurrenz von RNN und LSTM (Abbildung RNN gegen Attention liegt vor)}
+
+\subsubsection{Self-Attention}\label{sec:attention}
+\offen{Untertitel: Der Mechanismus aus \enquote{Attention Is All You Need}}
+
+\subsubsection{Transformer-Architektur}\label{sec:transformer_block}
+\offen{Untertitel: Positionskodierung, Feed-Forward, Residualverbindungen, kausale Maske}
+
+\subsubsection{Vortraining und Skalierung}\label{sec:vortraining}
+\offen{Untertitel: Nächstes Token, Skalierungsgesetze und Rechenaufwand (Modell für die Feinjustierung als Platzhalter)}
+
+\subsubsection{Nachtraining}\label{sec:nachtraining}
+\offen{Untertitel: Instruction Tuning, RLHF und Denkmodelle}
+
+\subsubsection{Feinjustierung}\label{sec:lora}
+\offen{Untertitel: LoRA und Aufwand im Vergleich zum Vortraining}
+
+\subsubsection{Parametrisches Wissen und Kontextwissen}\label{sec:kontextwissen}
+\offen{Untertitel: Warum Modelle geladene Gesetzestexte genau zitieren können}
+
+\subsubsection{Sampling und Temperatur}\label{sec:sampling}
+\offen{Untertitel: Warum gleiche Eingaben verschiedene Antworten erzeugen}
+\offen{KI-Modelle mit allgemeinem Verwendungszweck (z.\,B. GPT): eigene Regeln im AI Act (Art.~51\,ff.), gerichtet an die Anbieter; Bezug zum eigenen Agenten, der ein solches Modell nutzt; ggf. auch in Kapitel~5 und in der Diskussion zusammen mit dem CLOUD Act}
+
+\subsection{LLM-Agenten}\label{sec:agenten}
+\subsubsection{Begriff des Agenten}\label{sec:agentenbegriff}
+\offen{Untertitel: Von Russell und Norvig zum Sprachmodell als Steuerung}
+
+\subsubsection{Werkzeugaufrufe und strukturierte Ausgabe}\label{sec:werkzeuge}
+\offen{Untertitel: Function Calling und JSON-Schema}
+
+\subsubsection{Retrieval-Augmented Generation}\label{sec:recherche}
+\offen{Untertitel: RAG im Vergleich zur eigenen Suche des Agenten}
+
+\subsubsection{Prompt Injection}\label{sec:angriffe}
+\offen{Untertitel: Prompt Injection und reale Vorfälle mit Compliance-Folgen (Bewerbungsunterlagen, versteckte Prompts in Preprints, EchoLeak, Replit, Air Canada, OWASP Top 10)}
+
+\subsection{Bewertungsmaße}\label{sec:bewertungsmasse}
+\subsubsection{Trefferquote, Genauigkeit und F1-Wert}\label{sec:f1}
+\offen{Untertitel: Bewertung gegen eine Referenz}
+
+\subsubsection{Mittelwert und Spannweite}\label{sec:spannweite}
+\offen{Untertitel: Umgang mit schwankenden Läufen}
