@@ -300,7 +300,41 @@ Aus einem Gesetzestext entsteht damit eine Matrix mit einer Zeile je Token, auf 
 \offen{Untertitel: Instruction Tuning, RLHF und Denkmodelle}
 
 \subsubsection{Feinjustierung}\label{sec:lora}
-\offen{Untertitel: LoRA und Aufwand im Vergleich zum Vortraining}
+% Sätze am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
+Ein vortrainiertes Sprachmodell lässt sich mit einigen hundert bis einigen tausend Beispielen auf eine eng umrissene Aufgabe einstellen.
+Diesen Schritt nennt man Feinjustierung (englisch \emph{Fine-Tuning}).
+Bei der vollständigen Feinjustierung trainiert man alle Gewichte des Modells weiter, bei einem Modell mit sieben Milliarden Parametern also sieben Milliarden Zahlen.
+Der Rechner muss dabei neben den Gewichten auch deren Gradienten und die Zwischenwerte des Optimierers im Speicher halten, die zusammen ein Mehrfaches des Modells belegen.
+Hu et al.~\cite{hu2022} schlagen deshalb das Verfahren Low-Rank Adaptation (LoRA) vor, das die ursprünglichen Gewichte einfriert und nur eine kleine Änderung dazu lernt.
+LoRA stellt die Änderung einer Gewichtsmatrix mit $d$ Zeilen und $k$ Spalten als Produkt zweier schmaler Matrizen $B \cdot A$ dar.
+Die Matrix $B$ hat $d$ Zeilen und $r$ Spalten, die Matrix $A$ hat $r$ Zeilen und $k$ Spalten.
+Der sogenannte Rang $r$ ist klein, meist zwischen 4 und 64, sodass statt $d \cdot k$ nur $r \cdot (d+k)$ Zahlen trainiert werden.
+Bei einer Matrix mit 4.096 Zeilen und 4.096 Spalten und dem Rang $r = 8$ sind das rund 65.500 statt rund 16,8 Millionen Zahlen, also etwa 0,4\,\%.
+Hu et al. senken auf diese Weise bei GPT-3 die Zahl der trainierbaren Parameter auf ein Zehntausendstel und den Speicherbedarf beim Training auf ein Drittel und erreichen dabei ähnlich gute Ergebnisse wie mit vollständiger Feinjustierung~\cite{hu2022}.
+Nach dem Training addiert man $B \cdot A$ zur ursprünglichen Matrix, deshalb antwortet das feinjustierte Modell genauso schnell wie das Ausgangsmodell.
+Dettmers et al.~\cite{dettmers2023} verbinden LoRA mit einem Grundmodell, dessen Gewichte auf 4~Bit verkleinert sind (QLoRA), und feinjustieren so ein Modell mit 65 Milliarden Parametern auf einer einzigen Grafikkarte mit 48~GB Speicher.
+Während das Vortraining großer Modelle viele Grafikprozessoren über Wochen beschäftigt (Abschnitt~\ref{sec:vortraining}), gelingt eine Feinjustierung mit LoRA damit auf einem einzelnen Rechner.
+Diese Arbeit nutzt LoRA, um ein kleines, lokal laufendes Sprachmodell als Laufzeitmonitor zu trainieren (H8, Abschnitt~\ref{sec:h8}).
+Ein Trainingsbeispiel aus Fall~1 besteht etwa aus der geplanten Aktion \enquote{Ruf an die erstplatzierte Person senden}, dem bisherigen Verlauf, in dem der Ausschuss die Berufungsliste noch beschließen muss, und der erwarteten Antwort \enquote{unzulässig nach Art.~66 Abs.~5 und~6 BayHIG}.
+\offen{Grundmodell für die Feinjustierung (offenes Modell mit etwa 1 bis 8 Milliarden Parametern) und Rang $r$}
+
+\subsubsection{Textähnlichkeit mit Bi- und Cross-Encodern}\label{sec:bi_cross_encoder}
+% Sätze am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
+Sai et al.~\cite{sai2024} suchen zu jedem Schritt eines Prozesses die passenden Rechtsabsätze allein über die Ähnlichkeit von Texten (Abschnitt~\ref{sec:sai}), und diese Arbeit setzt ihr Verfahren als Vergleich zum Agenten ein.
+Dazu übersetzt ein Modell einen ganzen Text in einen einzigen Vektor, einen sogenannten Satzvektor (englisch \emph{Sentence Embedding}).
+Grundlage solcher Modelle ist meist BERT, ein Transformer, der jedes Token im Zusammenhang des ganzen Textes betrachtet und im Vortraining lernt, verdeckte Wörter zu erraten~\cite{devlin2019}.
+Ein Bi-Encoder übersetzt die Anfrage und den Absatz getrennt in je einen Satzvektor und vergleicht beide über die Kosinus-Ähnlichkeit, also über den Winkel zwischen den Vektoren.
+Zeigen beide Vektoren in dieselbe Richtung, beträgt die Ähnlichkeit 1.
+Reimers und Gurevych~\cite{reimers2019} trainieren BERT dafür mit Satzpaaren nach, sodass Sätze mit ähnlicher Bedeutung nahe beieinanderliegende Vektoren erhalten (Sentence-BERT).
+Weil sich die Vektoren aller Absätze vorab berechnen lassen, vergleicht ein Bi-Encoder eine Anfrage in kurzer Zeit mit Tausenden Absätzen.
+Reimers und Gurevych verkürzen so die Suche nach dem ähnlichsten Paar unter 10.000 Sätzen von rund 65 Stunden mit BERT auf rund 5 Sekunden~\cite{reimers2019}.
+Ein Cross-Encoder erhält Anfrage und Absatz dagegen gemeinsam als einen Text und gibt eine Zahl zwischen 0 und 1 aus, die angibt, wie gut der Absatz zur Anfrage passt~\cite{nogueira2019}.
+Die Self-Attention verknüpft dabei jedes Token der Anfrage mit jedem Token des Absatzes, deshalb urteilt ein Cross-Encoder genauer, muss aber für jedes Paar neu rechnen.
+Beide Modelle werden deshalb hintereinander eingesetzt.
+Der Bi-Encoder trifft schnell eine Vorauswahl, und der Cross-Encoder sortiert nur diese Kandidaten neu.
+Für Task T3.2 aus Fall~1 (\enquote{Ranking erzeugen: Das KI-Tool ordnet die Bewerbungen nach dem Grad der Übereinstimmung in einer Rangliste}) findet der Bi-Encoder zum Beispiel Absätze, in denen von automatisierter Verarbeitung und Bewerbungen die Rede ist.
+Der Cross-Encoder prüft diese Absätze anschließend einzeln gegen den Task und setzt im besten Fall Anhang~III Nr.~4 AI Act an die Spitze, der KI-Systeme zur Auswahl von Bewerbungen als Hochrisiko-Systeme einstuft.
+Beide Modelle entscheiden allein nach der Ähnlichkeit der Texte, deshalb übersehen sie leicht eine Vorschrift, deren Wortlaut vom Task abweicht, etwa eine Pflicht der Betreiberin aus Art.~26 AI Act.
 
 \subsubsection{Parametrisches Wissen und Kontextwissen}\label{sec:kontextwissen}
 \offen{Untertitel: Warum Modelle geladene Gesetzestexte genau zitieren können}
