@@ -3,17 +3,18 @@
 % Sätze 1-4 abgesegnet am 27.10.2026, Sätze 5 bis 12 am 28.10.2026
 % "am nächsten an dieser Arbeit" wandert ans Ende von 3.1
 Sai et al.~\cite{sai2024} vergleichen vier Verfahren, mit denen sich für einen Geschäftsprozess die relevanten Absätze aus einer Sammlung von Rechtstexten bestimmen lassen.
-Beim ersten Verfahren ordnen Fachleute die Absätze von Hand zu: in der Studie drei Mitarbeitende eines australischen Versicherers und zwei Prozessexperten aus dem Bankwesen.
+Beim ersten Verfahren ordnen Fachleute die Absätze von Hand zu.
+In der Studie sind das drei Mitarbeitende eines australischen Versicherers und zwei Prozessexperten aus dem Bankwesen.
 Beim zweiten Verfahren bewerten viele Laien über die Online-Plattform Amazon Mechanical Turk gegen eine geringe Bezahlung, ob ein Absatz zu einem Prozessschritt passt.
 Das dritte Verfahren übersetzt Prozessschritte und Rechtsabsätze in Zahlenvektoren, sogenannte Embeddings, und sortiert die Absätze danach, wie ähnlich ihr Inhalt dem Prozessschritt ist (Abbildung~\ref{fig:embedding_karte}).
 Beim vierten Verfahren legt man dem Sprachmodell GPT-4 jeden Absatz einzeln zusammen mit der Prozessbeschreibung vor, und das Modell entscheidet, ob der Absatz relevant ist.
-Untersucht werden zwei Fallstudien: die Schadensbearbeitung einer Reiseversicherung und die Kundenprüfung einer Bank (\enquote{Know Your Customer}).
+Untersucht werden zwei Fallstudien, nämlich die Schadensbearbeitung einer Reiseversicherung und die Kundenprüfung einer Bank (\enquote{Know Your Customer}).
 Jede Fallstudie ist in drei Ebenen gegliedert.
 Die oberste Ebene ist der Prozess als Ganzes.
 Darunter liegen die Teilprozesse, in die sich der Prozess gliedert.
 Die unterste Ebene bilden die einzelnen Arbeitsschritte, die sogenannten Tasks.
 Für jeden Absatz wird auf jeder Ebene geprüft, ob er dort relevant ist.
-\offen{Beispiel für die drei Ebenen; später Übergang auf die gesamte Arbeit (nicht nur das Bewerbungsverfahren)}
+\offen{Beispiel für die drei Ebenen}
 Die Auswahl der Fachleute dient als Maßstab, mit dem die anderen drei Verfahren verglichen werden.
 Gemessen wird, welchen Anteil der relevanten Absätze ein Verfahren findet (\fb{trefferquote}, englisch \emph{Recall}) und welcher Anteil der gemeldeten Absätze tatsächlich relevant ist (\fb{genauigkeit}, englisch \emph{Precision}).
 Trefferquote und Genauigkeit werden für jede der drei Ebenen getrennt berechnet.
@@ -26,6 +27,10 @@ Je feiner die Ebene, desto schwerer fällt also die Zuordnung.
 Bei der Bank liegt die Trefferquote auf Ebene der Teilprozesse mit 0,62 sogar unter dem Wert der Tasks.
 Die Genauigkeit von GPT-4 ist auf Ebene des Prozesses gering (0,34 bei der Versicherung), weil das Modell viele Absätze vorsichtshalber als relevant meldet.
 Das Embedding-Verfahren findet auf allen Ebenen weniger als die Hälfte der relevanten Absätze.
+% Sätze am 30.11.2026 vorgeschlagen (Embedding-Vergleich und Monitor), Freigabe offen
+Es besteht aus einem Bi-Encoder, der eine Vorauswahl trifft, und einem Cross-Encoder, der diese Vorauswahl neu sortiert (Abschnitt~\ref{sec:bi_cross_encoder}).
+Als Anfrage dient die Beschreibung des Prozesses, des Teilprozesses oder des Tasks, etwa jede der 31 Task-Beschreibungen der Versicherung einzeln gegen 489 Absätze.
+Die Autoren nennen als Modelle allein die Familie der Sentence-Transformers~\cite{reimers2019} und empfehlen für den Einsatz in der Praxis, die Modelle eigens zu trainieren oder feinzujustieren.
 Die Laien liegen dazwischen, schwanken aber stark zwischen den Ebenen und den Fallstudien.
 Die Autoren folgern, dass die Auswahl durch Fachleute weiterhin nötig bleibt, und empfehlen GPT-4 als Hilfe, deren Ergebnis Fachleute prüfen.
 Für diese Arbeit ist die Studie von Sai et al. die nächstliegende, weil sie ebenfalls Vorschriften den einzelnen Tasks eines Prozesses zuordnet und das Ergebnis auf denselben drei Ebenen misst.
@@ -35,6 +40,10 @@ Erstens erhielt GPT-4 bei Sai et al. die Sammlung der Rechtstexte vorab und muss
 Der Agent dieser Arbeit sucht die geltenden Regelwerke und Vorschriften dagegen selbst in amtlichen Quellen (H1 und Konfiguration~A, in der er den Rechtsrahmen selbst bestimmt).
 Zweitens prüfen Sai et al. ausschließlich, welche Absätze zu vorhandenen Schritten passen.
 Diese Arbeit fragt zusätzlich, welche rechtlich gebotenen Schritte im Prozess fehlen (H3).
+% Sätze am 30.11.2026 vorgeschlagen, Freigabe offen
+Zwei Teile der Studie übernimmt diese Arbeit dagegen bewusst.
+Sie wendet das Embedding-Verfahren auf die Fälle~1 bis~3 an, damit sich der Agent auch dort mit einem einfachen Verfahren vergleichen lässt (Abschnitt~\ref{sec:embedding}).
+Außerdem folgt sie der Empfehlung, Modelle feinzujustieren, und trainiert ein kleines Sprachmodell als Laufzeitmonitor (H8).
 
 \begin{table}[H]
   \centering
@@ -65,13 +74,12 @@ Diese Arbeit fragt zusätzlich, welche rechtlich gebotenen Schritte im Prozess f
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/abb_3_1_embedding_karte.pdf}
-  \caption[Prinzip des Embedding-Verfahrens]{Prinzip des Embedding-Verfahrens von Sai et al.~\cite{sai2024} am Beispiel von Task T3.2 aus Fall~1. Je näher ein Rechtsabsatz am Task liegt, desto ähnlicher ist sein Inhalt; ausgewählt werden die ähnlichsten Absätze. Die Abbildung veranschaulicht das Vergleichsverfahren, der Agent dieser Arbeit recherchiert stattdessen selbst. Schematische, eigene Darstellung; Positionen und Abstände sind nicht berechnet.}
+  \caption[Prinzip des Embedding-Verfahrens]{Prinzip des Embedding-Verfahrens von Sai et al.~\cite{sai2024} am Beispiel von Task T3.2 aus Fall~1. Je näher ein Rechtsabsatz am Task liegt, desto ähnlicher ist sein Inhalt; ausgewählt werden die ähnlichsten Absätze. Diese Arbeit setzt das Verfahren in den Fällen~1 bis~3 als Vergleich zum Agenten ein, der selbst recherchiert. Schematische, eigene Darstellung; Positionen und Abstände sind nicht berechnet.}
   \label{fig:embedding_karte}
 \end{figure}
 
-\offen{weitere Sätze zu 3.1}
 
-\subsection{Rechtsinformationssuche mit Sprachmodellen}
+\subsection{Legal Information Retrieval mit Sprachmodellen}
 % Sätze abgesegnet am 22.11.2026
 Der Agent dieser Arbeit recherchiert die geltenden Vorschriften selbst, deshalb hängt sein Ergebnis davon ab, wie zuverlässig Sprachmodelle Rechtstexte finden und wiedergeben.
 Magesh et al.~\cite{magesh2025} prüfen dazu kommerzielle Recherche-Werkzeuge für Juristen, die selbst in ihren Rechtsdatenbanken suchen.

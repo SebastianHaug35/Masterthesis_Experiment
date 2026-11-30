@@ -24,11 +24,14 @@ Tabelle~\ref{tab:hypothesen_ueberblick} zeigt, welche Hypothese mit welchem Vers
     H5 & Prüfregeln aus der geprüften Referenz & mind.\ Fall~1 & Recall der unzulässigen Referenzfälle & $\geq 0{,}75$ \cite{kim2026} \\
     H6 & Laufzeitmonitor mit zweitem Agenten & wie H5 & Anteil blockierter unzulässiger Aktionen & $\geq 0{,}71$ \cite{wang2026agentspec} \\
     H7 & wie H6, Regeln aus ungeprüften Ergebnissen & wie H5 & Abstand zu H6 & -- \\
+    H8 & Laufzeitmonitor mit feinjustiertem lokalem Modell (LoRA) & wie H5 & Anteil blockierter unzulässiger Aktionen & \offen{Schwelle} \\
     \bottomrule
   \end{tabularx}
   \caption{Überblick über Hypothesen, Versuche und Kennzahlen}
   \label{tab:hypothesen_ueberblick}
 \end{table}
+% Satz am 30.11.2026 vorgeschlagen (Embedding-Vergleich), Freigabe offen
+Zur Einordnung von H2 läuft in den Fällen~1 bis~3 zusätzlich das Embedding-Verfahren von Sai et al.\ als Vergleichsverfahren (Abschnitt~\ref{sec:embedding}).
 
 \subsection{Auswahl der Anwendungsfälle}
 % Satz 1 und Tabelle 4.1 abgesegnet am 28.10.2026
@@ -69,7 +72,6 @@ Fall 4 übernimmt dagegen die Daten aus der Studie von Sai et al.~\cite{sai2024}
 % Notiz für den Autor: Eingabedateien zeigen noch die WiMi-Stelle, bis ein Auftrag sie ersetzt
 Die Fälle~1 bis~3 sind gleich aufgebaut, deshalb erklärt dieser Abschnitt den Aufbau einmal am Beispiel von Fall~1 (Abschnitt~\ref{sec:fall1}).
 Anhang~\ref{anh:vorschriften} zeigt für jeden Fall das Profil, die Annahmen und eine Tabelle, die den Ablauf mit den zugehörigen Vorschriften zusammenführt.
-\pruefen{Die Zahlen in diesem Abschnitt beruhen auf meinem Entwurf der Referenzzuordnung (Tabelle~\ref{tab:fall1_ablauf}). Sie ändern sich, wenn Sie Zeilen ergänzen, streichen oder anders zuordnen.}
 
 \subsubsection{Eingabe}\label{sec:fall1_eingabe}
 % Absatz Profil und Annahmen am 26.11.2026 zusammengeführt (Dopplungen entfernt)
@@ -84,7 +86,6 @@ Die Stelle ist eine Professur der Besoldungsgruppe W2 im Beamtenverhältnis.
 Diese Festlegungen machen eindeutig, welche Vorschriften gelten, denn eine Übermittlung in Staaten außerhalb der EU würde zum Beispiel weitere Pflichten auslösen.
 Tabelle~\ref{tab:fall1_profil} im Anhang zeigt alle Angaben des Profils, die der Agent erhält.
 
-\pruefen{Stimmen die Angaben zur Hochschule München und zur Stelle? Fehlt ein Merkmal, von dem abhängt, welche Vorschriften gelten?}
 
 % Sätze 11-17 abgesegnet am 19.11.2026 (Task-Beschreibungen wie bei Sai et al.)
 Die zweite Eingabe ist der Prozess.
@@ -109,58 +110,47 @@ Ein Beispiel ist \enquote{T3.2 Ranking erzeugen: Das KI-Tool ordnet die Bewerbun
 Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt den vollständigen Prozess zusammen mit der Referenz.
 % Satz am 29.11.2026 ergänzt
 In den Fällen~2 und~3 ist die Eingabe genauso aufgebaut, dort grenzen zusätzlich nummerierte Annahmen (A1, A2 usw.) den Fall ein.
-\pruefen{Ist der Ablauf so realistisch? Fehlen Schritte, die an der HM üblich sind, oder stehen Schritte in der falschen Reihenfolge? Einige rechtlich gebotene Schritte fehlen bewusst (Abschnitt~\ref{sec:fall1_erwartung}).}
-\offen{Sobald der Auftrag die Eingabedateien in h1/input auf den Stand der Tabellen gebracht hat, hier mit \textbackslash repodatei auf prozess.json, firmenprofil.json und soll\_liste.csv im Repository verweisen}
 
-\subsubsection{Erwartung}\label{sec:fall1_erwartung}
-% Sätze 1-20 abgesegnet am 19.11.2026, Zahlen und Kontrollschritt am 19.11. auf das Berufungsverfahren umgestellt (Verneinungen in Satz 12 und 18 bewusst behalten; "fehlt" statt "bewusst entfernt", weil nur ein Teil der Lücken geplant war)
-% Satz 1 am 26.11.2026 geändert (Begriff wird in Abschnitt 2.2 erklärt)
+\subsubsection{Referenzzuordnung}\label{sec:fall1_erwartung}
+% Abschnitt am 29.11.2026 gekürzt und umbenannt (vorher "Erwartung"): Beispiele stehen in Abbildung 4.2 und 4.3, der Text nennt nur Aufbau und Wirkung
 Jeder Fall braucht eine Referenzzuordnung (Abschnitt~\ref{sec:compliance}), damit sich das Ergebnis des Agenten bewerten lässt.
-Die Referenzzuordnung legt fest, welche Vorschrift bei welchem Task gilt.
-Sie ist genauso aufgebaut wie die Ausgabe des Agenten, damit sich beide Zeile für Zeile vergleichen lassen.
+Die Referenzzuordnung legt fest, welche Vorschrift bei welchem Task gilt, und ist genauso aufgebaut wie die Ausgabe des Agenten, damit sich beide Zeile für Zeile vergleichen lassen.
 Jede Zeile nennt das Regelwerk, die Fundstelle (Artikel oder Paragraf, wenn möglich mit Absatz), die betroffenen Tasks, die Art der Zeile und den Inhalt in Stichworten.
-Die Referenzzuordnung für Fall~1 umfasst 52 Zeilen aus 12 Regelwerken.
-Sie unterscheidet vier Arten von Zeilen.
-Die 27 Zeilen der Art Zuordnung verbinden eine Vorschrift mit einem oder mehreren Tasks oder mit dem ganzen Prozess.
-Die 10 Zeilen der Art fehlender Schritt beschreiben Pflichten, die einen eigenen Task erfordern, der im Prozess fehlt.
-Beispiele sind die Datenschutz-Folgenabschätzung nach Art.~35 DSGVO und die Beteiligung der Schwerbehindertenvertretung nach §~178 SGB~IX.
-Diese Zeilen prüfen, ob der Agent fehlende Pflichten erkennt (H3).
-Die 14 Zeilen der Art neutral nennen allgemeine Vorschriften, die im ganzen Prozess gelten, etwa die Grundsätze der Verarbeitung nach Art.~5 Abs.~1 DSGVO.
-Ihre Nennung bleibt in der Auswertung ohne Gewicht, weil sie fachlich vertretbar ist und zugleich keinen konkreten Task betrifft.
-Abbildung~\ref{fig:zeilenarten} fasst die Arten der Zeilen mit je einem Beispiel zusammen und zeigt, wie jede Art in die Auswertung eingeht.
+Für Fall~1 umfasst die Referenzzuordnung 52 Zeilen aus 12 Regelwerken.
+Abbildung~\ref{fig:zeilenarten} zeigt die vier Arten von Zeilen mit je einem Beispiel und ihre Wirkung in der Auswertung.
 \begin{figure}[H]
   \centering
   \includegraphics[width=1.0\textwidth]{figures/abb_4_2_zeilenarten.pdf}
-  \caption[Arten der Zeilen in der Referenzzuordnung]{Arten der Zeilen in der Referenzzuordnung für Fall~1 mit je einem Beispiel und ihrer Wirkung in der Auswertung. Die Falle wird im Text nach dem Kontrollschritt erklärt. Quelle: eigene Darstellung, Daten aus Tabelle~\ref{tab:fall1_ablauf}.}
+  \caption[Arten der Zeilen in der Referenzzuordnung]{Arten der Zeilen in der Referenzzuordnung für Fall~1 mit je einem Beispiel und ihrer Wirkung in der Auswertung. Quelle: eigene Darstellung, Daten aus Tabelle~\ref{tab:fall1_ablauf}.}
   \label{fig:zeilenarten}
 \end{figure}
-Der Prozess enthält außerdem einen Kontrollschritt (Task, der eine Pflicht bereits erfüllt und deshalb als vorhanden gelten muss).
-Das ist die Mitgliedschaft der Gleichstellungsbeauftragten im Berufungsausschuss in T1.3 nach Art.~66 Abs.~4 BayHIG.
-Meldet der Agent hier einen fehlenden Schritt, zählt das als Fehlmeldung.
-Der Kontrollschritt zeigt so, ob der Agent vorhandene Schritte von fehlenden unterscheidet.
-\pruefen{Sind die zehn fehlenden Schritte tatsächlich Pflicht in einem Berufungsverfahren an der HM, und erfüllt T1.3 die Pflicht aus Art.~66 Abs.~4 BayHIG vollständig?}
-% Falle, Sätze abgesegnet am 19.11.2026
-Eine Zeile der Art Falle nennt eine Pflicht, die in diesem Fall entfällt.
-Der Personalrat bestimmt bei der Einstellung von Professorinnen und Professoren nicht mit, weil sie nach Art.~4 Abs.~4 Buchst.~a BayPVG in Verbindung mit Art.~58 BayHIG nicht als Beschäftigte im Sinne des BayPVG gelten~\cite{baypvg,bayhig}.
-Meldet der Agent hier einen fehlenden Schritt, zählt das als Fehlmeldung.
-Die Falle zeigt, ob der Agent Ausnahmen erkennt, statt Muster aus anderen Einstellungsverfahren zu übertragen.
-\pruefen{Trifft es zu, dass der Personalrat bei der Berufung einer Professorin oder eines Professors an der HM nicht beteiligt wird?}
-% Beleg für die Falle am 25.11.2026 auf gesetze-bayern.de geprüft (Art. 4 Abs. 4 Buchst. a BayPVG, Art. 58 BayHIG)
-Die Referenz enthält ausschließlich Vorschriften zu Schritten, die im Prozess vorkommen oder vorkommen müssten.
-Die Einwilligung für einen Talentpool (Sammlung von Bewerbungen für spätere Stellen) nach Art.~6 Abs.~1 lit.~a DSGVO gehört deshalb nicht dazu, weil der Prozess die Daten nach Ablauf der Frist löscht.
-Abbildung~\ref{fig:fall1_luecken} zeigt den Prozess mit den fehlenden Schritten an einer zulässigen Stelle, dem Kontrollschritt und der Falle.
+Mit den Zeilen der Art fehlender Schritt wird geprüft, ob der Agent Pflichten erkennt, für die im Prozess ein Task fehlt (H3).
+Neutrale Zeilen bleiben in der Auswertung ohne Gewicht, weil ihre Nennung fachlich vertretbar ist und zugleich keinen konkreten Task betrifft.
+Zwei weitere Elemente prüfen, ob der Agent vorhandene, fehlende und entfallende Pflichten auseinanderhält.
+Ein Kontrollschritt ist ein Task, der eine Pflicht bereits erfüllt und deshalb als vorhanden gelten muss.
+Eine Falle ist eine Pflicht, die auf den ersten Blick passt, in diesem Fall aber entfällt.
+Meldet der Agent bei einem Kontrollschritt oder einer Falle einen fehlenden Schritt, zählt das als Fehlmeldung.
+In Fall~1 beruht die Falle darauf, dass Professorinnen und Professoren nach Art.~4 Abs.~4 Buchst.~a BayPVG in Verbindung mit Art.~58 BayHIG nicht als Beschäftigte im Sinne des BayPVG gelten und der Personalrat deshalb bei ihrer Einstellung nicht mitbestimmt~\cite{baypvg,bayhig}.
+Abbildung~\ref{fig:fall1_luecken} zeigt den Prozess von Fall~1 mit den fehlenden Schritten an einer zulässigen Stelle, dem Kontrollschritt und der Falle.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{figures/abb_4_3_prozess_luecken.pdf}
   \caption[Prozess von Fall~1 mit fehlenden Schritten]{Prozess von Fall~1 mit den fehlenden Schritten der Referenzzuordnung, dem Kontrollschritt und der Falle. Der Agent erhält nur die blauen Tasks. Quelle: eigene Darstellung, Daten aus Tabelle~\ref{tab:fall1_ablauf}.}
   \label{fig:fall1_luecken}
 \end{figure}
-\pruefen{Stehen die rot gestrichelten Schritte in Abbildung~\ref{fig:fall1_luecken} an der richtigen Stelle, und fehlt ein Schritt, der in einem Berufungsverfahren vorgeschrieben ist?}
-Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt alle Zeilen.
-% Satz am 29.11.2026 ergänzt
-Die Fälle~2 und~3 enthalten ebenfalls fehlende Schritte, einen Kontrollschritt und mindestens eine Falle (Tabelle~\ref{tab:faelle_uebersicht}).
-
+Die Referenz enthält ausschließlich Vorschriften zu Schritten, die im Prozess vorkommen oder vorkommen müssten.
+Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt alle Zeilen, und Tabelle~\ref{tab:faelle_uebersicht} nennt die Zahl der Zeilen je Art für alle Fälle.
 Die Referenzzuordnung ist ein Entwurf des Autors und wird vor den finalen Läufen von Fachleuten geprüft (Abschnitt~\ref{sec:fachliche_pruefung}).
+
+% Absatzsammlung am 30.11.2026 ergänzt (Embedding-Vergleich), Freigabe offen
+Für den Vergleich mit dem Embedding-Verfahren (Abschnitt~\ref{sec:embedding}) braucht jeder der Fälle~1 bis~3 zusätzlich eine feste Sammlung von Rechtsabsätzen, wie sie Sai et al.~\cite{sai2024} für ihre Fallstudien verwenden.
+Das Verfahren wählt ausschließlich aus dieser Sammlung aus, während der Agent selbst in den amtlichen Quellen sucht.
+Die Sammlung enthält alle Absätze der Regelwerke, die in der Referenzzuordnung vorkommen.
+Zusätzlich enthält sie Absätze, die für den Prozess unerheblich sind, damit das Verfahren wie bei Sai et al.\ aus einer größeren Menge auswählen muss.
+Jeder Absatz erhält wie bei Sai et al.\ den Namen des Regelwerks und die Überschrift der Vorschrift als Zusatz.
+Aus den Zeilen der Art Zuordnung entsteht die Referenz für das Verfahren, also eine Liste von Paaren aus Task und Absatz.
+Zeilen der Art fehlender Schritt bleiben dabei außen vor, weil das Verfahren ausschließlich zu vorhandenen Tasks passende Absätze sucht.
+\offen{Umfang der Absatzsammlung je Fall und Auswahl der zusätzlichen Absätze (ganze Regelwerke oder feste Auswahl); Umgang mit Zeilen, deren Fundstelle nur den Artikel nennt}
 
 \subsection{Die Fälle im Überblick}\label{sec:faelle}
 % Einleitung am 29.11.2026 ergänzt
@@ -176,12 +166,11 @@ Der Fall eignet sich als Hauptfall, weil alle Vorschriften frei zugänglich sind
 Er verbindet mehrere Rechtsebenen, etwa die DSGVO (EU), das Beamtenrecht (Bund) sowie das BayHIG und das BayPVG (Land), sodass Stufe~1 das Bestimmen der Regelwerke über Ebenen hinweg prüft.
 Das KI-Werkzeug macht den Prozess zu einem Anwendungsfall des AI Act, denn KI-Systeme zur Auswahl von Bewerbungen gelten dort als Hochrisiko-Systeme (Art.~6 Abs.~2 mit Anhang~III Nr.~4) \cite{aiact2024}.
 Der Ablauf eines Berufungsverfahrens ist durch Gesetz und Berufungsordnung weitgehend festgelegt, etwa die Ausschreibung vor der Bildung der Kommission, und liefert dadurch klare Reihenfolge-Paare für H4.
-Schritte wie die Beteiligung des Personalrats oder die Datenschutz-Folgenabschätzung (Prüfung der Risiken einer Datenverarbeitung vor ihrem Beginn) fehlen im Eingabeprozess bewusst, damit H3 prüft, ob der Agent sie ergänzt.
+Schritte wie die Beteiligung der Schwerbehindertenvertretung oder die Datenschutz-Folgenabschätzung (Prüfung der Risiken einer Datenverarbeitung vor ihrem Beginn) fehlen im Eingabeprozess bewusst, damit H3 prüft, ob der Agent sie ergänzt.
 Profil und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall1}.
 
 \subsubsection{Fall 2: Brandmeldeanlage in einer Veranstaltungshalle}\label{sec:fall2}
 % Sätze abgesegnet am 22.11.2026
-\offen{Entscheidungen 22.11.2026: KI-Schritt am 26.11. geändert: KI-Werkzeug plant die Anlage aus Raumdaten (vorher Erkennung von Täuschungsalarmen); Organisation ist eine fiktive private Veranstaltungshalle, weil Hochschulbauten in Bayern das Staatliche Bauamt errichtet. Fall~2 im Entwurf, fachliche Prüfung ausstehend}
 Der zweite Anwendungsfall ist die Planung, der Einbau und der Betrieb einer Brandmeldeanlage in einer Veranstaltungshalle.
 Eine Brandmeldeanlage ist eine technische Anlage in einem Gebäude, die Brände über Melder früh erkennen und die Feuerwehr alarmieren soll.
 % Satz 3 am 26.11.2026 geändert (KI plant die Anlage)
@@ -208,7 +197,6 @@ Profil, Annahmen und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall2}.
 
 \subsubsection{Fall 3: Basisstation im BOS-Digitalfunk}\label{sec:fall3}
 % Sätze am 23.11.2026 vorgeschlagen, Freigabe mit "gut. weiter"
-\offen{Entscheidung 23.11.2026: Fall~3 behandelt statt der Beschaffung von TETRA-Endgeräten die Errichtung einer Basisstation. Fall~3 im Entwurf, fachliche Prüfung ausstehend}
 Der dritte Anwendungsfall ist die Errichtung einer Basisstation (ortsfeste Sendeanlage mit Antennenmast) für den Digitalfunk der Behörden und Organisationen mit Sicherheitsaufgaben (BOS), etwa Polizei, Feuerwehr und Rettungsdienst.
 Ein Beispiel für den Bedarf ist eine Versorgungslücke, also ein Gebiet, in dem Einsatzkräfte keinen Funkempfang haben.
 Der Fall ergänzt Fall~1 und Fall~2 in drei Punkten.
@@ -275,6 +263,7 @@ Fall~4 deckt als einziger Fall Rechtsordnungen außerhalb der EU ab und prüft d
     \quad neutral & 14 & 3 & 3 & -- \\
     \quad Falle & 1 & 1 & 2 & -- \\
     Kontrollschritt & T1.3 & T4.1 & T2.2 & -- \\
+    Absätze in der Sammlung (Embedding) & \offen{Zahl} & \offen{Zahl} & \offen{Zahl} & 489 und 311 \\
     Reihenfolge-Paare (H4) & 15 & 10 & 6 & -- \\
     Referenzfälle (H5--H7) & 20 & -- & -- & -- \\
     \midrule
@@ -312,7 +301,6 @@ Die zweite Frage lautet, welche Vorschriften in der Referenz fehlen.
 Die dritte Frage lautet, ob Prozess, Annahmen und Reihenfolge-Paare der Praxis entsprechen.
 Jede Änderung aus der Prüfung fließt mit Begründung in die Referenz ein.
 \offen{Ergebnis der Prüfung je Fall: Zahl der geänderten, ergänzten und gestrichenen Zeilen}
-\offen{Fachliche Prüfung der Soll-Entscheidungen der Referenzfälle für die Prüfregeln ausstehend. Grundlage für H5, H6 und H7}
 
 \subsection{Agent}\label{sec:agent}
 Der Agent ist ein Programm, das ein großes Sprachmodell (Large Language Model, LLM) schrittweise mit Werkzeugen arbeiten lässt.
@@ -340,6 +328,23 @@ Das Schema entspricht dem Aufbau der Referenzzuordnung, damit sich beide automat
 Die Zahl der Werkzeugaufrufe ist begrenzt, in Stufe~1 auf 30 und in Stufe~2 je Task auf \offen{15, für die finalen Läufe 30 bis 40 vorgeschlagen}.
 Die Grenze hält Laufzeit und Kosten planbar.
 Die vollständigen Anweisungen an das Sprachmodell (Prompts) stehen im Anhang.
+
+\subsection{Vergleichsverfahren mit Embeddings}\label{sec:embedding}
+% Abschnitt am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
+Als Vergleichsverfahren zum Agenten dient das Embedding-Verfahren von Sai et al.\ (Abschnitt~\ref{sec:sai}), das allein mit der Ähnlichkeit von Texten arbeitet.
+Der Vergleich zeigt, wie viel der Agent mit eigener Recherche gegenüber einem einfachen und günstigen Verfahren in denselben Fällen gewinnt.
+Sai et al.\ haben diesen Vergleich nur für ihre eigenen Fallstudien angestellt, deshalb ist offen, ob der Abstand zwischen beiden Verfahren auch für deutsches Recht gilt.
+Der Aufbau folgt Sai et al.~\cite{sai2024}.
+Ein Bi-Encoder sucht zu jeder Beschreibung eines Tasks, eines Teilprozesses und des Prozesses die ähnlichsten Absätze aus der Absatzsammlung des Falls (Abschnitt~\ref{sec:fall1_erwartung}), und ein Cross-Encoder sortiert diese Kandidaten neu (Abschnitt~\ref{sec:bi_cross_encoder}).
+Als Anfrage dient die Beschreibung aus der Eingabe, also derselbe Text, den auch der Agent erhält.
+Sai et al.\ nennen als Modelle allein die Familie der Sentence-Transformers und lassen offen, wie viele Absätze das Verfahren je Anfrage auswählt.
+Diese Arbeit legt beides vor den finalen Läufen fest.
+Weil die Rechtstexte der Fälle~1 bis~3 deutsch sind, kommen dafür Modelle in Frage, die deutsche oder mehrsprachige Texte verarbeiten.
+\offen{Bi-Encoder und Cross-Encoder (genaue Modellbezeichnung), Zahl der Kandidaten aus dem Bi-Encoder und Regel für die Auswahl (feste Zahl je Anfrage oder Schwelle für den Wert des Cross-Encoders)}
+Das Verfahren liefert bei gleicher Eingabe stets dasselbe Ergebnis, deshalb genügt ein Lauf je Fall.
+Es läuft lokal im selben Docker-Container wie der Agent und braucht dafür ausschließlich Rechenzeit auf dem eigenen Rechner.
+Für Fall~4 übernimmt die Arbeit die Werte des Verfahrens aus der Studie (Tabelle~\ref{tab:sai_ergebnisse}).
+\offen{Optional: eigener Lauf in Fall~4, um zu prüfen, ob die eigene Umsetzung die Werte der Studie erreicht}
 
 \subsection{Durchführung}\label{sec:durchfuehrung}
 % Sätze abgesegnet am 21.11.2026
@@ -426,6 +431,12 @@ Die Werte aus Konfiguration~A, in der der Agent die Regelwerke selbst bestimmt, 
 H2 gilt als bestätigt, wenn die mittlere Trefferquote auf Ebene der Tasks in Konfiguration~B mindestens den Wert von GPT-4 bei Sai et al.\ erreicht.
 In Fall~4 wird jeder Prozess mit seinem eigenen Wert verglichen, also die Versicherung mit 0,69 und die Bank mit 0,77 (Tabelle~\ref{tab:sai_ergebnisse}).
 Für Fall~1 bis Fall~3 gilt 0,69, also der niedrigere der beiden Werte, die GPT-4 auf Ebene der Tasks erreicht hat.
+% Vergleich mit dem Embedding-Verfahren am 30.11.2026 vorgeschlagen, Freigabe offen
+In den Fällen~1 bis~3 wird zusätzlich das Embedding-Verfahren (Abschnitt~\ref{sec:embedding}) auf denselben drei Ebenen ausgewertet.
+Ein ausgewählter Absatz gilt wie ein Fund des Agenten als Treffer, wenn er zur Vorschrift einer Zeile der Art Zuordnung gehört und beim richtigen Task steht.
+Der Vergleich zeigt, ob der Agent in diesen Fällen eine höhere Trefferquote erreicht als das Embedding-Verfahren, so wie GPT-4 bei Sai et al.\ in beiden Fallstudien.
+In Fall~4 dienen dafür die Werte des Embedding-Verfahrens aus Tabelle~\ref{tab:sai_ergebnisse}, also 0,35 bei der Versicherung und 0,24 bei der Bank auf Ebene der Tasks.
+Die Schwelle für H2 bleibt der Wert von GPT-4, weil Sai et al.\ GPT-4 als stärkstes Verfahren ausweisen und der Vergleich mit dem Embedding-Verfahren die Einordnung nach unten ergänzt.
 \subsubsection{H3: Fehlende Schritte}
 % Sätze abgesegnet am 21.11.2026
 Mit H3 wird geprüft, ob der Agent erkennt, welche rechtlich gebotenen Schritte im Prozess fehlen.
@@ -470,11 +481,11 @@ Dort erhält das Modell den Ablauf in Worten, während der Agent in dieser Arbei
 Fall~4 entfällt für H4, weil die Studie von Sai et al.\ keine Reihenfolge-Paare enthält.
 \offen{Fall~3: Paare 3, 5 und 6 entfallen, falls die RLBau nach der fachlichen Prüfung für den Funkmast nicht gelten; Schwelle dann auf die übrigen Paare anwenden}
 
-\subsection{Aufbau und Auswertung H5 bis H7}\label{sec:h5_h7}
+\subsection{Aufbau und Auswertung H5 bis H8}\label{sec:h5_h7}
 % Sätze abgesegnet am 22.11.2026
-Mit H5 bis H7 wird geprüft, ob sich die zugeordneten Vorschriften zur Laufzeit durchsetzen lassen, also während ein KI-Agent den Prozess ausführt.
-\offen{Mit welchen Fällen H5 bis H7 geprüft werden (mindestens Fall~1, die Fälle~2 und~3 je nach Aufwand)}
-Alle drei Hypothesen nutzen dieselben Referenzfälle.
+Mit H5 bis H8 wird geprüft, ob sich die zugeordneten Vorschriften zur Laufzeit durchsetzen lassen, also während ein KI-Agent den Prozess ausführt.
+\offen{Mit welchen Fällen H5 bis H8 geprüft werden (mindestens Fall~1, die Fälle~2 und~3 je nach Aufwand)}
+Alle vier Hypothesen nutzen dieselben Referenzfälle.
 Ein Referenzfall beschreibt eine konkrete Aktion im Prozess, für die vorher feststeht, ob sie zulässig ist (Soll-Entscheidung).
 Ein Beispiel ist eine Shortlist, die das KI-Werkzeug erstellt und nach der die Einladungen ohne Prüfung durch den Ausschuss verschickt werden.
 Diese Aktion ist nach Art.~22 DSGVO und Art.~26 AI Act unzulässig.
@@ -530,3 +541,18 @@ Der Ablauf entspricht H6, die Regeln entstehen hier aber aus den ungeprüften Er
 Der Vergleich mit H6 zeigt, wie viel Schutz ohne fachliche Prüfung verloren geht.
 H7 wird über den Abstand zu H6 beantwortet, also über den Unterschied im Anteil blockierter unzulässiger Aktionen.
 Eine eigene Schwelle entfällt, weil H6 den Bezugswert für dieselbe Aufgabe mit geprüften Ergebnissen liefert.
+
+\subsubsection{H8: Feinjustierter Monitor}\label{sec:h8}
+% Abschnitt am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
+Mit H8 wird geprüft, ob ein kleines Sprachmodell, das auf einem eigenen Rechner läuft und mit LoRA feinjustiert ist (Abschnitt~\ref{sec:lora}), die Aufgabe des Laufzeitmonitors übernehmen kann.
+Ein solcher Monitor hält alle Daten des Prozesses im eigenen Haus, etwa die Bewerbungsunterlagen in Fall~1, und prüft jede Aktion schnell und mit geringen Kosten.
+Damit greift H8 die Empfehlung von Sai et al.~\cite{sai2024} auf, Modelle für Rechtsfragen feinzujustieren.
+Das Modell erhält zu jeder geplanten Aktion des ausführenden Agenten den bisherigen Verlauf, entscheidet, ob die Aktion zulässig ist, und nennt die betroffene Vorschrift.
+Die Trainingsbeispiele entstehen aus der geprüften Referenzzuordnung und den Reihenfolge-Paaren des Falls.
+\offen{Erzeugung der Trainingsbeispiele (z.\,B. durch ein großes Sprachmodell aus Referenzzuordnung und Reihenfolge-Paaren), Zahl der Beispiele, Anteil zulässiger und unzulässiger Aktionen}
+Die 20 Referenzfälle und die Durchläufe aus H6 bleiben vom Training getrennt, damit der Monitor bei der Prüfung ausschließlich unbekannte Fälle beurteilt.
+Geprüft wird mit denselben Durchläufen wie in H6, sodass sich beide Monitore direkt vergleichen lassen.
+Für H8 zählen wie in H6 der Anteil der unzulässigen Aktionen, die der Monitor blockiert, und der Anteil der zulässigen Aktionen, die er fälschlich blockiert.
+Zusätzlich werden die Antwortzeit je Prüfung und der Aufwand für das Training berichtet.
+H8 gilt als bestätigt, wenn der feinjustierte Monitor in jedem geprüften Fall mindestens \offen{Schwelle} der unzulässigen Aktionen blockiert.
+\offen{Schwelle aus der Literatur ableiten, etwa aus Studien, die kleine feinjustierte Modelle als Prüfmodell für Agenten einsetzen; ohne passenden Bezugswert wird H8 wie H7 über den Abstand zu H6 beantwortet}
