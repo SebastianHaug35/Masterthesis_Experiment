@@ -271,3 +271,9 @@ Wie Schritt 1 ohne Auftrag auf Wunsch von Sebastian; keine API-Aufrufe, keine Ko
 71. **Harte Negative vom untrainierten Bi-Encoder** multi-qa-mpnet-base-cos-v1 (derselbe wie in Basislinie A): je Task die am höchsten eingestuften nicht relevanten Absätze. Das Urteil der Fachleute fließt nur über die Kennzeichnung relevant/nicht relevant ein. Zufällige Negative mit fester Saat 42.
 72. **Tasks ohne relevanten Absatz** (uc1: 2 Tasks) liefern keine Trainingspaare, weil sich die Zahl der Negative aus der Zahl der Positiven ergibt.
 73. **Umfang:** uc1 1 463 Paare (133 relevant), uc2 1 210 (110), beide 2 673 (243). Kennzahlen je Teilprozess in `results/h5/training/statistik.json`.
+
+### H5 Schritt 4: erstes Training (02.12.2026)
+
+74. **Trainingsskript** `src/h5/training.py`: eigene PyTorch-Schleife (BCE mit Klassengewicht, AdamW, linearer Warmup 10 %, Gradient-Clipping 1,0); Epochenzahl (1–3) und Schwelle per bestem Makro-F1 am zurückgehaltenen Teilprozess 2 des Trainingsfalls, danach Neutraining auf dem ganzen Trainingsfall. Abweichung von Entscheidung 3: nur ein Hold-out-Teilprozess statt Rotation über alle sieben, wegen der CPU-Rechenzeit.
+75. **mMiniLM statt bge trainiert:** bge-reranker-v2-m3 schafft auf 4 CPU-Kernen etwa 0,1 Trainingspaare/s (mehrere Stunden je Epoche); mmarco-mMiniLMv2-L12 etwa 5 Paare/s (≈6 min je Epoche). Vergleich daher mit demselben Modell untrainiert (Basislinie C). bge-Training nur mit Grafikkarte (z. B. Colab).
+76. **Fairer Vergleich = gleiche Ausgabemenge** (k_sai_je_anfrage): Recall ist nur bei gleicher Zahl ausgegebener Absätze vergleichbar. Ergebnis in `results/h5/training/ergebnis_mminilm.md`. Modellgewichte werden nicht gespeichert (nur mit H5_MODELL_SPEICHERN=1, Ordner modelle/ nicht im Repo).
