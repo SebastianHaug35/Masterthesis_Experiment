@@ -1,0 +1,96 @@
+{
+  "uc1": {
+    "paare": 1463,
+    "relevant": 133,
+    "tasks_mit_paaren": 29,
+    "je_teilprozess": {
+      "1": {
+        "relevant": 21,
+        "hart": 105,
+        "zufaellig": 105
+      },
+      "2": {
+        "relevant": 29,
+        "hart": 145,
+        "zufaellig": 145
+      },
+      "3": {
+        "relevant": 20,
+        "hart": 100,
+        "zufaellig": 100
+      },
+      "4": {
+        "relevant": 6,
+        "hart": 30,
+        "zufaellig": 30
+      },
+      "5": {
+        "relevant": 17,
+        "hart": 85,
+        "zufaellig": 85
+      },
+      "6": {
+        "relevant": 7,
+        "hart": 35,
+        "zufaellig": 35
+      },
+      "7": {
+        "relevant": 33,
+        "hart": 165,
+        "zufaellig": 165
+      }
+    }
+  },
+  "uc2": {
+    "paare": 1210,
+    "relevant": 110,
+    "tasks_mit_paaren": 19,
+    "je_teilprozess": {
+      "1": {
+        "relevant": 25,
+        "hart": 125,
+        "zufaellig": 125
+      },
+      "2": {
+        "relevant": 34,
+        "hart": 170,
+        "zufaellig": 170
+      },
+      "3": {
+        "relevant": 20,
+        "hart": 100,
+        "zufaellig": 100
+      },
+      "4": {
+        "relevant": 14,
+        "hart": 70,
+        "zufaellig": 70
+      },
+      "5": {
+        "relevant": 9,
+        "hart": 45,
+        "zufaellig": 45
+      },
+      "6": {
+        "relevant": 3,
+        "hart": 15,
+        "zufaellig": 15
+      },
+      "7": {
+        "relevant": 5,
+        "hart": 25,
+        "zufaellig": 25
+      }
+    }
+  },
+  "beide": {
+    "paare": 2673,
+    "relevant": 243
+  },
+  "einstellungen": {
+    "bi_encoder_hart": "multi-qa-mpnet-base-cos-v1",
+    "je_positiv_hart": 5,
+    "je_positiv_zufall": 5,
+    "saat": 42
+  }
+}
