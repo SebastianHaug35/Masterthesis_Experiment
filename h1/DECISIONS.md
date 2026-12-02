@@ -242,3 +242,13 @@ gleichzeitig getroffen würden.
 ## Hinweis Nummerierung der Hypothesen (11.11.2026)
 
 Die Arbeit nummeriert die Hypothesen seit 11.11.2026 fortlaufend. Der Ordner `h1/`, der Code, `ERGEBNIS.md` und die Aufträge behalten die alten Namen, damit Pfade und frühere Commits gültig bleiben. Zuordnung alt → neu: H1a → H1 (Regelwerke), H1 → H2 (Zuordnung), H1b → H3 (Lücken), H5 → H4 (Prozessentwurf), H2 → H5, H3 → H6, H4 → H7.
+
+## H5 (neu seit 01.12.2026): Daten von Sai et al. aufbereiten (02.12.2026)
+
+Auf Wunsch von Sebastian (Thread, 02.12.2026) ohne Auftrag begonnen; keine API-Aufrufe, keine Kosten.
+
+58. **Quelle der Absätze:** Die Absatzsammlung stammt aus `input/sai/korpus/Input_corpus_uc*.xlsx` und nicht aus `MASTER_data.xlsx`. Der Korpus enthält alle Absätze, die Sai et al. ihrem Embedding-Verfahren gaben (uc1: 489, uc2: 311), auch die Produktinformation (PDS), die in `MASTER_data.xlsx` fehlt. Erst damit lassen sich alle Paare des Gold-Standards zuordnen (uc1: 133 statt 93). Der Hinweis in `input/sai/README.md`, das interne Dokument fehle, gilt also nur für `MASTER_data.xlsx`.
+59. **Urteil der Fachleute:** aus `gold_standard/gs_uc*_{event,subprocess,process}_level.xlsx`. Alle Paare, die dort fehlen, gelten als nicht relevant. Kennungen und Namen der Tasks/Teilprozesse kommen aus `MASTER_data.xlsx` (`*_descriptions`), zugeordnet über den Beschreibungstext. Jede Anfrage und jeder Absatz des Gold-Standards wird zugeordnet, sonst bricht das Skript ab.
+60. **Doppelte Absätze:** Absätze mit gleichem Text (nach Zusammenfassen von Leerraum) werden einmal geführt (uc1: 489 → 487, uc2: 311 → 308).
+61. **Ergebnis (`results/h5/daten/statistik.json`):** Task-Ebene uc1 31 Tasks × 487 Absätze, 133 relevante Paare (0,9 %); uc2 19 × 308, 110 relevante Paare (1,9 %).
+62. **Ausführung ohne Docker:** In der Cloud-Sitzung läuft kein Docker-Daemon. Das Skript ist deterministisch und ruft keine API auf; ich habe es direkt mit Python ausgeführt. `openpyxl` steht neu in `requirements.txt`.

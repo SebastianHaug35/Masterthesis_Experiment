@@ -1,0 +1,60 @@
+{
+  "uc1": {
+    "name": "Versicherung",
+    "absaetze": 487,
+    "absaetze_mit_dokumenttitel": 340,
+    "task": {
+      "anfragen": 31,
+      "anfragen_mit_relevantem_absatz": 29,
+      "paare_gesamt": 15097,
+      "paare_relevant": 133,
+      "verschiedene_relevante_absaetze": 49,
+      "anteil_relevant": 0.0088
+    },
+    "teilprozess": {
+      "anfragen": 7,
+      "anfragen_mit_relevantem_absatz": 7,
+      "paare_gesamt": 3409,
+      "paare_relevant": 74,
+      "verschiedene_relevante_absaetze": 49,
+      "anteil_relevant": 0.0217
+    },
+    "prozess": {
+      "anfragen": 1,
+      "anfragen_mit_relevantem_absatz": 1,
+      "paare_gesamt": 487,
+      "paare_relevant": 49,
+      "verschiedene_relevante_absaetze": 49,
+      "anteil_relevant": 0.1006
+    }
+  },
+  "uc2": {
+    "name": "Bank",
+    "absaetze": 308,
+    "absaetze_mit_dokumenttitel": 232,
+    "task": {
+      "anfragen": 19,
+      "anfragen_mit_relevantem_absatz": 19,
+      "paare_gesamt": 5852,
+      "paare_relevant": 110,
+      "verschiedene_relevante_absaetze": 31,
+      "anteil_relevant": 0.0188
+    },
+    "teilprozess": {
+      "anfragen": 7,
+      "anfragen_mit_relevantem_absatz": 7,
+      "paare_gesamt": 2156,
+      "paare_relevant": 60,
+      "verschiedene_relevante_absaetze": 31,
+      "anteil_relevant": 0.0278
+    },
+    "prozess": {
+      "anfragen": 1,
+      "anfragen_mit_relevantem_absatz": 1,
+      "paare_gesamt": 308,
+      "paare_relevant": 31,
+      "verschiedene_relevante_absaetze": 31,
+      "anteil_relevant": 0.1006
+    }
+  }
+}
