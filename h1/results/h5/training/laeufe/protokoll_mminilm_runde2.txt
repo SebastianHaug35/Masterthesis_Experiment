@@ -1,0 +1,72 @@
+[uc1_zu_uc2__mmarco-mMiniLMv2-L12-H384-v1__s1] Hold-out Teilprozess 2: 1144 Trainingspaare
+{"epoche": 1, "loss": 1.56877705684075, "sekunden": 365, "holdout_schwelle": 0.8, "holdout_f1_makro": 0.21350652271704904}
+{"epoche": 2, "loss": 0.9429146247310238, "sekunden": 322, "holdout_schwelle": 0.8, "holdout_f1_makro": 0.24391534391534395}
+{"epoche": 3, "loss": 0.7485168513718184, "sekunden": 355, "holdout_schwelle": 0.65, "holdout_f1_makro": 0.2396418396418397}
+[uc1_zu_uc2__mmarco-mMiniLMv2-L12-H384-v1__s1] gewählt: 2 Epochen, Schwelle 0.8
+{"epoche": 1, "loss": 1.4029381164360437, "sekunden": 452}
+{"epoche": 2, "loss": 0.8368491210904092, "sekunden": 449}
+  schwelle_holdout__trainiert          P 0.04  R 0.01  F1 0.02
+  schwelle_holdout__untrainiert        P 0.21  R 0.03  F1 0.05
+  k_sai_je_anfrage__trainiert          P 0.07  R 0.07  F1 0.07
+  k_sai_je_anfrage__untrainiert        P 0.19  R 0.37  F1 0.22
+  schwelle_0.5__trainiert              P 0.06  R 0.02  F1 0.03
+  schwelle_0.5__untrainiert            P 0.20  R 0.05  F1 0.08
+[uc2_zu_uc1__mmarco-mMiniLMv2-L12-H384-v1__s1] Hold-out Teilprozess 2: 836 Trainingspaare
+{"epoche": 1, "loss": 1.932269004186945, "sekunden": 255, "holdout_schwelle": 0.45, "holdout_f1_makro": 0.5541125541125541}
+{"epoche": 2, "loss": 0.7365393095324484, "sekunden": 256, "holdout_schwelle": 0.8, "holdout_f1_makro": 0.6083333333333334}
+{"epoche": 3, "loss": 0.5666056433648013, "sekunden": 272, "holdout_schwelle": 0.65, "holdout_f1_makro": 0.6070707070707071}
+[uc2_zu_uc1__mmarco-mMiniLMv2-L12-H384-v1__s1] gewählt: 2 Epochen, Schwelle 0.8
+{"epoche": 1, "loss": 1.4680075388309384, "sekunden": 368}
+{"epoche": 2, "loss": 0.6101265443258049, "sekunden": 328}
+  schwelle_holdout__trainiert          P 0.20  R 0.20  F1 0.15
+  schwelle_holdout__untrainiert        P 0.17  R 0.10  F1 0.08
+  k_sai_je_anfrage__trainiert          P 0.09  R 0.22  F1 0.13
+  k_sai_je_anfrage__untrainiert        P 0.12  R 0.29  F1 0.16
+  schwelle_0.5__trainiert              P 0.12  R 0.27  F1 0.13
+  schwelle_0.5__untrainiert            P 0.26  R 0.16  F1 0.13
+[uc1_zu_uc2__mmarco-mMiniLMv2-L12-H384-v1__s2] Hold-out Teilprozess 2: 1144 Trainingspaare
+{"epoche": 1, "loss": 1.5013202774774779, "sekunden": 361, "holdout_schwelle": 0.5, "holdout_f1_makro": 0.27720797720797724}
+{"epoche": 2, "loss": 0.8444312398250287, "sekunden": 358, "holdout_schwelle": 0.75, "holdout_f1_makro": 0.25085978835978834}
+{"epoche": 3, "loss": 0.8681294261575578, "sekunden": 337, "holdout_schwelle": 0.75, "holdout_f1_makro": 0.24391534391534395}
+[uc1_zu_uc2__mmarco-mMiniLMv2-L12-H384-v1__s2] gewählt: 1 Epochen, Schwelle 0.5
+{"epoche": 1, "loss": 1.3816166376709043, "sekunden": 437}
+  schwelle_holdout__trainiert          P 0.10  R 0.07  F1 0.08
+  schwelle_holdout__untrainiert        P 0.20  R 0.05  F1 0.08
+  k_sai_je_anfrage__trainiert          P 0.11  R 0.22  F1 0.12
+  k_sai_je_anfrage__untrainiert        P 0.19  R 0.37  F1 0.22
+  schwelle_0.5__trainiert              P 0.10  R 0.07  F1 0.08
+  schwelle_0.5__untrainiert            P 0.20  R 0.05  F1 0.08
+[uc2_zu_uc1__mmarco-mMiniLMv2-L12-H384-v1__s2] Hold-out Teilprozess 2: 836 Trainingspaare
+{"epoche": 1, "loss": 2.072988864622618, "sekunden": 244, "holdout_schwelle": 0.15, "holdout_f1_makro": 0.5570451054322022}
+{"epoche": 2, "loss": 0.9249621549861853, "sekunden": 218, "holdout_schwelle": 0.7, "holdout_f1_makro": 0.5689839572192513}
+{"epoche": 3, "loss": 0.6172958027803156, "sekunden": 224, "holdout_schwelle": 0.7, "holdout_f1_makro": 0.5823172905525847}
+[uc2_zu_uc1__mmarco-mMiniLMv2-L12-H384-v1__s2] gewählt: 3 Epochen, Schwelle 0.7
+{"epoche": 1, "loss": 1.789743682914529, "sekunden": 390}
+{"epoche": 2, "loss": 0.72827108502388, "sekunden": 384}
+{"epoche": 3, "loss": 0.4994456130118409, "sekunden": 397}
+  schwelle_holdout__trainiert          P 0.20  R 0.20  F1 0.15
+  schwelle_holdout__untrainiert        P 0.29  R 0.14  F1 0.12
+  k_sai_je_anfrage__trainiert          P 0.09  R 0.22  F1 0.13
+  k_sai_je_anfrage__untrainiert        P 0.12  R 0.29  F1 0.16
+  schwelle_0.5__trainiert              P 0.15  R 0.21  F1 0.14
+  schwelle_0.5__untrainiert            P 0.26  R 0.16  F1 0.13
+[uc1_zu_uc2__mmarco-mMiniLMv2-L12-H384-v1__s42__lr1e-05_ep1] Hold-out Teilprozess 2: 1144 Trainingspaare
+{"epoche": 1, "loss": 1.5709819137216448, "sekunden": 353, "holdout_schwelle": 0.7, "holdout_f1_makro": 0.2627740822862774}
+[uc1_zu_uc2__mmarco-mMiniLMv2-L12-H384-v1__s42__lr1e-05_ep1] gewählt: 1 Epochen, Schwelle 0.7
+{"epoche": 1, "loss": 1.425279935255331, "sekunden": 427}
+  schwelle_holdout__trainiert          P 0.21  R 0.04  F1 0.06
+  schwelle_holdout__untrainiert        P 0.21  R 0.04  F1 0.06
+  k_sai_je_anfrage__trainiert          P 0.15  R 0.33  F1 0.17
+  k_sai_je_anfrage__untrainiert        P 0.19  R 0.37  F1 0.22
+  schwelle_0.5__trainiert              P 0.19  R 0.07  F1 0.10
+  schwelle_0.5__untrainiert            P 0.20  R 0.05  F1 0.08
+[uc2_zu_uc1__mmarco-mMiniLMv2-L12-H384-v1__s42__lr1e-05_ep1] Hold-out Teilprozess 2: 836 Trainingspaare
+{"epoche": 1, "loss": 2.3406523690697107, "sekunden": 232, "holdout_schwelle": 0.5, "holdout_f1_makro": 0.5554046406338427}
+[uc2_zu_uc1__mmarco-mMiniLMv2-L12-H384-v1__s42__lr1e-05_ep1] gewählt: 1 Epochen, Schwelle 0.5
+{"epoche": 1, "loss": 1.668732006392203, "sekunden": 356}
+  schwelle_holdout__trainiert          P 0.05  R 0.45  F1 0.08
+  schwelle_holdout__untrainiert        P 0.26  R 0.16  F1 0.13
+  k_sai_je_anfrage__trainiert          P 0.11  R 0.28  F1 0.16
+  k_sai_je_anfrage__untrainiert        P 0.12  R 0.29  F1 0.16
+  schwelle_0.5__trainiert              P 0.05  R 0.45  F1 0.08
+  schwelle_0.5__untrainiert            P 0.26  R 0.16  F1 0.13

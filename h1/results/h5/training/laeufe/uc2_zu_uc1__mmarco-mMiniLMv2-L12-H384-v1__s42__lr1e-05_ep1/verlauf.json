@@ -1,0 +1,18 @@
+{
+  "holdout": [
+    {
+      "epoche": 1,
+      "loss": 2.3406523690697107,
+      "sekunden": 232,
+      "holdout_schwelle": 0.5,
+      "holdout_f1_makro": 0.5554046406338427
+    }
+  ],
+  "ende": [
+    {
+      "epoche": 1,
+      "loss": 1.668732006392203,
+      "sekunden": 356
+    }
+  ]
+}

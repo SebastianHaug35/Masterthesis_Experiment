@@ -1,0 +1,100 @@
+{
+  "lauf": "uc1_zu_uc2__mmarco-mMiniLMv2-L12-H384-v1__s42__lr1e-05_ep1",
+  "einstellungen": {
+    "train": "uc1",
+    "test": "uc2",
+    "holdout": "2",
+    "modell": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "epochen": 1,
+    "lr": 1e-05,
+    "batch": 16,
+    "max_len": 384,
+    "saat": 42
+  },
+  "gewaehlt": {
+    "epochen": 1,
+    "schwelle": 0.7
+  },
+  "trainingspaare": 1463,
+  "minuten": 14.1,
+  "test": {
+    "schwelle_holdout__trainiert": {
+      "ausgegeben": 9,
+      "tp": 8,
+      "fp": 1,
+      "fn": 102,
+      "accuracy": 0.9823991797676008,
+      "praezision_gepoolt": 0.8888888888888888,
+      "recall_gepoolt": 0.07272727272727272,
+      "f1_gepoolt": 0.13445378151260504,
+      "praezision_makro": 0.21052631578947367,
+      "recall_makro": 0.036204146730462516,
+      "f1_makro": 0.06036726431463273
+    },
+    "schwelle_holdout__untrainiert": {
+      "ausgegeben": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 102,
+      "accuracy": 0.98257006151743,
+      "praezision_gepoolt": 1.0,
+      "recall_gepoolt": 0.07272727272727272,
+      "f1_gepoolt": 0.13559322033898305,
+      "praezision_makro": 0.21052631578947367,
+      "recall_makro": 0.036204146730462516,
+      "f1_makro": 0.06036726431463273
+    },
+    "k_sai_je_anfrage__trainiert": {
+      "ausgegeben": 209,
+      "tp": 32,
+      "fp": 177,
+      "fn": 78,
+      "accuracy": 0.9564251537935748,
+      "praezision_gepoolt": 0.15311004784688995,
+      "recall_gepoolt": 0.2909090909090909,
+      "f1_gepoolt": 0.20062695924764887,
+      "praezision_makro": 0.15311004784688995,
+      "recall_makro": 0.32890179995443153,
+      "f1_makro": 0.1721847154206826
+    },
+    "k_sai_je_anfrage__untrainiert": {
+      "ausgegeben": 209,
+      "tp": 40,
+      "fp": 169,
+      "fn": 70,
+      "accuracy": 0.9591592617908408,
+      "praezision_gepoolt": 0.19138755980861244,
+      "recall_gepoolt": 0.36363636363636365,
+      "f1_gepoolt": 0.25078369905956116,
+      "praezision_makro": 0.1913875598086124,
+      "recall_makro": 0.3706539074960128,
+      "f1_makro": 0.22052437026188546
+    },
+    "schwelle_0.5__trainiert": {
+      "ausgegeben": 30,
+      "tp": 15,
+      "fp": 15,
+      "fn": 95,
+      "accuracy": 0.981203007518797,
+      "praezision_gepoolt": 0.5,
+      "recall_gepoolt": 0.13636363636363635,
+      "f1_gepoolt": 0.21428571428571427,
+      "praezision_makro": 0.18796992481203006,
+      "recall_makro": 0.06547049441786285,
+      "f1_makro": 0.0963317384370016
+    },
+    "schwelle_0.5__untrainiert": {
+      "ausgegeben": 12,
+      "tp": 11,
+      "fp": 1,
+      "fn": 99,
+      "accuracy": 0.9829118250170882,
+      "praezision_gepoolt": 0.9166666666666666,
+      "recall_gepoolt": 0.1,
+      "f1_gepoolt": 0.18032786885245905,
+      "praezision_makro": 0.19736842105263158,
+      "recall_makro": 0.0492822966507177,
+      "f1_makro": 0.07654430193129884
+    }
+  }
+}

@@ -23,3 +23,18 @@ Bank trainiert 0,64 / untrainiert 0,47. Innerhalb der Bank hilft das Training al
 - Die Schwellen-Zeilen des untrainierten Modells nutzen die Schwelle des trainierten Modells und sind nur
   Orientierung; fair vergleichbar ist die Zeile mit gleicher Ausgabemenge.
 - Offen: weitere Saaten, kleinere Lernrate / 1 Epoche, Training von bge-reranker-v2-m3 auf einer Grafikkarte.
+
+## Runde 2: weitere Saaten und vorsichtigeres Training (gleiche Ausgabemenge ≈11 je Task, P / R)
+
+| Lauf | Versicherung → Bank | Bank → Versicherung |
+|---|---|---|
+| untrainiert | 0,19 / 0,37 | 0,12 / 0,29 |
+| Saat 42 (lr 2e-5, bis 3 Ep.) | 0,07 / 0,07 | 0,10 / 0,24 |
+| Saat 1 | 0,07 / 0,07 | 0,09 / 0,22 |
+| Saat 2 | 0,11 / 0,22 | 0,09 / 0,22 |
+| Saat 42, lr 1e-5, 1 Epoche | 0,15 / 0,33 | 0,11 / 0,28 |
+
+In keinem Lauf schlägt das trainierte mMiniLM das untrainierte bei gleicher Ausgabemenge. Je weniger trainiert wird,
+desto näher liegt es am untrainierten Modell. Mit der Schwelle aus dem Hold-out ist Bank → Versicherung in drei von
+vier Läufen beim F1 leicht besser (0,14–0,15 gegen 0,08–0,12), das hängt aber an der Schwelle und nicht am Ranking.
+Ergebnis für mMiniLM: H5 nicht gestützt. bge-reranker-v2-m3 (Colab) steht aus.
