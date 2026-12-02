@@ -1,0 +1,11 @@
+# H5 (untrainierte Embedding-Basislinie nach Sai et al. 2024): zusätzlich zu requirements.txt.
+# Versionen, mit denen results/h5/basislinie/ berechnet wurde (Python 3.13, nur CPU).
+# torch kam als CUDA-Build (2.15.0+cu132) aus PyPI; für reine CPU-Läufe genügt das CPU-Wheel derselben Version.
+torch==2.15.0
+sentence-transformers==6.3.0
+transformers==5.25.0
+tokenizers==0.23.3
+huggingface-hub==2.5.0
+safetensors==0.8.0
+numpy==2.5.3
+openpyxl==3.1.5

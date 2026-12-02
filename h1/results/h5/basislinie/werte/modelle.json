@@ -1,0 +1,44 @@
+{
+  "sentence-transformers/all-MiniLM-L6-v2": {
+    "art": "bi",
+    "max_laenge_token": 256,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "rechenzeit_s": 10.2
+  },
+  "sentence-transformers/all-mpnet-base-v2": {
+    "art": "bi",
+    "max_laenge_token": 384,
+    "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+    "rechenzeit_s": 59.1
+  },
+  "sentence-transformers/multi-qa-mpnet-base-cos-v1": {
+    "art": "bi",
+    "max_laenge_token": 512,
+    "revision": "d51b22a1dfa8184e9258074e56e2875e50612dca",
+    "rechenzeit_s": 67.8
+  },
+  "sentence-transformers/paraphrase-multilingual-mpnet-base-v2": {
+    "art": "bi",
+    "max_laenge_token": 128,
+    "revision": "4328cf26390c98c5e3c738b4460a05b95f4911f5",
+    "rechenzeit_s": 42.7
+  },
+  "cross-encoder/ms-marco-MiniLM-L-6-v2": {
+    "art": "ce",
+    "max_laenge_token": 512,
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "rechenzeit_s": 344.4
+  },
+  "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+    "art": "ce",
+    "max_laenge_token": 512,
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+    "rechenzeit_s": 660.3
+  },
+  "BAAI/bge-reranker-v2-m3": {
+    "art": "ce",
+    "max_laenge_token": 512,
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "rechenzeit_s": 3213.7
+  }
+}
