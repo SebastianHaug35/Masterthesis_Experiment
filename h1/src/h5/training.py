@@ -56,12 +56,14 @@ class Modell:
     def __init__(self, name: str, max_len: int):
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         self.tok = AutoTokenizer.from_pretrained(name)
-        self.m = AutoModelForSequenceClassification.from_pretrained(name, num_labels=1)
+        import torch
+        self.geraet = "cuda" if torch.cuda.is_available() else "cpu"
+        self.m = AutoModelForSequenceClassification.from_pretrained(name, num_labels=1).to(self.geraet)
         self.max_len = max_len
 
     def _enc(self, q, a):
         return self.tok(q, a, truncation="only_second", max_length=self.max_len,
-                        padding=True, return_tensors="pt")
+                        padding=True, return_tensors="pt").to(self.geraet)
 
     def trainiere_epoche(self, paare, opt, sched, batch, pos_gewicht, rng):
         import torch
@@ -69,11 +71,11 @@ class Modell:
         reihenfolge = list(range(len(paare)))
         rng.shuffle(reihenfolge)
         summe = 0.0
-        pw = torch.tensor(pos_gewicht)
+        pw = torch.tensor(pos_gewicht, device=self.geraet)
         for s in range(0, len(reihenfolge), batch):
             b = [paare[i] for i in reihenfolge[s:s + batch]]
             e = self._enc([x["anfrage"] for x in b], [x["absatz"] for x in b])
-            y = torch.tensor([float(x["label"]) for x in b])
+            y = torch.tensor([float(x["label"]) for x in b], device=self.geraet)
             loss = torch.nn.functional.binary_cross_entropy_with_logits(
                 self.m(**e).logits.view(-1), y, pos_weight=pw)
             loss.backward()
@@ -91,7 +93,7 @@ class Modell:
             for s in range(0, len(ordnung), batch):
                 idx = ordnung[s:s + batch]
                 e = self._enc([paare[i][0] for i in idx], [paare[i][1] for i in idx])
-                w[idx] = torch.sigmoid(self.m(**e).logits.view(-1)).numpy()
+                w[idx] = torch.sigmoid(self.m(**e).logits.view(-1).float()).cpu().numpy()
         return w
 
 
@@ -160,6 +162,8 @@ def main():
     torch.set_num_threads(os.cpu_count() or 4)
     kurz = a.modell.split("/")[-1]
     lauf = f"{a.train}_zu_{a.test}__{kurz}__s{a.saat}"
+    if (a.lr, a.epochen) != (2e-5, 3):
+        lauf += f"__lr{a.lr:g}_ep{a.epochen}"
     aus = LAEUFE / lauf
     aus.mkdir(parents=True, exist_ok=True)
     daten = lade_daten()
