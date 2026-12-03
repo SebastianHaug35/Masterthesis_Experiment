@@ -65,23 +65,40 @@ class Modell:
         return self.tok(q, a, truncation="only_second", max_length=self.max_len,
                         padding=True, return_tensors="pt").to(self.geraet)
 
-    def trainiere_epoche(self, paare, opt, sched, batch, pos_gewicht, rng):
+    def trainiere_epoche(self, paare, opt, sched, batch, pos_gewicht, rng, mikro=None):
+        """Ein Durchlauf. Auf der Grafikkarte: Gradienten-Akkumulation in Mikro-Batches (gleiche
+        effektive Batchgröße), Gradient-Checkpointing und fp16-Autocast, damit bge auf 16 GB passt."""
         import torch
         self.m.train()
+        gpu = self.geraet == "cuda"
+        mikro = mikro or (4 if gpu else batch)
+        if gpu and not getattr(self, "_scaler", None):
+            self.m.gradient_checkpointing_enable()
+            self._scaler = torch.amp.GradScaler("cuda")
         reihenfolge = list(range(len(paare)))
         rng.shuffle(reihenfolge)
         summe = 0.0
         pw = torch.tensor(pos_gewicht, device=self.geraet)
         for s in range(0, len(reihenfolge), batch):
             b = [paare[i] for i in reihenfolge[s:s + batch]]
-            e = self._enc([x["anfrage"] for x in b], [x["absatz"] for x in b])
-            y = torch.tensor([float(x["label"]) for x in b], device=self.geraet)
-            loss = torch.nn.functional.binary_cross_entropy_with_logits(
-                self.m(**e).logits.view(-1), y, pos_weight=pw)
-            loss.backward()
+            for t in range(0, len(b), mikro):
+                mb = b[t:t + mikro]
+                e = self._enc([x["anfrage"] for x in mb], [x["absatz"] for x in mb])
+                y = torch.tensor([float(x["label"]) for x in mb], device=self.geraet)
+                with torch.autocast(self.geraet, dtype=torch.float16, enabled=gpu):
+                    logits = self.m(**e).logits.view(-1)
+                loss = torch.nn.functional.binary_cross_entropy_with_logits(logits.float(), y, pos_weight=pw)
+                anteil = loss * len(mb) / len(b)
+                (self._scaler.scale(anteil) if gpu else anteil).backward()
+                summe += loss.item() * len(mb)
+            if gpu:
+                self._scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(self.m.parameters(), 1.0)
-            opt.step(); sched.step(); opt.zero_grad()
-            summe += loss.item() * len(b)
+            if gpu:
+                self._scaler.step(opt); self._scaler.update()
+            else:
+                opt.step()
+            sched.step(); opt.zero_grad(set_to_none=True)
         return summe / len(paare)
 
     def bewerte(self, paare: list[tuple[str, str]], batch: int = 32) -> np.ndarray:
@@ -128,7 +145,8 @@ def trainiere(name, paare, epochen, lr, batch, max_len, saat, nach_epoche=None):
     mod = Modell(name, max_len)
     n_pos = sum(int(p["label"]) for p in paare)
     pos_gewicht = (len(paare) - n_pos) / n_pos            # Klassengewicht: Positive gleich stark wie Negative
-    opt = torch.optim.AdamW(mod.m.parameters(), lr=lr, weight_decay=0.01)
+    opt = torch.optim.AdamW(mod.m.parameters(), lr=lr, weight_decay=0.01,
+                            foreach=mod.geraet != "cuda")     # ohne foreach weniger Spitzen-Speicher auf der GPU
     schritte = epochen * ((len(paare) + batch - 1) // batch)
     sched = get_linear_schedule_with_warmup(opt, int(0.1 * schritte), schritte)
     rng = random.Random(saat)
