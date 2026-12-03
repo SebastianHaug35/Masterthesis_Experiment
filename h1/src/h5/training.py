@@ -99,6 +99,9 @@ class Modell:
             else:
                 opt.step()
             sched.step(); opt.zero_grad(set_to_none=True)
+            n = s // batch + 1
+            if n % 10 == 0:
+                print(f"    Schritt {n}/{(len(paare) + batch - 1) // batch}, Loss bisher {summe / (s + len(b)):.3f}", flush=True)
         return summe / len(paare)
 
     def bewerte(self, paare: list[tuple[str, str]], batch: int = 32) -> np.ndarray:
