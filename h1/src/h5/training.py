@@ -109,7 +109,8 @@ class Modell:
         self.m.eval()
         ordnung = np.argsort([len(q) + len(a) for q, a in paare], kind="stable")
         w = np.empty(len(paare), dtype=np.float32)
-        with torch.inference_mode():
+        gpu = self.geraet == "cuda"
+        with torch.inference_mode(), torch.autocast(self.geraet, dtype=torch.float16, enabled=gpu):
             for s in range(0, len(ordnung), batch):
                 idx = ordnung[s:s + batch]
                 e = self._enc([paare[i][0] for i in idx], [paare[i][1] for i in idx])
