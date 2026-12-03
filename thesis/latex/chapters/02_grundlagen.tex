@@ -45,10 +45,7 @@ Das Process Classification Framework von APQC gliedert Prozesse zum Beispiel in 
 Diese Arbeit verwendet die drei Ebenen Prozess, Teilprozess und Task, weil die Vergleichsstudie von Sai et al.~\cite{sai2024} Prozesse ebenso gliedert und sich die Ergebnisse dadurch je Ebene direkt vergleichen lassen.
 
 \subsubsection{Compliance-Prüfung zur Entwurfszeit und zur Laufzeit}\label{sec:pruefzeitpunkt}
-\offen{Untertitel: Wann Verstöße erkannt werden (Bezug H1 bis H4 beim Entwurf, H5 bis H7 zur Laufzeit)}
-
-\subsubsection{Laufzeitüberwachung}\label{sec:monitor}
-\offen{Untertitel: Jede Aktion vor der Ausführung prüfen}
+\offen{Untertitel: Wann Verstöße erkannt werden (Bezug H1 bis H4 beim Entwurf, Prüfung zur Laufzeit als Ausblick)}
 
 \subsection{Regulatorische Compliance}\label{sec:compliance}
 % Sätze 1-22 abgesegnet am 30.10.2026 (Sprachchat); Satz 13 (Verfassungsgericht) am 30.10.2026 geändert; Bildunterschriften 2.1 und 2.2 abgesegnet am 30.10.2026
@@ -305,18 +302,11 @@ Ein vortrainiertes Sprachmodell lässt sich mit einigen hundert bis einigen taus
 Diesen Schritt nennt man Feinjustierung (englisch \emph{Fine-Tuning}).
 Bei der vollständigen Feinjustierung trainiert man alle Gewichte des Modells weiter, bei einem Modell mit sieben Milliarden Parametern also sieben Milliarden Zahlen.
 Der Rechner muss dabei neben den Gewichten auch deren Gradienten und die Zwischenwerte des Optimierers im Speicher halten, die zusammen ein Mehrfaches des Modells belegen.
-Hu et al.~\cite{hu2022} schlagen deshalb das Verfahren Low-Rank Adaptation (LoRA) vor, das die ursprünglichen Gewichte einfriert und nur eine kleine Änderung dazu lernt.
-LoRA stellt die Änderung einer Gewichtsmatrix mit $d$ Zeilen und $k$ Spalten als Produkt zweier schmaler Matrizen $B \cdot A$ dar.
-Die Matrix $B$ hat $d$ Zeilen und $r$ Spalten, die Matrix $A$ hat $r$ Zeilen und $k$ Spalten.
-Der sogenannte Rang $r$ ist klein, meist zwischen 4 und 64, sodass statt $d \cdot k$ nur $r \cdot (d+k)$ Zahlen trainiert werden.
-Bei einer Matrix mit 4.096 Zeilen und 4.096 Spalten und dem Rang $r = 8$ sind das rund 65.500 statt rund 16,8 Millionen Zahlen, also etwa 0,4\,\%.
-Hu et al. senken auf diese Weise bei GPT-3 die Zahl der trainierbaren Parameter auf ein Zehntausendstel und den Speicherbedarf beim Training auf ein Drittel und erreichen dabei ähnlich gute Ergebnisse wie mit vollständiger Feinjustierung~\cite{hu2022}.
-Nach dem Training addiert man $B \cdot A$ zur ursprünglichen Matrix, deshalb antwortet das feinjustierte Modell genauso schnell wie das Ausgangsmodell.
-Dettmers et al.~\cite{dettmers2023} verbinden LoRA mit einem Grundmodell, dessen Gewichte auf 4~Bit verkleinert sind (QLoRA), und feinjustieren so ein Modell mit 65 Milliarden Parametern auf einer einzigen Grafikkarte mit 48~GB Speicher.
-Während das Vortraining großer Modelle viele Grafikprozessoren über Wochen beschäftigt (Abschnitt~\ref{sec:vortraining}), gelingt eine Feinjustierung mit LoRA damit auf einem einzelnen Rechner.
-Diese Arbeit nutzt LoRA, um ein kleines, lokal laufendes Sprachmodell als Laufzeitmonitor zu trainieren (H8, Abschnitt~\ref{sec:h8}).
-Ein Trainingsbeispiel aus Fall~1 besteht etwa aus der geplanten Aktion \enquote{Ruf an die erstplatzierte Person senden}, dem bisherigen Verlauf, in dem der Ausschuss die Berufungsliste noch beschließen muss, und der erwarteten Antwort \enquote{unzulässig nach Art.~66 Abs.~5 und~6 BayHIG}.
-\offen{Grundmodell für die Feinjustierung (offenes Modell mit etwa 1 bis 8 Milliarden Parametern) und Rang $r$}
+% Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
+Bei kleinen Modellen wie einem Cross-Encoder mit einigen zehn bis einigen hundert Millionen Parametern (Abschnitt~\ref{sec:bi_cross_encoder}) passt dieser Speicherbedarf auf eine einzelne Grafikkarte.
+Während das Vortraining großer Modelle viele Grafikprozessoren über Wochen beschäftigt (Abschnitt~\ref{sec:vortraining}), gelingt eine solche Feinjustierung deshalb auf einem einzelnen Rechner.
+Diese Arbeit feinjustiert einen Cross-Encoder mit den Zuordnungen der Fachleute aus der Studie von Sai et al.~\cite{sai2024}, also mit Paaren aus Task und Rechtsabsatz, die als relevant oder nicht relevant markiert sind (H5, Abschnitt~\ref{sec:h5}).
+Für sehr große Modelle gibt es sparsamere Verfahren wie Low-Rank Adaptation (LoRA), die nur eine kleine Änderung der Gewichte lernen~\cite{hu2022}, für einen Cross-Encoder sind sie aber entbehrlich.
 
 \subsubsection{Textähnlichkeit mit Bi- und Cross-Encodern}\label{sec:bi_cross_encoder}
 % Sätze am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen

@@ -1,0 +1,42 @@
+{
+  "holdout": [
+    {
+      "epoche": 1,
+      "loss": 2.072988864622618,
+      "sekunden": 244,
+      "holdout_schwelle": 0.15,
+      "holdout_f1_makro": 0.5570451054322022
+    },
+    {
+      "epoche": 2,
+      "loss": 0.9249621549861853,
+      "sekunden": 218,
+      "holdout_schwelle": 0.7,
+      "holdout_f1_makro": 0.5689839572192513
+    },
+    {
+      "epoche": 3,
+      "loss": 0.6172958027803156,
+      "sekunden": 224,
+      "holdout_schwelle": 0.7,
+      "holdout_f1_makro": 0.5823172905525847
+    }
+  ],
+  "ende": [
+    {
+      "epoche": 1,
+      "loss": 1.789743682914529,
+      "sekunden": 390
+    },
+    {
+      "epoche": 2,
+      "loss": 0.72827108502388,
+      "sekunden": 384
+    },
+    {
+      "epoche": 3,
+      "loss": 0.4994456130118409,
+      "sekunden": 397
+    }
+  ]
+}

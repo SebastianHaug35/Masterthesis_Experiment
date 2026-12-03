@@ -7,24 +7,24 @@
 
 \subsection{Forschungsfragen und Hypothesen}\label{sec:forschungsfragen}
 % abgesegnet am 27.10.2026
-\textbf{Zentrale Forschungsfrage:} Kann ein LLM-Agent für einen Geschäftsprozess die geltenden Vorschriften selbst recherchieren, den Arbeitsschritten zuordnen und fehlende Schritte erkennen -- und lassen sich diese Vorschriften in Prüfregeln übersetzen, die das Verhalten eines KI-Agenten zur Laufzeit kontrollieren?
+% Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
+\textbf{Zentrale Forschungsfrage:} Kann ein LLM-Agent für einen Geschäftsprozess die geltenden Vorschriften selbst recherchieren, den Arbeitsschritten zuordnen und fehlende Schritte erkennen, und wie schneidet er dabei gegenüber einem kleinen, eigens trainierten Modell ab?
 
-Die zentrale Forschungsfrage wird entlang einer Kette von fünf Schritten untersucht (Abbildung~\ref{fig:untersuchungskette}). Jeder Schritt verarbeitet das Ergebnis des vorherigen und wird durch eine eigene Hypothese geprüft. Ob die Kette als Ganzes trägt, prüft Hypothese H7. Hypothese H4 kehrt die Blickrichtung um und lässt den Agenten den Prozess selbst entwerfen.
+Die zentrale Forschungsfrage wird entlang einer Kette von drei Schritten untersucht, nämlich Regelwerke bestimmen, Vorschriften zuordnen und fehlende Schritte erkennen (Abbildung~\ref{fig:untersuchungskette}). Jeder Schritt verarbeitet das Ergebnis des vorherigen und wird durch eine eigene Hypothese geprüft. Hypothese H4 kehrt die Blickrichtung um und lässt den Agenten den Prozess selbst entwerfen. Hypothese H5 vergleicht den Agenten mit einem kleinen Modell, das aus den Zuordnungen von Fachleuten gelernt hat.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{figures/abb_1_1_untersuchungskette.pdf}
-  \caption[Untersuchungskette der Arbeit]{Untersuchungskette der Arbeit. Die Schritte 1 bis 3 erkennen regulatorische Anforderungen, die Schritte 4 und 5 setzen sie zur Laufzeit durch.}
+  \caption[Untersuchungskette der Arbeit]{Untersuchungskette der Arbeit.}
   \label{fig:untersuchungskette}
 \end{figure}
+\offen{Abbildung~1.1 an den neuen Zuschnitt anpassen (Schritte 4 und 5 zur Laufzeit entfallen, Vergleich mit dem trainierten Modell ergänzen)}
 
 % Darstellung als Fließtext mit Unterüberschriften je Forschungsfrage, umgestellt am 25.11.2026 (Kommentar in der PDF)
 \subsubsection{Regelwerke bestimmen und Vorschriften zuordnen}\label{sec:ff1}
 Die erste Forschungsfrage (FF1) lautet: Wie vollständig und wie genau bestimmt ein LLM-Agent mit eigener Recherche die für einen Geschäftsprozess geltenden Regelwerke und ordnet deren Vorschriften den einzelnen Arbeitsschritten zu?
 Hypothese H1 besagt, dass der Agent die geltenden Regelwerke mindestens so vollständig bestimmt wie GPT-4o bei der Zuordnung von DSGVO-Bestimmungen in der Studie von Etezadi et al.~\cite{etezadi2025} (\fb{trefferquote} $\geq 0{,}84$).
 Hypothese H2 besagt, dass der Agent die geltenden Vorschriften den Arbeitsschritten mindestens so vollständig zuordnet wie GPT-4 bei Sai et al.~\cite{sai2024} auf Task-Ebene (\fb{trefferquote} $\geq 0{,}69$).
-% Satz am 30.11.2026 vorgeschlagen (Embedding-Vergleich), Freigabe offen
-Zur Einordnung läuft in denselben Fällen das Embedding-Verfahren von Sai et al., das Rechtsabsätze allein nach der Ähnlichkeit der Texte auswählt.
 
 \subsubsection{Fehlende Schritte erkennen und Prozesse entwerfen}\label{sec:ff2}
 Die zweite Forschungsfrage (FF2) lautet: Erkennt der Agent rechtlich gebotene Schritte, die im Prozess fehlen, und kann er sie beim Entwurf eines Prozesses richtig einordnen?
@@ -34,23 +34,20 @@ Hypothese H4 besagt, dass in einem Prozess, den der Agent selbst erzeugt, die re
 \subsubsection{Einfluss von Prompt und Recherchewerkzeug}\label{sec:ff3}
 Die dritte Forschungsfrage (FF3) lautet: Wie beeinflussen die Gestaltung des Prompts und das Recherchewerkzeug die Vollständigkeit, die Genauigkeit, den Anteil erfundener Normen und die Kosten?
 
-\subsubsection{Vorschriften zur Laufzeit durchsetzen}\label{sec:ff4}
-Die vierte Forschungsfrage (FF4) lautet: Lassen sich die zugeordneten Vorschriften in maschinell prüfbare Regeln übersetzen, mit denen sich das Verhalten eines KI-Agenten zur Laufzeit kontrollieren lässt?
-Hypothese H5 besagt, dass sich aus den zugeordneten Vorschriften Prüfregeln erzeugen lassen, die unzulässige Referenzfälle mindestens so zuverlässig erkennen wie die aus der DSGVO erzeugten Regeln bei Kim et al.~\cite{kim2026} (Recall $\geq 0{,}75$).
-Hypothese H6 besagt, dass ein Laufzeitmonitor mit diesen Prüfregeln unzulässige Aktionen eines KI-Agenten mindestens so oft verhindert wie die von einem Sprachmodell erzeugten Regeln bei AgentSpec~\cite{wang2026agentspec} (Anteil blockiert $\geq 0{,}71$).
-Hypothese H7 besagt, dass der Laufzeitmonitor weniger unzulässige Aktionen verhindert als in H6, wenn die Ergebnisse des Agenten aus H2 und H3 ungeprüft weitergegeben werden, und dass der Abstand den Wert der fachlichen Prüfung zeigt.
-% H8 am 30.11.2026 ergänzt (eigener feinjustierter Monitor), Schwelle offen
-Hypothese H8 besagt, dass ein kleines, lokal laufendes Sprachmodell, das mit LoRA auf die Prüfung von Aktionen feinjustiert ist, als Laufzeitmonitor mindestens \offen{Schwelle aus der Literatur} der unzulässigen Aktionen verhindert.
+% Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
+\subsubsection{Vergleich mit einem trainierten Modell}\label{sec:ff4}
+Die vierte Forschungsfrage (FF4) lautet: Erreicht ein kleines Modell, das aus den Zuordnungen von Fachleuten gelernt hat, bei der Zuordnung von Vorschriften zu Tasks ähnliche Werte wie der Agent?
+Hypothese H5 besagt, dass ein Cross-Encoder (ein kleines Sprachmodell, das bewertet, wie gut ein Rechtsabsatz zu einem Task passt), der auf einer Fallstudie von Sai et al.~\cite{sai2024} feinjustiert wurde, in der jeweils anderen Fallstudie auf Ebene der Tasks eine höhere \fb{trefferquote} erreicht als das untrainierte Embedding-Verfahren der Studie ($> 0{,}35$ bei der Versicherung, $> 0{,}24$ bei der Bank).
+Zur Einordnung läuft das untrainierte Embedding-Verfahren auch in den Fällen~1 bis~3, und das trainierte Modell wird zusätzlich auf Fall~1 angewendet.
 
 \subsection{Beitrag der Arbeit}
-% Sätze 1-5 abgesegnet am 25.11.2026
-Diese Arbeit untersucht, wie weit ein LLM-Agent die ganze Kette vom Erkennen geltender Vorschriften bis zur Kontrolle eines KI-Agenten zur Laufzeit selbst tragen kann.
-Im ersten Teil recherchiert der Agent die Regelwerke, die für eine Organisation gelten, ordnet ihre Vorschriften den einzelnen Tasks zu und ergänzt rechtlich gebotene Schritte, die im Prozess fehlen (H1 bis H4).
-Im zweiten Teil übersetzt er die zugeordneten Vorschriften in Prüfregeln, und ein Laufzeitmonitor (ein Programm, das jede geplante Aktion eines KI-Agenten vor ihrer Ausführung prüft) setzt diese Regeln durch (H5 und H6).
-% Satz am 30.11.2026 vorgeschlagen, Freigabe offen
-Als eigene Entwicklung trainiert die Arbeit zusätzlich ein kleines Sprachmodell, das auf einem eigenen Rechner läuft und die Aufgabe des Monitors übernimmt (H8).
-H7 misst, wie viel die fachliche Prüfung zwischen beiden Teilen beiträgt, indem die Kette einmal mit geprüften und einmal mit ungeprüften Ergebnissen durchlaufen wird.
-Die verwandten Arbeiten behandeln jeweils einen Teil dieser Kette (Kapitel~\ref{ch:verwandte_arbeiten}), diese Arbeit verbindet beide Teile und misst jeden Schritt an einem Wert aus der Literatur.
+% Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
+Diese Arbeit untersucht, wie weit ein LLM-Agent selbst erkennen kann, welche Vorschriften für einen Geschäftsprozess gelten und bei welchen Schritten sie greifen.
+Der Agent recherchiert die Regelwerke, die für eine Organisation gelten, ordnet ihre Vorschriften den einzelnen Tasks zu und ergänzt rechtlich gebotene Schritte, die im Prozess fehlen (H1 bis H3).
+Außerdem entwirft er einen Prozess selbst, und es wird geprüft, ob die gebotenen Schritte darin in einer zulässigen Reihenfolge stehen (H4).
+Als eigene Entwicklung trainiert die Arbeit einen Cross-Encoder mit den Zuordnungen der Fachleute aus der Studie von Sai et al.\ und vergleicht ihn mit dem Agenten und mit dem untrainierten Verfahren der Studie (H5).
+Die verwandten Arbeiten behandeln jeweils einen Teil dieser Aufgaben (Kapitel~\ref{ch:verwandte_arbeiten}), diese Arbeit verbindet sie und misst jeden Schritt an einem Wert aus der Literatur.
+Wie sich die zugeordneten Vorschriften während der Ausführung eines Prozesses durchsetzen lassen, beschreibt der Ausblick als nächsten Schritt (Kapitel~\ref{ch:fazit}).
 
 \subsection{Aufbau der Arbeit}
 \offen{Aufbau der Arbeit}
