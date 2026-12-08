@@ -45,10 +45,30 @@ class Fund(FundLLM):
     task_id: str
 
 
+class EntwurfTask(BaseModel):
+    id: str = Field(description='Kennung, z. B. "T2.3"')
+    name: str
+    beschreibung: str = Field(description="Ein Satz: wer handelt, was geschieht, welches System beteiligt ist")
+    vorschriften: list[str] = Field(description='Vorschriften, die diesen Schritt verlangen oder regeln, z. B. "Art. 35 DSGVO"')
+
+
+class EntwurfTeilprozess(BaseModel):
+    id: str = Field(description='Kennung, z. B. "TP2"')
+    name: str
+    tasks: list[EntwurfTask]
+
+
+class Prozessentwurf(BaseModel):
+    """H4: Prozess, den der Agent ohne Vorlage selbst entwirft (Tasks in der Reihenfolge der Ausführung)."""
+    prozess: str
+    beschreibung: str
+    teilprozesse: list[EntwurfTeilprozess]
+
+
 class Meta(BaseModel):
     run_id: str
     version: str
-    konfig: Literal["A", "B"]
+    konfig: Literal["A", "B", "H4"]
     lauf_nr: int
     modell: str
     reasoning_effort: str
@@ -56,10 +76,15 @@ class Meta(BaseModel):
     start: str
     ende: str | None = None
     prompt_hash_stufe1: str | None
-    prompt_hash_stufe2: str
+    prompt_hash_stufe2: str | None
+    prompt_hash_h4: str | None = None
     tokens_input: int = 0
     tokens_output: int = 0
     kosten_usd_geschaetzt: float = 0.0
     suche: str = "openai"
     werkzeugaufrufe: int = 0
     werkzeugaufrufe_nicht_gefunden: int = 0
+    phase: str | None = None
+    fall: str | None = None
+    anbieter: str = "openai"
+    trocken: bool = False

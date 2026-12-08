@@ -1,3 +1,6 @@
 .env
 __pycache__/
 cache/tdl-online.de/
+# Trockenläufe (Orakel, ohne API) nicht einchecken
+runs/*_trocken/
+results/*_trocken/

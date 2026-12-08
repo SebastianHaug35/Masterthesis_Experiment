@@ -1,0 +1,48 @@
+# Phase A: Testdurchlauf H1–H4 mit einem günstigen OpenAI-Modell (Fall 1, Berufungsverfahren).
+# Zweck: Ablauf, Eingaben, Prompts, Kosten und Auswertung prüfen, bevor Phase B (Claude Opus 5.5) läuft.
+# Ergebnisse aus Phase A entscheiden KEINE Hypothese. Beschreibung: PHASEN.md
+phase: A
+version: phase_a          # steht in meta.json; das Laufbudget unten zählt nur Läufe dieser Version
+auftrag: phase_a          # Spalte "auftrag" in ../kosten/verbrauch.csv
+fall: fall1
+
+# Modell: austauschbar. Preise unten müssen zum Modell passen (Budgetprüfung vor jedem Aufruf).
+anbieter: openai
+model: gpt-6-luna         # Alternative: gpt-6.1-terra (Preise siehe Kommentar unten, budget_usd_lauf dann auf 2.0)
+reasoning_effort: medium
+
+# Recherche über die eigenen Werkzeuge (wie v3 und wie in Thesis 4.x "Agent" beschrieben)
+suche: eigen
+max_werkzeugaufrufe_stufe1: 30
+max_werkzeugaufrufe_stufe2: 30   # Thesis: offen, "15, für die finalen Läufe 30 bis 40 vorgeschlagen"
+max_werkzeugaufrufe_h4: 40
+
+# Kostengrenzen (zusätzlich zum Projektbudget in ../budget.yaml)
+budget_usd_auftrag: 2.00  # alle Phase-A-Läufe zusammen
+budget_usd_lauf: 0.40
+
+domains:
+  - eur-lex.europa.eu
+  - gesetze-im-internet.de
+  - gesetze-bayern.de
+
+laeufe: 1                 # je Konfiguration; Phase B: 5
+max_parallel: 4
+max_retries: 4
+retry_wait_s: 10
+timeout_s: 900
+
+# Preise in USD je 1 Mio. Tokens, Stand 08.12.2026, developers.openai.com/docs/models/gpt-6-luna
+# (gpt-6.1-terra: 1.00 / 0.05 / 1.25 / 5.00). Über 272k Eingabetokens je Anfrage gilt der doppelte Preis.
+preise:
+  input_pro_mio: 0.10
+  cached_input_pro_mio: 0.01
+  cache_write_pro_mio: 0.125
+  output_pro_mio: 0.50
+  web_search_pro_1000_aufrufe: 10.0
+
+pfade:
+  input: input/fall1
+  prompts: prompts
+  runs: runs/phase_a
+  results: results/phase_a

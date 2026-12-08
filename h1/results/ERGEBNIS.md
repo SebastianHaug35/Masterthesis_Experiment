@@ -597,3 +597,8 @@ immer gefüllt (95 %). BayPVG Art. 75 (Eingruppierung/Einstellung) war die häuf
    Agent im Mittel je Schritt nennt). Die Agent-Werte kommen aus den finalen H2-Läufen, ein eigener Lauf ist nicht nötig.
    Bitte im Auftrag für die finalen Läufe festhalten, dass die Funde je Schritt auf Norm-Ebene (`results/h5/fall1/referenz.csv`)
    ausgewertet werden. Cross-Encoder-Werte: `h1/results/h5/gerlayqa/ergebnis_gerlayqa.md`.
+12. **Phase A / Phase B (Sebastian, 08.12.2026):** Testdurchlauf H1–H4 mit `gpt-6-luna` auf Fall 1 vorbereitet
+   (`h1/PHASEN.md`, DECISIONS 88–99). Eingaben in `h1/input/fall1/` werden aus der Thesis-Ablauftabelle erzeugt.
+   Vorschläge an den Planungs-Assistenten: (a) Auftrag 004 als überholt markieren; (b) `budget.yaml` vor Phase B anheben
+   (Claude Opus 5.5, 40 Läufe); (c) Falle (Art. 75 BayPVG) und Kontrollschritt in der fachlichen Prüfung mit abfragen.
+

@@ -16,6 +16,10 @@ REGELWERK_MUSTER = [
     ("WissZeitVG", r"\bwisszeitvg\b|wissenschaftszeitvertragsgesetz|befristete arbeitsverträge in der wissenschaft"),
     ("TzBfG", r"\btzbfg\b|teilzeit- und befristungsgesetz|befristungsgesetz"),
     ("BayHIG", r"\bbayhig\b|hochschulinnovationsgesetz"),
+    # ab Phase A (Fall 1 Berufungsverfahren)
+    ("BeamtStG", r"\bbeamtstg\b|beamtenstatusgesetz"),
+    ("BayBesG", r"\bbaybesg\b|bayerisches besoldungsgesetz"),
+    ("BayBG", r"\bbaybg\b|bayerisches beamtengesetz"),
 ]
 
 

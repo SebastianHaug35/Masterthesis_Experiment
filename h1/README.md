@@ -5,6 +5,10 @@ Bewerbungsprozess der Hochschule München geltenden Vorschriften findet (Stufe 1
 19 Tasks zuordnet (Stufe 2) und fehlende Prozessschritte erkennt (H1b). Die Ergebnisse werden
 automatisch gegen `input/soll_liste.csv` ausgewertet.
 
+> **Ab 08.12.2026: Phase A / Phase B.** Die Läufe für H1–H4 mit Fall 1 (Berufungsverfahren) laufen über
+> `phasen/phase_a.yaml` (Testdurchlauf mit günstigem OpenAI-Modell) und später `phasen/phase_b.yaml` (Claude Opus 5.5).
+> Befehle, Eingaben und Ablage: **[PHASEN.md](PHASEN.md)**. Der Rest dieser Datei beschreibt die alten Läufe v1–v3.
+
 ## Einrichtung (Linux-PC, per SSH)
 
 ```
