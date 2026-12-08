@@ -591,3 +591,9 @@ immer gefüllt (95 %). BayPVG Art. 75 (Eingruppierung/Einstellung) war die häuf
    Idee zweite Kontrolle („Falle“): Mitbestimmung des Personalrats bei der Einstellung entfällt für Professuren (Art. 4 / Art. 78 BayPVG, prüfen). Meldet der Agent sie als fehlend, ist das eine Fehlmeldung.
 
 <!-- MANUELL ENDE -->
+11. **Agent-Läufe Fall 1 für den H5-Vergleich (Planungs-Assistent, mit Sebastian am 08.12.2026 abgestimmt):**
+   Thesis 4.8 vergleicht in Fall 1 untrainierten und trainierten Cross-Encoder (H5) mit dem Agenten in Konfiguration B.
+   Kennzahl: Trefferquote je Schritt bei gleicher Zahl von Vorschriften (Cross-Encoder erhalten so viele Normen, wie der
+   Agent im Mittel je Schritt nennt). Die Agent-Werte kommen aus den finalen H2-Läufen, ein eigener Lauf ist nicht nötig.
+   Bitte im Auftrag für die finalen Läufe festhalten, dass die Funde je Schritt auf Norm-Ebene (`results/h5/fall1/referenz.csv`)
+   ausgewertet werden. Cross-Encoder-Werte: `h1/results/h5/gerlayqa/ergebnis_gerlayqa.md`.

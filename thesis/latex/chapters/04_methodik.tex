@@ -22,14 +22,14 @@ Tabelle~\ref{tab:hypothesen_ueberblick} zeigt, welche Hypothese mit welchem Vers
     H2 & Stufe 2, Konfiguration B & 1--4 & Trefferquote auf Ebene der Tasks & $\geq 0{,}69$ bzw.\ $0{,}77$ \cite{sai2024} \\
     H3 & Stufe 2 & 1--3 & F1-Wert der fehlenden Schritte & $\geq 0{,}38$ \cite{grohs2025} \\
     H4 & Prozessentwurf ohne Vorlage & 1 & strenger Wert der Reihenfolge-Paare & $\geq 0{,}93$ \cite{kourani2024} \\
-    H5 & Feinjustierter Cross-Encoder, trainiert auf einer Fallstudie von Sai et al., geprüft auf der anderen & 4 & Trefferquote auf Ebene der Tasks & $> 0{,}35$ bzw.\ $0{,}24$ \cite{sai2024} \\
+    H5 & Trainierter Cross-Encoder, Variante~1 auf den Fallstudien von Sai et al., Variante~2 auf deutschen Laienfragen zum BGB & 4, 1 & Trefferquote auf Ebene der Tasks bzw.\ Trefferquote unter den ersten $k$ Normen & höher als untrainiert (gleiche Ausgabemenge bzw.\ Wilcoxon-Test, $p < 0{,}05$) \\
     \bottomrule
   \end{tabularx}
   \caption{Überblick über Hypothesen, Versuche und Kennzahlen}
   \label{tab:hypothesen_ueberblick}
 \end{table}
-% Satz am 30.11.2026 vorgeschlagen (Embedding-Vergleich), am 01.12.2026 ergänzt, Freigabe offen
-Zur Einordnung von H2 läuft in den Fällen~1 bis~3 zusätzlich das untrainierte Embedding-Verfahren von Sai et al.\ als Vergleichsverfahren, und das trainierte Modell aus H5 wird auf Fall~1 angewendet (Abschnitt~\ref{sec:embedding}).
+% Satz am 30.11.2026 vorgeschlagen (Embedding-Vergleich), am 08.12.2026 an H5 angepasst, Freigabe offen
+Zur Einordnung von H2 läuft in den Fällen~1 bis~3 zusätzlich das untrainierte Embedding-Verfahren von Sai et al.\ als Vergleichsverfahren (Abschnitt~\ref{sec:embedding}). In Fall~1 werden außerdem der untrainierte und der trainierte Cross-Encoder aus H5 mit dem Agenten verglichen (Abschnitt~\ref{sec:h5}).
 
 \subsection{Auswahl der Anwendungsfälle}
 % Satz 1 und Tabelle 4.1 abgesegnet am 28.10.2026
@@ -348,19 +348,26 @@ Für Fall~4 übernimmt die Arbeit die Werte des Verfahrens aus der Studie (Tabel
 \offen{Optional: eigener Lauf in Fall~4, um zu prüfen, ob die eigene Umsetzung die Werte der Studie erreicht}
 
 \subsection{Aufbau und Auswertung H5}\label{sec:h5}
-% Gliederung am 01.12.2026 vorgeschlagen (Stichpunkte, Text folgt nach Freigabe)
+% Stichpunkte am 08.12.2026 von Sebastian freigegeben (Text folgt)
 \begin{itemize}
-  \item Ziel: prüfen, ob ein kleines trainiertes Modell die Zuordnung von Vorschriften zu Tasks lernt (Empfehlung von Sai et al.)
-  \item Modell: Cross-Encoder, mehrsprachig, damit er auch auf die deutschen Texte von Fall~1 anwendbar ist; vollständige Feinjustierung auf einer Grafikkarte
-  \item Trainingsdaten: Paare aus Task-Beschreibung und Rechtsabsatz aus den Daten von Sai et al., relevant laut Fachleuten oder nicht relevant; je Fallstudie 31 relevante Paare auf Ebene der Tasks
-  \item Aufteilung: auf der Versicherung trainieren und auf der Bank prüfen, danach umgekehrt (Kreuzprüfung über die Fallstudien, damit kein Absatz aus dem Training geprüft wird)
-  \item Vergleich: untrainiertes Embedding-Verfahren (eigene Umsetzung und Werte der Studie), trainierter Cross-Encoder, Agent in Fall~4 und GPT-4 bei Sai et al.
-  \item Kennzahlen: Trefferquote und Genauigkeit auf drei Ebenen wie in H2
-  \item Schwelle: Trefferquote auf Ebene der Tasks höher als die des untrainierten Embedding-Verfahrens bei Sai et al.\ (0,35 Versicherung, 0,24 Bank)
-  \item Übertragung: trainiertes Modell zusätzlich auf Fall~1 anwenden (andere Sprache, andere Rechtsordnung), Ergebnis beschreibend ohne Schwelle
-  \item Grenze: wenige relevante Paare, starkes Ungleichgewicht zwischen relevanten und nicht relevanten Paaren
+  \item Ziel: prüfen, ob ein trainierter Cross-Encoder Vorschriften besser zuordnet als ein untrainierter (Empfehlung von Sai et al.~\cite{sai2024})
+  \item Modell: bge-reranker-v2-m3~\cite{bge_reranker}, mehrsprachig, etwa 570~Mio.\ Parameter, frei verfügbar; zusätzlich das kleinere mMiniLM~\cite{bonifacio2021}
+  \item Variante~1 (Daten von Sai et al.): Training auf der Versicherung, Prüfung auf der Bank und umgekehrt
+  \begin{itemize}
+    \item Trainingsdaten: 133 bzw.\ 110 relevante Paare auf Ebene der Tasks, je relevantem Paar 5 schwierige und 5 zufällige nicht relevante Paare
+    \item Einstellungen an einem zurückgehaltenen Teilprozess des Trainingsfalls gewählt, drei Saaten
+    \item Schwelle: Trefferquote auf Ebene der Tasks höher als die des untrainierten Modells bei gleicher Zahl ausgewählter Absätze je Task
+  \end{itemize}
+  \item Variante~2 (deutsches Recht): Training auf GerLayQA~\cite{buettner2024}, Prüfung auf Fall~1
+  \begin{itemize}
+    \item Trainingsdaten: 6\,000 Laienfragen zum BGB mit den Paragraphen, die in der Antwort genannt werden
+    \item Test: je Schritt mit Referenz (34 Schritte) eine Rangfolge über alle 1\,169 Normen der Regelwerke von Fall~1
+    \item Kennzahlen: Trefferquote unter den ersten 5, 10 und 20 Normen und mittlerer Kehrwert des Rangs (MRR)
+    \item Schwelle: trainiert besser als untrainiert, geprüft mit dem Wilcoxon-Test über die Schritte~\cite{wilcoxon1945} ($p < 0{,}05$)
+  \end{itemize}
+  \item Vergleich mit dem Agenten: Tabelle für Fall~1 mit drei Zeilen (untrainiert, trainiert, Agent in Konfiguration~B); Trefferquote je Schritt bei gleicher Zahl von Vorschriften, die Cross-Encoder erhalten so viele Normen, wie der Agent im Mittel je Schritt nennt; Werte des Agenten aus den Läufen für H2
+  \item Grenzen: GerLayQA enthält nur Privatrecht, Fall~1 ist öffentliches Recht; bei Sai et al.\ wenige relevante Paare und starkes Ungleichgewicht der Klassen
 \end{itemize}
-\offen{Grundmodell, Auswahlregel je Anfrage (feste Zahl oder Schwelle), Umgang mit dem Ungleichgewicht der Klassen, Einstellungen des Trainings}
 
 \subsection{Durchführung}\label{sec:durchfuehrung}
 % Sätze abgesegnet am 21.11.2026
