@@ -1,16 +1,16 @@
 paar_id;a_nr;a_schritt;b_nr;b_schritt;entwurf_a;entwurf_b;notiz
-P01;2;Professur freigeben;7;Ausschreibung veröffentlichen;;;
-P02;3;Besetzung mit schwerbehinderten Menschen prüfen;7;Ausschreibung veröffentlichen;;;
-P03;5;Staatsministerium vor der Ausschreibung informieren;7;Ausschreibung veröffentlichen;;;
-P04;8;Datenschutz-Folgenabschätzung für das KI-Werkzeug durchführen;16;Unterlagen auswerten;;;
-P05;9;Grundrechte-Folgenabschätzung durchführen;16;Unterlagen auswerten;;;
-P06;10;Mitarbeitende im Umgang mit KI schulen;16;Unterlagen auswerten;;;
-P07;14;Bewerbende über den Einsatz des KI-Werkzeugs informieren;16;Unterlagen auswerten;;;
-P08;6;Berufungsausschuss bilden;18;Ranking prüfen;;;
-P09;4;Freie Stelle der Agentur für Arbeit melden;20;Shortlist festlegen;;;
-P10;18;Ranking prüfen;20;Shortlist festlegen;;;
-P11;19;Schwerbehindertenvertretung beteiligen;20;Shortlist festlegen;;;
-P12;26;Gutachten einholen;27;Berufungsliste beschließen;;;
-P13;28;Stellungnahme des Senats zum Berufungsvorschlag einholen;29;Über die Berufung entscheiden;;;
-P14;30;Ruf erteilen;32;Ernennen;;;
-P15;34;Aufbewahrungsfrist abwarten;35;Daten löschen;;;
+P01;2;Professur freigeben;7;Ausschreibung veröffentlichen;T1.1;T2.1;Vorschlag Claude, von Sebastian prüfen.
+P02;3;Besetzung mit schwerbehinderten Menschen prüfen;7;Ausschreibung veröffentlichen;;T2.1;Vorschlag Claude, von Sebastian prüfen. Prüfung Besetzung mit schwerbehinderten Menschen fehlt
+P03;5;Staatsministerium vor der Ausschreibung informieren;7;Ausschreibung veröffentlichen;T1.2;T2.1;Vorschlag Claude, von Sebastian prüfen.
+P04;8;Datenschutz-Folgenabschätzung für das KI-Werkzeug durchführen;16;Unterlagen auswerten;T2.5;T3.3;Vorschlag Claude, von Sebastian prüfen.
+P05;9;Grundrechte-Folgenabschätzung durchführen;16;Unterlagen auswerten;T2.5;T3.3;Vorschlag Claude, von Sebastian prüfen.
+P06;10;Mitarbeitende im Umgang mit KI schulen;16;Unterlagen auswerten;T2.6;T3.3;Vorschlag Claude, von Sebastian prüfen. Kompetenz über Art. 4 AI Act in T2.6
+P07;14;Bewerbende über den Einsatz des KI-Werkzeugs informieren;16;Unterlagen auswerten;;T3.3;Vorschlag Claude, von Sebastian prüfen. T3.1 nennt nur Datenschutzinformationen, keine Information über den KI-Einsatz
+P08;6;Berufungsausschuss bilden;18;Ranking prüfen;T2.3;T3.3;Vorschlag Claude, von Sebastian prüfen.
+P09;4;Freie Stelle der Agentur für Arbeit melden;20;Shortlist festlegen;;T3.5;Vorschlag Claude, von Sebastian prüfen. Meldung an die Agentur für Arbeit fehlt
+P10;18;Ranking prüfen;20;Shortlist festlegen;T3.3;T3.5;Vorschlag Claude, von Sebastian prüfen.
+P11;19;Schwerbehindertenvertretung beteiligen;20;Shortlist festlegen;;T3.5;Vorschlag Claude, von Sebastian prüfen. Beteiligung der Schwerbehindertenvertretung fehlt
+P12;26;Gutachten einholen;27;Berufungsliste beschließen;T4.1;T4.3;Vorschlag Claude, von Sebastian prüfen.
+P13;28;Stellungnahme des Senats zum Berufungsvorschlag einholen;29;Über die Berufung entscheiden;T4.4;T5.1;Vorschlag Claude, von Sebastian prüfen.
+P14;30;Ruf erteilen;32;Ernennen;T5.2;T5.3;Vorschlag Claude, von Sebastian prüfen. unsicher: Ruf = Berufungsangebot vorbereiten, Ernennen = Ernennung vorbereiten
+P15;34;Aufbewahrungsfrist abwarten;35;Daten löschen;T5.4;;Vorschlag Claude, von Sebastian prüfen. Löschen der Daten fehlt

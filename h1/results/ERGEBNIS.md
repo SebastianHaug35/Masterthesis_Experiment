@@ -601,4 +601,11 @@ immer gefüllt (95 %). BayPVG Art. 75 (Eingruppierung/Einstellung) war die häuf
    (`h1/PHASEN.md`, DECISIONS 88–99). Eingaben in `h1/input/fall1/` werden aus der Thesis-Ablauftabelle erzeugt.
    Vorschläge an den Planungs-Assistenten: (a) Auftrag 004 als überholt markieren; (b) `budget.yaml` vor Phase B anheben
    (Claude Opus 5.5, 40 Läufe); (c) Falle (Art. 75 BayPVG) und Kontrollschritt in der fachlichen Prüfung mit abfragen.
+13. **Phase A gelaufen (09.12.2026, gpt-6-luna, je 1 Lauf A, B, H4; Auswertung `results/phase_a/zusammenfassung.md`):**
+   Kosten zusammen ca. 0,32 USD (A 0,15, B 0,17, H4 0,01), keine Abbrüche, keine gescheiterten Tasks.
+   Beobachtungen für Phase B: (a) Werkzeuglimit 30 je Task in 9 (A) bzw. 8 (B) von 25 Tasks erreicht, H4 erreicht 40;
+   (b) der Agent nennt im Mittel 11–13 Vorschriften je Task, Genauigkeit auf Task-Ebene nur 0,34, über 100 zusätzliche
+   Funde je Lauf (manuell zu prüfen); (c) die Falle (Art. 75 BayPVG) wird in beiden Konfigurationen als fehlender Schritt
+   gemeldet; (d) H1 übersieht BeamtStG; (e) H3 findet in keinem Lauf Art. 4 AI Act, Art. 75a BayPVG, Art. 26 Abs. 11 AI Act;
+   (f) H4: Zuordnung der Schritte als Vorschlag eingetragen (strenger Wert 0,67, bedingter 1,00), Prüfung durch Sebastian offen.
 

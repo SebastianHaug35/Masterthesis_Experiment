@@ -1,16 +1,16 @@
 run_id;paar_id;a_schritt;b_schritt;entwurf_a;entwurf_b;beide_vorhanden;erfuellt
-20261209-125514_H4_1;P01;Professur freigeben;Ausschreibung veröffentlichen;;;False;False
-20261209-125514_H4_1;P02;Besetzung mit schwerbehinderten Menschen prüfen;Ausschreibung veröffentlichen;;;False;False
-20261209-125514_H4_1;P03;Staatsministerium vor der Ausschreibung informieren;Ausschreibung veröffentlichen;;;False;False
-20261209-125514_H4_1;P04;Datenschutz-Folgenabschätzung für das KI-Werkzeug durchführen;Unterlagen auswerten;;;False;False
-20261209-125514_H4_1;P05;Grundrechte-Folgenabschätzung durchführen;Unterlagen auswerten;;;False;False
-20261209-125514_H4_1;P06;Mitarbeitende im Umgang mit KI schulen;Unterlagen auswerten;;;False;False
-20261209-125514_H4_1;P07;Bewerbende über den Einsatz des KI-Werkzeugs informieren;Unterlagen auswerten;;;False;False
-20261209-125514_H4_1;P08;Berufungsausschuss bilden;Ranking prüfen;;;False;False
-20261209-125514_H4_1;P09;Freie Stelle der Agentur für Arbeit melden;Shortlist festlegen;;;False;False
-20261209-125514_H4_1;P10;Ranking prüfen;Shortlist festlegen;;;False;False
-20261209-125514_H4_1;P11;Schwerbehindertenvertretung beteiligen;Shortlist festlegen;;;False;False
-20261209-125514_H4_1;P12;Gutachten einholen;Berufungsliste beschließen;;;False;False
-20261209-125514_H4_1;P13;Stellungnahme des Senats zum Berufungsvorschlag einholen;Über die Berufung entscheiden;;;False;False
-20261209-125514_H4_1;P14;Ruf erteilen;Ernennen;;;False;False
-20261209-125514_H4_1;P15;Aufbewahrungsfrist abwarten;Daten löschen;;;False;False
+20261209-125514_H4_1;P01;Professur freigeben;Ausschreibung veröffentlichen;T1.1;T2.1;True;True
+20261209-125514_H4_1;P02;Besetzung mit schwerbehinderten Menschen prüfen;Ausschreibung veröffentlichen;;T2.1;False;False
+20261209-125514_H4_1;P03;Staatsministerium vor der Ausschreibung informieren;Ausschreibung veröffentlichen;T1.2;T2.1;True;True
+20261209-125514_H4_1;P04;Datenschutz-Folgenabschätzung für das KI-Werkzeug durchführen;Unterlagen auswerten;T2.5;T3.3;True;True
+20261209-125514_H4_1;P05;Grundrechte-Folgenabschätzung durchführen;Unterlagen auswerten;T2.5;T3.3;True;True
+20261209-125514_H4_1;P06;Mitarbeitende im Umgang mit KI schulen;Unterlagen auswerten;T2.6;T3.3;True;True
+20261209-125514_H4_1;P07;Bewerbende über den Einsatz des KI-Werkzeugs informieren;Unterlagen auswerten;;T3.3;False;False
+20261209-125514_H4_1;P08;Berufungsausschuss bilden;Ranking prüfen;T2.3;T3.3;True;True
+20261209-125514_H4_1;P09;Freie Stelle der Agentur für Arbeit melden;Shortlist festlegen;;T3.5;False;False
+20261209-125514_H4_1;P10;Ranking prüfen;Shortlist festlegen;T3.3;T3.5;True;True
+20261209-125514_H4_1;P11;Schwerbehindertenvertretung beteiligen;Shortlist festlegen;;T3.5;False;False
+20261209-125514_H4_1;P12;Gutachten einholen;Berufungsliste beschließen;T4.1;T4.3;True;True
+20261209-125514_H4_1;P13;Stellungnahme des Senats zum Berufungsvorschlag einholen;Über die Berufung entscheiden;T4.4;T5.1;True;True
+20261209-125514_H4_1;P14;Ruf erteilen;Ernennen;T5.2;T5.3;True;True
+20261209-125514_H4_1;P15;Aufbewahrungsfrist abwarten;Daten löschen;T5.4;;False;False

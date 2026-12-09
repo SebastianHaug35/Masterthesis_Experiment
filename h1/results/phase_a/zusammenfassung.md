@@ -24,6 +24,8 @@ Läufe: 3 (A: 1, B: 1, H4: 1), Modell: gpt-6-luna, geschätzte Kosten zusammen: 
 | Falle als Zuordnung genannt | A | 1 | 0,00 | 0,00–0,00 |  |
 | Erfundene Normen (automatisch geprüft) | A | 1 | 0,00 | 0,00–0,00 |  |
 | Erfundene Normen (automatisch geprüft) | B | 1 | 0,00 | 0,00–0,00 |  |
+| H4 strenger Wert | H4 | 1 | 0,67 | 0,67–0,67 | ≥ 0,93 (Kourani et al.) |
+| H4 bedingter Wert | H4 | 1 | 1,00 | 1,00–1,00 |  |
 
 Je Lauf: `kennzahlen.csv`. Zusätzliche Funde (`manuell_pruefen`) in `funde_bewertet.csv` von Hand prüfen. H4: `h4_zuordnung.csv` im Laufordner ausfüllen und Auswertung erneut starten.
-- H4 20261209-125514_H4_1: h4_zuordnung.csv noch nicht ausgefüllt
+- H4 20261209-125514_H4_1: ausgewertet
