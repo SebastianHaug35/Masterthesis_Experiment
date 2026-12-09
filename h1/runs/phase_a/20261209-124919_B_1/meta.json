@@ -1,0 +1,28 @@
+{
+  "run_id": "20261209-124919_B_1",
+  "version": "phase_a",
+  "konfig": "B",
+  "lauf_nr": 1,
+  "modell": "gpt-6-luna",
+  "reasoning_effort": "medium",
+  "domains": [
+    "eur-lex.europa.eu",
+    "gesetze-im-internet.de",
+    "gesetze-bayern.de"
+  ],
+  "start": "2026-12-09T12:49:19.919505+01:00",
+  "ende": "2026-12-09T12:55:07.139764+01:00",
+  "prompt_hash_stufe1": null,
+  "prompt_hash_stufe2": "145c979c1517f6b497651c15691034a3ee8bde1db8b0ac38b724cfe6c4910879",
+  "prompt_hash_h4": null,
+  "tokens_input": 1837435,
+  "tokens_output": 165899,
+  "kosten_usd_geschaetzt": 0.1658,
+  "suche": "eigen",
+  "werkzeugaufrufe": 582,
+  "werkzeugaufrufe_nicht_gefunden": 87,
+  "phase": "A",
+  "fall": "fall1",
+  "anbieter": "openai",
+  "trocken": false
+}

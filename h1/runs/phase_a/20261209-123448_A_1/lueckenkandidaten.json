@@ -1,0 +1,227 @@
+[
+  {
+    "quelle": "regelwerk_ohne_zuordnung",
+    "regelwerk": "BayPVG",
+    "fundstelle": "",
+    "task_id": null,
+    "fund_id": null,
+    "fehlender_schritt": null,
+    "begruendung": "Die Hochschule ist eine öffentliche Einrichtung in Bayern mit Personalrat. Das Personalvertretungsrecht kann bei personalwirtschaftlichen Entscheidungen und der Durchführung des Besetzungsverfahrens Beteiligungsrechte auslösen."
+  },
+  {
+    "quelle": "regelwerk_ohne_zuordnung",
+    "regelwerk": "BayLlbG",
+    "fundstelle": "",
+    "task_id": null,
+    "fund_id": null,
+    "fehlender_schritt": null,
+    "begruendung": "Das Gesetz wurde in der Recherche als bayerisches beamtenrechtliches Regelwerk gefunden und könnte ergänzend für die beamtenrechtliche Ernennung relevant sein; die spezielle Anwendung auf die Professur ist nicht sicher."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayHIG",
+    "fundstelle": "Art. 66 Abs. 1 Satz 6",
+    "task_id": "T1.1",
+    "fund_id": "F003",
+    "fehlender_schritt": "Das Staatsministerium rechtzeitig vor Veröffentlichung über die Ausschreibung oder den Verzicht auf Wiederbesetzung informieren.",
+    "begruendung": "Die Hochschule muss das Staatsministerium rechtzeitig vor der Veröffentlichung über die Ausschreibung oder den Verzicht auf Wiederbesetzung informieren. Bei einem Verzicht ist zusätzlich mitzuteilen, ob die Professur in den Innovationsfonds eingebracht werden soll. Ein entsprechender Schritt ist in den Tasks des Gesamtprozesses nicht genannt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayHIG",
+    "fundstelle": "Art. 66 Abs. 1",
+    "task_id": "T1.2",
+    "fund_id": "F007",
+    "fehlender_schritt": "Das Staatsministerium muss rechtzeitig vor Veröffentlichung über die Ausschreibung oder den Verzicht auf Wiederbesetzung informiert werden. Bei einem Verzicht ist zusätzlich mitzuteilen, ob die Professur in den Innovationsfonds der Hochschule eingebracht werden soll. Diese Mitteilungen sind in keinem Task des Gesamtprozesses ausdrücklich vorgesehen.",
+    "begruendung": "Art. 66 Abs. 1 Satz 6 und 7 BayHIG verlangt die rechtzeitige Information des Staatsministeriums vor Veröffentlichung; bei Verzicht auf Wiederbesetzung kommt die Mitteilung zur möglichen Einbringung in den Innovationsfonds hinzu."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 164 Abs. 1 Satz 4",
+    "task_id": "T2.1",
+    "fund_id": "F031",
+    "fehlender_schritt": "Schwerbehindertenvertretung und die in § 176 SGB IX genannten Vertretungen unmittelbar nach Eingang über Bewerbungen schwerbehinderter Menschen unterrichten.",
+    "begruendung": "Bei Eingang einer Bewerbung eines schwerbehinderten Menschen besteht eine ausdrückliche Pflicht zur unverzüglichen Unterrichtung. Im beschriebenen Gesamtprozess ist dieser Schritt nicht genannt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 178 Abs. 2",
+    "task_id": "T2.1",
+    "fund_id": "F032",
+    "fehlender_schritt": "Die Schwerbehindertenvertretung unverzüglich und umfassend unterrichten und vor einer Entscheidung anhören; ihr bei Bewerbungen schwerbehinderter Menschen Einsicht in die entscheidungsrelevanten Teile der Bewerbungsunterlagen ermöglichen.",
+    "begruendung": "Die Vorschrift räumt der Schwerbehindertenvertretung Beteiligungs- und Einsichtsrechte im Verfahren ein und verpflichtet den Arbeitgeber zur Unterrichtung und Anhörung. Solche Schritte sind im beschriebenen Gesamtprozess nicht ausdrücklich vorgesehen."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 35 Abs. 1",
+    "task_id": "T3.1",
+    "fund_id": "F063",
+    "fehlender_schritt": "Vor Beginn der KI-gestützten Auswertung eine Datenschutz-Folgenabschätzung durchführen und dabei insbesondere Notwendigkeit, Verhältnismäßigkeit, Risiken und Abhilfemaßnahmen bewerten.",
+    "begruendung": "Die Verarbeitung neuer Technologie zur systematischen Bewertung von Bewerbenden kann ein hohes Risiko für deren Rechte und Freiheiten begründen. Der beschriebene Gesamtprozess enthält keinen Schritt zur vorherigen Datenschutz-Folgenabschätzung. Art. 35 Abs. 3 Buchst. a kann die Pflicht insbesondere bei einer systematischen und umfassenden Bewertung mit erheblichen Auswirkungen begründen."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 26 Abs. 6",
+    "task_id": "T3.1",
+    "fund_id": "F073",
+    "fehlender_schritt": "Von dem System automatisch erzeugte Protokolle, soweit sie der Kontrolle der Hochschule unterliegen, für den vorgeschriebenen angemessenen Zeitraum von mindestens sechs Monaten aufbewahren, soweit keine abweichende Rechtsvorschrift gilt.",
+    "begruendung": "Der Gesamtprozess beschreibt die Speicherung und Löschung der Bewerbungsdaten, aber keinen gesonderten Umgang mit den vom KI-System automatisch erzeugten Protokollen. Für Betreiber von Hochrisiko-KI-Systemen besteht hierfür eine eigene Aufbewahrungspflicht."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T3.2",
+    "fund_id": "F087",
+    "fehlender_schritt": "Vor der ersten Verwendung des Hochrisiko-KI-Systems eine Grundrechte-Folgenabschätzung durchführen und die Ergebnisse der Marktüberwachungsbehörde übermitteln; im Prozess ist kein entsprechender Schritt beschrieben.",
+    "begruendung": "Als Einrichtung des öffentlichen Rechts muss die Hochschule vor Inbetriebnahme eines Hochrisiko-KI-Systems grundsätzlich die Auswirkungen der Verwendung auf Grundrechte abschätzen. Der Prozess nennt keinen entsprechenden vorgelagerten Schritt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 26 Abs. 7",
+    "task_id": "T3.2",
+    "fund_id": "F088",
+    "fehlender_schritt": "Vor der Inbetriebnahme oder Verwendung des Hochrisiko-KI-Systems die Arbeitnehmervertretung und betroffene Arbeitnehmer über die Verwendung informieren; ein solcher Schritt ist im Prozess nicht beschrieben.",
+    "begruendung": "Die Hochschule verwendet das System als Arbeitgeberin. Art. 26 Abs. 7 verlangt vor dessen Verwendung am Arbeitsplatz die Information der Arbeitnehmervertretung und der betroffenen Arbeitnehmer."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T3.3",
+    "fund_id": "F111",
+    "fehlender_schritt": "Vor der erstmaligen Inbetriebnahme des Hochrisiko-KI-Systems eine Grundrechte-Folgenabschätzung durchführen und die vorgeschriebenen Ergebnisse der Marktüberwachungsbehörde mitteilen; eine Datenschutz-Folgenabschätzung kann insoweit berücksichtigt werden, wie sie die Anforderungen erfüllt.",
+    "begruendung": "Die Hochschule ist eine Einrichtung des öffentlichen Rechts und verwendet ein Hochrisiko-KI-System zur Bewerberauswahl. Der Gesamtablauf enthält keinen Schritt zur vorgeschriebenen Grundrechte-Folgenabschätzung vor der Inbetriebnahme."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 26 Abs. 7",
+    "task_id": "T3.3",
+    "fund_id": "F112",
+    "fehlender_schritt": "Sofern die Nutzung des Systems am Arbeitsplatz erfolgt, Arbeitnehmervertretung und betroffene Arbeitnehmer vor der Inbetriebnahme oder Verwendung über den Einsatz des Hochrisiko-KI-Systems informieren.",
+    "begruendung": "Die Vorschrift sieht eine vorherige Information durch Arbeitgeber vor. Ein entsprechender Informationsschritt ist im beschriebenen Gesamtprozess nicht aufgeführt; ob die Regelung auf die konkrete Nutzung im Auswahlverfahren anwendbar ist, ist nicht sicher."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 35 Abs. 1",
+    "task_id": "T3.4",
+    "fund_id": "F126",
+    "fehlender_schritt": "Vor der Verarbeitung eine Datenschutz-Folgenabschätzung für das KI-gestützte Bewerbungs- und Auswahlverfahren durchführen und erforderlichenfalls aktualisieren.",
+    "begruendung": "Die Bewertung von Bewerbenden durch neue Technologie und die Nutzung eines KI-Rankings können ein hohes Risiko für deren Rechte und Freiheiten begründen. Eine Datenschutz-Folgenabschätzung ist im beschriebenen Gesamtprozess nicht als eigener Schritt genannt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 26 Abs. 7",
+    "task_id": "T3.4",
+    "fund_id": "F136",
+    "fehlender_schritt": "Vor Inbetriebnahme oder Verwendung des Hochrisiko-KI-Systems am Arbeitsplatz Arbeitnehmervertretung und betroffene Arbeitnehmer über dessen Verwendung informieren.",
+    "begruendung": "Die Hochschule ist Betreiberin und Arbeitgeberin. Die Information vor Nutzung des Systems ist im beschriebenen Gesamtprozess nicht als eigener Schritt genannt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T3.4",
+    "fund_id": "F137",
+    "fehlender_schritt": "Vor der Inbetriebnahme des Hochrisiko-KI-Systems eine Grundrechte-Folgenabschätzung durchführen und die Ergebnisse der Marktüberwachungsbehörde mitteilen.",
+    "begruendung": "Die Hochschule ist eine Einrichtung des öffentlichen Rechts und verwendet das System zur Auswahl von Bewerbenden. Die vorgeschriebene Abschätzung vor Inbetriebnahme ist im Gesamtprozess nicht als Schritt abgebildet."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 164 Abs. 1",
+    "task_id": "T4.2",
+    "fund_id": "F156",
+    "fehlender_schritt": "Vor beziehungsweise im Zuge der Besetzung ist zu prüfen, ob der Arbeitsplatz mit schwerbehinderten Menschen besetzt werden kann; die Agentur für Arbeit ist frühzeitig einzubeziehen und die Schwerbehindertenvertretung sowie die zuständigen Vertretungen sind über Vermittlungsvorschläge und eingegangene Bewerbungen schwerbehinderter Menschen zu unterrichten und an der Prüfung zu beteiligen.",
+    "begruendung": "§ 164 Abs. 1 SGB IX begründet eigenständige Prüfungs-, Kontakt- und Beteiligungspflichten im Besetzungsverfahren. Die beschriebenen Prozessschritte nennen diese Aufgaben nicht ausdrücklich."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 164 Abs. 1",
+    "task_id": "T4.3",
+    "fund_id": "F171",
+    "fehlender_schritt": "Schwerbehindertenvertretung und zuständige Vertretungen nach § 176 SGB IX über Bewerbungen schwerbehinderter Menschen unterrichten und sie bei der Prüfung der Bewerbungen sowie vor der Auswahlentscheidung beteiligen bzw. anhören.",
+    "begruendung": "Die Norm verlangt bei Bewerbungen schwerbehinderter Menschen eine Unterrichtung der Schwerbehindertenvertretung und der Vertretungen nach § 176 sowie deren Beteiligung bzw. Anhörung bei der Prüfung. Eine solche Beteiligung ist im beschriebenen Gesamtprozess nicht ausdrücklich vorgesehen; die Auswahl, wer zur nächsten Stufe eingeladen wird, ist davon berührt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 178 Abs. 2",
+    "task_id": "T4.3",
+    "fund_id": "F173",
+    "fehlender_schritt": "Die Schwerbehindertenvertretung vor einer sie betreffenden Auswahlentscheidung unverzüglich und umfassend unterrichten und anhören; die getroffene Entscheidung anschließend mitteilen.",
+    "begruendung": "Die Schwerbehindertenvertretung hat bei Angelegenheiten, die schwerbehinderte Menschen betreffen, ein Beteiligungsrecht vor der Entscheidung. Eine Beteiligung vor der Entscheidung, welche Bewerbenden zur Lehrprobe eingeladen werden, ist im Gesamtprozess nicht ausdrücklich beschrieben."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 178 Abs. 2",
+    "task_id": "T4.5",
+    "fund_id": "F201",
+    "fehlender_schritt": "Falls sich schwerbehinderte Menschen beworben haben und die Beteiligung nicht ausdrücklich abgelehnt wurde: Schwerbehindertenvertretung unverzüglich und umfassend unterrichten, vor der einschlägigen Entscheidung anhören und ihr die Entscheidung mitteilen; entscheidungsrelevante Bewerbungsunterlagen zugänglich machen und die Teilnahme an Vorstellungsgesprächen ermöglichen.",
+    "begruendung": "§ 178 Abs. 2 SGB IX verlangt bei einschlägigen Angelegenheiten die Beteiligung der Schwerbehindertenvertretung. Die Prozessbeschreibung nennt sie nicht als Beteiligte und enthält keinen entsprechenden Schritt; die Dokumentation von Ergebnissen allein deckt Unterrichtung und Anhörung nicht ab."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 164 Abs. 1",
+    "task_id": "T5.1",
+    "fund_id": "F211",
+    "fehlender_schritt": "Schwerbehindertenvertretung und die in § 176 SGB IX genannten Vertretungen über Bewerbungen schwerbehinderter Menschen und Vermittlungsvorschläge unmittelbar nach Eingang unterrichten und bei der Prüfung beteiligen; eine abweichende Beteiligung gilt, wenn die schwerbehinderte Person die Beteiligung der Schwerbehindertenvertretung ausdrücklich ablehnt.",
+    "begruendung": "Die vergleichende Prüfung von Bewerbungen schwerbehinderter Menschen fällt in den Anwendungsbereich der Beteiligungs- und Unterrichtungsregeln. Im beschriebenen Gesamtprozess ist kein entsprechender Schritt zur Unterrichtung und Beteiligung der Schwerbehindertenvertretung und der weiteren genannten Vertretungen aufgeführt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 35 Abs. 1",
+    "task_id": "T5.3",
+    "fund_id": "F234",
+    "fehlender_schritt": "Vor Beginn der risikobehafteten KI-gestützten Auswertung und Nutzung des Rankings ist zu prüfen und gegebenenfalls eine Datenschutz-Folgenabschätzung durchzuführen; im beschriebenen Prozess ist dieser Schritt nicht aufgeführt.",
+    "begruendung": "Die systematische Bewertung von Bewerbenden mittels neuer Technologie, deren Ergebnis in eine Entscheidung über ein öffentliches Amt einfließt, kann voraussichtlich ein hohes Risiko für die Rechte und Freiheiten der betroffenen Personen mit sich bringen. Die Pflicht ist daher jedenfalls zu prüfen; sie betrifft die KI-Auswertung in TP3, auf der die Berufungsentscheidung beruht."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayPVG",
+    "fundstelle": "Art. 75 Abs. 1 Nr. 1",
+    "task_id": "T6.2",
+    "fund_id": "F259",
+    "fehlender_schritt": "Die Beteiligung des Personalrats an der Einstellung beziehungsweise Ernennung vor deren Vollzug prüfen und, soweit erforderlich, das Mitbestimmungsverfahren durchführen.",
+    "begruendung": "Das Gesetz sieht die Mitbestimmung des Personalrats bei Einstellungen vor. Der Gesamtprozess enthält zwar die Ernennung als Schritt, aber keinen ausdrücklichen Schritt zur Personalratsbeteiligung; ob und in welchem Umfang sie im konkreten Berufungsverfahren erforderlich ist, ist zu prüfen."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayPVG",
+    "fundstelle": "Art. 75 Abs. 1",
+    "task_id": "T6.3",
+    "fund_id": "F270",
+    "fehlender_schritt": "Die erforderliche Mitbestimmung des Personalrats bei der Einstellung ist vor der Ernennung durchzuführen.",
+    "begruendung": "Das Mitbestimmungsrecht des Personalrats bei Einstellungen ist in den beschriebenen Prozessschritten nicht ausdrücklich abgedeckt. Die Anwendung auf die konkrete Professurernennung ist anhand der einschlägigen Zuständigkeits- und Verfahrensregelungen zu prüfen."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 19",
+    "task_id": "T7.3",
+    "fund_id": "F296",
+    "fehlender_schritt": "Empfänger, denen Bewerbungsdaten offengelegt wurden, über deren Löschung informieren, sofern dies nicht unmöglich oder mit unverhältnismäßigem Aufwand verbunden ist.",
+    "begruendung": "Die Hochschule muss Empfänger über eine Löschung nach Art. 17 Abs. 1 informieren. Im Prozess sind externe Gutachtende als mögliche Empfänger vorgesehen; ein Benachrichtigungsschritt nach der Löschung ist nicht beschrieben."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayArchivG",
+    "fundstelle": "Art. 6 Abs. 1 Satz 1",
+    "task_id": "T7.3",
+    "fund_id": "F297",
+    "fehlender_schritt": "Vor einer Vernichtung prüfen, ob die Bewerbungsunterlagen dem zuständigen staatlichen Archiv anzubieten sind, und sie gegebenenfalls anbieten; eine abweichende Vereinbarung oder Ausnahme ist zu berücksichtigen.",
+    "begruendung": "Öffentliche Stellen müssen Unterlagen, die sie zur Aufgabenerfüllung nicht mehr benötigen, dem zuständigen staatlichen Archiv anbieten. Ein solcher Schritt ist im Gesamtprozess vor der Löschung nicht vorgesehen."
+  }
+]
