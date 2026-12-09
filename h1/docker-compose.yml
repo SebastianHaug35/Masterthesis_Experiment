@@ -21,3 +21,5 @@ services:
       - ./runs_ungueltig:/app/runs_ungueltig
       - ../kosten:/app/kosten
       - ../budget.yaml:/app/budget.yaml:ro
+      # Thesis-Quellen nur lesend: src.fall1_eingabe erzeugt/prüft input/fall1/ aus Anhang A
+      - ../thesis:/thesis:ro

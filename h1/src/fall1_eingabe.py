@@ -216,6 +216,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Eingaben Fall 1 aus der Thesis erzeugen")
     parser.add_argument("--pruefen", action="store_true", help="nur prüfen, ob input/fall1/ aktuell ist")
     args = parser.parse_args()
+    if not TEX_ABLAUF.exists():
+        sys.exit(f"Thesis-Quelle fehlt: {TEX_ABLAUF}. Im Container braucht es den Eintrag ../thesis:/thesis:ro in "
+                 "docker-compose.yml; ohne Docker im Ordner h1/ starten.")
     dateien = erzeuge()
     if args.pruefen:
         alt = [n for n, inhalt in dateien.items()
