@@ -293,15 +293,15 @@ Das Modell berechnet deshalb in jeder Schicht aus der Tabelle neue Vektoren, die
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/abb_2_7_embeddings_lernen.pdf}
-  \caption[Wie Embeddings gelernt werden]{Die Abbildung zeigt schematisch, wie Word2Vec Wortvektoren lernt. Jeder Punkt steht für den Vektor eines Wortes, auf zwei Dimensionen verkleinert, jede Farbe für eine Gruppe von Wörtern mit ähnlicher Bedeutung. Vor dem Training (links) liegen die Vektoren zufällig verteilt, nach dem Training (rechts) liegen Wörter mit ähnlichen Nachbarn beieinander. Eigene Darstellung.}
+  \resizebox{\textwidth}{!}{\input{figures/abb_2_7_embeddings_lernen.tex}}
+  \caption[Wie Embeddings gelernt werden]{Die Abbildung zeigt schematisch, wie Word2Vec Wortvektoren lernt. Jeder Punkt steht für den Vektor eines Wortes, auf zwei Dimensionen verkleinert, jede Farbe für eine Gruppe von Wörtern mit ähnlicher Bedeutung. Das Training stellt die Vektoren so ein, dass die Wahrscheinlichkeit $p(w_{t+j} \mid w_t)$ möglichst groß wird, mit der das Wort $w_t$ an Stelle $t$ eines Textes seine Nachbarn $w_{t+j}$ im Abstand $j$ vorhersagt~\cite{mikolov2013}. Vor dem Training (links) liegen die Vektoren zufällig verteilt, nach dem Training (rechts) liegen Wörter mit ähnlichen Nachbarn beieinander. Eigene Darstellung.}
   \label{fig:word2vec}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/abb_2_8_kontextvektoren.pdf}
-  \caption[Ein Vektor je Token und Vektoren im Zusammenhang]{Die Abbildung zeigt schematisch, wie ein Transformer aus dem Vektor eines Tokens Vektoren im Zusammenhang berechnet. Blau und Grün stehen für Wörter aus zwei verschiedenen Themen, Orange für ein mehrdeutiges Wort, das in Sätzen aus beiden Themen vorkommt. In der Embedding-Tabelle (links) hat das Wort einen einzigen Vektor zwischen beiden Gruppen. Nach den Transformer-Schichten (rechts) erhält jedes Vorkommen einen eigenen Vektor bei den Wörtern seines Satzes. Eigene Darstellung.}
+  \resizebox{\textwidth}{!}{\input{figures/abb_2_8_kontextvektoren.tex}}
+  \caption[Ein Vektor je Token und Vektoren im Zusammenhang]{Die Abbildung zeigt schematisch, wie ein Transformer aus dem Vektor eines Tokens Vektoren im Zusammenhang berechnet. Das Wort \enquote{Bank} hat in der Embedding-Tabelle (links) einen einzigen Vektor $\mathbf{e}_{\text{Bank}}$ zwischen den Wörtern zu Geld und zu Sitzgelegenheiten. Nach den Transformer-Schichten (rechts) erhält jedes Vorkommen einen eigenen Vektor, $\mathbf{h}^{(1)}_{\text{Bank}}$ in einem Satz über Geld und $\mathbf{h}^{(2)}_{\text{Bank}}$ in einem Satz über einen Park. Jeder neue Vektor $\mathbf{h}_i$ ist eine gewichtete Summe der Vektoren $\mathbf{v}_j$ aller Wörter des Satzes, und die Gewichte $\alpha_{ij}$ berechnet die Self-Attention (Abschnitt~\ref{sec:attention}). Eigene Darstellung.}
   \label{fig:kontextvektor}
 \end{figure}
 
