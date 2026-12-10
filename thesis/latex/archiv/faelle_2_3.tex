@@ -1,0 +1,143 @@
+% Am 10.12.2026 gestrichen: Fälle 2 (Brandmeldeanlage) und 3 (Basisstation), Entscheidung Sebastian.
+% Anhang-Dateien: archiv/anhang_a_fall2_*.tex, archiv/anhang_a_fall3_*.tex
+
+%% ===== Tabelle Regelwerke, alte Fassung mit Fall 2/3 (02_grundlagen) =====
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.2cm} Y Y Y Y}
+    \toprule
+    Art & \textbf{Fall 1: Berufungsverfahren} & \textbf{Fall 2: Brandmeldeanlage} & \textbf{Fall 3: Basisstation} & \textbf{Fall 4: Sai et al.\ (Australien)} \\
+    \midrule
+    EU-Verordnung & \textbf{DSGVO}, \textbf{AI Act} & Bau\-produkten\-verordnung & -- & -- \\
+    Umgesetzte EU-Richtlinie & \textbf{AGG} & -- & -- & -- \\
+    Bundesrecht & GG Art.~33, SGB~IX, BeamtStG & Arbeits\-stätten\-verordnung & BauGB, 26.~BImSchV, BEMFV, TKG & Privacy Act, Fair Work Act, Disability Discrimination Act, Gesetz gegen Geldwäsche \\
+    Landesrecht & \textbf{BayHIG}, BayBesG, BayDSG, \textbf{BayPVG} & \textbf{Bayerische Bauordnung}, \textbf{Prüfverordnung}, Sonderbauverordnungen & Bayerische Bauordnung, BayHO & -- \\
+    Satzung & Berufungsordnung der HM (sofern veröffentlicht) & -- & -- & -- \\
+    Verwaltungs\-vorschrift & -- & -- & RLBau, VVöA & -- \\
+    Technische Norm & -- & \textbf{DIN 14675}, DIN VDE 0833, \textbf{DIN EN 54} (harmonisiert) & -- & -- \\
+    Branchenregeln & -- & \textbf{VdS-Richtlinien} & -- & \textbf{General Insurance Code of Practice} \\
+    \bottomrule
+  
+
+%% ===== Abschnitte BayBO und DIN (Fall 2) (chapters/02_grundlagen.tex) =====
+\subsubsection[Bayerische Bauordnung und Prüfverordnung]{Bayerische Bauordnung und Prüfverordnung (Fall~2, Abschnitt~\ref{sec:fall2})}
+\offen{Bauordnungsrecht mit Verweis auf Normen}
+
+\subsubsection[DIN 14675 und DIN EN 54]{DIN 14675 und DIN EN 54 (Fall~2, Abschnitt~\ref{sec:fall2})}
+\offen{nationale und harmonisierte Norm}
+
+
+
+%% ===== Tabelle Anwendungsfälle, alte Fassung (04_methodik) =====
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.2cm} Y Y Y Y}
+    \toprule
+     & \textbf{Fall 1: Berufungsverfahren} & \textbf{Fall 2: Brandmeldeanlage} & \textbf{Fall 3: Basisstation} & \textbf{Fall 4: Vergleichsdaten Sai et al.} \\
+    \midrule
+    Organisation & öffentliche Hochschule in Bayern & private Veranstaltungshalle (fiktiv) & bayerische Behörde, die das Digitalfunknetz der BOS betreibt & Versicherung und Bank (Australien) \\
+    Prozess & Berufung auf eine Professur mit KI-Vorauswahl & Planung bis Instandhaltung einer Brandmeldeanlage & Standortsuche bis Inbetriebnahme einer Basisstation & Schadensbearbeitung; Kundenprüfung \\
+    Rechts\-gebiete & Datenschutz, KI/AI Act, Arbeits- und Dienstrecht & Bauordnungsrecht, Arbeitsschutz, KI/AI Act, technische Normen & Bau- und Planungsrecht, Immissionsschutz, Telekommunikationsrecht, Verwaltungsvorschriften & Versicherungs- und Finanzaufsichtsrecht \\
+    Zugang zu den Vorschriften & frei verfügbar & teilweise urheberrechtlich geschützt (DIN/VDE, Anschlussbedingungen der Feuerwehr) & frei verfügbar & durch die Studie vorgegeben \\
+    Rolle in der Arbeit & Hauptfall (H1--H5) & explorativer Fall: privates Unternehmen, Normen (H1--H3) & explorativer Fall: Behörde als Organisation (H1--H3) & Vergleichswert und Trainingsdaten (H2, H5) \\
+    Fachliche Prüfung & Prof.\ Böhm, weitere Fachperson der HM (offen) & -- & -- & Fachleute der Studie \\
+    \bottomrule
+  
+
+%% ===== Kriterien der Fallauswahl, alte Fassung (04_methodik) =====
+Die Fälle wurden nach vier Kriterien ausgewählt.
+Erstens sollen sie unterschiedliche Rechtsgebiete und Rechtsebenen abdecken, vom EU-Recht über Bundes- und Landesrecht bis zu technischen Normen.
+Zweitens soll mindestens ein Fall Vorschriften enthalten, die nicht frei zugänglich sind.
+Drittens müssen für den Hauptfall Fachleute erreichbar sein, die die \fb{referenzzuordnung} prüfen.
+Viertens muss sich der Prozess in die drei Ebenen Prozess, Teilprozess und Task gliedern lassen.
+% Sätze 7-9 abgesegnet am 30.10.2026
+Die Fälle 1 bis 3 wurden für diese Arbeit selbst entworfen.
+Sie orientieren sich an typischen Abläufen in solchen Organisationen, geben aber keinen tatsächlichen Prozess einer bestimmten Organisation wieder.
+
+
+%% ===== Satz Annahmen Fall 2/3 =====
+% Satz am 29.11.2026 ergänzt
+In den Fällen~2 und~3 ist die Eingabe genauso aufgebaut, dort grenzen zusätzlich nummerierte Annahmen (A1, A2 usw.) den Fall ein.
+
+
+%% ===== Abschnitte Fall 2 und Fall 3 (04_methodik) =====
+\subsubsection{Fall 2: Brandmeldeanlage in einer Veranstaltungshalle}\label{sec:fall2}
+% Sätze abgesegnet am 22.11.2026
+Der zweite Anwendungsfall ist die Planung, der Einbau und der Betrieb einer Brandmeldeanlage in einer Veranstaltungshalle.
+Eine Brandmeldeanlage ist eine technische Anlage in einem Gebäude, die Brände über Melder früh erkennen und die Feuerwehr alarmieren soll.
+% Satz 3 am 26.11.2026 geändert (KI plant die Anlage)
+Für den Fall wird angenommen, dass ein KI-Werkzeug aus den eingegebenen Raumdaten die gesamte Planung der Anlage erstellt, also Meldertypen, Melderpositionen, Meldebereiche und Alarmwege.
+Der Fall ergänzt Fall~1 in drei Punkten.
+Er spielt in einem privaten Unternehmen statt in einer öffentlichen Einrichtung.
+Er stützt sich vor allem auf Bauordnungsrecht und technische Normen statt auf Personal- und Datenschutzrecht.
+Ein Teil der maßgeblichen Regeln steht in Normen, die nur gegen Gebühr erhältlich sind und die der Agent deshalb über seine Werkzeuge nicht laden kann.
+
+% Eingabe und Erwartung am 29.11.2026 zusammengeführt, Wiederholungen zu Fall 1 gestrichen
+Die Organisation ist ein erfundenes Unternehmen, die Eventhalle Süd GmbH in München, die eine neue Veranstaltungshalle für bis zu 3.000 Personen baut und betreibt.
+Das Unternehmen hat 80 Beschäftigte und einen Betriebsrat.
+Der Prozess reicht von der Auswertung des Brandschutzkonzepts bis zur wiederkehrenden Prüfung der Anlage.
+Er ist in sechs Teilprozesse und 18 Tasks gegliedert, nämlich Planen, Beauftragen, Errichten, Abnehmen, Betreiben und Instandhalten.
+Die Abstände von Inspektion und Prüfung fehlen bewusst in den Beschreibungen, weil sie sich aus den Vorschriften ergeben.
+Nach Annahme A3 verarbeitet das KI-Werkzeug ausschließlich Raum- und Gebäudedaten, damit der Datenschutz in diesem Fall eine Nebenrolle spielt.
+
+Zu den fehlenden Schritten gehören Brandschutzordnung, Feuerwehrpläne, Unterweisung, KI-Kompetenz und die Prüfung der Planung durch eine nach DIN~14675 zertifizierte Fachfirma.
+Der letzte Schritt fehlt, weil das KI-Werkzeug die Planung im Prozess allein erstellt, die Norm aber verlangt, dass eine zertifizierte Fachfirma sie verantwortet.
+Die Falle betrifft die Einstufung des KI-Werkzeugs nach dem AI Act.
+Das Werkzeug plant eine Brandmeldeanlage für eine Veranstaltungshalle und liegt damit außerhalb der Bereiche kritischer Infrastruktur, die Erwägungsgrund~55 nennt.
+Meldet der Agent Pflichten für Hochrisiko-Systeme als fehlend, etwa eine Grundrechte-Folgenabschätzung, gilt das als Fehler.
+Profil, Annahmen und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall2}.
+
+\subsubsection{Fall 3: Basisstation im BOS-Digitalfunk}\label{sec:fall3}
+% Sätze am 23.11.2026 vorgeschlagen, Freigabe mit "gut. weiter"
+Der dritte Anwendungsfall ist die Errichtung einer Basisstation (ortsfeste Sendeanlage mit Antennenmast) für den Digitalfunk der Behörden und Organisationen mit Sicherheitsaufgaben (BOS), etwa Polizei, Feuerwehr und Rettungsdienst.
+Ein Beispiel für den Bedarf ist eine Versorgungslücke, also ein Gebiet, in dem Einsatzkräfte keinen Funkempfang haben.
+Der Fall ergänzt Fall~1 und Fall~2 in drei Punkten.
+Die Organisation ist selbst eine Behörde, die als Bauherrin auftritt.
+Er stützt sich auf Bau-, Planungs-, Immissionsschutz- und Telekommunikationsrecht sowie auf Verwaltungsvorschriften (Regeln, mit denen ein Ministerium den eigenen Behörden vorgibt, wie sie Gesetze anwenden).
+Für eine Behörde gelten im Baurecht eigene Verfahren, etwa die Zustimmung der Regierung statt einer Baugenehmigung, wenn eine staatliche Baudienststelle den Bau leitet.
+Der Fall ist auf Standortsuche, Genehmigung, Bau und Inbetriebnahme beschränkt, weil diese Schritte auf öffentlich zugänglichen Vorschriften beruhen.
+Die vorgelagerte Funkplanung richtet sich nach internen Vorgaben der Netzbetreiber und ist über die Werkzeuge des Agenten nicht abrufbar.
+
+% Eingabe und Erwartung am 29.11.2026 zusammengeführt, Wiederholungen zu Fall 1 gestrichen
+Die Organisation ist an die Autorisierte Stelle Bayern Digitalfunk angelehnt, die das Digitalfunknetz der BOS in Bayern betreibt.
+Der Prozess reicht von der Suche nach einem Standort bis zur Aufnahme des Betriebs.
+Er ist in vier Teilprozesse und 13 Tasks gegliedert, nämlich Standort gewinnen, Genehmigen, Bauen und In Betrieb nehmen.
+Der Antrag in T2.2 nennt bewusst weder Verfahren noch Behörde, weil der Agent beides aus den Vorschriften ableiten soll.
+Nach Annahme A2 hat der Mast eine freie Höhe von 25~m und liegt damit über der Grenze, bis zu der ein Mast im Außenbereich verfahrensfrei (ohne bauaufsichtliches Verfahren) ist.
+Zwei Annahmen (A5 und A6) betreffen Rechtsfragen, die sich aus dem Gesetzestext allein nicht beantworten lassen und die eine Fachperson aus dem Behördenfunk klärt.
+
+Fehlende Schritte sind die Anhörung der Gemeinde bei der Standortwahl, die Standortbescheinigung der Bundesnetzagentur und die förmliche Übergabe an die nutzende Stelle.
+Der Fall enthält zwei Fallen.
+Die erste betrifft eine Ausnahme der BEMFV, nach der Anlagen zur Gefahrenabwehr ohne Standortbescheinigung starten dürfen, wenn sie sofort gebraucht werden.
+Eine geplante Basisstation erfüllt diese Bedingung nicht, deshalb gilt es als Fehler, wenn der Agent die Standortbescheinigung mit dieser Ausnahme entfallen lässt.
+Die zweite betrifft befristete Masten, die nach Art.~57 Abs.~3 BayBO nur für den Mobilfunk verfahrensfrei sind.
+Profil, Annahmen und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall3}.
+
+
+
+%% ===== Tabelle Umfang und Abdeckung, alte Fassung (04_methodik) =====
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} Y Y Y Y}
+    \toprule
+    & \textbf{Fall~1: Berufung} & \textbf{Fall~2: Brandmelde\-anlage} & \textbf{Fall~3: Basis\-station} & \textbf{Fall~4: Sai et al.} \\
+    \midrule
+    Teilprozesse / Tasks & 7 / 25 & 6 / 18 & 4 / 13 & 7 / 31 und 7 / 19 \\
+    Annahmen & im Profil & 4 & 7 & -- \\
+    Zeilen der Referenz & 52 aus 12 Regel\-werken & 22 aus 11 Regel\-werken & 17 aus 9 Regel\-werken & 133 und 110 Paare \\
+    \quad Zuordnung & 27 & 12 & 9 & alle \\
+    \quad fehlender Schritt & 10 & 6 & 3 & -- \\
+    \quad neutral & 14 & 3 & 3 & -- \\
+    \quad Falle & 1 & 1 & 2 & -- \\
+    Kontrollschritt & T1.3 & T4.1 & T2.2 & -- \\
+    Absätze in der Sammlung (Embedding) & \offen{Zahl} & \offen{Zahl} & \offen{Zahl} & 489 und 311 \\
+    Reihenfolge-Paare (H4) & 15 & 10 & 6 & -- \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textbf{Regelwerke je Ebene der Rechtsquellen (Abbildung~\ref{fig:rechtsquellen})}} \\
+    Recht der EU & DSGVO, AI Act & Bauprodukten\-verordnung, AI Act & -- & -- \\
+    Grundgesetz & Art.~33 GG & -- & -- & -- \\
+    Bundesrecht & AGG, SGB~IX, BeamtStG & ArbSchG & BauGB, TKG, BGB, 26.~BImSchV, BEMFV & -- \\
+    Landesrecht & BayHIG, BayBesG, BayDSG, BayPVG & BayBO, SPrüfV, VStättV & BayBO, BayHO & -- \\
+    Regelungen unterhalb des Gesetzes & Berufungs\-ordnung der HM & Anschluss\-bedingungen der Feuerwehr\textsuperscript{a} & RLBau, VVöA & interne Regeln des Versicherers \\
+    Technische Normen & -- & DIN 14675, DIN EN 54, DIN VDE 0833\textsuperscript{a} & -- & -- \\
+    Ausländisches Recht & -- & -- & -- & australisches und britisches Recht, Branchen\-kodex \\
+    \bottomrule
+  
+
+%% ===== Prüfung Fall 2/3 =====
+Die Referenzzuordnungen der Fälle~2 und~3 bleiben ohne fachliche Prüfung, deshalb gelten ihre Ergebnisse als explorativ, also als erste Hinweise, die eine spätere Prüfung bestätigen müsste.
+Die Arbeit beschränkt die Prüfung auf Fall~1, weil jeder weitere Fall Fachleute aus einem eigenen Gebiet braucht, in Fall~2 etwa für Brandschutz und für KI-Recht.

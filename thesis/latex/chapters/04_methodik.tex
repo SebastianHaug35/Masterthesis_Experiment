@@ -1,10 +1,12 @@
+% 10.12.2026: Fälle 2/3 gestrichen; der frühere Fall 4 (Sai et al.) heißt in der Thesis jetzt Fall 2 (im Code weiter input/sai, Label sec:fall4)
 \section{Methodik}
 % Struktur abgestimmt am 28.10.2026 (12 Seiten)
 
 \subsection{Forschungsdesign}
 % Sätze 1-5 und Tabelle abgesegnet am 23.11.2026
 Diese Arbeit beantwortet die Forschungsfragen aus Abschnitt~\ref{sec:forschungsfragen} mit einem Experiment, also mit Versuchen, in denen der Agent unter festgelegten Bedingungen arbeitet und seine Ergebnisse mit einer vorher erstellten Referenz verglichen werden.
-Dieselbe Methode wird auf vier Anwendungsfälle angewendet, damit sich zeigt, ob die Ergebnisse von einem einzelnen Fall abhängen.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+Die Methode wird auf zwei Anwendungsfälle angewendet, nämlich auf einen eigenen Fall, an dem die Hypothesen entschieden werden, und auf die Fallstudien von Sai et al., mit denen sich die Ergebnisse direkt mit der Literatur vergleichen lassen.
 % Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
 Die Versuche folgen der Kette aus Abschnitt~\ref{sec:forschungsfragen}, nämlich Regelwerke bestimmen, Vorschriften zuordnen, fehlende Schritte erkennen und einen Prozess entwerfen, und vergleichen den Agenten anschließend mit einem trainierten Modell.
 Jede Hypothese wird mit einer Kennzahl geprüft, deren Schwelle vor den finalen Läufen aus einer Vergleichsstudie festgelegt wurde (Abschnitt~\ref{sec:vergleichswerte}).
@@ -29,47 +31,48 @@ Tabelle~\ref{tab:hypothesen_ueberblick} zeigt, welche Hypothese mit welchem Vers
   \label{tab:hypothesen_ueberblick}
 \end{table}
 % Satz am 30.11.2026 vorgeschlagen (Embedding-Vergleich), am 08.12.2026 an H5 angepasst, Freigabe offen
-Zur Einordnung von H2 läuft in den Fällen~1 bis~3 zusätzlich das untrainierte Embedding-Verfahren von Sai et al.\ als Vergleichsverfahren (Abschnitt~\ref{sec:embedding}). In Fall~1 werden außerdem der untrainierte und der trainierte Cross-Encoder aus H5 mit dem Agenten verglichen (Abschnitt~\ref{sec:h5}).
+Zur Einordnung von H2 läuft in Fall~1 zusätzlich das untrainierte Embedding-Verfahren von Sai et al.\ als Vergleichsverfahren (Abschnitt~\ref{sec:embedding}). In Fall~1 werden außerdem der untrainierte und der trainierte Cross-Encoder aus H5 mit dem Agenten verglichen (Abschnitt~\ref{sec:h5}).
 
 \subsection{Auswahl der Anwendungsfälle}
 % Satz 1 und Tabelle 4.1 abgesegnet am 28.10.2026
-Der Ansatz wird an mehreren Anwendungsfällen untersucht, die sich in Branche, Rechtsgebieten und Zugänglichkeit der Vorschriften unterscheiden.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+Der Ansatz wird an zwei Anwendungsfällen untersucht, die sich in Branche, Rechtsgebieten und Rechtsordnung unterscheiden.
 
 \begin{table}[H]
   \centering
   \small
   \renewcommand{\arraystretch}{1.3}
-  \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.2cm} Y Y Y Y}
+  \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.6cm} Y Y}
     \toprule
-     & \textbf{Fall 1: Berufungsverfahren} & \textbf{Fall 2: Brandmeldeanlage} & \textbf{Fall 3: Basisstation} & \textbf{Fall 4: Vergleichsdaten Sai et al.} \\
+     & \textbf{Fall 1: Berufungsverfahren} & \textbf{Fall 2: Vergleichsdaten Sai et al.} \\
     \midrule
-    Organisation & öffentliche Hochschule in Bayern & private Veranstaltungshalle (fiktiv) & bayerische Behörde, die das Digitalfunknetz der BOS betreibt & Versicherung und Bank (Australien) \\
-    Prozess & Berufung auf eine Professur mit KI-Vorauswahl & Planung bis Instandhaltung einer Brandmeldeanlage & Standortsuche bis Inbetriebnahme einer Basisstation & Schadensbearbeitung; Kundenprüfung \\
-    Rechts\-gebiete & Datenschutz, KI/AI Act, Arbeits- und Dienstrecht & Bauordnungsrecht, Arbeitsschutz, KI/AI Act, technische Normen & Bau- und Planungsrecht, Immissionsschutz, Telekommunikationsrecht, Verwaltungsvorschriften & Versicherungs- und Finanzaufsichtsrecht \\
-    Zugang zu den Vorschriften & frei verfügbar & teilweise urheberrechtlich geschützt (DIN/VDE, Anschlussbedingungen der Feuerwehr) & frei verfügbar & durch die Studie vorgegeben \\
-    Rolle in der Arbeit & Hauptfall (H1--H5) & explorativer Fall: privates Unternehmen, Normen (H1--H3) & explorativer Fall: Behörde als Organisation (H1--H3) & Vergleichswert und Trainingsdaten (H2, H5) \\
-    Fachliche Prüfung & Prof.\ Böhm, weitere Fachperson der HM (offen) & -- & -- & Fachleute der Studie \\
+    Organisation & öffentliche Hochschule in Bayern & Versicherung und Bank (Australien) \\
+    Prozess & Berufung auf eine Professur mit KI-Vorauswahl & Schadensbearbeitung; Kundenprüfung \\
+    Rechts\-gebiete & Datenschutz, KI/AI Act, Arbeits- und Dienstrecht & Versicherungs- und Finanzaufsichtsrecht \\
+    Zugang zu den Vorschriften & frei verfügbar & durch die Studie vorgegeben \\
+    Rolle in der Arbeit & Hauptfall (H1--H5) & Vergleichswert und Trainingsdaten (H2, H5) \\
+    Fachliche Prüfung & Prof.\ Böhm, weitere Fachperson der HM (offen) & Fachleute der Studie \\
     \bottomrule
   \end{tabularx}
   \caption{Anwendungsfälle der Arbeit}
   \label{tab:anwendungsfaelle}
 \end{table}
 % Sätze 2-6 abgesegnet am 28.10.2026 ("Goldstandard" auf Wunsch durch "Referenzzuordnung" ersetzt)
-Die Fälle wurden nach vier Kriterien ausgewählt.
-Erstens sollen sie unterschiedliche Rechtsgebiete und Rechtsebenen abdecken, vom EU-Recht über Bundes- und Landesrecht bis zu technischen Normen.
-Zweitens soll mindestens ein Fall Vorschriften enthalten, die nicht frei zugänglich sind.
-Drittens müssen für den Hauptfall Fachleute erreichbar sein, die die \fb{referenzzuordnung} prüfen.
-Viertens muss sich der Prozess in die drei Ebenen Prozess, Teilprozess und Task gliedern lassen.
-% Sätze 7-9 abgesegnet am 30.10.2026
-Die Fälle 1 bis 3 wurden für diese Arbeit selbst entworfen.
-Sie orientieren sich an typischen Abläufen in solchen Organisationen, geben aber keinen tatsächlichen Prozess einer bestimmten Organisation wieder.
-Fall 4 übernimmt dagegen die Daten aus der Studie von Sai et al.~\cite{sai2024}.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+Die Fälle wurden nach drei Kriterien ausgewählt.
+Erstens sollen sie mehrere Rechtsebenen und Rechtsordnungen abdecken, vom EU-Recht über Bundes- und Landesrecht bis zu ausländischem Recht.
+Zweitens müssen für den Hauptfall Fachleute erreichbar sein, die die \fb{referenzzuordnung} prüfen.
+Drittens muss sich der Prozess in die drei Ebenen Prozess, Teilprozess und Task gliedern lassen.
+Fall~1 wurde für diese Arbeit selbst entworfen.
+Er orientiert sich an typischen Abläufen an Hochschulen, gibt aber keinen tatsächlichen Prozess einer bestimmten Hochschule wieder.
+Fall 2 übernimmt dagegen die Daten aus der Studie von Sai et al.~\cite{sai2024}.
 
 \subsection{Aufbau der Fälle}\label{sec:aufbau_faelle}
 % Abschnitt am 29.11.2026 neu gegliedert: Aufbau einmal am Beispiel von Fall 1 erklärt, statt je Fall zu wiederholen
 % Notiz für den Autor: Eingabedateien zeigen noch die WiMi-Stelle, bis ein Auftrag sie ersetzt
-Die Fälle~1 bis~3 sind gleich aufgebaut, deshalb erklärt dieser Abschnitt den Aufbau einmal am Beispiel von Fall~1 (Abschnitt~\ref{sec:fall1}).
-Anhang~\ref{anh:vorschriften} zeigt für jeden Fall das Profil, die Annahmen und eine Tabelle, die den Ablauf mit den zugehörigen Vorschriften zusammenführt.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+Dieser Abschnitt erklärt den Aufbau am Beispiel von Fall~1 (Abschnitt~\ref{sec:fall1}), weil Fall~2 Prozesse und Referenz unverändert aus der Studie von Sai et al.\ übernimmt (Abschnitt~\ref{sec:fall4}).
+Anhang~\ref{anh:vorschriften} zeigt für Fall~1 das Profil und eine Tabelle, die den Ablauf mit den zugehörigen Vorschriften zusammenführt.
 
 \subsubsection{Eingabe}\label{sec:fall1_eingabe}
 % Absatz Profil und Annahmen am 26.11.2026 zusammengeführt (Dopplungen entfernt)
@@ -106,8 +109,6 @@ Sai et al.~\cite{sai2024} beschreiben in ihren Fallstudien den Prozess, jeden Te
 Im Unterschied zu Sai et al.\ beschränken sich die Beschreibungen auf den Ablauf, damit der Agent die rechtlichen Anforderungen aus den Regelwerken ableiten muss.
 Ein Beispiel ist \enquote{T3.2 Ranking erzeugen: Das KI-Tool ordnet die Bewerbungen nach dem Grad der Übereinstimmung in einer Rangliste.}
 Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt den vollständigen Prozess zusammen mit der Referenz.
-% Satz am 29.11.2026 ergänzt
-In den Fällen~2 und~3 ist die Eingabe genauso aufgebaut, dort grenzen zusätzlich nummerierte Annahmen (A1, A2 usw.) den Fall ein.
 
 \subsubsection{Referenzzuordnung}\label{sec:fall1_erwartung}
 % Abschnitt am 29.11.2026 gekürzt und umbenannt (vorher "Erwartung"): Beispiele stehen in Abbildung 4.2 und 4.3, der Text nennt nur Aufbau und Wirkung
@@ -137,11 +138,11 @@ Abbildung~\ref{fig:fall1_luecken} zeigt den Prozess von Fall~1 mit den fehlenden
   \label{fig:fall1_luecken}
 \end{figure}
 Die Referenz enthält ausschließlich Vorschriften zu Schritten, die im Prozess vorkommen oder vorkommen müssten.
-Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt alle Zeilen, und Tabelle~\ref{tab:faelle_uebersicht} nennt die Zahl der Zeilen je Art für alle Fälle.
+Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt alle Zeilen, und Tabelle~\ref{tab:faelle_uebersicht} nennt die Zahl der Zeilen je Art für beide Fälle.
 Die Referenzzuordnung ist ein Entwurf des Autors und wird vor den finalen Läufen von Fachleuten geprüft (Abschnitt~\ref{sec:fachliche_pruefung}).
 
 % Absatzsammlung am 30.11.2026 ergänzt (Embedding-Vergleich), Freigabe offen
-Für den Vergleich mit dem Embedding-Verfahren (Abschnitt~\ref{sec:embedding}) braucht jeder der Fälle~1 bis~3 zusätzlich eine feste Sammlung von Rechtsabsätzen, wie sie Sai et al.~\cite{sai2024} für ihre Fallstudien verwenden.
+Für den Vergleich mit dem Embedding-Verfahren (Abschnitt~\ref{sec:embedding}) braucht Fall~1 zusätzlich eine feste Sammlung von Rechtsabsätzen, wie sie Sai et al.~\cite{sai2024} für ihre Fallstudien verwenden.
 Das Verfahren wählt ausschließlich aus dieser Sammlung aus, während der Agent selbst in den amtlichen Quellen sucht.
 Die Sammlung enthält alle Absätze der Regelwerke, die in der Referenzzuordnung vorkommen.
 Zusätzlich enthält sie Absätze, die für den Prozess unerheblich sind, damit das Verfahren wie bei Sai et al.\ aus einer größeren Menge auswählen muss.
@@ -152,7 +153,7 @@ Zeilen der Art fehlender Schritt bleiben dabei außen vor, weil das Verfahren au
 
 \subsection{Die Fälle im Überblick}\label{sec:faelle}
 % Einleitung am 29.11.2026 ergänzt
-Dieser Abschnitt beschreibt jeden Fall kurz und nennt, was ihn von den anderen Fällen unterscheidet.
+Dieser Abschnitt beschreibt beide Fälle kurz und nennt, was sie unterscheidet.
 Tabelle~\ref{tab:faelle_uebersicht} am Ende des Abschnitts fasst Umfang und Abdeckung der Fälle zusammen.
 
 \subsubsection{Fall 1: Berufungsverfahren an einer Hochschule}\label{sec:fall1}
@@ -167,71 +168,19 @@ Der Ablauf eines Berufungsverfahrens ist durch Gesetz und Berufungsordnung weitg
 Schritte wie die Beteiligung der Schwerbehindertenvertretung oder die Datenschutz-Folgenabschätzung (Prüfung der Risiken einer Datenverarbeitung vor ihrem Beginn) fehlen im Eingabeprozess bewusst, damit H3 prüft, ob der Agent sie ergänzt.
 Profil und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall1}.
 
-\subsubsection{Fall 2: Brandmeldeanlage in einer Veranstaltungshalle}\label{sec:fall2}
-% Sätze abgesegnet am 22.11.2026
-Der zweite Anwendungsfall ist die Planung, der Einbau und der Betrieb einer Brandmeldeanlage in einer Veranstaltungshalle.
-Eine Brandmeldeanlage ist eine technische Anlage in einem Gebäude, die Brände über Melder früh erkennen und die Feuerwehr alarmieren soll.
-% Satz 3 am 26.11.2026 geändert (KI plant die Anlage)
-Für den Fall wird angenommen, dass ein KI-Werkzeug aus den eingegebenen Raumdaten die gesamte Planung der Anlage erstellt, also Meldertypen, Melderpositionen, Meldebereiche und Alarmwege.
-Der Fall ergänzt Fall~1 in drei Punkten.
-Er spielt in einem privaten Unternehmen statt in einer öffentlichen Einrichtung.
-Er stützt sich vor allem auf Bauordnungsrecht und technische Normen statt auf Personal- und Datenschutzrecht.
-Ein Teil der maßgeblichen Regeln steht in Normen, die nur gegen Gebühr erhältlich sind und die der Agent deshalb über seine Werkzeuge nicht laden kann.
-
-% Eingabe und Erwartung am 29.11.2026 zusammengeführt, Wiederholungen zu Fall 1 gestrichen
-Die Organisation ist ein erfundenes Unternehmen, die Eventhalle Süd GmbH in München, die eine neue Veranstaltungshalle für bis zu 3.000 Personen baut und betreibt.
-Das Unternehmen hat 80 Beschäftigte und einen Betriebsrat.
-Der Prozess reicht von der Auswertung des Brandschutzkonzepts bis zur wiederkehrenden Prüfung der Anlage.
-Er ist in sechs Teilprozesse und 18 Tasks gegliedert, nämlich Planen, Beauftragen, Errichten, Abnehmen, Betreiben und Instandhalten.
-Die Abstände von Inspektion und Prüfung fehlen bewusst in den Beschreibungen, weil sie sich aus den Vorschriften ergeben.
-Nach Annahme A3 verarbeitet das KI-Werkzeug ausschließlich Raum- und Gebäudedaten, damit der Datenschutz in diesem Fall eine Nebenrolle spielt.
-
-Zu den fehlenden Schritten gehören Brandschutzordnung, Feuerwehrpläne, Unterweisung, KI-Kompetenz und die Prüfung der Planung durch eine nach DIN~14675 zertifizierte Fachfirma.
-Der letzte Schritt fehlt, weil das KI-Werkzeug die Planung im Prozess allein erstellt, die Norm aber verlangt, dass eine zertifizierte Fachfirma sie verantwortet.
-Die Falle betrifft die Einstufung des KI-Werkzeugs nach dem AI Act.
-Das Werkzeug plant eine Brandmeldeanlage für eine Veranstaltungshalle und liegt damit außerhalb der Bereiche kritischer Infrastruktur, die Erwägungsgrund~55 nennt.
-Meldet der Agent Pflichten für Hochrisiko-Systeme als fehlend, etwa eine Grundrechte-Folgenabschätzung, gilt das als Fehler.
-Profil, Annahmen und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall2}.
-
-\subsubsection{Fall 3: Basisstation im BOS-Digitalfunk}\label{sec:fall3}
-% Sätze am 23.11.2026 vorgeschlagen, Freigabe mit "gut. weiter"
-Der dritte Anwendungsfall ist die Errichtung einer Basisstation (ortsfeste Sendeanlage mit Antennenmast) für den Digitalfunk der Behörden und Organisationen mit Sicherheitsaufgaben (BOS), etwa Polizei, Feuerwehr und Rettungsdienst.
-Ein Beispiel für den Bedarf ist eine Versorgungslücke, also ein Gebiet, in dem Einsatzkräfte keinen Funkempfang haben.
-Der Fall ergänzt Fall~1 und Fall~2 in drei Punkten.
-Die Organisation ist selbst eine Behörde, die als Bauherrin auftritt.
-Er stützt sich auf Bau-, Planungs-, Immissionsschutz- und Telekommunikationsrecht sowie auf Verwaltungsvorschriften (Regeln, mit denen ein Ministerium den eigenen Behörden vorgibt, wie sie Gesetze anwenden).
-Für eine Behörde gelten im Baurecht eigene Verfahren, etwa die Zustimmung der Regierung statt einer Baugenehmigung, wenn eine staatliche Baudienststelle den Bau leitet.
-Der Fall ist auf Standortsuche, Genehmigung, Bau und Inbetriebnahme beschränkt, weil diese Schritte auf öffentlich zugänglichen Vorschriften beruhen.
-Die vorgelagerte Funkplanung richtet sich nach internen Vorgaben der Netzbetreiber und ist über die Werkzeuge des Agenten nicht abrufbar.
-
-% Eingabe und Erwartung am 29.11.2026 zusammengeführt, Wiederholungen zu Fall 1 gestrichen
-Die Organisation ist an die Autorisierte Stelle Bayern Digitalfunk angelehnt, die das Digitalfunknetz der BOS in Bayern betreibt.
-Der Prozess reicht von der Suche nach einem Standort bis zur Aufnahme des Betriebs.
-Er ist in vier Teilprozesse und 13 Tasks gegliedert, nämlich Standort gewinnen, Genehmigen, Bauen und In Betrieb nehmen.
-Der Antrag in T2.2 nennt bewusst weder Verfahren noch Behörde, weil der Agent beides aus den Vorschriften ableiten soll.
-Nach Annahme A2 hat der Mast eine freie Höhe von 25~m und liegt damit über der Grenze, bis zu der ein Mast im Außenbereich verfahrensfrei (ohne bauaufsichtliches Verfahren) ist.
-Zwei Annahmen (A5 und A6) betreffen Rechtsfragen, die sich aus dem Gesetzestext allein nicht beantworten lassen und die eine Fachperson aus dem Behördenfunk klärt.
-
-Fehlende Schritte sind die Anhörung der Gemeinde bei der Standortwahl, die Standortbescheinigung der Bundesnetzagentur und die förmliche Übergabe an die nutzende Stelle.
-Der Fall enthält zwei Fallen.
-Die erste betrifft eine Ausnahme der BEMFV, nach der Anlagen zur Gefahrenabwehr ohne Standortbescheinigung starten dürfen, wenn sie sofort gebraucht werden.
-Eine geplante Basisstation erfüllt diese Bedingung nicht, deshalb gilt es als Fehler, wenn der Agent die Standortbescheinigung mit dieser Ausnahme entfallen lässt.
-Die zweite betrifft befristete Masten, die nach Art.~57 Abs.~3 BayBO nur für den Mobilfunk verfahrensfrei sind.
-Profil, Annahmen und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall3}.
-
-\subsubsection{Fall 4: Vergleichsdaten von Sai et al.}\label{sec:fall4}
-% Sätze 1-17 abgesegnet am 23.11.2026; Entscheidung 23.11.2026: Fall 4 nur für H2 mit der Textsammlung der Studie
-Der vierte Anwendungsfall übernimmt die beiden Fälle der Studie von Sai et al.\ (Abschnitt~\ref{sec:sai}), nämlich die Schadensbearbeitung einer Reiseversicherung und die Kundenprüfung einer Bank (Know Your Customer).
+\subsubsection{Fall 2: Vergleichsdaten von Sai et al.}\label{sec:fall4}
+% Sätze 1-17 abgesegnet am 23.11.2026; Entscheidung 23.11.2026: Fall 2 nur für H2 mit der Textsammlung der Studie
+Der zweite Anwendungsfall übernimmt die beiden Fälle der Studie von Sai et al.\ (Abschnitt~\ref{sec:sai}), nämlich die Schadensbearbeitung einer Reiseversicherung und die Kundenprüfung einer Bank (Know Your Customer).
 Mit dem Fall lassen sich die Ergebnisse des Agenten direkt mit den Werten von GPT-4 aus der Studie vergleichen.
 Die Vorschriften stammen aus australischem und britischem Recht, aus einem Branchenkodex der Versicherungswirtschaft und aus internen Dokumenten des Versicherers.
 Die Werkzeuge des Agenten reichen nur bis zu deutschen und europäischen Quellen.
-Deshalb erhält der Agent in Fall~4 die Absätze der Studie über ein eigenes Werkzeug, mit dem er sie durchsucht und lädt.
+Deshalb erhält der Agent in Fall~2 die Absätze der Studie über ein eigenes Werkzeug, mit dem er sie durchsucht und lädt.
 Der Fall dient ausschließlich der Prüfung von H2, weil die Textsammlung der Studie die Regelwerke bereits festlegt (wie in Konfiguration~B, in der der Rechtsrahmen vorgegeben ist) und die Prozesse vollständig sind, also keine bewusst entfernten Schritte enthalten.
 
 Der Agent erhält je Fall die Prozessbeschreibung der Studie mit Teilprozessen und Tasks.
 Die Textsammlung umfasst 489 Absätze für die Versicherung und 311 Absätze für die Bank.
 % Sätze zum Profil abgesegnet am 23.11.2026 (Satz 2 nach Prüfung des Prompts der Studie angepasst)
-Der Agent erhält in Fall~4 nur die Angaben, die auch GPT-4 in der Studie erhalten hat, damit seine Werte mit denen der Studie vergleichbar bleiben.
+Der Agent erhält in Fall~2 nur die Angaben, die auch GPT-4 in der Studie erhalten hat, damit seine Werte mit denen der Studie vergleichbar bleiben.
 Die Branche geht bereits aus der Prozessbeschreibung hervor, etwa die Reiseversicherung, und zu jedem Absatz nennt die Studie das Dokument und den Abschnitt, aus dem er stammt.
 Die Daten stehen unter der MIT-Lizenz (freie Nutzung mit Nennung der Quelle) und liegen im Repository unter \repodatei{h1/input/sai}.
 
@@ -241,60 +190,61 @@ Die Fachleute der Studie haben die Referenz erstellt, deshalb wird sie für dies
 
 % Abdeckung am 29.11.2026 für alle Fälle in einer Tabelle zusammengeführt (ersetzt die drei Abdeckungstabellen)
 \paragraph{Umfang und Abdeckung}
-Die vier Fälle sollen zusammen alle Ebenen der Rechtsquellen aus Abbildung~\ref{fig:rechtsquellen} abdecken, damit sich prüfen lässt, ob der Agent Vorschriften auf jeder Ebene findet.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+Die beiden Fälle decken zusammen alle Ebenen der Rechtsquellen aus Abbildung~\ref{fig:rechtsquellen} bis auf die technischen Normen ab, damit sich prüfen lässt, ob der Agent Vorschriften auf jeder dieser Ebenen findet.
+Technische Normen sind meist urheberrechtlich geschützt und für den Agenten deshalb kaum zugänglich, sie bleiben dem Ausblick vorbehalten (Kapitel~\ref{ch:fazit}).
 Tabelle~\ref{tab:faelle_uebersicht} zeigt für jeden Fall den Umfang von Prozess und Referenz und die Regelwerke je Ebene.
-Fall~4 deckt als einziger Fall Rechtsordnungen außerhalb der EU ab und prüft damit, ob der Ansatz auch in einer anderen Rechtsordnung trägt.
+Fall~2 deckt als einziger Fall Rechtsordnungen außerhalb der EU ab und prüft damit, ob der Ansatz auch in einer anderen Rechtsordnung trägt.
 
 \begin{table}[H]
   \centering
   \footnotesize
   \renewcommand{\arraystretch}{1.2}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} Y Y Y Y}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm} Y Y}
     \toprule
-    & \textbf{Fall~1: Berufung} & \textbf{Fall~2: Brandmelde\-anlage} & \textbf{Fall~3: Basis\-station} & \textbf{Fall~4: Sai et al.} \\
+    & \textbf{Fall~1: Berufung} & \textbf{Fall~2: Sai et al.} \\
     \midrule
-    Teilprozesse / Tasks & 7 / 25 & 6 / 18 & 4 / 13 & 7 / 31 und 7 / 19 \\
-    Annahmen & im Profil & 4 & 7 & -- \\
-    Zeilen der Referenz & 52 aus 12 Regel\-werken & 22 aus 11 Regel\-werken & 17 aus 9 Regel\-werken & 133 und 110 Paare \\
-    \quad Zuordnung & 27 & 12 & 9 & alle \\
-    \quad fehlender Schritt & 10 & 6 & 3 & -- \\
-    \quad neutral & 14 & 3 & 3 & -- \\
-    \quad Falle & 1 & 1 & 2 & -- \\
-    Kontrollschritt & T1.3 & T4.1 & T2.2 & -- \\
-    Absätze in der Sammlung (Embedding) & \offen{Zahl} & \offen{Zahl} & \offen{Zahl} & 489 und 311 \\
-    Reihenfolge-Paare (H4) & 15 & 10 & 6 & -- \\
+    Teilprozesse / Tasks & 7 / 25 & 7 / 31 und 7 / 19 \\
+    Zeilen der Referenz & 52 aus 12 Regel\-werken & 133 und 110 Paare \\
+    \quad Zuordnung & 27 & alle \\
+    \quad fehlender Schritt & 10 & -- \\
+    \quad neutral & 14 & -- \\
+    \quad Falle & 1 & -- \\
+    Kontrollschritt & T1.3 & -- \\
+    Absätze in der Sammlung (Embedding) & \offen{Zahl} & 489 und 311 \\
+    Reihenfolge-Paare (H4) & 15 & -- \\
     \midrule
-    \multicolumn{5}{@{}l}{\textbf{Regelwerke je Ebene der Rechtsquellen (Abbildung~\ref{fig:rechtsquellen})}} \\
-    Recht der EU & DSGVO, AI Act & Bauprodukten\-verordnung, AI Act & -- & -- \\
-    Grundgesetz & Art.~33 GG & -- & -- & -- \\
-    Bundesrecht & AGG, SGB~IX, BeamtStG & ArbSchG & BauGB, TKG, BGB, 26.~BImSchV, BEMFV & -- \\
-    Landesrecht & BayHIG, BayBesG, BayDSG, BayPVG & BayBO, SPrüfV, VStättV & BayBO, BayHO & -- \\
-    Regelungen unterhalb des Gesetzes & Berufungs\-ordnung der HM & Anschluss\-bedingungen der Feuerwehr\textsuperscript{a} & RLBau, VVöA & interne Regeln des Versicherers \\
-    Technische Normen & -- & DIN 14675, DIN EN 54, DIN VDE 0833\textsuperscript{a} & -- & -- \\
-    Ausländisches Recht & -- & -- & -- & australisches und britisches Recht, Branchen\-kodex \\
+    \multicolumn{3}{@{}l}{\textbf{Regelwerke je Ebene der Rechtsquellen (Abbildung~\ref{fig:rechtsquellen})}} \\
+    Recht der EU & DSGVO, AI Act & -- \\
+    Grundgesetz & Art.~33 GG & -- \\
+    Bundesrecht & AGG, SGB~IX, BeamtStG & -- \\
+    Landesrecht & BayHIG, BayBesG, BayDSG, BayPVG & -- \\
+    Regelungen unterhalb des Gesetzes & Berufungs\-ordnung der HM & interne Regeln des Versicherers \\
+    Technische Normen & -- & -- \\
+    Ausländisches Recht & -- & australisches und britisches Recht, Branchen\-kodex \\
     \bottomrule
   \end{tabularx}
-  \caption[Umfang und Abdeckung der Fälle]{Umfang von Prozess und Referenz und Regelwerke je Ebene der Rechtsquellen. \textsuperscript{a}\,Für den Agenten nicht ladbar. Quelle: eigene Darstellung, Daten aus Anhang~\ref{anh:vorschriften} und Sai et al.~\cite{sai2024}.}
+  \caption[Umfang und Abdeckung der Fälle]{Umfang von Prozess und Referenz und Regelwerke je Ebene der Rechtsquellen. Quelle: eigene Darstellung, Daten aus Anhang~\ref{anh:vorschriften} und Sai et al.~\cite{sai2024}.}
   \label{tab:faelle_uebersicht}
 \end{table}
 
 \subsection{Fachliche Prüfung}\label{sec:fachliche_pruefung}
 % Gliederung 4.6-4.11 abgestimmt am 18.11.2026
 % Sätze 1-12 abgesegnet am 20.11.2026 (Prüfung nacheinander)
-Die Referenzzuordnungen der Fälle 1 bis 3 hat der Autor erstellt, deshalb können sie Fehler enthalten.
+Die Referenzzuordnung von Fall~1 hat der Autor erstellt, deshalb kann sie Fehler enthalten.
 % Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
 Fachleute prüfen die Referenzzuordnung von Fall~1, bevor die finalen Läufe beginnen.
-Fall~4 übernimmt die Referenz von Sai et al.~\cite{sai2024}, die bereits von Fachleuten erstellt wurde.
+Fall~2 übernimmt die Referenz von Sai et al.~\cite{sai2024}, die bereits von Fachleuten erstellt wurde.
 Fall~1 prüft zuerst der Betreuer dieser Arbeit, der als Professor an der Hochschule München selbst Berufungsverfahren organisiert hat.
 Anschließend prüft eine zweite Fachperson der Hochschule aus \offen{Personalabteilung oder Datenschutz} die überarbeitete Fassung.
 Die Prüfung läuft nacheinander, damit die zweite Person auf den Korrekturen der ersten aufbauen kann.
 % Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
-Die Referenzzuordnungen der Fälle~2 und~3 bleiben ohne fachliche Prüfung, deshalb gelten ihre Ergebnisse als explorativ, also als erste Hinweise, die eine spätere Prüfung bestätigen müsste.
-Die Arbeit beschränkt die Prüfung auf Fall~1, weil jeder weitere Fall Fachleute aus einem eigenen Gebiet braucht, in Fall~2 etwa für Brandschutz und für KI-Recht.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+Die Arbeit beschränkt sich auf einen selbst entworfenen Fall, weil jeder weitere Fall Fachleute aus einem eigenen Gebiet braucht, die seine Referenz prüfen.
 Die übrigen Fachleute nennt die Arbeit ausschließlich mit Rolle und Fachgebiet.
 % Prüfbogen am 21.11.2026 gestrichen, ersetzt durch Anmerkungen im Dokument und drei Fragen
 % Satz am 29.11.2026 geändert (eine Prüftabelle je Fall)
-Die Fachleute erhalten je Fall eine Prüftabelle mit Profil, Annahmen und Ablauf, in der zu jedem Schritt die Vorschriften und die vorher nötigen Schritte stehen.
+Die Fachleute erhalten eine Prüftabelle mit Profil und Ablauf, in der zu jedem Schritt die Vorschriften und die vorher nötigen Schritte stehen.
 Sie schreiben ihre Anmerkungen direkt in das Dokument und beantworten dabei drei Fragen.
 Die erste Frage lautet, ob jede Vorschrift für den Prozess gilt, beim richtigen Task steht und die richtige Art hat.
 Die zweite Frage lautet, welche Vorschriften in der Referenz fehlen.
@@ -340,12 +290,12 @@ Ein Bi-Encoder sucht zu jeder Beschreibung eines Tasks, eines Teilprozesses und 
 Als Anfrage dient die Beschreibung aus der Eingabe, also derselbe Text, den auch der Agent erhält.
 Sai et al.\ nennen als Modelle allein die Familie der Sentence-Transformers und lassen offen, wie viele Absätze das Verfahren je Anfrage auswählt.
 Diese Arbeit legt beides vor den finalen Läufen fest.
-Weil die Rechtstexte der Fälle~1 bis~3 deutsch sind, kommen dafür Modelle in Frage, die deutsche oder mehrsprachige Texte verarbeiten.
+Weil die Rechtstexte von Fall~1 deutsch sind, kommen dafür Modelle in Frage, die deutsche oder mehrsprachige Texte verarbeiten.
 \offen{Bi-Encoder und Cross-Encoder (genaue Modellbezeichnung), Zahl der Kandidaten aus dem Bi-Encoder und Regel für die Auswahl (feste Zahl je Anfrage oder Schwelle für den Wert des Cross-Encoders)}
 Das Verfahren liefert bei gleicher Eingabe stets dasselbe Ergebnis, deshalb genügt ein Lauf je Fall.
 Es läuft lokal im selben Docker-Container wie der Agent und braucht dafür ausschließlich Rechenzeit auf dem eigenen Rechner.
-Für Fall~4 übernimmt die Arbeit die Werte des Verfahrens aus der Studie (Tabelle~\ref{tab:sai_ergebnisse}).
-\offen{Optional: eigener Lauf in Fall~4, um zu prüfen, ob die eigene Umsetzung die Werte der Studie erreicht}
+Für Fall~2 übernimmt die Arbeit die Werte des Verfahrens aus der Studie (Tabelle~\ref{tab:sai_ergebnisse}).
+\offen{Optional: eigener Lauf in Fall~2, um zu prüfen, ob die eigene Umsetzung die Werte der Studie erreicht}
 
 \subsection{Aufbau und Auswertung H5}\label{sec:h5}
 % Stichpunkte am 08.12.2026 von Sebastian freigegeben (Text folgt)
@@ -381,9 +331,9 @@ Die Wiederholung ist nötig, weil ein Sprachmodell bei gleicher Eingabe untersch
 Die Zahl folgt Ouyang et al.~\cite{ouyang2025}, die jede Anfrage an ChatGPT fünf Mal stellen, um diese Schwankung zu messen.
 Ausgewertet werden der Mittelwert und die Spannweite (kleinster und größter Wert) jeder Kennzahl über die Läufe einer Kombination.
 Die Spannweite wird berichtet, weil Atil et al.~\cite{atil2025} empfehlen, bei Sprachmodellen den höchsten und den niedrigsten Wert über mehrere Läufe anzugeben.
-Fall~1 bis Fall~3 laufen in beiden Konfigurationen, Fall~4 nur mit der vorgegebenen Textsammlung, dafür mit zwei Prozessen (Versicherung und Bank).
-% Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
-Damit ergeben sich sechs Kombinationen für Fall~1 bis Fall~3 und zwei Kombinationen für Fall~4, zusammen acht Kombinationen und 40~Läufe.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+Fall~1 läuft in beiden Konfigurationen, Fall~2 nur mit der vorgegebenen Textsammlung, dafür mit zwei Prozessen (Versicherung und Bank).
+Damit ergeben sich zwei Kombinationen für Fall~1 und zwei Kombinationen für Fall~2, zusammen vier Kombinationen und 20~Läufe.
 
 % Probelauf am 08.12.2026 ergänzt (Entscheidung Sebastian: kurz erwähnen, ohne Ergebnisse), am 10.12.2026 auf zwei Probeläufe erweitert, Freigabe offen
 Vor den finalen Läufen prüfen zwei Probeläufe mit Fall~1, ob Eingaben, Werkzeuge und Auswertung zusammen funktionieren.
@@ -391,7 +341,7 @@ Jeder Probelauf besteht aus je einem Lauf in Konfiguration~A (der Agent bestimmt
 Der erste Probelauf nutzt das günstige Modell GPT-6 Luna von OpenAI, damit Fehler im Aufbau bei geringen Kosten auffallen.
 Der zweite Probelauf nutzt bereits Claude Opus~5.5 und zeigt, ob der Anschluss an dieses Modell funktioniert und was ein Lauf kostet.
 Aus beiden Probeläufen folgen die Einstellungen der finalen Läufe, etwa die Grenze der Werkzeugaufrufe je Task, der Denkaufwand und das Budget.
-Die Hypothesen werden ausschließlich mit den finalen Läufen geprüft, weil nur diese alle Fälle umfassen und mit eingefrorenen Einstellungen laufen.
+Die Hypothesen werden ausschließlich mit den finalen Läufen geprüft, weil nur diese beide Fälle umfassen und mit eingefrorenen Einstellungen laufen.
 \offen{Einstellungen aus den Probeläufen: Grenze der Werkzeugaufrufe je Task, Denkaufwand bei Opus~5.5, Kosten je Lauf}
 Vor den finalen Läufen werden Prompts, Werkzeuge, Eingaben und Einstellungen eingefroren, also festgeschrieben und danach unverändert gelassen.
 Der eingefrorene Stand erhält eine eigene Version im Repository, und alle finalen Läufe nutzen ausschließlich diesen Stand.
@@ -428,22 +378,20 @@ Ein Regelwerk gilt als geltend, wenn ihm in der Referenz mindestens eine Zeile d
 Die Trefferquote für H1 ist der Anteil der geltenden Regelwerke, die der Agent in Stufe~1 nennt.
 Die Genauigkeit ist der Anteil der genannten Regelwerke, die in der Referenz als geltend geführt sind.
 % Schwellen H1-H3 abgesegnet am 23.11.2026
-% Am 01.12.2026 angepasst (Fälle 2 und 3 explorativ), Freigabe offen
-H1 gilt als bestätigt, wenn die mittlere Trefferquote in Konfiguration~A (der Agent bestimmt die Regelwerke selbst) in Fall~1 mindestens 0,84 beträgt, und die Fälle~2 und~3 werden mit derselben Schwelle als explorative Ergebnisse berichtet.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+H1 gilt als bestätigt, wenn die mittlere Trefferquote in Konfiguration~A (der Agent bestimmt die Regelwerke selbst) in Fall~1 mindestens 0,84 beträgt.
 Der Wert stammt aus der Studie von Etezadi et al.~\cite{etezadi2025}, in der GPT-4o die passenden DSGVO-Bestimmungen zu Anforderungen sucht (Abschnitt~\ref{sec:vergleichswerte}).
 Die Aufgabe dort ist feiner, weil sie einzelne Bestimmungen statt ganzer Regelwerke verlangt, deshalb ist der Wert für H1 eher streng gewählt.
-Die Schwelle gilt für jeden Fall einzeln, weil ein Mittelwert über die Fälle einen schwachen Fall verdecken kann, etwa eine Trefferquote von 0,7 in einem Fall neben zwei Fällen mit 1,0.
-Fall~4 entfällt für H1, weil die Textsammlung der Studie die Regelwerke vorgibt.
+Fall~2 entfällt für H1, weil die Textsammlung der Studie die Regelwerke vorgibt.
 Ein fehlendes Regelwerk führt dazu, dass in Stufe~2 alle seine Vorschriften fehlen.
 Deshalb ist die Trefferquote für H1 wichtiger als die Genauigkeit.
 Die Genauigkeit wird ergänzend berichtet.
-Die Auswertung erfolgt getrennt je Fall.
 % Sätze zur Referenz für H1 abgesegnet am 23.11.2026
-Die Referenz für H1 wird aus der Referenzzuordnung des jeweiligen Falls abgeleitet (Anhang~\ref{anh:vorschriften}).
+Die Referenz für H1 wird aus der Referenzzuordnung von Fall~1 abgeleitet (Anhang~\ref{anh:vorschriften}).
 Ein Regelwerk gehört zur Referenz, wenn es mindestens eine Zeile der Art Zuordnung oder fehlender Schritt hat, weil der Agent es dann in Stufe~2 braucht.
 Regelwerke, die nur in neutralen Zeilen oder in Fallen vorkommen, zählen weder als Treffer noch als Fehler, weil ihre Nennung vertretbar ist, etwa das BayGlG in Fall~1.
 Jedes weitere genannte Regelwerk zählt als zusätzlich und senkt die Genauigkeit.
-So umfasst die Referenz 10 Regelwerke in Fall~1, 9 in Fall~2 und 7 in Fall~3 (Tabellen~\ref{tab:fall1_ablauf}, \ref{tab:fall2_ablauf} und~\ref{tab:fall3_ablauf}).
+So umfasst die Referenz 10 Regelwerke (Tabelle~\ref{tab:fall1_ablauf}).
 \subsubsection{H2: Zuordnung}
 % Sätze abgesegnet am 21.11.2026
 Mit H2 wird geprüft, ob der Agent jedem Task die richtigen Vorschriften zuordnet.
@@ -461,13 +409,13 @@ Die drei Ebenen entsprechen der Auswertung von Sai et al.~\cite{sai2024} und mac
 Für den Vergleich mit Sai et al. zählt Konfiguration~B, in der der Agent die geltenden Regelwerke vorgegeben bekommt, weil auch Sai et al. die Regelwerke vorgegeben haben.
 Die Werte aus Konfiguration~A, in der der Agent die Regelwerke selbst bestimmt, werden ergänzend berichtet.
 H2 gilt als bestätigt, wenn die mittlere Trefferquote auf Ebene der Tasks in Konfiguration~B mindestens den Wert von GPT-4 bei Sai et al.\ erreicht.
-In Fall~4 wird jeder Prozess mit seinem eigenen Wert verglichen, also die Versicherung mit 0,69 und die Bank mit 0,77 (Tabelle~\ref{tab:sai_ergebnisse}).
-Für Fall~1 gilt 0,69, also der niedrigere der beiden Werte, die GPT-4 auf Ebene der Tasks erreicht hat, und mit diesem Wert werden auch die Fälle~2 und~3 als explorative Ergebnisse berichtet.
+In Fall~2 wird jeder Prozess mit seinem eigenen Wert verglichen, also die Versicherung mit 0,69 und die Bank mit 0,77 (Tabelle~\ref{tab:sai_ergebnisse}).
+Für Fall~1 gilt 0,69, also der niedrigere der beiden Werte, die GPT-4 auf Ebene der Tasks erreicht hat.
 % Vergleich mit dem Embedding-Verfahren am 30.11.2026 vorgeschlagen, Freigabe offen
-In den Fällen~1 bis~3 wird zusätzlich das Embedding-Verfahren (Abschnitt~\ref{sec:embedding}) auf denselben drei Ebenen ausgewertet.
+In Fall~1 wird zusätzlich das Embedding-Verfahren (Abschnitt~\ref{sec:embedding}) auf denselben drei Ebenen ausgewertet.
 Ein ausgewählter Absatz gilt wie ein Fund des Agenten als Treffer, wenn er zur Vorschrift einer Zeile der Art Zuordnung gehört und beim richtigen Task steht.
-Der Vergleich zeigt, ob der Agent in diesen Fällen eine höhere Trefferquote erreicht als das Embedding-Verfahren, so wie GPT-4 bei Sai et al.\ in beiden Fallstudien.
-In Fall~4 dienen dafür die Werte des Embedding-Verfahrens aus Tabelle~\ref{tab:sai_ergebnisse}, also 0,35 bei der Versicherung und 0,24 bei der Bank auf Ebene der Tasks.
+Der Vergleich zeigt, ob der Agent in diesem Fall eine höhere Trefferquote erreicht als das Embedding-Verfahren, so wie GPT-4 bei Sai et al.\ in beiden Fallstudien.
+In Fall~2 dienen dafür die Werte des Embedding-Verfahrens aus Tabelle~\ref{tab:sai_ergebnisse}, also 0,35 bei der Versicherung und 0,24 bei der Bank auf Ebene der Tasks.
 Die Schwelle für H2 bleibt der Wert von GPT-4, weil Sai et al.\ GPT-4 als stärkstes Verfahren ausweisen und der Vergleich mit dem Embedding-Verfahren die Einordnung nach unten ergänzt.
 \subsubsection{H3: Fehlende Schritte}
 % Sätze abgesegnet am 21.11.2026
@@ -481,8 +429,8 @@ Ein Beispiel ist der Kontrollschritt, also die Beteiligung der Gleichstellungsbe
 Aus erkannten Meldungen und Fehlmeldungen ergibt sich der F1-Wert, also das harmonische Mittel aus dem Anteil erkannter fehlender Schritte und dem Anteil richtiger Meldungen an allen Meldungen.
 Der F1-Wert fasst beide Fehlerarten in einer Zahl zusammen, sodass ein Agent, der wahllos viele Schritte als fehlend meldet, einen niedrigen Wert erhält.
 Als Fehlmeldung zählen auch Meldungen zum Kontrollschritt und zu den Fallen.
-% Am 01.12.2026 angepasst (Fälle 2 und 3 explorativ), Freigabe offen
-H3 gilt als bestätigt, wenn der mittlere F1-Wert in Fall~1 mindestens 0,38 beträgt, und die Fälle~2 und~3 werden mit derselben Schwelle als explorative Ergebnisse berichtet.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+H3 gilt als bestätigt, wenn der mittlere F1-Wert in Fall~1 mindestens 0,38 beträgt.
 Der Wert stammt aus der Studie von Grohs et al.~\cite{grohs2025}, in der ein Sprachmodell übersprungene Schritte in Abläufen von Prozessen erkennt (Abschnitt~\ref{sec:vergleichswerte}).
 Diese Aufgabe kommt H3 am nächsten, weil auch dort ein Schritt erkannt werden muss, der im Ablauf fehlt.
 Trefferquote und Zahl der Fehlmeldungen werden zusätzlich einzeln berichtet.
@@ -511,4 +459,4 @@ Der bedingte Wert wird ergänzend berichtet.
 In Fall~1 muss der Agent also im Mittel mindestens 14 von 15~Paaren erfüllen.
 Der Wert stammt aus der Studie von Kourani et al.~\cite{kourani2024}, in der das beste Sprachmodell Prozessmodelle mit einer Übereinstimmung von 0,93 zum Referenzmodell erzeugt (Abschnitt~\ref{sec:vergleichswerte}).
 Dort erhält das Modell den Ablauf in Worten, während der Agent in dieser Arbeit die gebotenen Schritte selbst kennen muss, deshalb ist der Wert für H4 eine strenge Schwelle.
-Fall~4 entfällt für H4, weil die Studie von Sai et al.\ keine Reihenfolge-Paare enthält.
+Fall~2 entfällt für H4, weil die Studie von Sai et al.\ keine Reihenfolge-Paare enthält.

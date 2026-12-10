@@ -3,17 +3,13 @@
 \section{Anwendungsfälle im Einzelnen}\label{anh:vorschriften}
 % Sätze 1-6 abgesegnet am 24.11.2026
 % Sätze 1-2 am 29.11.2026 an die zusammengeführte Tabelle angepasst
-Dieser Anhang zeigt für jeden Anwendungsfall das Profil der Organisation, die Annahmen und eine Tabelle, die Ablauf und Referenzzuordnung zusammenführt.
+Dieser Anhang zeigt für Fall~1 das Profil der Organisation und eine Tabelle, die Ablauf und Referenzzuordnung zusammenführt.
 Die Tabelle nennt zu jedem Schritt die Task-Kennung, die Beschreibung, die geltenden Vorschriften und die Schritte, die vorher erledigt sein müssen.
 Die Art einer Vorschrift ergibt sich aus der Tabelle, nämlich als Zuordnung (die Vorschrift steht bei einem Task), als fehlender Schritt (Vermerk \enquote{fehlt}, ein rechtlich gebotener Schritt fehlt im Prozess), als neutral (Vermerk \enquote{(n)}, die Nennung zählt weder als richtig noch als falsch) oder als Falle (eigene Zeile am Ende, die Vorschrift wirkt passend, betrifft bei genauer Prüfung aber einen anderen Sachverhalt).
-Fall~4 übernimmt Prozesse und Referenz aus der Studie von Sai et al.~\cite{sai2024} und ist deshalb nur kurz beschrieben.
+Fall~2 übernimmt Prozesse und Referenz aus der Studie von Sai et al.~\cite{sai2024} und ist deshalb nur kurz beschrieben.
 \subsection{Fall 1: Berufungsverfahren}\label{anh:fall1}
 \input{appendix/anhang_a_fall1_berufung}
-\subsection{Fall 2: Brandmeldeanlage}\label{anh:fall2}
-\input{appendix/anhang_a_fall2_bma}
-\subsection{Fall 3: Basisstation im BOS-Digitalfunk}\label{anh:fall3}
-\input{appendix/anhang_a_fall3_basisstation}
-\subsection{Fall 4: Vergleichsdaten von Sai et al.}
+\subsection{Fall 2: Vergleichsdaten von Sai et al.}
 Die Prozesse, die Textsammlung und die Referenz der Studie liegen im Repository unter \repodatei{h1/input/sai}.
 Die Textsammlung enthält unter anderem den General Insurance Code of Practice, das australische Gesetz gegen Geldwäsche (AML/CTF Act), den Privacy Act und interne Dokumente der Unternehmen.
 
@@ -26,7 +22,6 @@ Die Angaben gelten für den Stand der Versuche, auf dem die Ergebnisse in Kapite
 \subsection{H1: Regelwerke bestimmen (Fall 1)}\label{anh:testaufbau_h1}
 Für H1 erhält der Agent zwei Eingaben, das Profil der Organisation und den Prozess.
 \offen{Tabellen für H1 (Profil, Prozess, Referenz der Regelwerke)}
-\offen{Fall~2 bis Fall~4 für H1}
 
 \subsection{H2: Vorschriften zuordnen}
 \offen{Eingabe wie H1 plus Rechtsrahmen (Konfiguration A: aus Stufe~1, Konfiguration B: vorgegeben, \repodatei{h1/input/rechtsrahmen_b.json}). Referenz: Vorschriften der Art Zuordnung in den Ablauftabellen in Anhang~\ref{anh:vorschriften}}
@@ -41,5 +36,5 @@ Bewertet wird der Entwurf über Reihenfolge-Paare der Form \enquote{A vor B}, di
 Ein Paar ist erfüllt, wenn beide Schritte im Entwurf vorkommen und A vor B steht (Abschnitt~\ref{sec:h4}).
 % Sätze 4-5 am 29.11.2026 an die zusammengeführten Ablauftabellen angepasst
 % Satz am 01.12.2026 angepasst (H4 nur Fall 1), Freigabe offen
-Die Paare stehen in der Spalte \enquote{Erst nach} der Ablauftabellen in Anhang~\ref{anh:vorschriften}, also 15~Paare für Fall~1 (Tabelle~\ref{tab:fall1_ablauf}), die H4 prüft, sowie 10 für Fall~2 (Tabelle~\ref{tab:fall2_ablauf}) und 6 für Fall~3 (Tabelle~\ref{tab:fall3_ablauf}), die zur Information dienen.
+Die Paare stehen in der Spalte \enquote{Erst nach} der Ablauftabellen in Anhang~\ref{anh:vorschriften}, also 15~Paare für Fall~1 (Tabelle~\ref{tab:fall1_ablauf}).
 Schritte mit Task-Kennung stammen aus dem Prozess, Schritte mit dem Vermerk \enquote{fehlt} fehlen dort bewusst und sind zugleich Teil der Prüfung von H3.

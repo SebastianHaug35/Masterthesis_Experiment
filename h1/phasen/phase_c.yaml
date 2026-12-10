@@ -1,5 +1,5 @@
-# Phase C: finale Läufe mit Claude Opus 5.5 (Thesis Kapitel 4, 40 Läufe). Einstellungen wie Phase B,
-# nach deren Auswertung festlegen. Fälle 2–4 fehlen noch (Eingaben), bis dahin nur Fall 1.
+# Phase C: finale Läufe mit Claude Opus 5.5 (Thesis Kapitel 4, 20 Läufe + 5 Läufe H4). Einstellungen wie Phase B,
+# nach deren Auswertung festlegen. Fall 1 und Sai-Fallstudien (Thesis Fall 2); Sai-Werkzeug fehlt noch.
 # Diese Ergebnisse entscheiden die Hypothesen. Beschreibung: PHASEN.md
 phase: C
 version: phase_c          # steht in meta.json; das Auftragsbudget unten zählt nur Läufe dieser Version
@@ -18,7 +18,7 @@ max_werkzeugaufrufe_stufe2: 40
 max_werkzeugaufrufe_h4: 40
 
 # Kostengrenzen (zusätzlich zum Projektbudget in ../budget.yaml, das dafür angehoben werden muss)
-budget_usd_auftrag: null   # nach Phase B festlegen (Schätzung ≈ 200–250 USD für 40 Läufe)
+budget_usd_auftrag: null   # nach Phase B festlegen (Schätzung ≈ 150–180 USD)
 budget_usd_lauf: 12.00
 
 domains:

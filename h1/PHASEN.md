@@ -4,13 +4,13 @@
 | --- | --- | --- | --- |
 | Zweck | Testdurchlauf mit günstigem Modell: Ablauf, Eingaben, Prompts, Kosten und Auswertung prüfen | ein einzelner Testlauf mit Opus 5.5: Anschluss an die Claude-API, Kosten je Lauf, Einstellungen (effort, Werkzeuglimit) prüfen | finale Läufe der Thesis, entscheiden die Hypothesen |
 | Modell | günstiges OpenAI-Modell, Standard `gpt-6-luna` (austauschbar) | Claude Opus 5.5 (`claude-opus-5-5`) | Claude Opus 5.5 |
-| Fall | Fall 1 (Berufungsverfahren) | Fall 1 | Fall 1 (Hypothesen), Fälle 2/3 explorativ, Fall 4 nur H2 |
-| Läufe | je Konfiguration 1 (A, B, H4) | je Konfiguration 1 (A, B, H4) | je Kombination 5, zusammen 40 |
-| Konfiguration | `phasen/phase_a.yaml` | `phasen/phase_b.yaml` | `phasen/phase_c.yaml` (Budget und Fälle 2–4 offen) |
+| Fall | Fall 1 (Berufungsverfahren) | Fall 1 | Fall 1 (H1–H4) und Sai-Fallstudien (`input/sai`, in der Thesis Fall 2, nur H2) |
+| Läufe | je Konfiguration 1 (A, B, H4) | je Konfiguration 1 (A, B, H4) | je Kombination 5, zusammen 20 (dazu 5 Läufe H4) |
+| Konfiguration | `phasen/phase_a.yaml` | `phasen/phase_b.yaml` | `phasen/phase_c.yaml` (Budget und Sai-Werkzeug offen) |
 | Läufe liegen in | `runs/phase_a/` | `runs/phase_b/` | `runs/phase_c/` |
 | Ergebnisse in | `results/phase_a/` | `results/phase_b/` | `results/phase_c/` |
 | Kosten in `kosten/verbrauch.csv` | Spalte `auftrag` = `phase_a` | `phase_b` | `phase_c` |
-| geschätzte Kosten | 0,32 USD (gelaufen 09.12.) | ca. 10–15 USD | ca. 200–250 USD |
+| geschätzte Kosten | 0,32 USD (gelaufen 09.12.) | ca. 10–15 USD | ca. 150–180 USD |
 | In der Thesis | kurz als Probelauf, ohne Ergebnisse | kurz als Probelauf, ohne Ergebnisse (Vorschlag) | Kapitel 6 |
 
 Ergebnisse aus Phase A und B entscheiden **keine** Hypothese. Sie zeigen nur, ob alles läuft, was ein Lauf kostet und wo der Agent
@@ -129,6 +129,6 @@ docker compose run --rm ma-h1 python -m src.phase_auswertung --config phasen/pha
 
 - Einstellungen aus Phase B in `phasen/phase_c.yaml` übernehmen (effort, Werkzeuglimit, Laufgrenze) und
   `budget_usd_auftrag` aus den tatsächlichen Kosten je Lauf festlegen; `budget.yaml` entsprechend anheben.
-- Fälle 2 und 3 als `input/fall2/`, `input/fall3/` aus den Ablauftabellen erzeugen; Fall 4 (Sai, nur H2) mit eigenem
-  Werkzeug für die Absätze der Studie.
+- Sai-Fallstudien (Thesis Fall 2, nur H2) mit eigenem Werkzeug für die Absätze der Studie. Die früheren Fälle 2
+  (Brandmeldeanlage) und 3 (Basisstation) sind am 10.12.2026 gestrichen (Entscheidung Sebastian).
 - Eingaben, Prompts, Werkzeuge und Einstellungen vor Phase C einfrieren (eigene Version im Repository).
