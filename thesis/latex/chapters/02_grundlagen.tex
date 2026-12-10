@@ -294,14 +294,14 @@ Das Modell berechnet deshalb in jeder Schicht aus der Tabelle neue Vektoren, die
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/abb_2_7_embeddings_lernen.pdf}
-  \caption[Wie Embeddings gelernt werden]{Die Abbildung zeigt, wie Word2Vec Wortvektoren lernt. Teil a zeigt die Lernaufgabe an zwei Sätzen mit ähnlichen Nachbarn, Teil b die Lage der Vektoren vor und nach dem Training, Teil c eine Beziehung zwischen Wörtern als Richtung (Beispiel aus Mikolov et al.~\cite{mikolov2013}). Die Lage der Punkte ist schematisch. Eigene Darstellung.}
+  \caption[Wie Embeddings gelernt werden]{Die Abbildung zeigt schematisch, wie Word2Vec Wortvektoren lernt. Jeder Punkt steht für den Vektor eines Wortes, auf zwei Dimensionen verkleinert, jede Farbe für eine Gruppe von Wörtern mit ähnlicher Bedeutung. Vor dem Training (links) liegen die Vektoren zufällig verteilt, nach dem Training (rechts) liegen Wörter mit ähnlichen Nachbarn beieinander. Eigene Darstellung.}
   \label{fig:word2vec}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/abb_2_8_kontextvektoren.pdf}
-  \caption[Ein Vektor je Token und Vektoren im Zusammenhang]{Die Abbildung zeigt das Wort \enquote{Berufung} in zwei Sätzen. Die Embedding-Tabelle gibt beiden Vorkommen denselben Vektor, nach den Transformer-Schichten liegt jedes Vorkommen bei den Wörtern seines Satzes. Die Lage der Punkte ist schematisch. Eigene Darstellung.}
+  \caption[Ein Vektor je Token und Vektoren im Zusammenhang]{Die Abbildung zeigt schematisch, wie ein Transformer aus dem Vektor eines Tokens Vektoren im Zusammenhang berechnet. Blau und Grün stehen für Wörter aus zwei verschiedenen Themen, Orange für ein mehrdeutiges Wort, das in Sätzen aus beiden Themen vorkommt. In der Embedding-Tabelle (links) hat das Wort einen einzigen Vektor zwischen beiden Gruppen. Nach den Transformer-Schichten (rechts) erhält jedes Vorkommen einen eigenen Vektor bei den Wörtern seines Satzes. Eigene Darstellung.}
   \label{fig:kontextvektor}
 \end{figure}
 
