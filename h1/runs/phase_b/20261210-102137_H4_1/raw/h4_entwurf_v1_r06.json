@@ -1,0 +1,61 @@
+{
+  "id": "msg_011ChsoN7RenvGemo1kGx1Ma",
+  "container": null,
+  "content": [
+    {
+      "signature": "CAQS4wYKEAgUGAI4AUIIdGhpbmtpbmcSDCD+Si0hoXbuQ+vUOhoMBOuyWbi54+woD8q8IjADylluRYkUxXqKxidYGd1aH4JrGYoDV7eE9XztQaLhBhlibZr5n/ROrbpcqUiH1YkqgAY0k3PiJDfCyTSpvj4kVyzCsuuhsWI222//A4kr0ZggzbtBmiv8rkmkwVxsCC9PGHdoheJPC25tur+YM4UJ4ipKJcc7iVqIAMk/WIKCmxSHIHUN/ZTtL6i7MC/vAmq1RbUrKPo5LEHN5litQPo1IS6RNTKEfefgBW6P5QdrR3Sazy6AJfpc1NbIIfIOL1zyz9ksz/qrRR68eBp/NaVHwXteTSFiGH7FnBjTjsmPGzU9umSwH6ZKCUC0C108R2lsIygKvt0ShE9XaXTfra5MFxY/48V7U6bkTUUxf6KFwJBiF++5P4auIjCPHttR5Q9qd9DtOzWG3wM6XOkziOajKF/838bnkp4n8bnlIxlfyRK5VmNYFMeH2f2tTNxVw9WePOMOPSeaZSJvGJT7pGkc6fH2QZbOJ1csAxTMJfkYV8jK4AgsquAjdJnLDXDFiiimikMADyZCnIQJ8WV1IgooAqae2ovJ2AwX8muEe7TPXZs+o0ltBJn08RyJ4HADm3PWWymXObidlkxUtFqGAcQ9dxyBy7nYOp0W4frlgTIDmsduz6NjDWXdayXh3bhQRRWA0VOP+yFMnE+gdeY+U0F2aCXib/fFyxGF7qRSk13MFEekuzKmk+08Ah3SdWlk5+YNYxsVnP18keKKz0rpXxLQTNXMOHCcgleS9ZK8ZqRZaOQWBOWyUuD7x2d+71alfHwiVvHJTLCPCgGI5gxVtlwt5zt2+tAWTQ+/jlXU0tNTnhKydD0DQc4ksEv50/LVk38POiI31THwbV0+iW8uHdk3DBXVyBtK970pntVZhwY7JrKp/JbrVT6JGWbyVmRSnPwPRoKtVj8MS22RdXW9mjvm6VoghZQYMWVPrDfpckRigDmUSw7N5UI9pLyPPtH2HcNfL8DvIXhlJh0Exwg6FOubsH/dAq6ZMDSG06bG747j1c7wTGRbEitX15JOwjmjM4EwkLL9TZi9H54RjADQJ0tU24t+qzeYlJOISXPWrD8SDeedLJI5UOXzm1F1RqaZ0HiVKmUYAQ==",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "id": "toolu_01DELK3G1dzVMCcFGRTBeUUQ",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "regelwerk": "BayHIG",
+        "begriff": "Berufungsvereinbarung"
+      },
+      "name": "suche_volltext",
+      "type": "tool_use",
+      "toolset_name": null
+    },
+    {
+      "id": "toolu_01MirJkTK3QQ3Bex7oNjTQAn",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "regelwerk": "BayHIG",
+        "begriff": "ernennt"
+      },
+      "name": "suche_volltext",
+      "type": "tool_use",
+      "toolset_name": null
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 5385
+    },
+    "cache_creation_input_tokens": 5385,
+    "cache_read_input_tokens": 13626,
+    "inference_geo": "global",
+    "input_tokens": 2,
+    "output_tokens": 240,
+    "output_tokens_details": {
+      "thinking_tokens": 67
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

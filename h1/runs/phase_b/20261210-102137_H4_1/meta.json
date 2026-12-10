@@ -1,0 +1,28 @@
+{
+  "run_id": "20261210-102137_H4_1",
+  "version": "phase_b",
+  "konfig": "H4",
+  "lauf_nr": 1,
+  "modell": "claude-opus-5-5",
+  "reasoning_effort": "high",
+  "domains": [
+    "eur-lex.europa.eu",
+    "gesetze-im-internet.de",
+    "gesetze-bayern.de"
+  ],
+  "start": "2026-12-10T10:21:37.480497+01:00",
+  "ende": "2026-12-10T10:25:08.410853+01:00",
+  "prompt_hash_stufe1": null,
+  "prompt_hash_stufe2": null,
+  "prompt_hash_h4": "fec63a07bf651336d59ebcb35b0ff9f2752c4a5ae71ee435ca55dd4f0bec0cbf",
+  "tokens_input": 647336,
+  "tokens_output": 15497,
+  "kosten_usd_geschaetzt": 0.7331,
+  "suche": "eigen",
+  "werkzeugaufrufe": 40,
+  "werkzeugaufrufe_nicht_gefunden": 5,
+  "phase": "B",
+  "fall": "fall1",
+  "anbieter": "anthropic",
+  "trocken": false
+}

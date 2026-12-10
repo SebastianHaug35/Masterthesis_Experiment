@@ -1,0 +1,59 @@
+{
+  "id": "msg_011ChsoLYtHSqjEfW4x3DFif",
+  "container": null,
+  "content": [
+    {
+      "signature": "CAQSlgcKEAgUGAI4AUIIdGhpbmtpbmcSDIagFTxaX7WkB5j66hoMPIQdsezOPVPDgEvwIjAVJ3cQVnmGHHF+bOGHCq9pavpWBg+YL+vmcgLXvlzm4/eAnf/UE5ujoy5+KzkdFKkqswbGgtPCuV5WSF54LZ7vgrzwWkmnT/5VDt4zuvelH0kneyF6bIHHreFn33PQoj42LLARif8o820SrugAcukMf8erL63zhhzUbyyDJNjCYiMQP4Q0bSDGY3UQCQy6vxqY7hMC/IfF8g7qSeY2lY4ueOWs/VmLWZth1TaBRH9q7pjfj+1g+pEMzw+/utzVbGf7dLRTF+XABSbFk23QrW964Yz2TSPOZ/zkX5n6/0nOwj2qltfD6PPcL8YH6KFbF/EtczntOPew6ioIhQl4v2AFzykdUc1r5vWalUQn8msKyiSLrHFZySOF9NF0Sukl+P8rHF/trRvOyZKx+tJJsriV5xB+VSywmJMuj7t9vY6/kcch8bzfeMLgMmRttZEjrg1Sgwc3akfEaIVnvVawctP7Jhpm51AcJ8gmLandVDmJoYceb4E23PijKvzFS3NiIIDP3NkcKrE8DvkETK0hvHKa7jR4XicCIoB36Yxj9KENKefy8XF4vGwb8/7r05VIPVRk7sg41UhvizqUtQzOiSc4sBdRiRy6JzW1A5oOvdv984dck6pQk6qPE0s+QYgT1MpFF4tbxrFa2xA6U2EK3ZZKi3IlGh1q6FrzTnPUgigM4AlvmSGaJgbPi9fbEKp2Jqb7D/kW0ztbC8YFLxWGJ80J18VJXzNa94sbVSQ2IQoIJIV8/MUdtljxdpIOaRAndklwRr3L7D46j13PYB2lLvdN6S22rVZUU4oE/RaBqgRk5Ui85X6/wB+swT8PvauBs5HXR8OUEkhVuScrm8pEGqKnI9cuNGSAh/sPMqBAgbBWupIfbsYfZqhvbI7U4gnfAEdLwjx57AZXAR1MkyYVQlUnQjwjhPaGkIMEAkNa4s6lbzf+dH3hnWz640jiUx/I4xFiu7wGiBnjGa0hq49g+OYZG6N9upJjr1R23T+xkOCmpRfRCU2x8gonJQgAXfAeWr4fPH9HDDfIv334e9O6Ixdb6agygZeQ5jzTapkU51EguakguHkS7AwVyTtNpa3BSRBefzbNqXtzg3hsmOiTdMqn6EgvU7bkxgREdG1++coZcbT8hEzl3fVwY36Y5YiPbPne023gnPcYAQ==",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "id": "toolu_01CcywmKB1LWHrrmcZwFWvct",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "stichwort": "Bayerisches Hochschulinnovationsgesetz"
+      },
+      "name": "suche_regelwerk",
+      "type": "tool_use",
+      "toolset_name": null
+    },
+    {
+      "id": "toolu_01J2oCYuLzo76yh5SPA7prsc",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "stichwort": "Verordnung (EU) 2024/1689"
+      },
+      "name": "suche_regelwerk",
+      "type": "tool_use",
+      "toolset_name": null
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 3021
+    },
+    "cache_creation_input_tokens": 3021,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 4,
+    "output_tokens": 328,
+    "output_tokens_details": {
+      "thinking_tokens": 187
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}
