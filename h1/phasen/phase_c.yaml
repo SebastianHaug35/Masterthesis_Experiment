@@ -19,7 +19,7 @@ max_werkzeugaufrufe_h4: 40
 
 # Kostengrenzen (zusätzlich zum Projektbudget in ../budget.yaml, das dafür angehoben werden muss)
 budget_usd_auftrag: null   # nach Phase B festlegen (Schätzung ≈ 200–250 USD für 40 Läufe)
-budget_usd_lauf: 10.00
+budget_usd_lauf: 12.00
 
 domains:
   - eur-lex.europa.eu
@@ -27,7 +27,7 @@ domains:
   - gesetze-bayern.de
 
 laeufe: 5                 # je Konfiguration
-max_parallel: 4
+max_parallel: 2              # Opus: weniger parallele Aufrufe, damit die Budgetprüfung nicht überschießt
 max_retries: 4
 retry_wait_s: 10
 timeout_s: 900

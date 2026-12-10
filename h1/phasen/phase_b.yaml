@@ -19,8 +19,8 @@ max_werkzeugaufrufe_h4: 40
 
 # Kostengrenzen (zusätzlich zum Projektbudget in ../budget.yaml, das dafür angehoben werden muss)
 # Schätzung aus den Tokens von Phase A: A ≈ 5 USD, B ≈ 6 USD, H4 ≈ 0,5 USD
-budget_usd_auftrag: 20.00 # alle Phase-B-Läufe zusammen
-budget_usd_lauf: 10.00
+budget_usd_auftrag: 25.00 # alle Phase-B-Läufe zusammen (10.12.: echte Kosten ca. 9 USD je A-/B-Lauf)
+budget_usd_lauf: 12.00
 
 domains:
   - eur-lex.europa.eu
@@ -28,7 +28,7 @@ domains:
   - gesetze-bayern.de
 
 laeufe: 1
-max_parallel: 4
+max_parallel: 2              # Opus: weniger parallele Aufrufe, damit die Budgetprüfung nicht überschießt
 max_retries: 4
 retry_wait_s: 10
 timeout_s: 900
