@@ -1,5 +1,7 @@
 # ERGEBNIS H1 (inkl. H1b)
 
+> **WARNUNG Budget (10.12.2026):** 5,16 von 5,00 USD aus `budget.yaml` verbraucht (seit 21.10.2026). Keine weiteren Läufe, bis `budget.yaml` angehoben ist.
+
 Automatisch erzeugt von `python -m src.evaluate` (Abschnitte 1–4 und Material 5a). Alle Läufe sind gegen die **aktuelle** Soll-Liste ausgewertet und nach (`version`, `konfig`) gruppiert; Werte = Mittelwert ± Standardabweichung über die Läufe. Abschnitte 5–8 unten sind manuell gepflegt. Begriffe: `README.md`, `DECISIONS.md`. Details je Lauf: `results/kennzahlen.csv`, `funde_bewertet.csv`, `luecken_bewertet.csv`, `uebersehen.csv`.
 
 ## 1. Lauf-Metadaten
@@ -613,4 +615,15 @@ immer gefüllt (95 %). BayPVG Art. 75 (Eingruppierung/Einstellung) war die häuf
    getestet (DECISIONS 101–106). Vorschläge an den Planungs-Assistenten: (a) `budget.yaml` vor Phase B um ca. 15–20 USD
    anheben, vor Phase C nach den Kosten aus Phase B (Schätzung 200–250 USD); (b) ANWEISUNG/Aufträge: „Phase B“ für die
    finalen Läufe heißt jetzt Phase C.
+15. **Phase B gelaufen mit 5 USD Budget (10.12.2026, Codex auf Sebastians PC, Auswertung `results/phase_b/zusammenfassung.md`):**
+   H4 vollständig (0,73 USD, Werkzeuglimit 40 erreicht): strenger Wert 0,93, bedingter 0,93 (Zuordnung = Vorschlag Claude,
+   P15 Aufbewahren/Löschen steht im selben Task T5.9 und zählt deshalb als nicht erfüllt). Der Entwurf nennt Art. 4 und
+   Art. 26 AI Act, Art. 75a BayPVG und schließt Art. 75 BayPVG ausdrücklich aus (Falle erkannt). Konfig. A nach Stufe 1 und
+   ca. 9 von 25 Tasks am Projektbudget abgebrochen (3,59 USD, Lauf nach `runs_ungueltig/` verschoben, nicht eingecheckt).
+   Hochrechnung: ca. 0,3–0,35 USD je Task, also A und B je ca. 8–9 USD, Phase B ca. 18 USD, Phase C (40 Läufe) ca. 300 USD;
+   die Schätzung aus Phase A (5 USD je A-Lauf) war zu niedrig. Cache-Anteil der Eingabe ca. 77–81 %.
+   Das Budget wurde um 0,16 USD überschritten: Bei 4 parallelen Tasks prüft jeder Aufruf das Budget einzeln mit
+   geschätzten 6 000 Ausgabetokens, mehrere Aufrufe liefen gleichzeitig über die Grenze. Vorschlag: für Opus
+   `max_parallel` 1–2 oder eine höhere Ausgabeschätzung. Vorschlag an den Planungs-Assistenten: `budget.yaml` auf
+   ca. 25 USD für den Rest von Phase B (A und B vollständig) anheben.
 
