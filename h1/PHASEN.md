@@ -1,23 +1,24 @@
 # Phasen der Agent-Läufe (H1–H4)
 
-| | Phase A | Phase B |
-| --- | --- | --- |
-| Zweck | Testdurchlauf: Ablauf, Eingaben, Prompts, Kosten und Auswertung prüfen; Einstellungen für Phase B festlegen | finale Läufe der Thesis, entscheiden die Hypothesen |
-| Modell | günstiges OpenAI-Modell, Standard `gpt-6-luna` (austauschbar) | Claude Opus 5.5 (`claude-opus-5-5`) |
-| Fall | Fall 1 (Berufungsverfahren) | Fall 1 (Hypothesen), Fälle 2/3 explorativ, Fall 4 nur H2 |
-| Läufe | je Konfiguration 1 (A, B, H4), bei Bedarf mehr | je Kombination 5, zusammen 40 |
-| Konfiguration | `phasen/phase_a.yaml` | `phasen/phase_b.yaml` (noch nicht lauffähig) |
-| Läufe liegen in | `runs/phase_a/` | `runs/phase_b/` |
-| Ergebnisse in | `results/phase_a/` | `results/phase_b/` |
-| Kosten in `kosten/verbrauch.csv` | Spalte `auftrag` = `phase_a` | `phase_b` |
-| In der Thesis | offen (Entscheidung Sebastian) | Kapitel 6 |
+| | Phase A | Phase B | Phase C |
+| --- | --- | --- | --- |
+| Zweck | Testdurchlauf mit günstigem Modell: Ablauf, Eingaben, Prompts, Kosten und Auswertung prüfen | ein einzelner Testlauf mit Opus 5.5: Anschluss an die Claude-API, Kosten je Lauf, Einstellungen (effort, Werkzeuglimit) prüfen | finale Läufe der Thesis, entscheiden die Hypothesen |
+| Modell | günstiges OpenAI-Modell, Standard `gpt-6-luna` (austauschbar) | Claude Opus 5.5 (`claude-opus-5-5`) | Claude Opus 5.5 |
+| Fall | Fall 1 (Berufungsverfahren) | Fall 1 | Fall 1 (Hypothesen), Fälle 2/3 explorativ, Fall 4 nur H2 |
+| Läufe | je Konfiguration 1 (A, B, H4) | je Konfiguration 1 (A, B, H4) | je Kombination 5, zusammen 40 |
+| Konfiguration | `phasen/phase_a.yaml` | `phasen/phase_b.yaml` | `phasen/phase_c.yaml` (Budget und Fälle 2–4 offen) |
+| Läufe liegen in | `runs/phase_a/` | `runs/phase_b/` | `runs/phase_c/` |
+| Ergebnisse in | `results/phase_a/` | `results/phase_b/` | `results/phase_c/` |
+| Kosten in `kosten/verbrauch.csv` | Spalte `auftrag` = `phase_a` | `phase_b` | `phase_c` |
+| geschätzte Kosten | 0,32 USD (gelaufen 09.12.) | ca. 10–15 USD | ca. 200–250 USD |
+| In der Thesis | kurz als Probelauf, ohne Ergebnisse | kurz als Probelauf, ohne Ergebnisse (Vorschlag) | Kapitel 6 |
 
-Phase-A-Ergebnisse entscheiden **keine** Hypothese. Sie zeigen nur, ob alles läuft, was ein Lauf kostet und wo der Agent
+Ergebnisse aus Phase A und B entscheiden **keine** Hypothese. Sie zeigen nur, ob alles läuft, was ein Lauf kostet und wo der Agent
 an Grenzen stößt (z. B. Werkzeuglimit). Die alten Läufe v1–v3 (`runs/`, `config.yaml`, WiMi-Stelle) bleiben unverändert.
 
-## Was in Phase A geprüft wird
+## Was in Phase A und B geprüft wird
 
-| Hypothese | Lauf | Kennzahl (Thesis 4.x) | Schwelle für Phase B |
+| Hypothese | Lauf | Kennzahl (Thesis 4.x) | Schwelle (finale Läufe, Phase C) |
 | --- | --- | --- | --- |
 | H1 Regelwerke | Konfig. A, Stufe 1 | Trefferquote der Regelwerke (10 in der Referenz) | ≥ 0,84 (Etezadi et al.) |
 | H2 Zuordnung | Konfig. B (A ergänzend), Stufe 2 | Trefferquote auf Task-Ebene (25 Zeilen der Art Zuordnung), dazu Teilprozess- und Prozess-Ebene | ≥ 0,69 (Sai et al.) |
@@ -93,11 +94,41 @@ Wie bisher (CLAUDE.md): vor jedem API-Aufruf Prüfung gegen `../budget.yaml` (5 
 verbraucht) und gegen `budget_usd_lauf`/`budget_usd_auftrag` aus `phasen/phase_a.yaml`; jeder Aufruf wird in
 `kosten/verbrauch.csv` mit `auftrag = phase_a` protokolliert.
 
-## Was nach Phase A für Phase B zu tun ist
+## Phase B: ein Testlauf mit Claude Opus 5.5
 
-- Client für die Anthropic-API (Messages API mit Werkzeugen, gleiche Werkzeuge und Schemas), Preise und Budget in
-  `phasen/phase_b.yaml`; `budget.yaml` reicht für Phase B nicht (Planungs-Assistent).
-- Einstellungen aus Phase A übernehmen: Werkzeuglimit je Task, Denkaufwand, Parallelität.
+Gleicher Ablauf wie Phase A, nur mit `phasen/phase_b.yaml`. Der Client `src/llm_client_anthropic.py` nutzt dieselben
+Werkzeuge, Prompts, Schemas, Budgetprüfung und Protokolle wie der OpenAI-Client; `src.run` wählt ihn über
+`anbieter: anthropic`.
+
+Einstellungen (`phasen/phase_b.yaml`): `reasoning_effort: high` (bei Opus 5.5 = `output_config.effort`; Denken ist
+immer adaptiv an), Werkzeuglimit 40 je Task (Phase A: 30 oft erreicht), Prompt-Caching automatisch, keine
+Rückfallmodelle (ein stiller Modellwechsel würde den Versuch verfälschen), Preise 4,00 / 0,20 (Cache lesen) /
+5,00 (Cache schreiben) / 20,00 USD je 1 Mio. Tokens, Grenzen 10 USD je Lauf und 20 USD für Phase B.
+
+Geschätzte Kosten aus den Tokens von Phase A (Opus-Preise, Cache-Anteil wie in Phase A): Konfig. A ca. 5 USD,
+B ca. 6 USD, H4 ca. 0,5 USD, zusammen ca. 10–15 USD. Mehr Denken (effort high) und das höhere Werkzeuglimit
+können den Wert erhöhen; die Laufgrenze bricht dann ab.
+
+Voraussetzungen vor dem Start (kostenpflichtig, nur mit Sebastians Zustimmung):
+
+1. `ANTHROPIC_API_KEY` in `h1/.env` (siehe `.env.example`), am besten ein eigener Key mit Ausgabenlimit in der
+   Claude Console.
+2. `../budget.yaml` anheben (5 USD reichen nicht; ändert der Planungs-Assistent bzw. Sebastian, nie der Code).
+
+```
+docker compose build
+docker compose run --rm ma-h1 python -m src.run --config phasen/phase_b.yaml --konfig H4 --trocken   # kostenlos
+docker compose run --rm ma-h1 python -m src.run --config phasen/phase_b.yaml --konfig H4   # zuerst der günstigste Lauf
+docker compose run --rm ma-h1 python -m src.run --config phasen/phase_b.yaml --konfig A
+docker compose run --rm ma-h1 python -m src.run --config phasen/phase_b.yaml --konfig B
+# H4 von Hand zuordnen (runs/phase_b/<lauf>_H4_1/h4_zuordnung.csv), dann:
+docker compose run --rm ma-h1 python -m src.phase_auswertung --config phasen/phase_b.yaml
+```
+
+## Was nach Phase B für Phase C zu tun ist
+
+- Einstellungen aus Phase B in `phasen/phase_c.yaml` übernehmen (effort, Werkzeuglimit, Laufgrenze) und
+  `budget_usd_auftrag` aus den tatsächlichen Kosten je Lauf festlegen; `budget.yaml` entsprechend anheben.
 - Fälle 2 und 3 als `input/fall2/`, `input/fall3/` aus den Ablauftabellen erzeugen; Fall 4 (Sai, nur H2) mit eigenem
   Werkzeug für die Absätze der Studie.
-- Eingaben, Prompts, Werkzeuge und Einstellungen vor Phase B einfrieren (eigene Version im Repository).
+- Eingaben, Prompts, Werkzeuge und Einstellungen vor Phase C einfrieren (eigene Version im Repository).

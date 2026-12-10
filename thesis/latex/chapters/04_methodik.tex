@@ -385,12 +385,14 @@ Fall~1 bis Fall~3 laufen in beiden Konfigurationen, Fall~4 nur mit der vorgegebe
 % Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
 Damit ergeben sich sechs Kombinationen für Fall~1 bis Fall~3 und zwei Kombinationen für Fall~4, zusammen acht Kombinationen und 40~Läufe.
 
-% Probelauf am 08.12.2026 ergänzt (Entscheidung Sebastian: kurz erwähnen, ohne Ergebnisse), Freigabe offen
-Vor den finalen Läufen prüft ein Probelauf mit Fall~1, ob Eingaben, Werkzeuge und Auswertung zusammen funktionieren.
-Der Probelauf nutzt das günstige Modell GPT-6 Luna von OpenAI mit je einem Lauf in Konfiguration~A (der Agent bestimmt die Regelwerke selbst), in Konfiguration~B (die Regelwerke sind vorgegeben) und für den Prozessentwurf aus H4, damit Fehler im Aufbau vor den teureren finalen Läufen auffallen.
-Aus dem Probelauf folgen die Einstellungen der finalen Läufe, etwa die Grenze der Werkzeugaufrufe je Task und das Budget.
-Die Hypothesen werden ausschließlich mit den finalen Läufen geprüft, weil nur diese mit Claude Opus~5.5 und eingefrorenen Einstellungen laufen.
-\offen{Einstellungen aus dem Probelauf: Grenze der Werkzeugaufrufe je Task, Denkaufwand bei Opus~5.5, Kosten je Lauf}
+% Probelauf am 08.12.2026 ergänzt (Entscheidung Sebastian: kurz erwähnen, ohne Ergebnisse), am 10.12.2026 auf zwei Probeläufe erweitert, Freigabe offen
+Vor den finalen Läufen prüfen zwei Probeläufe mit Fall~1, ob Eingaben, Werkzeuge und Auswertung zusammen funktionieren.
+Jeder Probelauf besteht aus je einem Lauf in Konfiguration~A (der Agent bestimmt die Regelwerke selbst), in Konfiguration~B (die Regelwerke sind vorgegeben) und für den Prozessentwurf aus H4.
+Der erste Probelauf nutzt das günstige Modell GPT-6 Luna von OpenAI, damit Fehler im Aufbau bei geringen Kosten auffallen.
+Der zweite Probelauf nutzt bereits Claude Opus~5.5 und zeigt, ob der Anschluss an dieses Modell funktioniert und was ein Lauf kostet.
+Aus beiden Probeläufen folgen die Einstellungen der finalen Läufe, etwa die Grenze der Werkzeugaufrufe je Task, der Denkaufwand und das Budget.
+Die Hypothesen werden ausschließlich mit den finalen Läufen geprüft, weil nur diese alle Fälle umfassen und mit eingefrorenen Einstellungen laufen.
+\offen{Einstellungen aus den Probeläufen: Grenze der Werkzeugaufrufe je Task, Denkaufwand bei Opus~5.5, Kosten je Lauf}
 Vor den finalen Läufen werden Prompts, Werkzeuge, Eingaben und Einstellungen eingefroren, also festgeschrieben und danach unverändert gelassen.
 Der eingefrorene Stand erhält eine eigene Version im Repository, und alle finalen Läufe nutzen ausschließlich diesen Stand.
 Die Festlegung vor den finalen Läufen verhindert, dass der Agent nachträglich an die Referenz angepasst wird.

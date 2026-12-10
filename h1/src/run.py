@@ -70,6 +70,9 @@ def ein_lauf(cfg: Config, konfig: str, lauf_nr: int, trocken: bool = False) -> P
     if trocken:
         from .trocken import TrockenClient
         client = TrockenClient(cfg, raw_dir, run_id)
+    elif cfg.anbieter == "anthropic":
+        from .llm_client_anthropic import AnthropicClient
+        client = AnthropicClient(cfg, raw_dir, run_id)
     else:
         client = LLMClient(cfg, raw_dir, run_id)
     protokoll = {"fehler": [], "stufe2_fehlgeschlagen": [], "abgebrochen": False}

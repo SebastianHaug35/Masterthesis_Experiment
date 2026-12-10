@@ -1,35 +1,45 @@
-# Phase B: finale Läufe mit Claude Opus 5.5 (Thesis Kapitel 4, 40 Läufe). NOCH NICHT LAUFFÄHIG.
-# Offen: Client für die Anthropic-API (anbieter: anthropic), Preise, Budget, Werkzeuglimit nach Phase A festlegen,
-# Fälle 2–4. Bis dahin bricht src.run mit einer Meldung ab. Beschreibung: PHASEN.md
+# Phase B: ein einzelner Testlauf mit Claude Opus 5.5 (Fall 1, je ein Lauf Konfig. A, B und H4).
+# Zweck: Anschluss an die Claude-API, Kosten je Lauf und Einstellungen (effort, Werkzeuglimit) prüfen,
+# bevor Phase C (finale Läufe) startet. Ergebnisse aus Phase B entscheiden KEINE Hypothese. Beschreibung: PHASEN.md
 phase: B
-version: phase_b
-auftrag: phase_b
+version: phase_b          # steht in meta.json; das Auftragsbudget unten zählt nur Läufe dieser Version
+auftrag: phase_b          # Spalte "auftrag" in ../kosten/verbrauch.csv
 fall: fall1
 
 anbieter: anthropic
 model: claude-opus-5-5
-reasoning_effort: offen    # nach Phase A festlegen
+# Denken ist bei Opus 5.5 immer adaptiv an; effort steuert die Tiefe (low|medium|high|xhigh|max, Standard medium).
+# high: Phase A zeigte Lücken bei Fundstellen (Genauigkeit H2 0,34, H3 0,50/0,75); dieselbe Stufe soll in Phase C gelten.
+reasoning_effort: high
 
 suche: eigen
-max_werkzeugaufrufe_stufe1: 30
-max_werkzeugaufrufe_stufe2: 30
+max_werkzeugaufrufe_stufe1: 40   # Phase A: Limit 30 in 9 (A) bzw. 8 (B) von 25 Tasks erreicht
+max_werkzeugaufrufe_stufe2: 40
 max_werkzeugaufrufe_h4: 40
 
-budget_usd_auftrag: null   # nach Phase A festlegen (Thesis: "Das Budget für die finalen Läufe beträgt ... USD")
-budget_usd_lauf: null
+# Kostengrenzen (zusätzlich zum Projektbudget in ../budget.yaml, das dafür angehoben werden muss)
+# Schätzung aus den Tokens von Phase A: A ≈ 5 USD, B ≈ 6 USD, H4 ≈ 0,5 USD
+budget_usd_auftrag: 20.00 # alle Phase-B-Läufe zusammen
+budget_usd_lauf: 10.00
 
 domains:
   - eur-lex.europa.eu
   - gesetze-im-internet.de
   - gesetze-bayern.de
 
-laeufe: 5
+laeufe: 1
 max_parallel: 4
 max_retries: 4
 retry_wait_s: 10
 timeout_s: 900
 
-preise: {}                 # vor dem ersten Lauf eintragen
+# Preise in USD je 1 Mio. Tokens, Stand 10.12.2026 (Claude Opus 5.5): Eingabe 4, Cache lesen 0,20,
+# Cache schreiben (5 min) 5, Ausgabe 20. Denktokens zählen als Ausgabe.
+preise:
+  input_pro_mio: 4.00
+  cached_input_pro_mio: 0.20
+  cache_write_pro_mio: 5.00
+  output_pro_mio: 20.00
 
 pfade:
   input: input/fall1

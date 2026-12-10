@@ -38,12 +38,12 @@ class Config:
 
     @property
     def api_key(self) -> str:
-        if self.anbieter != "openai":
-            raise SystemExit(f"Anbieter '{self.anbieter}' ist noch nicht umgesetzt (nur openai). "
-                             "Phase B (Claude) braucht einen eigenen Client, siehe PHASEN.md.")
-        key = os.environ.get("OPENAI_API_KEY", "").strip()
+        variable = {"openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}.get(self.anbieter)
+        if not variable:
+            raise SystemExit(f"Anbieter '{self.anbieter}' ist nicht umgesetzt (openai oder anthropic).")
+        key = os.environ.get(variable, "").strip()
         if not key:
-            raise SystemExit("OPENAI_API_KEY fehlt (in .env eintragen, siehe .env.example).")
+            raise SystemExit(f"{variable} fehlt (in .env eintragen, siehe .env.example).")
         return key
 
 

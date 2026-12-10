@@ -322,7 +322,7 @@ def zusammenfassung(cfg: Config, k: pd.DataFrame, trocken: bool) -> str:
     md += [f"Läufe: {len(k)} ({', '.join(f'{x}: {n}' for x, n in k['konfig'].value_counts().sort_index().items())}), "
            f"Modell: {', '.join(sorted(k['modell'].dropna().unique()))}, "
            f"geschätzte Kosten zusammen: {k['kosten_usd'].fillna(0).sum():.2f} USD", "",
-           "| Kennzahl | Konfig. | n | Mittelwert | Spannweite | Schwelle (Phase B) |",
+           "| Kennzahl | Konfig. | n | Mittelwert | Spannweite | Schwelle (finale Läufe) |",
            "| --- | --- | --- | --- | --- | --- |"]
     for konfig, spalte, text, schwelle_key in ZEILEN:
         if spalte not in k:

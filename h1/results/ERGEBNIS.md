@@ -608,4 +608,9 @@ immer gefüllt (95 %). BayPVG Art. 75 (Eingruppierung/Einstellung) war die häuf
    Funde je Lauf (manuell zu prüfen); (c) die Falle (Art. 75 BayPVG) wird in beiden Konfigurationen als fehlender Schritt
    gemeldet; (d) H1 übersieht BeamtStG; (e) H3 findet in keinem Lauf Art. 4 AI Act, Art. 75a BayPVG, Art. 26 Abs. 11 AI Act;
    (f) H4: Zuordnung der Schritte als Vorschlag eingetragen (strenger Wert 0,67, bedingter 1,00), Prüfung durch Sebastian offen.
+14. **Phase B / Phase C (Sebastian, 10.12.2026):** Phase B = ein Testlauf mit Claude Opus 5.5 (Fall 1, je 1 Lauf A, B,
+   H4; `phasen/phase_b.yaml`), Phase C = finale Läufe (`phasen/phase_c.yaml`). Claude-Client gebaut und ohne Kosten
+   getestet (DECISIONS 101–106). Vorschläge an den Planungs-Assistenten: (a) `budget.yaml` vor Phase B um ca. 15–20 USD
+   anheben, vor Phase C nach den Kosten aus Phase B (Schätzung 200–250 USD); (b) ANWEISUNG/Aufträge: „Phase B“ für die
+   finalen Läufe heißt jetzt Phase C.
 
