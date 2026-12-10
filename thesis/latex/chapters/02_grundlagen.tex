@@ -279,7 +279,31 @@ Aus einem Gesetzestext entsteht damit eine Matrix mit einer Zeile je Token, auf 
   \caption[Vom Text zu Vektoren]{Die Abbildung zeigt, wie ein Satz aus Fall~1 in Zahlen übersetzt wird. Die Tokens und ihre Nummern stammen aus dem Tokenizer o200k\_base von GPT-4o, die Farbwerte der Vektoren sind schematisch. Eigene Darstellung.}
   \label{fig:tokens}
 \end{figure}
-\offen{Abbildung: wie Embeddings im Training gelernt werden}
+% Sätze am 10.12.2026 von Sebastian freigegeben ("bitte umsetzen"), Abbildungen 2.7/2.8 Entwurf
+Dass ähnliche Bedeutungen ähnliche Vektoren erhalten, ist für diese Arbeit zentral, weil ein Prozessschritt und die passende Vorschrift dieselbe Sache oft mit verschiedenen Wörtern beschreiben, etwa \enquote{Professur besetzen} im Prozess und \enquote{Berufung} im BayHIG.
+Furnas et al. zeigten, dass zwei Personen für denselben Gegenstand in weniger als 20~Prozent der Fälle dasselbe Wort wählen, und eine Suche nach gleichen Wörtern verfehlt deshalb viele passende Stellen~\cite{furnas1987}.
+Dass Vektoren Bedeutung erfassen können, beruht auf der Verteilungshypothese (englisch \emph{Distributional Hypothesis}), nach der Wörter mit ähnlicher Bedeutung in ähnlichen Umgebungen aus Nachbarwörtern stehen~\cite{harris1954, firth1957}.
+Rubenstein und Goodenough bestätigten diesen Zusammenhang in einem Versuch, denn Wortpaare, die Versuchspersonen als bedeutungsgleich einstuften, standen in Texten auch in ähnlicheren Umgebungen~\cite{rubenstein1965}.
+Das Verfahren Word2Vec macht aus der Hypothese eine Lernaufgabe, indem ein kleines neuronales Netz zu jedem Wort eines Textes die Wörter in seiner Umgebung vorhersagt und dabei die Vektoren anpasst~\cite{mikolov2013}.
+Weil \enquote{Präsident} und \enquote{Rektor} in Hochschultexten ähnliche Nachbarn haben, etwa \enquote{Hochschule}, \enquote{ernennt} und \enquote{Leitung}, schiebt das Training ihre Vektoren nahe zusammen (Abbildung~\ref{fig:word2vec}).
+Auch Beziehungen zwischen Wörtern werden so zu Richtungen im Raum, zum Beispiel liegt der Vektor von \enquote{Madrid} minus \enquote{Spanien} plus \enquote{Frankreich} am nächsten am Vektor von \enquote{Paris}~\cite{mikolov2013}.
+In einem Sprachmodell entsteht die Embedding-Tabelle auf dieselbe Weise im Vortraining, nämlich als Nebenprodukt der Vorhersage des nächsten Tokens.
+Jedes Token erhält in der Tabelle allerdings genau einen Vektor, sodass \enquote{Berufung} im Berufungsverfahren und im Gerichtsverfahren gleich dargestellt wird.
+Das Modell berechnet deshalb in jeder Schicht aus der Tabelle neue Vektoren, die den Zusammenhang des ganzen Textes einbeziehen (Abschnitt~\ref{sec:attention}, Abbildung~\ref{fig:kontextvektor}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/abb_2_7_embeddings_lernen.pdf}
+  \caption[Wie Embeddings gelernt werden]{Die Abbildung zeigt, wie Word2Vec Wortvektoren lernt. Teil a zeigt die Lernaufgabe an zwei Sätzen mit ähnlichen Nachbarn, Teil b die Lage der Vektoren vor und nach dem Training, Teil c eine Beziehung zwischen Wörtern als Richtung (Beispiel aus Mikolov et al.~\cite{mikolov2013}). Die Lage der Punkte ist schematisch. Eigene Darstellung.}
+  \label{fig:word2vec}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/abb_2_8_kontextvektoren.pdf}
+  \caption[Ein Vektor je Token und Vektoren im Zusammenhang]{Die Abbildung zeigt das Wort \enquote{Berufung} in zwei Sätzen. Die Embedding-Tabelle gibt beiden Vorkommen denselben Vektor, nach den Transformer-Schichten liegt jedes Vorkommen bei den Wörtern seines Satzes. Die Lage der Punkte ist schematisch. Eigene Darstellung.}
+  \label{fig:kontextvektor}
+\end{figure}
 
 \subsubsection{Rekurrente Netze und Transformer}\label{sec:rnn_transformer}
 \offen{Untertitel: Attention ersetzt die Rekurrenz von RNN und LSTM (Abbildung RNN gegen Attention liegt vor)}
