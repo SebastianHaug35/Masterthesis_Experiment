@@ -10,7 +10,7 @@
 % Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
 \textbf{Zentrale Forschungsfrage:} Kann ein LLM-Agent für einen Geschäftsprozess die geltenden Vorschriften selbst recherchieren, den Arbeitsschritten zuordnen und fehlende Schritte erkennen, und wie schneidet er dabei gegenüber einem kleinen, eigens trainierten Modell ab?
 
-Die zentrale Forschungsfrage wird entlang einer Kette von drei Schritten untersucht, nämlich Regelwerke bestimmen, Vorschriften zuordnen und fehlende Schritte erkennen (Abbildung~\ref{fig:untersuchungskette}). Jeder Schritt verarbeitet das Ergebnis des vorherigen und wird durch eine eigene Hypothese geprüft. Hypothese H4 kehrt die Blickrichtung um und lässt den Agenten den Prozess selbst entwerfen. Hypothese H5 vergleicht den Agenten mit einem kleinen Modell, das aus den Zuordnungen von Fachleuten gelernt hat.
+Die zentrale Forschungsfrage wird entlang einer Kette von drei Schritten untersucht, nämlich Regelwerke bestimmen, Vorschriften zuordnen und fehlende Schritte erkennen (Abbildung~\ref{fig:untersuchungskette}). Jeder Schritt verarbeitet das Ergebnis des vorherigen und wird durch eine eigene Hypothese geprüft. Hypothese H4 kehrt die Blickrichtung um und lässt den Agenten den Prozess selbst entwerfen. Hypothese H5 vergleicht den Agenten mit einem kleinen Modell, das aus den Zuordnungen von Fachleuten gelernt hat. Hypothese H6 prüft, ob ein Laufzeitmonitor die zugeordneten Vorschriften durchsetzt, während ein KI-Agent den Prozess ausführt.
 
 \begin{figure}[H]
   \centering
@@ -40,6 +40,11 @@ Die vierte Forschungsfrage (FF4) lautet: Erreicht ein kleines Modell, das aus de
 Hypothese H5 besagt, dass ein Cross-Encoder (ein kleines Sprachmodell, das bewertet, wie gut ein Rechtsabsatz zu einem Task passt), der auf einer Fallstudie von Sai et al.~\cite{sai2024} feinjustiert wurde, in der jeweils anderen Fallstudie auf Ebene der Tasks eine höhere \fb{trefferquote} erreicht als das untrainierte Embedding-Verfahren der Studie ($> 0{,}35$ bei der Versicherung, $> 0{,}24$ bei der Bank).
 Zur Einordnung läuft außerdem ein zweites Modell auf Fall~1, das mit deutschen Rechtsfragen aus dem Datensatz GerLayQA trainiert wurde.
 
+% 11.12.2026 H6 (Laufzeit) zurückgeholt (Entscheidung Sebastian), Freigabe offen
+\subsubsection{Vorschriften zur Laufzeit durchsetzen}\label{sec:ff5}
+Die fünfte Forschungsfrage (FF5) lautet: Lassen sich die zugeordneten Vorschriften während der Ausführung eines Prozesses durchsetzen, indem ein Monitor jede Aktion eines KI-Agenten vorher prüft?
+Hypothese H6 besagt, dass ein Laufzeitmonitor (ein Programm, das jede Aktion eines KI-Agenten vor der Ausführung prüft und unzulässige Aktionen blockiert), dessen Prüfregeln ein Sprachmodell aus der geprüften Referenzzuordnung erzeugt, mindestens so viele unzulässige Aktionen blockiert wie die von einem Sprachmodell erzeugten Regeln bei AgentSpec~\cite{wang2026agentspec} (Anteil blockiert $\geq 0{,}71$).
+
 \subsection{Beitrag der Arbeit}
 % Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
 Diese Arbeit untersucht, wie weit ein LLM-Agent selbst erkennen kann, welche Vorschriften für einen Geschäftsprozess gelten und bei welchen Schritten sie greifen.
@@ -50,7 +55,7 @@ Als eigene Entwicklung trainiert die Arbeit einen Cross-Encoder mit den Zuordnun
 Sai et al.~\cite{sai2024} ordnen Vorschriften den Schritten eines Prozesses zu, geben die Rechtstexte aber vor, und Agenten wie L-MARS~\cite{yuan2025} suchen selbst nach Rechtsquellen, allerdings zu einzelnen Rechtsfragen (Kapitel~\ref{ch:verwandte_arbeiten}).
 Grohs et al.~\cite{grohs2025} erkennen übersprungene Schritte in Abläufen, und Kourani et al.~\cite{kourani2024} lassen Sprachmodelle Prozessmodelle entwerfen, beide ohne Bezug zu Vorschriften.
 Diese Arbeit verbindet diese Teile in einem Agenten und misst jeden Schritt an einem Wert aus der jeweiligen Studie.
-Wie sich die zugeordneten Vorschriften während der Ausführung eines Prozesses durchsetzen lassen, beschreibt der Ausblick als nächsten Schritt (Kapitel~\ref{ch:fazit}).
+Schließlich übersetzt ein Sprachmodell die geprüften Zuordnungen in Prüfregeln, mit denen ein Laufzeitmonitor die Vorschriften während der Ausführung des Prozesses durchsetzt (H6).
 
 \subsection{Aufbau der Arbeit}
 \offen{Aufbau der Arbeit}
