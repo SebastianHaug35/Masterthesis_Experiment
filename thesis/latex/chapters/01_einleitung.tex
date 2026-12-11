@@ -38,15 +38,18 @@ Die dritte Forschungsfrage (FF3) lautet: Wie beeinflussen die Gestaltung des Pro
 \subsubsection{Vergleich mit einem trainierten Modell}\label{sec:ff4}
 Die vierte Forschungsfrage (FF4) lautet: Erreicht ein kleines Modell, das aus den Zuordnungen von Fachleuten gelernt hat, bei der Zuordnung von Vorschriften zu Tasks ähnliche Werte wie der Agent?
 Hypothese H5 besagt, dass ein Cross-Encoder (ein kleines Sprachmodell, das bewertet, wie gut ein Rechtsabsatz zu einem Task passt), der auf einer Fallstudie von Sai et al.~\cite{sai2024} feinjustiert wurde, in der jeweils anderen Fallstudie auf Ebene der Tasks eine höhere \fb{trefferquote} erreicht als das untrainierte Embedding-Verfahren der Studie ($> 0{,}35$ bei der Versicherung, $> 0{,}24$ bei der Bank).
-Zur Einordnung laufen das untrainierte und das trainierte Modell zusätzlich auf Fall~1.
+Zur Einordnung läuft außerdem ein zweites Modell auf Fall~1, das mit deutschen Rechtsfragen aus dem Datensatz GerLayQA trainiert wurde.
 
 \subsection{Beitrag der Arbeit}
 % Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
 Diese Arbeit untersucht, wie weit ein LLM-Agent selbst erkennen kann, welche Vorschriften für einen Geschäftsprozess gelten und bei welchen Schritten sie greifen.
 Der Agent recherchiert die Regelwerke, die für eine Organisation gelten, ordnet ihre Vorschriften den einzelnen Tasks zu und ergänzt rechtlich gebotene Schritte, die im Prozess fehlen (H1 bis H3).
 Außerdem entwirft er einen Prozess selbst, und es wird geprüft, ob die gebotenen Schritte darin in einer zulässigen Reihenfolge stehen (H4).
-Als eigene Entwicklung trainiert die Arbeit einen Cross-Encoder mit den Zuordnungen der Fachleute aus der Studie von Sai et al.\ und vergleicht ihn mit dem Agenten und mit dem untrainierten Verfahren der Studie (H5).
-Die verwandten Arbeiten behandeln jeweils einen Teil dieser Aufgaben (Kapitel~\ref{ch:verwandte_arbeiten}), diese Arbeit verbindet sie und misst jeden Schritt an einem Wert aus der Literatur.
+Als eigene Entwicklung trainiert die Arbeit einen Cross-Encoder mit den Zuordnungen der Fachleute aus der Studie von Sai et al.\ und mit deutschen Rechtsfragen und vergleicht ihn mit dem Agenten und mit dem untrainierten Verfahren der Studie (H5).
+% 11.12.2026 Satz 9 durch drei Sätze ersetzt (Sebastian: passt)
+Sai et al.~\cite{sai2024} ordnen Vorschriften den Schritten eines Prozesses zu, geben die Rechtstexte aber vor, und Agenten wie L-MARS~\cite{yuan2025} suchen selbst nach Rechtsquellen, allerdings zu einzelnen Rechtsfragen (Kapitel~\ref{ch:verwandte_arbeiten}).
+Grohs et al.~\cite{grohs2025} erkennen übersprungene Schritte in Abläufen, und Kourani et al.~\cite{kourani2024} lassen Sprachmodelle Prozessmodelle entwerfen, beide ohne Bezug zu Vorschriften.
+Diese Arbeit verbindet diese Teile in einem Agenten und misst jeden Schritt an einem Wert aus der jeweiligen Studie.
 Wie sich die zugeordneten Vorschriften während der Ausführung eines Prozesses durchsetzen lassen, beschreibt der Ausblick als nächsten Schritt (Kapitel~\ref{ch:fazit}).
 
 \subsection{Aufbau der Arbeit}
