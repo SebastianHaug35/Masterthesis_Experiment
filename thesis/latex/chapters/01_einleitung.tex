@@ -37,7 +37,7 @@ Die dritte Forschungsfrage (FF3) lautet: Wie beeinflussen die Gestaltung des Pro
 % Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
 \subsubsection{Vergleich mit einem trainierten Modell}\label{sec:ff4}
 Die vierte Forschungsfrage (FF4) lautet: Erreicht ein kleines Modell, das aus den Zuordnungen von Fachleuten gelernt hat, bei der Zuordnung von Vorschriften zu Tasks ähnliche Werte wie der Agent?
-Hypothese H5 besagt, dass ein Cross-Encoder (ein kleines Sprachmodell, das bewertet, wie gut ein Rechtsabsatz zu einem Task passt), der auf einer Fallstudie von Sai et al.~\cite{sai2024} feinjustiert wurde, in der jeweils anderen Fallstudie auf Ebene der Tasks eine höhere \fb{trefferquote} erreicht als das untrainierte Embedding-Verfahren der Studie ($> 0{,}35$ bei der Versicherung, $> 0{,}24$ bei der Bank).
+Hypothese H5 besagt, dass ein Cross-Encoder (ein kleines Sprachmodell, das bewertet, wie gut ein Rechtsabsatz zu einem Task passt), der auf einer Fallstudie von Sai et al.~\cite{sai2024} feinjustiert wurde, in der jeweils anderen Fallstudie auf Ebene der Tasks eine höhere \fb{trefferquote} erreicht als derselbe Cross-Encoder ohne Training, wenn beide je Task gleich viele Absätze auswählen.
 Zur Einordnung läuft außerdem ein zweites Modell auf Fall~1, das mit deutschen Rechtsfragen aus dem Datensatz GerLayQA trainiert wurde.
 
 % 11.12.2026 H6 (Laufzeit) zurückgeholt (Entscheidung Sebastian), Freigabe offen

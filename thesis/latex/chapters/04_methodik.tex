@@ -157,7 +157,7 @@ Für den Fall wird angenommen, dass die Hochschule ein KI-Werkzeug einsetzt, das
 Der Fall eignet sich als Hauptfall, weil alle Vorschriften frei zugänglich sind und eine Fachperson der Hochschule die Referenz prüfen kann.
 Er verbindet mehrere Rechtsebenen, etwa die DSGVO (EU), das Beamtenrecht (Bund) sowie das BayHIG und das BayPVG (Land), sodass Stufe~1 das Bestimmen der Regelwerke über Ebenen hinweg prüft.
 Das KI-Werkzeug macht den Prozess zu einem Anwendungsfall des AI Act, denn KI-Systeme zur Auswahl von Bewerbungen gelten dort als Hochrisiko-Systeme (Art.~6 Abs.~2 mit Anhang~III Nr.~4) \cite{aiact2024}.
-Der Ablauf eines Berufungsverfahrens ist durch Gesetz und Berufungsordnung weitgehend festgelegt, etwa die Ausschreibung vor der Bildung der Kommission, und liefert dadurch klare Reihenfolge-Paare für H4.
+Der Ablauf eines Berufungsverfahrens ist durch Gesetz und Berufungsordnung weitgehend festgelegt, etwa die Stellungnahme des Senats vor der Entscheidung über den Ruf, und liefert dadurch klare Reihenfolge-Paare für H4.
 Schritte wie die Beteiligung der Schwerbehindertenvertretung oder die Datenschutz-Folgenabschätzung (Prüfung der Risiken einer Datenverarbeitung vor ihrem Beginn) fehlen im Eingabeprozess bewusst, damit H3 prüft, ob der Agent sie ergänzt.
 Profil und Ablauf mit Referenz stehen in Anhang~\ref{anh:fall1}.
 
@@ -450,6 +450,7 @@ Die Fachleute aus Abschnitt~\ref{sec:fachliche_pruefung} prüfen die Referenzfä
 Im ersten Schritt entstehen die Prüfregeln.
 Eine Prüfregel legt fest, unter welcher Bedingung eine Aktion erlaubt ist, zum Beispiel \enquote{Die Shortlist darf erst festgelegt werden, wenn der Ausschuss das Ranking geprüft hat}.
 Der Agent übersetzt jede Zeile der geprüften Referenzzuordnung in eine solche Regel in einem festen Format.
+Dazu lädt er den Wortlaut der Vorschrift mit demselben Werkzeug wie in Stufe~2 und leitet die Regel aus diesem Text ab, wie es C-Trace für die DSGVO von Hand getan hat.
 Er geht dabei von der geprüften Referenz aus, damit Fehler aus H2 und H3 das Ergebnis von H6 unberührt lassen.
 \offen{Format der Regeln}
 

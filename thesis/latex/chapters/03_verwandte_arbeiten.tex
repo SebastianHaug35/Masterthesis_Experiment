@@ -107,7 +107,7 @@ Der Monitor zeichnet jeden Werkzeugaufruf auf, prüft vor der Ausführung, ob de
 Die Regeln bilden vier Grundsätze der DSGVO ab, etwa die Einwilligung vor der Verarbeitung und das Recht auf Löschung.
 Hier liegt der Unterschied zu dieser Arbeit, denn Kahani et al. haben die vier Regeln von Hand geschrieben.
 Sie setzen voraus, dass bekannt ist, welche Vorschriften für einen Prozess gelten und wie daraus Regeln entstehen.
-Genau diese Schritte untersucht diese Arbeit, indem ein Agent die Vorschriften selbst findet und daraus die Regeln für den Monitor ableitet (H6).
+Genau diesen Schritt untersucht diese Arbeit, indem ein Sprachmodell aus den Vorschriften, die den Schritten des Prozesses zugeordnet sind, die Regeln für den Monitor ableitet (H6).
 Damit verbindet die Arbeit die Zuordnung von Sai et al. mit der Durchsetzung von Kahani et al.
 Für den Aufbau der eigenen Versuche dient C-Trace zusätzlich als methodisches Vorbild.
 Kahani et al. prüfen den Monitor an vier Anwendungsfällen mit einem Sprachmodell (GPT-4o mini) als Agent.
@@ -131,8 +131,10 @@ Diese Aufgabe kommt H3 am nächsten, weil auch dort ein Schritt erkannt werden m
 Kourani et al.~\cite{kourani2024} lassen 16 Sprachmodelle Prozessmodelle aus Beschreibungen erzeugen und vergleichen sie mit einem Referenzmodell, wobei das beste Modell (Claude~3.5 Sonnet) einen Wert von 0,93 erreicht.
 Diese Aufgabe ähnelt H4, gibt dem Modell aber den Ablauf in Worten vor, während der Agent in dieser Arbeit die gebotenen Schritte selbst kennen muss.
 % Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
-Für H5 dient das untrainierte Embedding-Verfahren von Sai et al.~\cite{sai2024} selbst als Bezugswert, nämlich seine Trefferquote auf Ebene der Tasks von 0,35 bei der Versicherung und 0,24 bei der Bank (Tabelle~\ref{tab:sai_ergebnisse}).
-Dieser Wert passt, weil das trainierte Modell dieselbe Aufgabe auf denselben Daten löst und sich allein durch das Training unterscheidet.
+% 11.12.2026 korrigiert (Durchsicht Inkonsistenzen, Sebastian: bitte fixen), Freigabe offen
+Für H5 dient derselbe Cross-Encoder ohne Training als Bezugswert, wenn beide Modelle je Task gleich viele Absätze auswählen.
+Dieser Bezugswert passt, weil beide Modelle dieselbe Aufgabe auf denselben Daten lösen und sich allein durch das Training unterscheiden.
+Die Werte des Embedding-Verfahrens von Sai et al.~\cite{sai2024} (0,35 bei der Versicherung und 0,24 bei der Bank, Tabelle~\ref{tab:sai_ergebnisse}) eignen sich dafür weniger, weil die Studie die Modelle und die Zahl der ausgewählten Absätze offenlässt.
 % 11.12.2026 H6 (Laufzeit) zurückgeholt (Entscheidung Sebastian), Freigabe offen
 Kim et al.~\cite{kim2026} übersetzen Artikel der DSGVO und des AI Act in ausführbare Regeln, die anschließend Fälle auf Verstöße prüfen, und erkennen bei der DSGVO 75\,\% und beim AI Act 85\,\% der Verstöße.
 Diese Aufgabe entspricht der zusätzlichen Auswertung der Prüfregeln in H6, weil auch dort aus Gesetzestext erzeugte Regeln über konkrete Fälle entscheiden.
