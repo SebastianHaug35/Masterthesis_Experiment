@@ -313,7 +313,7 @@ Der Rechner muss dabei neben den Gewichten auch deren Gradienten und die Zwische
 % Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
 Bei kleinen Modellen wie einem Cross-Encoder mit einigen zehn bis einigen hundert Millionen Parametern (Abschnitt~\ref{sec:bi_cross_encoder}) passt dieser Speicherbedarf auf eine einzelne Grafikkarte.
 Während das Vortraining großer Modelle viele Grafikprozessoren über Wochen beschäftigt (Abschnitt~\ref{sec:vortraining}), gelingt eine solche Feinjustierung deshalb auf einem einzelnen Rechner.
-Diese Arbeit feinjustiert einen Cross-Encoder mit den Zuordnungen der Fachleute aus der Studie von Sai et al.~\cite{sai2024}, also mit Paaren aus Task und Rechtsabsatz, die als relevant oder nicht relevant markiert sind (H5, Abschnitt~\ref{sec:h5}).
+Diese Arbeit feinjustiert einen Cross-Encoder mit den Zuordnungen der Fachleute aus der Studie von Sai et al.~\cite{sai2024}, also mit Paaren aus Task und Rechtsabsatz, die als relevant oder nicht relevant markiert sind, und in einer zweiten Variante mit deutschen Rechtsfragen von Laien aus dem Datensatz GerLayQA (H5, Abschnitt~\ref{sec:h5}).
 Für sehr große Modelle gibt es sparsamere Verfahren wie Low-Rank Adaptation (LoRA), die nur eine kleine Änderung der Gewichte lernen~\cite{hu2022}, für einen Cross-Encoder sind sie aber entbehrlich.
 
 \subsubsection{Textähnlichkeit mit Bi- und Cross-Encodern}\label{sec:bi_cross_encoder}
