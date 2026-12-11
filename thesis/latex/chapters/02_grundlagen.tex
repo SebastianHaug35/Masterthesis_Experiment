@@ -44,8 +44,8 @@ Die Zahl der Ebenen hängt vom gewählten Prozessmodell ab.
 Das Process Classification Framework von APQC gliedert Prozesse zum Beispiel in fünf Ebenen~\cite{apqc_pcf}.
 Diese Arbeit verwendet die drei Ebenen Prozess, Teilprozess und Task, weil die Vergleichsstudie von Sai et al.~\cite{sai2024} Prozesse ebenso gliedert und sich die Ergebnisse dadurch je Ebene direkt vergleichen lassen.
 
-\subsubsection{Compliance-Prüfung zur Entwurfszeit und zur Laufzeit}\label{sec:pruefzeitpunkt}
-\offen{Untertitel: Wann Verstöße erkannt werden (Bezug H1 bis H4 beim Entwurf, Prüfung zur Laufzeit als Ausblick)}
+% 11.12.2026 gekürzt (Entscheidung Sebastian), Freigabe offen
+Diese Arbeit prüft Prozesse zur Entwurfszeit (bevor sie ausgeführt werden), eine Prüfung zur Laufzeit (während der Ausführung) folgt im Ausblick (Kapitel~\ref{ch:fazit}).
 
 \subsection{Regulatorische Compliance}\label{sec:compliance}
 % Sätze 1-22 abgesegnet am 30.10.2026 (Sprachchat); Satz 13 (Verfassungsgericht) am 30.10.2026 geändert; Bildunterschriften 2.1 und 2.2 abgesegnet am 30.10.2026
@@ -238,17 +238,9 @@ In Fall~1 wird angenommen, dass das KI-Werkzeug zur Vorauswahl ein solches Verfa
 
 % Gliederung Informatik-Teil abgesegnet am 29.11.2026 (Überschriften mit Untertitel, Text folgt)
 \subsection{Maschinelles Lernen}\label{sec:ml}
-\subsubsection{Entwicklung künstlicher Intelligenz}\label{sec:ki_geschichte}
-\offen{Untertitel: Symbolische und neuronale Ansätze auf dem Weg zu allgemeiner Intelligenz (Entwurf mit 25 Sätzen und Zeitleiste liegt vor)}
-
+% 11.12.2026 gekürzt (Entscheidung Sebastian), Freigabe offen
 \subsubsection{Neuronale Netze und Deep Learning}\label{sec:deep_learning}
 \offen{Untertitel: Lernen aus Beispielen mit Backpropagation}
-
-\subsubsection{Reinforcement Learning}\label{sec:rl}
-\offen{Untertitel: Lernen aus Belohnung, von TD-Gammon bis AlphaGo}
-
-\subsubsection{Grafikprozessoren}\label{sec:gpu}
-\offen{Untertitel: Warum GPUs Deep Learning möglich machten}
 
 \subsection{Große Sprachmodelle}\label{sec:llm}
 \subsubsection{Tokenisierung und Embeddings}\label{sec:llm_tokens}
@@ -310,7 +302,7 @@ Das Modell berechnet deshalb in jeder Schicht aus der Tabelle neue Vektoren, die
 \offen{Untertitel: Nächstes Token, Skalierungsgesetze und Rechenaufwand (Modell für die Feinjustierung als Platzhalter)}
 
 \subsubsection{Nachtraining}\label{sec:nachtraining}
-\offen{Untertitel: Instruction Tuning, RLHF und Denkmodelle}
+\offen{Untertitel: Instruction Tuning, RLHF und Denkmodelle; Reinforcement Learning nur in einem Satz als Lernen aus Belohnung durch menschliche Bewertungen (RLHF)}
 
 \subsubsection{Feinjustierung}\label{sec:lora}
 % Sätze am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
@@ -326,7 +318,7 @@ Für sehr große Modelle gibt es sparsamere Verfahren wie Low-Rank Adaptation (L
 
 \subsubsection{Textähnlichkeit mit Bi- und Cross-Encodern}\label{sec:bi_cross_encoder}
 % Sätze am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
-Sai et al.~\cite{sai2024} suchen zu jedem Schritt eines Prozesses die passenden Rechtsabsätze allein über die Ähnlichkeit von Texten (Abschnitt~\ref{sec:sai}), und diese Arbeit setzt ihr Verfahren als Vergleich zum Agenten ein.
+Sai et al.~\cite{sai2024} suchen zu jedem Schritt eines Prozesses die passenden Rechtsabsätze allein über die Ähnlichkeit von Texten (Abschnitt~\ref{sec:sai}), und diese Arbeit vergleicht den Agenten mit den Werten dieses Verfahrens und trainiert in H5 ein solches Modell.
 Dazu übersetzt ein Modell einen ganzen Text in einen einzigen Vektor, einen sogenannten Satzvektor (englisch \emph{Sentence Embedding}).
 Grundlage solcher Modelle ist meist BERT, ein Transformer, der jedes Token im Zusammenhang des ganzen Textes betrachtet und im Vortraining lernt, verdeckte Wörter zu erraten~\cite{devlin2019}.
 Ein Bi-Encoder übersetzt die Anfrage und den Absatz getrennt in je einen Satzvektor und vergleicht beide über die Kosinus-Ähnlichkeit, also über den Winkel zwischen den Vektoren.
@@ -347,7 +339,6 @@ Beide Modelle entscheiden allein nach der Ähnlichkeit der Texte, deshalb übers
 
 \subsubsection{Sampling und Temperatur}\label{sec:sampling}
 \offen{Untertitel: Warum gleiche Eingaben verschiedene Antworten erzeugen}
-\offen{KI-Modelle mit allgemeinem Verwendungszweck (z.\,B. GPT): eigene Regeln im AI Act (Art.~51\,ff.), gerichtet an die Anbieter; Bezug zum eigenen Agenten, der ein solches Modell nutzt; ggf. auch in Kapitel~5 und in der Diskussion zusammen mit dem CLOUD Act}
 
 \subsection{LLM-Agenten}\label{sec:agenten}
 \subsubsection{Begriff des Agenten}\label{sec:agentenbegriff}
@@ -358,9 +349,6 @@ Beide Modelle entscheiden allein nach der Ähnlichkeit der Texte, deshalb übers
 
 \subsubsection{Retrieval-Augmented Generation}\label{sec:recherche}
 \offen{Untertitel: RAG im Vergleich zur eigenen Suche des Agenten}
-
-\subsubsection{Prompt Injection}\label{sec:angriffe}
-\offen{Untertitel: Prompt Injection und reale Vorfälle mit Compliance-Folgen (Bewerbungsunterlagen, versteckte Prompts in Preprints, EchoLeak, Replit, Air Canada, OWASP Top 10)}
 
 \subsection{Bewertungsmaße}\label{sec:bewertungsmasse}
 \subsubsection{Trefferquote, Genauigkeit und F1-Wert}\label{sec:f1}

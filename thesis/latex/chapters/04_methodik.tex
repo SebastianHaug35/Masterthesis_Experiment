@@ -31,7 +31,7 @@ Tabelle~\ref{tab:hypothesen_ueberblick} zeigt, welche Hypothese mit welchem Vers
   \label{tab:hypothesen_ueberblick}
 \end{table}
 % Satz am 30.11.2026 vorgeschlagen (Embedding-Vergleich), am 08.12.2026 an H5 angepasst, Freigabe offen
-Zur Einordnung von H2 läuft in Fall~1 zusätzlich das untrainierte Embedding-Verfahren von Sai et al.\ als Vergleichsverfahren (Abschnitt~\ref{sec:embedding}). In Fall~1 werden außerdem der untrainierte und der trainierte Cross-Encoder aus H5 mit dem Agenten verglichen (Abschnitt~\ref{sec:h5}).
+Zur Einordnung von H2 werden in Fall~1 der untrainierte und der trainierte Cross-Encoder aus H5 mit dem Agenten verglichen (Abschnitt~\ref{sec:h5}).
 
 \subsection{Auswahl der Anwendungsfälle}
 % Satz 1 und Tabelle 4.1 abgesegnet am 28.10.2026
@@ -141,15 +141,7 @@ Die Referenz enthält ausschließlich Vorschriften zu Schritten, die im Prozess 
 Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt alle Zeilen, und Tabelle~\ref{tab:faelle_uebersicht} nennt die Zahl der Zeilen je Art für beide Fälle.
 Die Referenzzuordnung ist ein Entwurf des Autors und wird vor den finalen Läufen von Fachleuten geprüft (Abschnitt~\ref{sec:fachliche_pruefung}).
 
-% Absatzsammlung am 30.11.2026 ergänzt (Embedding-Vergleich), Freigabe offen
-Für den Vergleich mit dem Embedding-Verfahren (Abschnitt~\ref{sec:embedding}) braucht Fall~1 zusätzlich eine feste Sammlung von Rechtsabsätzen, wie sie Sai et al.~\cite{sai2024} für ihre Fallstudien verwenden.
-Das Verfahren wählt ausschließlich aus dieser Sammlung aus, während der Agent selbst in den amtlichen Quellen sucht.
-Die Sammlung enthält alle Absätze der Regelwerke, die in der Referenzzuordnung vorkommen.
-Zusätzlich enthält sie Absätze, die für den Prozess unerheblich sind, damit das Verfahren wie bei Sai et al.\ aus einer größeren Menge auswählen muss.
-Jeder Absatz erhält wie bei Sai et al.\ den Namen des Regelwerks und die Überschrift der Vorschrift als Zusatz.
-Aus den Zeilen der Art Zuordnung entsteht die Referenz für das Verfahren, also eine Liste von Paaren aus Task und Absatz.
-Zeilen der Art fehlender Schritt bleiben dabei außen vor, weil das Verfahren ausschließlich zu vorhandenen Tasks passende Absätze sucht.
-\offen{Umfang der Absatzsammlung je Fall und Auswahl der zusätzlichen Absätze (ganze Regelwerke oder feste Auswahl); Umgang mit Zeilen, deren Fundstelle nur den Artikel nennt}
+
 
 \subsection{Die Fälle im Überblick}\label{sec:faelle}
 % Einleitung am 29.11.2026 ergänzt
@@ -211,7 +203,6 @@ Fall~2 deckt als einziger Fall Rechtsordnungen außerhalb der EU ab und prüft d
     \quad neutral & 14 & -- \\
     \quad Falle & 1 & -- \\
     Kontrollschritt & T1.3 & -- \\
-    Absätze in der Sammlung (Embedding) & \offen{Zahl} & 489 und 311 \\
     Reihenfolge-Paare (H4) & 15 & -- \\
     \midrule
     \multicolumn{3}{@{}l}{\textbf{Regelwerke je Ebene der Rechtsquellen (Abbildung~\ref{fig:rechtsquellen})}} \\
@@ -279,23 +270,6 @@ Das Schema entspricht dem Aufbau der Referenzzuordnung, damit sich beide automat
 Die Zahl der Werkzeugaufrufe ist begrenzt, in Stufe~1 auf 30 und in Stufe~2 je Task auf \offen{15, für die finalen Läufe 30 bis 40 vorgeschlagen}.
 Die Grenze hält Laufzeit und Kosten planbar.
 Die vollständigen Anweisungen an das Sprachmodell (Prompts) stehen im Anhang.
-
-\subsection{Vergleichsverfahren mit Embeddings}\label{sec:embedding}
-% Abschnitt am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
-Als Vergleichsverfahren zum Agenten dient das Embedding-Verfahren von Sai et al.\ (Abschnitt~\ref{sec:sai}), das allein mit der Ähnlichkeit von Texten arbeitet.
-Der Vergleich zeigt, wie viel der Agent mit eigener Recherche gegenüber einem einfachen und günstigen Verfahren in denselben Fällen gewinnt.
-Sai et al.\ haben diesen Vergleich nur für ihre eigenen Fallstudien angestellt, deshalb ist offen, ob der Abstand zwischen beiden Verfahren auch für deutsches Recht gilt.
-Der Aufbau folgt Sai et al.~\cite{sai2024}.
-Ein Bi-Encoder sucht zu jeder Beschreibung eines Tasks, eines Teilprozesses und des Prozesses die ähnlichsten Absätze aus der Absatzsammlung des Falls (Abschnitt~\ref{sec:fall1_erwartung}), und ein Cross-Encoder sortiert diese Kandidaten neu (Abschnitt~\ref{sec:bi_cross_encoder}).
-Als Anfrage dient die Beschreibung aus der Eingabe, also derselbe Text, den auch der Agent erhält.
-Sai et al.\ nennen als Modelle allein die Familie der Sentence-Transformers und lassen offen, wie viele Absätze das Verfahren je Anfrage auswählt.
-Diese Arbeit legt beides vor den finalen Läufen fest.
-Weil die Rechtstexte von Fall~1 deutsch sind, kommen dafür Modelle in Frage, die deutsche oder mehrsprachige Texte verarbeiten.
-\offen{Bi-Encoder und Cross-Encoder (genaue Modellbezeichnung), Zahl der Kandidaten aus dem Bi-Encoder und Regel für die Auswahl (feste Zahl je Anfrage oder Schwelle für den Wert des Cross-Encoders)}
-Das Verfahren liefert bei gleicher Eingabe stets dasselbe Ergebnis, deshalb genügt ein Lauf je Fall.
-Es läuft lokal im selben Docker-Container wie der Agent und braucht dafür ausschließlich Rechenzeit auf dem eigenen Rechner.
-Für Fall~2 übernimmt die Arbeit die Werte des Verfahrens aus der Studie (Tabelle~\ref{tab:sai_ergebnisse}).
-\offen{Optional: eigener Lauf in Fall~2, um zu prüfen, ob die eigene Umsetzung die Werte der Studie erreicht}
 
 \subsection{Aufbau und Auswertung H5}\label{sec:h5}
 % Stichpunkte am 08.12.2026 von Sebastian freigegeben (Text folgt)
@@ -411,12 +385,9 @@ Die Werte aus Konfiguration~A, in der der Agent die Regelwerke selbst bestimmt, 
 H2 gilt als bestätigt, wenn die mittlere Trefferquote auf Ebene der Tasks in Konfiguration~B mindestens den Wert von GPT-4 bei Sai et al.\ erreicht.
 In Fall~2 wird jeder Prozess mit seinem eigenen Wert verglichen, also die Versicherung mit 0,69 und die Bank mit 0,77 (Tabelle~\ref{tab:sai_ergebnisse}).
 Für Fall~1 gilt 0,69, also der niedrigere der beiden Werte, die GPT-4 auf Ebene der Tasks erreicht hat.
-% Vergleich mit dem Embedding-Verfahren am 30.11.2026 vorgeschlagen, Freigabe offen
-In Fall~1 wird zusätzlich das Embedding-Verfahren (Abschnitt~\ref{sec:embedding}) auf denselben drei Ebenen ausgewertet.
-Ein ausgewählter Absatz gilt wie ein Fund des Agenten als Treffer, wenn er zur Vorschrift einer Zeile der Art Zuordnung gehört und beim richtigen Task steht.
-Der Vergleich zeigt, ob der Agent in diesem Fall eine höhere Trefferquote erreicht als das Embedding-Verfahren, so wie GPT-4 bei Sai et al.\ in beiden Fallstudien.
-In Fall~2 dienen dafür die Werte des Embedding-Verfahrens aus Tabelle~\ref{tab:sai_ergebnisse}, also 0,35 bei der Versicherung und 0,24 bei der Bank auf Ebene der Tasks.
-Die Schwelle für H2 bleibt der Wert von GPT-4, weil Sai et al.\ GPT-4 als stärkstes Verfahren ausweisen und der Vergleich mit dem Embedding-Verfahren die Einordnung nach unten ergänzt.
+% 11.12.2026 gekürzt (Entscheidung Sebastian), Freigabe offen
+Zur Einordnung nach unten dient in Fall~1 der untrainierte Cross-Encoder aus H5 (Abschnitt~\ref{sec:h5}) und in Fall~2 das Embedding-Verfahren von Sai et al.\ mit 0,35 bei der Versicherung und 0,24 bei der Bank auf Ebene der Tasks (Tabelle~\ref{tab:sai_ergebnisse}).
+Die Schwelle für H2 bleibt der Wert von GPT-4, weil Sai et al.\ GPT-4 als stärkstes Verfahren ausweisen.
 \subsubsection{H3: Fehlende Schritte}
 % Sätze abgesegnet am 21.11.2026
 Mit H3 wird geprüft, ob der Agent erkennt, welche rechtlich gebotenen Schritte im Prozess fehlen.
