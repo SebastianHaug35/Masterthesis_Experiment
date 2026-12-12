@@ -1,0 +1,55 @@
+\section{Introduction}\label{ch:introduction}
+
+Artificial intelligence (AI\gls{AI}) has acquired competences in deep technological domains.
+The author's Bachelor's thesis showed that a large language model (LLM\gls{LLM}) generates hardware-specific software components for microcontrollers, a domain that traditionally requires specialised embedded engineers~\cite{haug2024}.
+At the same time, an LLM can misread standards and legal texts.
+Commercial legal research tools that build on LLMs invent content or citations in 17 to 33\,\% of their answers, although they search real legal databases~\cite{magesh2025}.
+
+AI should therefore be bound to the requirements that apply to the task it performs.
+This goal is known as alignment and remains an integral and unsolved problem~\cite{ji2023alignment}.
+The reason lies in the way an LLM decides, because its output follows from statistical computations over tokens and the model offers no traceable chain of reasoning that a reviewer could check against a requirement~\cite{brown2020}.
+
+The more an AI generates, the less a person can review each output by hand.
+Controlling scalable generative AI therefore requires a control solution that scales and generates as well.
+This thesis proposes a procedure that binds processes to the original requirements twice, once when the process is created and once while it is executed.
+Figure~\ref{fig:overview} shows the three steps of this procedure.
+The first step starts from the requirements, for example laws, technical standards or coding guidelines.
+The second step derives the rules that a concrete process has to follow.
+The third step enforces these rules at runtime, while an AI agent executes the process.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/fig_overview}
+  \caption[Procedure of this thesis]{\textbf{Procedure of this thesis.} Requirements $\mathcal{R}$ are turned into a process $P$ with steps $t_1,\dots,t_n$ and a set of rules $\Phi$. At runtime, every action $a_k$ of an agent is checked against $\Phi$ before it is executed.}
+  \label{fig:overview}
+\end{figure}
+
+\subsection*{Thesis Objective}
+
+The objective of this thesis is to bring existing workflows and the requirements that apply to them into a uniform, controllable process format.
+An LLM agent determines the regulations that apply to a process, maps their provisions to the individual tasks and detects steps that the requirements demand but the process lacks.
+The agent also designs a process from scratch, and the thesis checks whether the required steps appear in an admissible order.
+As a comparison, the thesis trains a small cross-encoder on expert mappings and tests whether it maps provisions better than the same model without training.
+Finally, a language model translates the mapped provisions into rules that a runtime monitor enforces while an AI agent executes the process.
+
+The main case is the appointment of a professor at a Bavarian university that uses an AI tool to pre-select applications.
+The case spans several levels of law, from the GDPR\gls{GDPR} and the AI Act\gls{AIAct} to state law and the appointment regulations of the university.
+The two case studies of Sai et al.~\cite{sai2024}, a travel insurance claim process and a bank's know-your-customer process, serve as a second case and connect the results directly to the literature.
+\placeholder{Decision whether further cases from the TETRA standard and from embedded software (coding standard) are added}
+
+\subsection*{Thesis Structure}
+
+\textbf{\hyperref[ch:stateoftheart]{Chapter 2: State of the Art}}
+reviews the studies on which this thesis builds, from the mapping of regulations to business processes to the runtime verification of agents, and states for each study how it is integrated into this thesis.
+
+\textbf{\hyperref[ch:theory]{Chapter 3: Theoretical Foundations}}
+explains how requirements, processes and enforceable rules are structured and how language, meaning and formal languages are represented in a computer.
+
+\textbf{\hyperref[ch:approach]{Chapter 4: Approach}}
+states the six hypotheses and describes for each hypothesis the setup, the input, the expected output and the threshold.
+
+\textbf{\hyperref[ch:results]{Chapter 5: Results}}
+presents the results for each hypothesis.
+
+\textbf{\hyperref[ch:conclusion]{Chapter 6: Conclusion and Outlook}}
+summarises the findings and names open questions for further research.

@@ -1,0 +1,14 @@
+% Figure H4: profile -> designed process, checked against order pairs
+\begin{tikzpicture}[fig]
+  \node[obj, minimum width=14mm] (pi) {$\pi$};
+  \node[lbl, below=1.5mm of pi] {Profile};
+  \node[task, right=22mm of pi] (a) {$t_1$};
+  \node[task, right=6mm of a, draw=figgreen, line width=1pt, fill=white] (A) {$A$};
+  \node[task, right=6mm of A] (b) {$t_3$};
+  \node[task, right=6mm of b, draw=figgreen, line width=1pt, fill=white] (B) {$B$};
+  \node[task, right=6mm of B] (c) {$t_5$};
+  \foreach \x/\y in {a/A,A/b,b/B,B/c} \draw[flow] (\x) -- (\y);
+  \draw[flow] (pi) -- node[lbl, above] {$f_4$} (a);
+  \draw[hit, ->] (A.north) to[out=50, in=130] node[lbl, above] {$A \prec B$} (B.north);
+  \node[lbl, below=2mm of b] {Designed process $\hat{P}$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% Figure H1: process and profile -> applicable regulations
+\begin{tikzpicture}[fig]
+  \node[obj, minimum width=24mm] (in) {$P$ \quad $\pi$};
+  \node[lbl, below=1.5mm of in] {Process and profile};
+  \node[docn, right=30mm of in, yshift=7mm] (g1) {$G_1$};
+  \node[docn, right=3mm of g1] (g2) {$G_2$};
+  \node[docn, right=3mm of g2] (g3) {$G_3$};
+  \node[doc, below=4mm of g1, draw=figgrey] (g4) {};
+  \node[doc, right=3mm of g4, draw=figgrey] (g5) {};
+  \node[doc, right=3mm of g5, draw=figgrey] (g6) {};
+  \node[draw=figblue, dashed, rounded corners=3pt, fit=(g1)(g3), inner sep=2mm] (sel) {};
+  \node[lbl, above=0.5mm of sel] {$\hat{\mathcal{G}} \subseteq \mathcal{G}$};
+  \node[lbl, below=1.5mm of g5] {Regulations $\mathcal{G}$};
+  \draw[flow] (in) -- node[lbl, above] {$f_1$} (sel.west |- in) ;
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Figure 3.x: hierarchy of requirements (example: legal sources)
+\begin{tikzpicture}[fig]
+  \foreach \i/\w/\t in {0/30/EU law, 1/48/Constitution, 2/66/Federal law, 3/84/State law, 4/102/Statutes and internal rules} {
+    \node[obj, minimum width=\w mm, minimum height=8mm, fill=figlight!\the\numexpr100-\i*15\relax!white] at (0,-\i*9.5mm) {\t};
+  }
+  \draw[flow] (60mm,-38mm) -- node[lbl, right] {precedence} (60mm,0);
+\end{tikzpicture}

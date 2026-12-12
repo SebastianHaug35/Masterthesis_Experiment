@@ -1,0 +1,39 @@
+\documentclass[12pt,a4paper]{scrartcl}
+\input{preamble}
+\hyphenation{pro-vi-sion pro-vi-sions sub-pro-cess sub-pro-cesses}
+\begin{document}
+\input{frontmatter/titlepage_en}
+\simclearpage
+\input{frontmatter/titlepage_de}
+\simclearpage
+
+\pagenumbering{Roman}\setcounter{page}{1}
+\phantomsection\addcontentsline{toc}{subsection}{Abstract}
+\input{frontmatter/abstract}
+
+\simclearpage
+\tableofcontents
+\newpage
+\phantomsection\addcontentsline{toc}{subsection}{List of Figures}
+\listoffigures
+\phantomsection\addcontentsline{toc}{subsection}{List of Tables}
+\listoftables
+
+\newpage
+\pagenumbering{arabic}\setcounter{page}{1}
+\input{chapters/01_introduction}
+\input{chapters/02_state_of_the_art}
+\input{chapters/03_theoretical_foundations}
+\input{chapters/04_approach}
+\input{chapters/05_results}
+\input{chapters/06_conclusion}
+
+\newpage
+\printbibliography[title=References, heading=bibintoc]
+\simclearpage
+\printglossary
+\simclearpage
+\appendix
+\input{appendix/appendix}
+\input{frontmatter/declaration}
+\end{document}
