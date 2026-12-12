@@ -1,5 +1,7 @@
 \section{Grundlagen}
-\subsection{Geschäftsprozesse}\label{sec:geschaeftsprozesse}
+% 29.11.2026: Prozessteil mit der Compliance-Prüfung aus dem Informatik-Teil zusammengeführt
+\subsection{Geschäftsprozesse und ihre Compliance-Prüfung}\label{sec:geschaeftsprozesse}
+\subsubsection{Aufbau von Geschäftsprozessen}\label{sec:prozess_aufbau}
 % Plan 2.1 (Stand 28.10.2026), wird Satz für Satz abgesegnet:
 %  1. Was ist ein Geschäftsprozess (Definition mit Quelle)
 %  2. Prozesse werden hierarchisch zerlegt: Prozess -> Teilprozess -> Task
@@ -38,9 +40,12 @@ In BPMN-Modellen werden Rollen als sogenannte Lanes dargestellt, in die jeder Ta
   \label{fig:prozessebenen}
 \end{figure}
 
-Wie viele Ebenen ein Prozessmodell hat, ist eine Konvention.
-Das Referenzmodell APQC unterscheidet zum Beispiel fünf Ebenen~\cite{apqc_pcf}.
-Diese Arbeit verwendet drei Ebenen, weil auch die Vergleichsstudie von Sai et al.~\cite{sai2024} drei Ebenen nutzt.
+Die Zahl der Ebenen hängt vom gewählten Prozessmodell ab.
+Das Process Classification Framework von APQC gliedert Prozesse zum Beispiel in fünf Ebenen~\cite{apqc_pcf}.
+Diese Arbeit verwendet die drei Ebenen Prozess, Teilprozess und Task, weil die Vergleichsstudie von Sai et al.~\cite{sai2024} Prozesse ebenso gliedert und sich die Ergebnisse dadurch je Ebene direkt vergleichen lassen.
+
+% 11.12.2026 gekürzt (Entscheidung Sebastian), Freigabe offen
+Diese Arbeit prüft Prozesse zur Entwurfszeit (bevor sie ausgeführt werden), eine Prüfung zur Laufzeit (während der Ausführung) untersucht H6 (Abschnitt~\ref{sec:h6}).
 
 \subsection{Regulatorische Compliance}\label{sec:compliance}
 % Sätze 1-22 abgesegnet am 30.10.2026 (Sprachchat); Satz 13 (Verfassungsgericht) am 30.10.2026 geändert; Bildunterschriften 2.1 und 2.2 abgesegnet am 30.10.2026
@@ -53,10 +58,9 @@ Sie gelten unmittelbar für die Mitglieder der Vertragsparteien (§§~3 und~4 TV
 % Verwaltungsvorschriften, Sätze 1-6 abgesegnet am 23.11.2026
 Eine besondere Art von Regeln unterhalb des Gesetzes sind Verwaltungsvorschriften.
 Ein Ministerium erlässt sie, um den eigenen Behörden vorzugeben, wie sie ein Gesetz anwenden und wie sie intern vorgehen.
-Ein Beispiel sind die Richtlinien für Hochbauaufgaben des Freistaates Bayern (RLBau), die festlegen, in welcher Reihenfolge staatliche Bauvorhaben geplant, genehmigt und gebaut werden~\cite{rlbau2026}.
+% 12.12.2026 gekürzt (Entscheidung Sebastian, Normen und Verwaltungsvorschriften), Freigabe offen
 Verwaltungsvorschriften binden unmittelbar nur die Behörden und wirken auf Bürgerinnen, Bürger und Unternehmen allenfalls mittelbar, weshalb man sie als Innenrecht bezeichnet~\cite{wd2024foerderrichtlinien}.
 Für Organisationen des öffentlichen Sektors sind sie deshalb ebenso zu beachten wie Gesetze, für private Unternehmen spielen sie eine Nebenrolle.
-In Bayern werden sie im Bayerischen Ministerialblatt veröffentlicht und sind über die amtliche Plattform Bayern.Recht frei zugänglich~\cite{bayernrecht}.
 
 Beim EU-Recht ist zwischen Verordnungen und Richtlinien zu unterscheiden.
 Eine Verordnung gilt unmittelbar in allen Mitgliedstaaten.
@@ -83,7 +87,7 @@ Welche Regeln für eine Organisation gelten, hängt von ihren Merkmalen ab.
 Dazu gehören etwa Rechtsform, Branche, Größe und Sitz in einem Bundesland.
 Für eine öffentliche Stelle in Bayern gilt zum Beispiel das Bayerische Datenschutzgesetz, für ein privates Unternehmen dagegen das Bundesdatenschutzgesetz.
 % Anwendungsbereich und Rechtskataster, Sätze abgesegnet am 03.11.2026
-Jedes Regelwerk legt dazu seinen Anwendungsbereich fest, also für welche Tätigkeiten, für welche Personen und an welchem Ort es gilt, zum Beispiel in Art.~2 und~3 DSGVO~\cite{dsgvo}, Art.~2 AI Act~\cite{aiact2024}, §§~2 und~6 AGG~\cite{agg}, Art.~1 BayBO~\cite{baybo} und §~1 SPrüfV~\cite{sprufv}.
+Jedes Regelwerk legt dazu seinen Anwendungsbereich fest, also für welche Tätigkeiten, für welche Personen und an welchem Ort es gilt, zum Beispiel in Art.~2 und~3 DSGVO~\cite{dsgvo}, Art.~2 AI Act~\cite{aiact2024} und §§~2 und~6 AGG~\cite{agg}.
 
 % Absatz Rechtskataster, abgesegnet am 03.11.2026 (ersetzt den vorherigen Einzelsatz)
 Organisationen halten fest, welche rechtlichen Pflichten für sie gelten.
@@ -100,7 +104,6 @@ Einen Sonderfall bilden technische Normen wie DIN- oder VDE-Normen.
 Sie werden von privaten Normungsorganisationen erstellt und sind zunächst kein Gesetz~\cite{bgh1998din}.
 Verbindlich werden sie, wenn ein Gesetz auf sie verweist oder die Einhaltung der anerkannten Regeln der Technik verlangt.
 Anders als Gesetze sind Normen urheberrechtlich geschützt und nicht frei zugänglich~\cite{urhg}.
-Wer eine Norm einsehen will, muss sie in der Regel kaufen oder über eine Bibliothek mit entsprechendem Zugang nutzen.
 % Verweis auf Abbildung 2.2, Sätze 23-29 abgesegnet am 31.10.2026
 Abbildung~\ref{fig:rechtsquellen} stellt die Ebenen der Rechtsquellen und ihre Abhängigkeiten im Überblick dar.
 In der Rechtswissenschaft wird diese Rangordnung als Normenhierarchie oder Stufenbau der Rechtsordnung bezeichnet~\cite{kelsen1960}.
@@ -109,22 +112,7 @@ Ein widersprechendes nationales Gesetz bleibt gültig, wird im Einzelfall aber n
 Technische Normen sind mit dem EU-Recht noch auf einem weiteren Weg verbunden.
 Wer eine sogenannte harmonisierte Norm einhält, für den wird vermutet, dass er die Anforderungen der zugehörigen Verordnung erfüllt.
 Der AI Act sieht diese Vermutungswirkung für Hochrisiko-KI-Systeme ausdrücklich vor~\cite{aiact2024}.
-% Erklärung harmonisierte Norm, Sätze 30-34 abgesegnet am 31.10.2026
-Eine harmonisierte Norm ist eine europäische Norm, die auf einen Auftrag der Europäischen Kommission hin erarbeitet wurde (Art.~2 Nr.~1 Buchst.~c VO~1025/2012)~\cite{vo1025}.
-Erarbeitet wird sie von den europäischen Normungsorganisationen CEN, CENELEC und ETSI (Anhang~I VO~1025/2012)~\cite{vo1025}.
-Die Vermutungswirkung tritt erst ein, wenn die Fundstelle der Norm im Amtsblatt der Europäischen Union veröffentlicht ist (Art.~10 Abs.~6 VO~1025/2012, Art.~40 Abs.~1 AI Act)~\cite{vo1025,aiact2024}.
-Die Anwendung bleibt freiwillig.
-Wer die Norm nicht anwendet, muss auf anderem Weg nachweisen, dass er die Anforderungen erfüllt~\cite{blueguide2022}.
-% Fundstellen der Sätze 30-34 am 25.11.2026 geprüft (VO 1025/2012 Art. 2, Art. 10, Anhang I; AI Act Art. 40; Blue Guide Abschnitt 1.1.3)
-% Normungsorganisationen, Sätze 35-42 abgesegnet am 31.10.2026 (Satz 8 entfallen, Finanzierungssatz nach Quellenprüfung ersetzt)
-Normungsorganisationen sind private, gemeinnützige Einrichtungen, die technische Normen erarbeiten und veröffentlichen.
-Jedes europäische Land hat ein nationales Normungsinstitut, in Deutschland DIN und für die Elektrotechnik die DKE~\cite{din_web}.
-Auf europäischer Ebene arbeiten drei Organisationen, nämlich CEN für allgemeine Normen, CENELEC für die Elektrotechnik und ETSI für die Telekommunikation~\cite{cencenelec_web,etsi_web}.
-Mitglieder von CEN und CENELEC sind die nationalen Normungsinstitute~\cite{cen_satzung}.
-Die Normungsorganisationen finanzieren sich vor allem über den Verkauf ihrer Normen.
-Bei DIN stammte 2023 mehr als die Hälfte der Einnahmen aus eigenen Erlösen, der Rest aus Projektmitteln der Wirtschaft, öffentlichen Mitteln und Mitgliedsbeiträgen~\cite{din_finanzierung}.
-Für Normungsarbeit, die das EU-Recht unterstützt, erhalten die europäischen Organisationen zusätzlich Fördermittel der EU~\cite{vo1025}.
-Im Gegenzug erarbeiten sie auf Auftrag der Kommission harmonisierte Normen, die die Anforderungen einer EU-Verordnung technisch konkretisieren~\cite{vo1025}.
+% 12.12.2026 gekürzt (Entscheidung Sebastian, Normen und Verwaltungsvorschriften), Freigabe offen
 
 \begin{figure}[H]
   \centering
@@ -135,37 +123,35 @@ Im Gegenzug erarbeiten sie auf Auftrag der Kommission harmonisierte Normen, die 
 
 \subsection{Rechtsrahmen der Anwendungsfälle}
 % Einleitung 2.3, Sätze 1-7 abgesegnet am 31.10.2026
-Die vier Anwendungsfälle berühren Regelwerke aus allen Ebenen, die Abschnitt~2.2 beschreibt.
+% 10.12.2026: Fälle 2 und 3 gestrichen (Entscheidung Sebastian), Freigabe offen
+Die beiden Anwendungsfälle berühren Regelwerke aus fast allen Ebenen, die Abschnitt~2.2 beschreibt.
 Tabelle~\ref{tab:regelwerke} ordnet diese Regelwerke nach ihrer Art und nach den Anwendungsfällen.
 Die prägnantesten Regelwerke jedes Anwendungsfalls werden im Folgenden gesondert erklärt.
 Ausgewählt sind diejenigen, die den jeweiligen Prozess am stärksten prägen.
-Fall~4 beruht auf australischem Recht, das zwischen Bundesrecht, dem Recht der Bundesstaaten und Branchenkodizes unterscheidet.
-Fall~4 wird einbezogen, um den Ansatz auch in einer anderen Rechtsordnung zu prüfen.
+Fall~2 beruht auf australischem Recht, das zwischen Bundesrecht, dem Recht der Bundesstaaten und Branchenkodizes unterscheidet.
+Fall~2 wird einbezogen, um den Ansatz auch in einer anderen Rechtsordnung zu prüfen.
 Zugleich lassen sich die Ergebnisse direkt mit denen von Sai et al.~\cite{sai2024} vergleichen, ohne deren Methode zu übernehmen.
 
 \begin{table}[H]
   \centering
   \small
   \renewcommand{\arraystretch}{1.3}
-  \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.2cm} Y Y Y Y}
+  \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.6cm} Y Y}
     \toprule
-    Art & \textbf{Fall 1: Berufungsverfahren} & \textbf{Fall 2: Brandmeldeanlage} & \textbf{Fall 3: Basisstation} & \textbf{Fall 4: Sai et al.\ (Australien)} \\
+    Art & \textbf{Fall 1: Berufungsverfahren} & \textbf{Fall 2: Sai et al.\ (Australien)} \\
     \midrule
-    EU-Verordnung & \textbf{DSGVO}, \textbf{AI Act} & Bau\-produkten\-verordnung & -- & -- \\
-    Umgesetzte EU-Richtlinie & \textbf{AGG} & -- & -- & -- \\
-    Bundesrecht & GG Art.~33, SGB~IX, BeamtStG & Arbeits\-stätten\-verordnung & BauGB, 26.~BImSchV, BEMFV, TKG & Privacy Act, Fair Work Act, Disability Discrimination Act, Gesetz gegen Geldwäsche \\
-    Landesrecht & BayHIG, BayBesG, BayDSG, \textbf{BayPVG} & \textbf{Bayerische Bauordnung}, \textbf{Prüfverordnung}, Sonderbauverordnungen & Bayerische Bauordnung, BayHO & -- \\
-    Satzung & Berufungsordnung der HM (sofern veröffentlicht) & -- & -- & -- \\
-    Verwaltungs\-vorschrift & -- & -- & RLBau, VVöA & -- \\
-    Technische Norm & -- & \textbf{DIN 14675}, DIN VDE 0833, \textbf{DIN EN 54} (harmonisiert) & -- & -- \\
-    Branchenregeln & -- & \textbf{VdS-Richtlinien} & -- & \textbf{General Insurance Code of Practice} \\
+    EU-Verordnung & \textbf{DSGVO}, \textbf{AI Act} & -- \\
+    Umgesetzte EU-Richtlinie & \textbf{AGG} & -- \\
+    Bundesrecht & GG Art.~33, SGB~IX, BeamtStG & Privacy Act, Fair Work Act, Disability Discrimination Act, Gesetz gegen Geldwäsche \\
+    Landesrecht & \textbf{BayHIG}, BayBesG, BayDSG, \textbf{BayPVG} & -- \\
+    Satzung & Berufungsordnung der HM (sofern veröffentlicht) & -- \\
+    Branchenregeln & -- & \textbf{General Insurance Code of Practice} \\
     \bottomrule
   \end{tabularx}
   \caption[Regelwerke der Anwendungsfälle nach Art]{Regelwerke der Anwendungsfälle nach Art. Fett gesetzte Regelwerke werden in diesem Abschnitt gesondert erklärt.}
   \label{tab:regelwerke}
 \end{table}
 % 25.11.2026: Zeile Verwaltungsvorschrift ergänzt, TV-L-Abschnitt gestrichen (Fall 1 ist eine Beamtenprofessur)
-% Spalte Fall 2 vorläufig (31.10.2026): bleibt so stehen, Prüfung durch den Autor bei der Einarbeitung in Fall 2
 % Tabellenunterschrift abgesegnet am 31.10.2026
 % Gliederung 2.3 nach Regelwerken, Überschriften mit Fallbezug (31.10.2026)
 \subsubsection[Datenschutz-Grundverordnung]{Datenschutz-Grundverordnung (Fall~1, Abschnitt~\ref{sec:fall1})}
@@ -176,7 +162,7 @@ Jede Verarbeitung braucht eine Rechtsgrundlage, zum Beispiel einen Vertrag oder 
 Betroffene Personen müssen informiert werden, welche Daten zu welchem Zweck verarbeitet werden (Art.~13).
 Entscheidungen, die ausschließlich automatisiert getroffen werden und die betroffene Person erheblich beeinträchtigen, sind grundsätzlich unzulässig (Art.~22).
 Birgt eine Verarbeitung ein hohes Risiko, muss vorher eine Datenschutz-Folgenabschätzung durchgeführt werden (Art.~35).
-Im Bewerbungsverfahren gelten die Grundsätze und die Informationspflicht in jedem Teilprozess, weil überall Bewerberdaten verarbeitet werden.
+Im Berufungsverfahren gelten die Grundsätze und die Informationspflicht in jedem Teilprozess, weil überall Bewerberdaten verarbeitet werden.
 Das Verbot automatisierter Entscheidungen und die Folgenabschätzung sind vor allem für die KI-gestützte Vorauswahl wichtig.
 
 \subsubsection[AI Act]{AI Act (Fall~1, Abschnitt~\ref{sec:fall1})}
@@ -209,28 +195,151 @@ Wer benachteiligt wird, kann Entschädigung verlangen und muss den Anspruch inne
 Legt die benachteiligte Person Indizien vor, muss der Arbeitgeber beweisen, dass keine Benachteiligung vorlag (§~22 AGG).
 Für KI-gestützte Verfahren ist das AGG besonders wichtig, weil ein KI-System Benachteiligungen aus seinen Trainingsdaten übernehmen kann~\cite{orwat2019}.
 
+\subsubsection[Bayerisches Hochschulinnovationsgesetz]{Bayerisches Hochschulinnovationsgesetz (Fall~1, Abschnitt~\ref{sec:fall1})}
+% Sätze 1-7 abgesegnet am 29.11.2026
+Das Bayerische Hochschulinnovationsgesetz (BayHIG) regelt Aufgaben, Organisation und Personal der staatlichen Hochschulen in Bayern~\cite{bayhig}.
+Für Fall~1 ist vor allem Art.~66 wichtig, weil er den Ablauf eines Berufungsverfahrens Schritt für Schritt festlegt.
+Bevor eine Professur ausgeschrieben wird, entscheidet die Hochschulleitung über ihre Besetzung und informiert das Staatsministerium (Art.~66 Abs.~1).
+Die Bewerbungen bewertet ein Berufungsausschuss, dem unter anderem die Gleichstellungsbeauftragte und ein auswärtiges Mitglied angehören (Art.~66 Abs.~4).
+Der Ausschuss holt vergleichende Gutachten auswärtiger Professorinnen und Professoren ein und beschließt eine begründete Berufungsliste (Art.~66 Abs.~5).
+Nach einer Stellungnahme des Senats entscheidet die Präsidentin oder der Präsident, wer den Ruf erhält (Art.~66 Abs.~5 Satz~8 und Abs.~6).
+Weil das Gesetz die Reihenfolge dieser Schritte vorgibt, liefert Fall~1 die Reihenfolge-Paare für H4.
+
 \subsubsection[Bayerisches Personalvertretungsgesetz]{Bayerisches Personalvertretungsgesetz (Fall~1, Abschnitt~\ref{sec:fall1})}
 % Sätze 1-6 abgesegnet am 03.11.2026
 Das Bayerische Personalvertretungsgesetz (BayPVG) regelt, wie die Beschäftigten bayerischer Behörden, Hochschulen und anderer öffentlicher Stellen durch einen Personalrat vertreten werden (Art.~1 BayPVG)~\cite{baypvg}.
 Der Personalrat entspricht dem Betriebsrat in privaten Unternehmen.
 Bei der Einstellung von Beschäftigten bestimmt er grundsätzlich mit (Art.~75 Abs.~1 Satz~1 Nr.~1 BayPVG).
-Bei wissenschaftlichen Mitarbeiterinnen und Mitarbeitern erhält er stattdessen nur eine Mitteilung über die Einstellung (Art.~78 Abs.~1 Satz~1 Nr.~6 und Abs.~3 BayPVG).
-Außerdem bestimmt er mit, wenn automatisierte Verfahren zur Personalverwaltung eingeführt, angewendet oder erheblich geändert werden (Art.~75a Abs.~1 Nr.~2 BayPVG).
-In Fall~1 wird angenommen, dass ein KI-Werkzeug zur Vorauswahl von Bewerbungen ein solches Verfahren ist.
+% Sätze 4-6 am 29.11.2026 an die Professur angepasst (Fundstelle Art. 4 Abs. 4 Buchst. a am Wortlaut prüfen)
+Professorinnen und Professoren nimmt das Gesetz von der Personalvertretung aus (Art.~4 Abs.~4 Buchst.~a BayPVG), sodass der Personalrat bei ihrer Berufung unbeteiligt bleibt.
+Er bestimmt aber mit, wenn automatisierte Verfahren zur Personalverwaltung eingeführt, angewendet oder erheblich geändert werden (Art.~75a Abs.~1 Nr.~2 BayPVG).
+In Fall~1 wird angenommen, dass das KI-Werkzeug zur Vorauswahl ein solches Verfahren ist, deshalb muss der Personalrat vor seiner Einführung beteiligt werden.
 
-\subsubsection[Bayerische Bauordnung und Prüfverordnung]{Bayerische Bauordnung und Prüfverordnung (Fall~2, Abschnitt~\ref{sec:fall2})}
-\offen{Bauordnungsrecht mit Verweis auf Normen}
-
-\subsubsection[DIN 14675 und DIN EN 54]{DIN 14675 und DIN EN 54 (Fall~2, Abschnitt~\ref{sec:fall2})}
-\offen{nationale und harmonisierte Norm}
-
-\subsubsection[Branchenregeln]{Branchenregeln (Fall~2, Abschnitt~\ref{sec:fall2}, und Fall~4, Abschnitt~\ref{sec:fall4})}
-\offen{VdS-Richtlinien und General Insurance Code of Practice als private Selbstregulierung}
+\subsubsection[Branchenregeln]{Branchenregeln (Fall~2, Abschnitt~\ref{sec:fall4})}
+\offen{General Insurance Code of Practice als private Selbstregulierung}
 
 
-\subsection{Sprachmodelle und Agenten}
-\offen{KI-Modelle mit allgemeinem Verwendungszweck (z.\,B. GPT): eigene Regeln im AI Act (Art.~51\,ff.), gerichtet an die Anbieter; Bezug zum eigenen Agenten, der ein solches Modell nutzt; ggf. auch in Kapitel~5 und in der Diskussion zusammen mit dem CLOUD Act}
-\offen{2.4}
+% Gliederung Informatik-Teil abgesegnet am 29.11.2026 (Überschriften mit Untertitel, Text folgt)
+\subsection{Maschinelles Lernen}\label{sec:ml}
+% 11.12.2026 gekürzt (Entscheidung Sebastian), Freigabe offen
+\subsubsection{Neuronale Netze und Deep Learning}\label{sec:deep_learning}
+\offen{Untertitel: Lernen aus Beispielen mit Backpropagation}
 
-\subsection{Bewertungsmaße}
-\offen{2.5}
+\subsection{Große Sprachmodelle}\label{sec:llm}
+\subsubsection{Tokenisierung und Embeddings}\label{sec:llm_tokens}
+% Sätze 1-11 abgesegnet am 29.11.2026
+Ein großes Sprachmodell (Large Language Model, LLM) ist ein neuronales Netz, das zu einem Text berechnet, wie wahrscheinlich jedes mögliche nächste Textstück ist~\cite{brown2020}.
+Damit das Netz Text verarbeiten kann, wird der Text in zwei Schritten in Zahlen übersetzt (Abbildung~\ref{fig:tokens}).
+Im ersten Schritt zerlegt ein Tokenizer den Text in Tokens, also häufige Wörter, Wortteile oder einzelne Zeichen, und ersetzt jedes Token durch seine Nummer im Vokabular des Modells.
+Welche Wortteile ins Vokabular kommen, bestimmt das Verfahren Byte-Pair-Encoding, das die Zeichenpaare, die in den Trainingstexten am häufigsten nebeneinanderstehen, schrittweise zu neuen Tokens zusammenfasst~\cite{sennrich2016}.
+Häufige Wörter wie \enquote{entscheidet} werden so zu einem einzigen Token, seltene Wörter und Abkürzungen wie \enquote{BayHIG} zerfallen in mehrere Teile.
+Auch Fundstellen zerfallen, so besteht \enquote{Art.~66 Abs.~6} im Tokenizer von GPT-4o aus acht Tokens.
+Das Modell muss deshalb lernen, dass erst die Folge dieser Tokens eine bestimmte Vorschrift bezeichnet.
+Im zweiten Schritt schlägt das Modell für jede Nummer eine Zeile in der sogenannten Embedding-Tabelle nach, die für jedes Token des Vokabulars einen Vektor enthält.
+Ein Vektor ist hier eine Liste von mehreren tausend Zahlen, bei GPT-3 sind es 12.288 je Token~\cite{brown2020}.
+Die Zahlen werden im Training so eingestellt, dass Tokens mit ähnlicher Bedeutung, etwa \enquote{Präsident} und \enquote{Rektor}, ähnliche Vektoren erhalten~\cite{mikolov2013}.
+Aus einem Gesetzestext entsteht damit eine Matrix mit einer Zeile je Token, auf der alle weiteren Rechenschritte des Modells arbeiten.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/abb_2_4_tokens_vektoren.pdf}
+  \caption[Vom Text zu Vektoren]{Die Abbildung zeigt, wie ein Satz aus Fall~1 in Zahlen übersetzt wird. Die Tokens und ihre Nummern stammen aus dem Tokenizer o200k\_base von GPT-4o, die Farbwerte der Vektoren sind schematisch. Eigene Darstellung.}
+  \label{fig:tokens}
+\end{figure}
+% Sätze am 10.12.2026 von Sebastian freigegeben ("bitte umsetzen"), Abbildungen 2.7/2.8 Entwurf
+Dass ähnliche Bedeutungen ähnliche Vektoren erhalten, ist für diese Arbeit zentral, weil ein Prozessschritt und die passende Vorschrift dieselbe Sache oft mit verschiedenen Wörtern beschreiben, etwa \enquote{Professur besetzen} im Prozess und \enquote{Berufung} im BayHIG.
+Furnas et al. zeigten, dass zwei Personen für denselben Gegenstand in weniger als 20~Prozent der Fälle dasselbe Wort wählen, und eine Suche nach gleichen Wörtern verfehlt deshalb viele passende Stellen~\cite{furnas1987}.
+Dass Vektoren Bedeutung erfassen können, beruht auf der Verteilungshypothese (englisch \emph{Distributional Hypothesis}), nach der Wörter mit ähnlicher Bedeutung in ähnlichen Umgebungen aus Nachbarwörtern stehen~\cite{harris1954, firth1957}.
+Rubenstein und Goodenough bestätigten diesen Zusammenhang in einem Versuch, denn Wortpaare, die Versuchspersonen als bedeutungsgleich einstuften, standen in Texten auch in ähnlicheren Umgebungen~\cite{rubenstein1965}.
+Das Verfahren Word2Vec macht aus der Hypothese eine Lernaufgabe, indem ein kleines neuronales Netz zu jedem Wort eines Textes die Wörter in seiner Umgebung vorhersagt und dabei die Vektoren anpasst~\cite{mikolov2013}.
+Weil \enquote{Präsident} und \enquote{Rektor} in Hochschultexten ähnliche Nachbarn haben, etwa \enquote{Hochschule}, \enquote{ernennt} und \enquote{Leitung}, schiebt das Training ihre Vektoren nahe zusammen (Abbildung~\ref{fig:word2vec}).
+Auch Beziehungen zwischen Wörtern werden so zu Richtungen im Raum, zum Beispiel liegt der Vektor von \enquote{Madrid} minus \enquote{Spanien} plus \enquote{Frankreich} am nächsten am Vektor von \enquote{Paris}~\cite{mikolov2013}.
+In einem Sprachmodell entsteht die Embedding-Tabelle auf dieselbe Weise im Vortraining, nämlich als Nebenprodukt der Vorhersage des nächsten Tokens.
+Jedes Token erhält in der Tabelle allerdings genau einen Vektor, sodass \enquote{Berufung} im Berufungsverfahren und im Gerichtsverfahren gleich dargestellt wird.
+Das Modell berechnet deshalb in jeder Schicht aus der Tabelle neue Vektoren, die den Zusammenhang des ganzen Textes einbeziehen (Abschnitt~\ref{sec:attention}, Abbildung~\ref{fig:kontextvektor}).
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/abb_2_7_embeddings_lernen.tex}}
+  \caption[Wie Embeddings gelernt werden]{Die Abbildung zeigt schematisch, wie Word2Vec Wortvektoren lernt. Jeder Punkt steht für den Vektor eines Wortes, auf zwei Dimensionen verkleinert, jede Farbe für eine Gruppe von Wörtern mit ähnlicher Bedeutung. Das Training stellt die Vektoren so ein, dass die Wahrscheinlichkeit $p(w_{t+j} \mid w_t)$ möglichst groß wird, mit der das Wort $w_t$ an Stelle $t$ eines Textes seine Nachbarn $w_{t+j}$ im Abstand $j$ vorhersagt~\cite{mikolov2013}. Vor dem Training (links) liegen die Vektoren zufällig verteilt, nach dem Training (rechts) liegen Wörter mit ähnlichen Nachbarn beieinander. Eigene Darstellung.}
+  \label{fig:word2vec}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/abb_2_8_kontextvektoren.tex}}
+  \caption[Ein Vektor je Token und Vektoren im Zusammenhang]{Die Abbildung zeigt schematisch, wie ein Transformer aus dem Vektor eines Tokens Vektoren im Zusammenhang berechnet. Das Wort \enquote{Bank} hat in der Embedding-Tabelle (links) einen einzigen Vektor $\mathbf{e}_{\text{Bank}}$ zwischen den Wörtern zu Geld und zu Sitzgelegenheiten. Nach den Transformer-Schichten (rechts) erhält jedes Vorkommen einen eigenen Vektor, $\mathbf{h}^{(1)}_{\text{Bank}}$ in einem Satz über Geld und $\mathbf{h}^{(2)}_{\text{Bank}}$ in einem Satz über einen Park. Jeder neue Vektor $\mathbf{h}_i$ ist eine gewichtete Summe der Vektoren $\mathbf{v}_j$ aller Wörter des Satzes, und die Gewichte $\alpha_{ij}$ berechnet die Self-Attention (Abschnitt~\ref{sec:attention}). Eigene Darstellung.}
+  \label{fig:kontextvektor}
+\end{figure}
+
+\subsubsection{Rekurrente Netze und Transformer}\label{sec:rnn_transformer}
+\offen{Untertitel: Attention ersetzt die Rekurrenz von RNN und LSTM (Abbildung RNN gegen Attention liegt vor)}
+
+\subsubsection{Self-Attention}\label{sec:attention}
+\offen{Untertitel: Der Mechanismus aus \enquote{Attention Is All You Need}}
+
+\subsubsection{Transformer-Architektur}\label{sec:transformer_block}
+\offen{Untertitel: Positionskodierung, Feed-Forward, Residualverbindungen, kausale Maske}
+
+\subsubsection{Vortraining und Skalierung}\label{sec:vortraining}
+\offen{Untertitel: Nächstes Token, Skalierungsgesetze und Rechenaufwand (Modell für die Feinjustierung als Platzhalter)}
+
+\subsubsection{Nachtraining}\label{sec:nachtraining}
+\offen{Untertitel: Instruction Tuning, RLHF und Denkmodelle; Reinforcement Learning nur in einem Satz als Lernen aus Belohnung durch menschliche Bewertungen (RLHF)}
+
+\subsubsection{Feinjustierung}\label{sec:lora}
+% Sätze am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
+Ein vortrainiertes Sprachmodell lässt sich mit einigen hundert bis einigen tausend Beispielen auf eine eng umrissene Aufgabe einstellen.
+Diesen Schritt nennt man Feinjustierung (englisch \emph{Fine-Tuning}).
+Bei der vollständigen Feinjustierung trainiert man alle Gewichte des Modells weiter, bei einem Modell mit sieben Milliarden Parametern also sieben Milliarden Zahlen.
+Der Rechner muss dabei neben den Gewichten auch deren Gradienten und die Zwischenwerte des Optimierers im Speicher halten, die zusammen ein Mehrfaches des Modells belegen.
+% Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
+Bei kleinen Modellen wie einem Cross-Encoder mit einigen zehn bis einigen hundert Millionen Parametern (Abschnitt~\ref{sec:bi_cross_encoder}) passt dieser Speicherbedarf auf eine einzelne Grafikkarte.
+Während das Vortraining großer Modelle viele Grafikprozessoren über Wochen beschäftigt (Abschnitt~\ref{sec:vortraining}), gelingt eine solche Feinjustierung deshalb auf einem einzelnen Rechner.
+Diese Arbeit feinjustiert einen Cross-Encoder mit den Zuordnungen der Fachleute aus der Studie von Sai et al.~\cite{sai2024}, also mit Paaren aus Task und Rechtsabsatz, die als relevant oder nicht relevant markiert sind, und in einer zweiten Variante mit deutschen Rechtsfragen von Laien aus dem Datensatz GerLayQA (H5, Abschnitt~\ref{sec:h5}).
+Für sehr große Modelle gibt es sparsamere Verfahren wie Low-Rank Adaptation (LoRA), die nur eine kleine Änderung der Gewichte lernen~\cite{hu2022}, für einen Cross-Encoder sind sie aber entbehrlich.
+
+\subsubsection{Textähnlichkeit mit Bi- und Cross-Encodern}\label{sec:bi_cross_encoder}
+% Sätze am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
+Sai et al.~\cite{sai2024} suchen zu jedem Schritt eines Prozesses die passenden Rechtsabsätze allein über die Ähnlichkeit von Texten (Abschnitt~\ref{sec:sai}), und diese Arbeit vergleicht den Agenten mit den Werten dieses Verfahrens und trainiert in H5 ein solches Modell.
+Dazu übersetzt ein Modell einen ganzen Text in einen einzigen Vektor, einen sogenannten Satzvektor (englisch \emph{Sentence Embedding}).
+Grundlage solcher Modelle ist meist BERT, ein Transformer, der jedes Token im Zusammenhang des ganzen Textes betrachtet und im Vortraining lernt, verdeckte Wörter zu erraten~\cite{devlin2019}.
+Ein Bi-Encoder übersetzt die Anfrage und den Absatz getrennt in je einen Satzvektor und vergleicht beide über die Kosinus-Ähnlichkeit, also über den Winkel zwischen den Vektoren.
+Zeigen beide Vektoren in dieselbe Richtung, beträgt die Ähnlichkeit 1.
+Reimers und Gurevych~\cite{reimers2019} trainieren BERT dafür mit Satzpaaren nach, sodass Sätze mit ähnlicher Bedeutung nahe beieinanderliegende Vektoren erhalten (Sentence-BERT).
+Weil sich die Vektoren aller Absätze vorab berechnen lassen, vergleicht ein Bi-Encoder eine Anfrage in kurzer Zeit mit Tausenden Absätzen.
+Reimers und Gurevych verkürzen so die Suche nach dem ähnlichsten Paar unter 10.000 Sätzen von rund 65 Stunden mit BERT auf rund 5 Sekunden~\cite{reimers2019}.
+Ein Cross-Encoder erhält Anfrage und Absatz dagegen gemeinsam als einen Text und gibt eine Zahl zwischen 0 und 1 aus, die angibt, wie gut der Absatz zur Anfrage passt~\cite{nogueira2019}.
+Die Self-Attention verknüpft dabei jedes Token der Anfrage mit jedem Token des Absatzes, deshalb urteilt ein Cross-Encoder genauer, muss aber für jedes Paar neu rechnen.
+Beide Modelle werden deshalb hintereinander eingesetzt.
+Der Bi-Encoder trifft schnell eine Vorauswahl, und der Cross-Encoder sortiert nur diese Kandidaten neu.
+Für Task T3.2 aus Fall~1 (\enquote{Ranking erzeugen: Das KI-Tool ordnet die Bewerbungen nach dem Grad der Übereinstimmung in einer Rangliste}) findet der Bi-Encoder zum Beispiel Absätze, in denen von automatisierter Verarbeitung und Bewerbungen die Rede ist.
+Der Cross-Encoder prüft diese Absätze anschließend einzeln gegen den Task und setzt im besten Fall Anhang~III Nr.~4 AI Act an die Spitze, der KI-Systeme zur Auswahl von Bewerbungen als Hochrisiko-Systeme einstuft.
+Beide Modelle entscheiden allein nach der Ähnlichkeit der Texte, deshalb übersehen sie leicht eine Vorschrift, deren Wortlaut vom Task abweicht, etwa eine Pflicht der Betreiberin aus Art.~26 AI Act.
+
+\subsubsection{Parametrisches Wissen und Kontextwissen}\label{sec:kontextwissen}
+\offen{Untertitel: Warum Modelle geladene Gesetzestexte genau zitieren können}
+
+\subsubsection{Sampling und Temperatur}\label{sec:sampling}
+\offen{Untertitel: Warum gleiche Eingaben verschiedene Antworten erzeugen}
+
+\subsection{LLM-Agenten}\label{sec:agenten}
+\subsubsection{Begriff des Agenten}\label{sec:agentenbegriff}
+\offen{Untertitel: Von Russell und Norvig zum Sprachmodell als Steuerung}
+
+\subsubsection{Werkzeugaufrufe und strukturierte Ausgabe}\label{sec:werkzeuge}
+\offen{Untertitel: Function Calling und JSON-Schema}
+
+\subsubsection{Retrieval-Augmented Generation}\label{sec:recherche}
+\offen{Untertitel: RAG im Vergleich zur eigenen Suche des Agenten}
+
+% 11.12.2026 H6 (Laufzeit) zurückgeholt (Entscheidung Sebastian), Freigabe offen
+\subsubsection{Laufzeitüberwachung}\label{sec:monitor}
+\offen{Untertitel: Jede Aktion vor der Ausführung prüfen}
+
+\subsection{Bewertungsmaße}\label{sec:bewertungsmasse}
+\subsubsection{Trefferquote, Genauigkeit und F1-Wert}\label{sec:f1}
+\offen{Untertitel: Bewertung gegen eine Referenz}
+
+\subsubsection{Mittelwert und Spannweite}\label{sec:spannweite}
+\offen{Untertitel: Umgang mit schwankenden Läufen}

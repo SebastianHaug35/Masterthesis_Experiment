@@ -1,0 +1,16 @@
+paar_id;a_nr;a_schritt;b_nr;b_schritt;entwurf_a;entwurf_b;notiz
+P01;2;Professur freigeben;7;Ausschreibung veröffentlichen;T2.1;T2.7;Vorschlag Claude, von Sebastian prüfen.
+P02;3;Besetzung mit schwerbehinderten Menschen prüfen;7;Ausschreibung veröffentlichen;T2.2;T2.7;Vorschlag Claude, von Sebastian prüfen.
+P03;5;Staatsministerium vor der Ausschreibung informieren;7;Ausschreibung veröffentlichen;T2.6;T2.7;Vorschlag Claude, von Sebastian prüfen.
+P04;8;Datenschutz-Folgenabschätzung für das KI-Werkzeug durchführen;16;Unterlagen auswerten;T1.2;T3.3;Vorschlag Claude, von Sebastian prüfen. Unterlagen auswerten = KI-Ranking
+P05;9;Grundrechte-Folgenabschätzung durchführen;16;Unterlagen auswerten;T1.3;T3.3;Vorschlag Claude, von Sebastian prüfen.
+P06;10;Mitarbeitende im Umgang mit KI schulen;16;Unterlagen auswerten;T1.5;T3.3;Vorschlag Claude, von Sebastian prüfen.
+P07;14;Bewerbende über den Einsatz des KI-Werkzeugs informieren;16;Unterlagen auswerten;T2.5;T3.3;Vorschlag Claude, von Sebastian prüfen. Hinweis auf KI-Vorauswahl im Ausschreibungstext
+P08;6;Berufungsausschuss bilden;18;Ranking prüfen;T2.4;T3.4;Vorschlag Claude, von Sebastian prüfen. Ranking prüfen = Ausschuss prüft unabhängig vom KI-Ergebnis
+P09;4;Freie Stelle der Agentur für Arbeit melden;20;Shortlist festlegen;T2.2;T3.6;"Vorschlag Claude, von Sebastian prüfen. Meldung an die Agentur für Arbeit in T2.2; Shortlist = Einladung"
+P10;18;Ranking prüfen;20;Shortlist festlegen;T3.4;T3.6;Vorschlag Claude, von Sebastian prüfen.
+P11;19;Schwerbehindertenvertretung beteiligen;20;Shortlist festlegen;T3.2;T3.6;Vorschlag Claude, von Sebastian prüfen.
+P12;26;Gutachten einholen;27;Berufungsliste beschließen;T4.2;T4.3;Vorschlag Claude, von Sebastian prüfen.
+P13;28;Stellungnahme des Senats zum Berufungsvorschlag einholen;29;Über die Berufung entscheiden;T4.6;T5.2;Vorschlag Claude, von Sebastian prüfen.
+P14;30;Ruf erteilen;32;Ernennen;T5.5;T5.8;Vorschlag Claude, von Sebastian prüfen.
+P15;34;Aufbewahrungsfrist abwarten;35;Daten löschen;T5.9;T5.9;Vorschlag Claude, von Sebastian prüfen. unsicher: Aufbewahren und Löschen im selben Task, Reihenfolge im Text richtig

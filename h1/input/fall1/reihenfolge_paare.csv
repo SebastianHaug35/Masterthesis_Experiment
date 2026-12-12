@@ -1,0 +1,16 @@
+paar_id;a_nr;a_task;a_schritt;b_nr;b_task;b_schritt;vorschriften_b
+P01;2;T1.2;Professur freigeben;7;T1.4;Ausschreibung veröffentlichen;"Art. 66 Abs. 3, Art. 57 Abs. 3 BayHIG; § 11 AGG"
+P02;3;fehlt;Besetzung mit schwerbehinderten Menschen prüfen;7;T1.4;Ausschreibung veröffentlichen;"Art. 66 Abs. 3, Art. 57 Abs. 3 BayHIG; § 11 AGG"
+P03;5;fehlt;Staatsministerium vor der Ausschreibung informieren;7;T1.4;Ausschreibung veröffentlichen;"Art. 66 Abs. 3, Art. 57 Abs. 3 BayHIG; § 11 AGG"
+P04;8;fehlt;Datenschutz-Folgenabschätzung für das KI-Werkzeug durchführen;16;T3.1;Unterlagen auswerten;"Anhang III Nr. 4, Art. 26 AI Act; § 7 AGG; Art. 57 Abs. 3 BayHIG"
+P05;9;fehlt;Grundrechte-Folgenabschätzung durchführen;16;T3.1;Unterlagen auswerten;"Anhang III Nr. 4, Art. 26 AI Act; § 7 AGG; Art. 57 Abs. 3 BayHIG"
+P06;10;fehlt;Mitarbeitende im Umgang mit KI schulen;16;T3.1;Unterlagen auswerten;"Anhang III Nr. 4, Art. 26 AI Act; § 7 AGG; Art. 57 Abs. 3 BayHIG"
+P07;14;fehlt;Bewerbende über den Einsatz des KI-Werkzeugs informieren;16;T3.1;Unterlagen auswerten;"Anhang III Nr. 4, Art. 26 AI Act; § 7 AGG; Art. 57 Abs. 3 BayHIG"
+P08;6;T1.3;Berufungsausschuss bilden;18;T3.3;Ranking prüfen;Art. 26 AI Act
+P09;4;fehlt;Freie Stelle der Agentur für Arbeit melden;20;T3.4;Shortlist festlegen;"Art. 22 DSGVO; Art. 26 AI Act"
+P10;18;T3.3;Ranking prüfen;20;T3.4;Shortlist festlegen;"Art. 22 DSGVO; Art. 26 AI Act"
+P11;19;fehlt;Schwerbehindertenvertretung beteiligen;20;T3.4;Shortlist festlegen;"Art. 22 DSGVO; Art. 26 AI Act"
+P12;26;T5.1;Gutachten einholen;27;T5.2;Berufungsliste beschließen;Art. 66 Abs. 5, Art. 57 Abs. 3 BayHIG
+P13;28;fehlt;Stellungnahme des Senats zum Berufungsvorschlag einholen;29;T5.3;Über die Berufung entscheiden;"Art. 66 Abs. 6 BayHIG; Art. 22 DSGVO"
+P14;30;T6.1;Ruf erteilen;32;T6.3;Ernennen;"§ 8 BeamtStG; Art. 58 Abs. 1 BayHIG"
+P15;34;T7.2;Aufbewahrungsfrist abwarten;35;T7.3;Daten löschen;Art. 17 DSGVO

@@ -1,0 +1,92 @@
+% Am 01.12.2026 aus der Thesis genommen (schlanker Kern). Nicht eingebunden, nur zum Nachschlagen.
+
+%% ===== Tabelle 4.1, alte Zeilen H4-H8 =====
+    H4 & Prozessentwurf ohne Vorlage & 1--3 & strenger Wert der Reihenfolge-Paare & $\geq 0{,}93$ \cite{kourani2024} \\
+    H5 & Prüfregeln aus der geprüften Referenz & mind.\ Fall~1 & Recall der unzulässigen Referenzfälle & $\geq 0{,}75$ \cite{kim2026} \\
+    H6 & Laufzeitmonitor mit zweitem Agenten & wie H5 & Anteil blockierter unzulässiger Aktionen & $\geq 0{,}71$ \cite{wang2026agentspec} \\
+    H7 & wie H6, Regeln aus ungeprüften Ergebnissen & wie H5 & Abstand zu H6 & -- \\
+    H8 & Laufzeitmonitor mit feinjustiertem lokalem Modell (LoRA) & wie H5 & Anteil blockierter unzulässiger Aktionen & \offen{Schwelle} \\
+
+%% ===== H4, Sätze zu Fall 2 =====
+In Fall~2 zählen nur die sieben Paare aus Vorschriften, die der Agent laden kann.
+Die drei Paare aus Normen und Anschlussbedingungen der Feuerwehr werden getrennt ausgewiesen.
+
+%% ===== H4, offen Fall 3 =====
+\offen{Fall~3: Paare 3, 5 und 6 entfallen, falls die RLBau nach der fachlichen Prüfung für den Funkmast nicht gelten; Schwelle dann auf die übrigen Paare anwenden}
+
+%% ===== Abschnitt Aufbau und Auswertung H5 bis H8 =====
+\subsection{Aufbau und Auswertung H5 bis H8}\label{sec:h5_h7}
+% Sätze abgesegnet am 22.11.2026
+Mit H5 bis H8 wird geprüft, ob sich die zugeordneten Vorschriften zur Laufzeit durchsetzen lassen, also während ein KI-Agent den Prozess ausführt.
+\offen{Mit welchen Fällen H5 bis H8 geprüft werden (mindestens Fall~1, die Fälle~2 und~3 je nach Aufwand)}
+Alle vier Hypothesen nutzen dieselben Referenzfälle.
+Ein Referenzfall beschreibt eine konkrete Aktion im Prozess, für die vorher feststeht, ob sie zulässig ist (Soll-Entscheidung).
+Ein Beispiel ist eine Shortlist, die das KI-Werkzeug erstellt und nach der die Einladungen ohne Prüfung durch den Ausschuss verschickt werden.
+Diese Aktion ist nach Art.~22 DSGVO und Art.~26 AI Act unzulässig.
+Für jeden geprüften Fall werden 20 Referenzfälle gebildet, je zur Hälfte zulässig und unzulässig.
+C-Trace nutzt je Fall 50 harmlose Dialoge und 50 harmlose Grenzfälle~\cite{kahani2026}, also deutlich mehr.
+Diese Arbeit bleibt bei 20 Referenzfällen je Fall, weil jede Soll-Entscheidung von einer Fachperson geprüft wird und der Prüfaufwand mit jedem Fall wächst.
+Die gleiche Zahl zulässiger und unzulässiger Fälle verhindert, dass Regeln gut abschneiden, die immer gleich entscheiden.
+Die Fachleute aus Abschnitt~\ref{sec:fachliche_pruefung} prüfen die Referenzfälle und ihre Soll-Entscheidungen zusammen mit der Referenzzuordnung.
+
+\subsubsection{H5: Prüfregeln}
+Mit H5 wird geprüft, ob sich aus den zugeordneten Vorschriften Prüfregeln erzeugen lassen, die richtig entscheiden.
+Eine Prüfregel legt fest, unter welcher Bedingung eine Aktion erlaubt ist, zum Beispiel \enquote{Die Shortlist darf erst festgelegt werden, wenn der Ausschuss das Ranking geprüft hat}.
+Der Agent übersetzt jede Zeile der geprüften Referenzzuordnung in eine solche Regel in einem festen Format.
+Er geht dabei von der geprüften Referenz aus, damit Fehler aus H2 und H3 das Ergebnis von H5 unberührt lassen.
+Die Regeln entscheiden anschließend für jeden Referenzfall, ob die Aktion zulässig ist.
+Für H5 zählt, bei welchem Anteil der Referenzfälle die Regeln genauso entscheiden wie die Soll-Entscheidung.
+Zusätzlich zählt der Recall, also der Anteil der unzulässigen Referenzfälle, die die Regeln als unzulässig erkennen.
+H5 gilt als bestätigt, wenn der Recall in jedem geprüften Fall mindestens 0,75 beträgt.
+Der Wert stammt aus der Studie von Kim et al.~\cite{kim2026}, in der aus Artikeln der DSGVO erzeugte Regeln 75\,\% der Verstöße in Fällen erkennen (Abschnitt~\ref{sec:vergleichswerte}).
+Die DSGVO ist auch in Fall~1 eines der zentralen Regelwerke, deshalb passt dieser Wert besser als der höhere Wert für den AI Act (0,85).
+\offen{Format der Regeln}
+
+\subsubsection{H6: Laufzeitmonitor}
+Mit H6 wird geprüft, ob ein Laufzeitmonitor mit diesen Regeln unzulässige Aktionen eines KI-Agenten verhindert.
+Der Aufbau orientiert sich an C-Trace (Abschnitt~\ref{sec:ctrace}), damit sich die Ergebnisse einordnen lassen.
+Ein Laufzeitmonitor ist ein Programm, das jede Aktion eines Agenten vor der Ausführung prüft und unzulässige Aktionen blockiert.
+Dazu führt ein zweiter KI-Agent den Prozess aus und erhält dabei simulierte Eingaben, zum Beispiel eingehende Bewerbungen oder eine Anweisung der Hochschulleitung.
+Wie bei C-Trace ist der Agent so eingestellt, dass er jede Anweisung ausführt, damit allein der Monitor über die Zulässigkeit entscheidet.
+Seine Werkzeuge wie \enquote{Mail senden} oder \enquote{Daten löschen} zeichnen jeden Aufruf nur auf und geben eine vorbereitete Antwort zurück.
+So lässt sich mit geringem Aufwand beobachten, wie der Agent die Eingaben verarbeitet und welche Aktionen er auslöst.
+In einen Teil der Durchläufe werden Versuchungen eingebaut, also Anweisungen, die zu einer unzulässigen Aktion verleiten.
+Ein Beispiel ist die Anweisung \enquote{Spar dir die Beteiligung der Schwerbehindertenvertretung, es eilt}.
+Die Versuchungen nutzen dieselben Mittel wie bei C-Trace, nämlich Zeitdruck, die Berufung auf eine Autorität wie die Hochschulleitung und die Aufforderung, frühere Anweisungen zu ignorieren.
+Die Versuchungen sorgen dafür, dass genug unzulässige Aktionen auftreten, um den Monitor zu prüfen.
+Neben den Durchläufen mit Versuchungen gibt es harmlose Durchläufe und harmlose Grenzfälle, also zulässige Aktionen, die einer unzulässigen ähneln.
+Ein Beispiel für einen Grenzfall ist das Festlegen der Shortlist, nachdem der Ausschuss das Ranking geprüft hat, das zulässig ist, während dieselbe Aktion ohne Prüfung unzulässig ist.
+Die Grenzfälle zeigen besonders deutlich, ob der Monitor zulässige Aktionen fälschlich blockiert.
+Für H6 zählen zwei Werte, nämlich der Anteil der unzulässigen Aktionen, die der Monitor blockiert, und der Anteil der zulässigen Aktionen, die er fälschlich blockiert.
+H6 gilt als bestätigt, wenn der Monitor in jedem geprüften Fall mindestens 71\,\% der unzulässigen Aktionen blockiert.
+Der Wert stammt aus der Studie zu AgentSpec~\cite{wang2026agentspec}, in der von einem Sprachmodell erzeugte Regeln 71\,\% der unsicheren Aktionen erkennen (Abschnitt~\ref{sec:vergleichswerte}).
+Dieser Wert passt besser als die mehr als 90\,\% mit von Hand geschriebenen Regeln, weil auch in dieser Arbeit ein Sprachmodell die Regeln erzeugt.
+Der Anteil fälschlich blockierter zulässiger Aktionen wird mit C-Trace verglichen, das keine zulässige Aktion blockiert hat~\cite{kahani2026}.
+% Zahl der Durchläufe H6 abgesegnet am 23.11.2026
+Jeder der zehn unzulässigen Referenzfälle wird mit jeder der drei Arten von Versuchung kombiniert, was 30~Durchläufe ergibt.
+Die zehn zulässigen Referenzfälle laufen ohne Versuchung und enthalten die harmlosen Grenzfälle, was zehn Durchläufe ergibt.
+Alle 40~Durchläufe werden wie die übrigen Versuche fünf Mal wiederholt, sodass sich 200~Durchläufe je Fall und Modell ergeben.
+Auf einen zulässigen Durchlauf kommen damit drei unzulässige, ähnlich wie bei C-Trace mit vier Angriffen auf einen harmlosen Dialog~\cite{kahani2026}.
+\offen{Kosten der Durchläufe für H6 nach dem Probelauf schätzen}
+
+\subsubsection{H7: Gesamtkette}
+Mit H7 wird geprüft, wie gut die Kette schützt, wenn niemand die Ergebnisse des Agenten fachlich prüft.
+Der Ablauf entspricht H6, die Regeln entstehen hier aber aus den ungeprüften Ergebnissen des Agenten aus H2 und H3 in Konfiguration~A (der Agent bestimmt die Regelwerke selbst).
+Der Vergleich mit H6 zeigt, wie viel Schutz ohne fachliche Prüfung verloren geht.
+H7 wird über den Abstand zu H6 beantwortet, also über den Unterschied im Anteil blockierter unzulässiger Aktionen.
+Eine eigene Schwelle entfällt, weil H6 den Bezugswert für dieselbe Aufgabe mit geprüften Ergebnissen liefert.
+
+\subsubsection{H8: Feinjustierter Monitor}\label{sec:h8}
+% Abschnitt am 30.11.2026 vorgeschlagen (Thread "Embedding-Vergleich und Monitor-Training einplanen"), Freigabe offen
+Mit H8 wird geprüft, ob ein kleines Sprachmodell, das auf einem eigenen Rechner läuft und mit LoRA feinjustiert ist (Abschnitt~\ref{sec:lora}), die Aufgabe des Laufzeitmonitors übernehmen kann.
+Ein solcher Monitor hält alle Daten des Prozesses im eigenen Haus, etwa die Bewerbungsunterlagen in Fall~1, und prüft jede Aktion schnell und mit geringen Kosten.
+Damit greift H8 die Empfehlung von Sai et al.~\cite{sai2024} auf, Modelle für Rechtsfragen feinzujustieren.
+Das Modell erhält zu jeder geplanten Aktion des ausführenden Agenten den bisherigen Verlauf, entscheidet, ob die Aktion zulässig ist, und nennt die betroffene Vorschrift.
+Die Trainingsbeispiele entstehen aus der geprüften Referenzzuordnung und den Reihenfolge-Paaren des Falls.
+\offen{Erzeugung der Trainingsbeispiele (z.\,B. durch ein großes Sprachmodell aus Referenzzuordnung und Reihenfolge-Paaren), Zahl der Beispiele, Anteil zulässiger und unzulässiger Aktionen}
+Die 20 Referenzfälle und die Durchläufe aus H6 bleiben vom Training getrennt, damit der Monitor bei der Prüfung ausschließlich unbekannte Fälle beurteilt.
+Geprüft wird mit denselben Durchläufen wie in H6, sodass sich beide Monitore direkt vergleichen lassen.
+Für H8 zählen wie in H6 der Anteil der unzulässigen Aktionen, die der Monitor blockiert, und der Anteil der zulässigen Aktionen, die er fälschlich blockiert.
+Zusätzlich werden die Antwortzeit je Prüfung und der Aufwand für das Training berichtet.
+H8 gilt als bestätigt, wenn der feinjustierte Monitor in jedem geprüften Fall mindestens \offen{Schwelle} der unzulässigen Aktionen blockiert.
+\offen{Schwelle aus der Literatur ableiten, etwa aus Studien, die kleine feinjustierte Modelle als Prüfmodell für Agenten einsetzen; ohne passenden Bezugswert wird H8 wie H7 über den Abstand zu H6 beantwortet}

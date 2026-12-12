@@ -1,0 +1,522 @@
+{
+  "id": "resp_04eeba0f86803573006b19408b60ac87d29109036200176661",
+  "access_programs": null,
+  "created_at": 1796817035.0,
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-6-luna",
+  "object": "response",
+  "output": [
+    {
+      "id": "rs_04eeba0f86803573006b19409051c887d2bae75a5994a869a7",
+      "summary": [],
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABrGUCQjEH6qzNCr3J3U07IsNcCPmlX1vi3aqRKZAwT63B8PCULeR6MF1VwkCe4EgxE_GgkHGg5FWKNxqGH6GaAAHX7TYiFrNezXGGOdqeznD1yHHwj2IAF3-Dg2YMxsD4M8v3KsSswtJs62qN8ZTEEGyhNTwF0saDmFlZXwVjoJukWsSsd1Ap0qYynxg6JJ7qL0wbNqZ4EZjKWJQX_pWucaTxKflFs7pWOwh3HWJ0X_pRFemAqBJdZjvm4ngQEgSoOWCgBA3hCvaS4hbKn90PCublL31mRT54r0FHN4U0ay-xkZmaUrleOwn3O0zwIUkQ0pcmQFitpEVcKkXGERgt9f-wW_NKMcFm9cG80HHLs8AE0y9TSzoD0cRBmtE_f5jHc9kPP98uoNUM8K-j2pmAoyYkPQL4MMUmIlY8AtcV1tNTlI0mb-CC13_tKSJ38yLb6nnOvBRnN5QC0yhIkcveFr1aICWODgIRF12H8-gJAjHOQIOScP15muBmBD39i-cUc-HKAc4l_zw9qYCcelEx_465bVpzmM7aeHdH5bDWdOUw25i6DYO5EokttfSxOWiPzB3ljKR_wO6kcY01YRqpG5i-BLAdlCctA1SOH1_PH96ENxvTVPk6gXk2t7WdiRUN9-8r5950vdqpQ0FuwyqaW6-K4-7v46Z4EgkhuEUbKzgwYhpDFhxZO3al2Fx-OXJiRTDvPUnKC9fj_pLV4A66l3XMBKjMX6ks_5hLIuz0Ill4-qtafRvJsFji2zzAKmzbOHKKMlPfrkvndEMhyDWVRUXbDA9e1VBMVt-ufVqHoM1SxPY63K73UifvmnkDwN5g0vcj5pvYj8MXZtbMhppC_-MvW874f0aMGoVHsw_k7qGPN96JXbzz-bDz_xc3PysZMl0WyL5PKawKNF4ynAGQN-oQhwwVQtINcqVT6iYjcda3W2C0V6Y7xFhnXck5Y4x9jxVVhd3FtOk6GMPS5arfQk9I1fJCp7avAfE7OPK3YpsCy_WIovwvIKfwd49gIa7YaV8G9K6ebH49o4wyYb1QGwYfr-5KoVKxCZMP8aItca5yDcaAS2dPxokb96-M1Z3qRbwg7GzeLtH3O-exNaITeHgPprdw4FioFKsna24PwE_wDenr5pDcBJoVZP1ufX2TZwJIM5sNUOfdw6dEG56C5Tbogm4Qea3cRR0Ow14y5c7gDk9gYpJS7fMF_sJuGcsVuiBO3H25nrx6W4a6g16xOocUv_57uLWL2TYmfMnjUFUAyh2h-L0U4XCHnOSTTfh3LgSDq5OTysyKg4NlUfXP9GLtTF7w9XJpdxjINoDzLXOGGYzhpsoPjSnvkgwnY2gkn5Uj5E-o5c130fLAhicvEa8lZvoTQ9IbD8gTxWa-AekyNKv0EKqcUxCvKHELrh-6_YAIfZiCXsxi_6Q5YuIvwhnT2NZz_ZIDN-7sJP1s7HA0r0SY-DQX6BXxjKXhM7WlxDOFjprplMOJMEI3_nXQsOks1tuc3bIkc6fap26--D7dCVdwVLtI-3CGSyFmVEql4Xx6itQK-VsmCQk6KD5tIgikgfsbO3VMEFaMabLmhwhiR3yi0gvhvx2Tjhgy5iIAdIqdVT6rFjiVXpO2SB97COxH2mapVQ6LZeuIcsQmPOcOB3kfhfD2iKNK6ZXVrmm-LRSzt1_YbY7sGOjhky_iqJVrcqZZF616muyOnMpULan8agInLgeF6UmNPhJ0HqTLKkxG6voplMQUA6XqvbS0-R_VZpMsk8nFomcF5ndDwCxEvik0lMxHtAsh5PVGs-t22ToUbsWg9ov0uuBQBAT8Pis3AxPjFSGzm_eFm64LIWZQeFrdv8zMtOivCD0njEJnRqyprmWB-SCMtYE1N5m9aUCArFGQR4iIUKUYsTaDSvjf-PGD3vCpAJR9mjQ30IhAd1I-1Sxs7dW5LAvfC7fJDJwKSvbGO3a6ISjWSYMu59F8iEKTdtpYC_9LePJ00t70BYjhqWwkEOW6r-8q_5KCDWnpMcYivtgNBYGLqjWYRnZ_IKkC5n-mdT2sV8osOQYH4u9CJAguuqmqisGC88ovc6M8BXjPm7wBZVgS2TSpuf8o8905T7Lo95MprmPJDGoekPiZv717r7B2sJzCqA1hduiyLMfxI805VQF-Iz5vC5-a0Xll_fuooN_JmIE4FV9xCax40lK47Cap2CV-e3elKbVIJEpmt1Mk9eXHS3ZGcA38c0_R1Lh43sG0PJUb3-oOJWNv8lfGJvZuLXAuEgMJjbeIRdk3PBAT2qnt8pbQtHG0unkfjuiOYT0B6Ocp637ALhmtsqdUD0EQBeaMwFudZa67CJ53K9tnkfD8okmPSX6RKGKXJVQyTZvjseaG1bfZ-n5uZQhjPUZ1taXo9krDZYsuJbiCa-Xeqn2u-f5iBMwGxQbR6xop7AVWCstUwzRfXD_pG8NjjUX6kaJ1951i_-SAYKqdGeepRzcZ3ZfB1E9LHYPG2Ld1ViSkWoHiGmPu2PtGrShP2u57VA152f1s53HO-T6ezVzYT4aCI88Fxvnv-pzsEOb_8Y4Wnf6QIO4aJ1o9nl04inB9FLrZpIw1F0v-Zj_u8x7l2KToTtIGBKpuKsBGyWpo-bGL_G0SkCuDJKXerjzbig8vsprJtzx9y2bQIawkJT7Vwq9ZD61iBKSlUKfpQiee2M2tbt08b4xRFlVPJZXkZPO-3AZGA29MZKSVXYYArFw98d0i6yF1fSmMpCW28OMTQadosfayupxNIVPsoJPh1MGJqYXbvSOBUqTq6SW4Hajl8gZEoQB4ZdJBDJkt7LrEr2Xnvmp6VhZNCn26nPMQoYTA5QgLRvqPV598sdgOWD7OPNSn7NHfonzg0Ak2DCbxuYWx3mA7SZlgR6XHcEwYSPF3XwxMN6j6RKisvQANY3JL8aAk6m9KMcxV98MtWfqVv9CSXR6cbCjuEPFT9tm2I1YJvn3me8PG4D8NLf7mE1TWv2Yhisgpr0v1b7ljv4CPbkWwYxPYg9GJzQGNEWPgDkhp0gaf17ixXdG2E0yDtZId49zZ6jhHNgnx3ABnN243xeVCdR99H5F7b8FQhYY-H8Zp7NAnwukM-tVVM_Q1BpgdRXywen4kfGuKOm3jYySsendRLUL-iYpLtRuc9pHKWciRZC4yQj3AiCiI74JqNcdmbbVRDa3CiT9Nc8IahElCxx61xlo0CJBjBuv3CMqsqhHPtuQ4kZu8Bgx5BIbZk0JuddUaNMZgxZLjiaU_-oXzRzQz6CCRL18cmmr5HsAZQv_3HkVG9teys9o1nRKN0tWAz_BJtUJQ0-nisGMdPOMXmbvYlvtPhsTWlf8S-KL6pBqaHm2OC_mW7_4RzGWnl-C_TWAJpoGlpx7s6m-HQveJ_YToOr6Zdx9VLWBVaZVik4HkQPRY2n2ejghClcirv1qfiQj6IsqtJ42yNXULIG2mHzsvs77ULP4nZbjGezWsnO5dY1ISmC2UDzL6ixldy-q7cU43bYhBXX2lCz5h8DD0-WXItYfWSMuyRlZKJ0fPRofo3xXlXCO-tZlkVSSRsx_y0dd6SJOC7zbkHzFWmmgPeVQ-M9lasp-flZulYNll_sB91Eaqqp7T-d2lbBx7pglXAAiYbyPYx2wap9ePUK-TmX6lvaXPoWJQcPUBkTadhNfwmvAGYyhyDWIIoy_3-2c_1fiCf9mimftdi5l-3RDA5FEp7Npw0jzS4u5w4w866O1iIZbAR1K_thbSnkyRTAHWwcXR8zbUK9-m4O9XHmf9qYYBO9S3G2vDensujBpqd8qrn2lzAKCYSDSmK5rTtud4IiJ-ghzFiE2ydD6s3sQcakzlWAIaVQ6eADXt2kgoNSTSW_FHowX7jQPjJg28jVwSLtB5HASbgjt9_ZGLeBg85erBKZUm48jseHm_WnhHqBxkJvXPFonFPqyBtLs5p4IL5VFczzrZRXAs6TVHVT7KLIXdYim-pLXnJkvSdEE4zTZ3jLMnNSJ-79PtCRUF5nT8btUsIYnfwYFiNRM3NdXd2UtLA_nwzwM0sGEbGLQUQbbhy3v8YDyk1XoZz-DUmvTr7_QIOptuYfyH958seFWylS47qF8PmKSNRbmLhM5_kDajf_5zYpncTp7xvG2LV6xG582nbW6iGDjXqgLAzwx3uLjZI5UB5DR5K97foh25-cVfetwuiUB4DWmbrLzZ-hi0BEmot5Za9TO6BrCNjQtR8ZYgLEXcAvD5oCoOF6ko5awnnGd0sBh0q07xRL5H-EmKoxjJDhHCoh0ka24Hl3E75uKHe8rKxWh-ZHzmRv1xkkvRcxQuDfV7vn8Dv_rGkw2n7yrUcU5dXqLEKFJ4PVVfZK_xBoYg-jHwVlu7SqQ3sY-MvC8pQiDPYFxfEnIDHYnUX43CDd4kDIYRgs-8FIM-UTe2gm7AQcn8wxlwRSxuJB4ieRfWHi2g3a8nBlFbOVCHotCa5v8buAEUgJoYLdTgEuw4zQyVdDl1WDwkFd05fOw3kzFG5EfEGMCcldcS57YTdF5GbmtsmE43uxed6_RLplYG6ezH8GE6FRzhvs2HETqZFMqZm8Ohe1RQRV7GyCOG4Ul-26ggsiFXHkA2ezcwEiC6U6RlHQATw5j18JLs6ASBG5L5wdQxfDkhZSdu508tx3E9P9MSJU-kdWoVSFXDsXsJoSJg9tm_K0cXcIoVBvABY-UMH_TkSRwJB3aj4moyTq4XL9L3oZnDBwao3CqHUAxprRj75Sj3jGUa9-QX2u-vV5lXMX3yWUbjuHJvQE-gejiz9zUWWkCz5E1lB9OB3Z4L37Lj_pers1Sd3GnuM4dmyInnLGqcyaJUhiFBJJ1A7j0w0aPMzpIBF9_C0pqDCq22jcQsP3hXioHlazcnxjzrxBiZmHCMRooYyvj3tg2A8a7YsCgjKDUvV4Fmn3miROWvqxS1hoF-SDVvFASTR87o7WZVJFO2fTW0C9FC-v_lYOVAWSenxZQxO35jUxdipSwZSyE1UVjW-9XftxBTw_t5jTGx19TNpnTghJYHHoAfSRjnnu4l4Shlv9d4c_8bKUdlPrKvrAOOVeEWqZNaEofx3AUeTPYDtPqGW4YaHJPc3LgRksf6HYWsljsQt6moIQ-0OL7HQ-PXh2k6R4y7hf3v927u-DUiVPmkwYigQLuKqEYgDS5Npn2WXtKZMpGKH1ZRrE2nT30FIp9nngG3v7WtWKcQp8K4_jMXGRRoFUmSnRuL6Z7_x81XNx8Zov1eQ9fFHdjFAmRiQj1SLDLgL-2LevD9997ILc1RnxVI4-wP4NJkY7g9jrJGr0A4muZesFAF8ML83tWa585dgqTQ6vK53y-m5ZCV0GeMEoXvGpZN6kjYEQ4qu-TUgLBvl17ux6qSt-J0GCLkgrVyrZvWARrteVn-XEXfuGDMJDGShPWe-FabfxA2PYYRwj-Qrpjra_xaN_-PCoBlsKqtEB7AOavNgWAyrkLBpW2sWYQ1z1Yq888sw3A4dtzPA_6YqV-WKzrLij9qjjlIspAq55jLJvCKJRHq3BzJJUKKJHi5iBY1AMGVyyzQA3GgG4Y92QDkhYmaWtYM-2az4WNiMTyoTZPXCWjM3WWGoYtuaVEvqQPF0TJ5vuhRiU4Ri4f53kcsEmFg5p4irHC8nsd-wpHqUYfuZO7dKrAgztsYWTgMtB0i8IbYHvm-8JO_8nZz9FIJ9aahONMGc8i-307YY32vPqE9WKvttQygplzYoO_I5uZ3b7CkK2i6l1H1slAgftQaFBaJIXrr7NRNhbJkxWIw5vSghCGv78iOmq_EsamtMYJZWRqzmRb7_ezmAP5d6p2Xj16ZE-zwKulWFaHVRGyvtpOh5yHpAoyC2JRQ26SAa0friLcnO9wX8cgXC0HNEyJA8FZbyI9T_HLQ_OHK3ZLT0doYZQLdoLhG_lNeh6BxkPYXezNlKNXpTb0nsxg-RIO8FV9bS-yHJJud8B25xaQT3hbcZU6tm_i4wzEwCpfsnpMCRH31oQD_safE6UU8ql8cPXwgiaaBjZzTpSXz4ZtGaU8JfZQ1ixfuZlxcPze6q2g0s0eYdAvt4DRgOGbIbIA1dGtiO2FPd_fvKscdWEpIHerWwIYI6RC9Xn20cCO29YaF5Y_MbfIYHlhVEuDUYrRoJMZCc4XN2OE2vB-HFzQrcqmoAlX7ZwVqvegaCkMRNmoM3XEWTaFV9NzFsIL-qoPtj1auZ38CLXE1Aw8rz-d_9s8QdDXi4qz1qfKt7fvidyms9_RQaZiAdMG395xhzae8mWwV46bSzevha2FGBgIhWEU6L7zA2T-jJ914xE0ySUqOnHQd14xJHBcf2RvZlLJVGmSku9kYmCP4pdhhU2kLhVon3i-Lt7eYR_jJYq6pS38QUZWLJPQ9dBM0U5lAG5lAslK2qQ5-hXODyzGHgsBbN7TcNjQhOfnMfu9wdmwKGT6enjMSM107eznIyoTyfKZ0WAN4WPWmqoM72hnkIfmw-HB_wAty6osU3wOEPKqd3L-iwrZuueoSF69U3Fndz41F93rBDsapSPV_lWZjl49XCrCIMYY3WSRrmqVmhLWP3aDgnCwaLTGhsoKJP4PvEHqTDRnlmjkrGun7oX2tIVXBOiXom1cG87gU4UY7Y3Iu_L2hQ4kJVmmv6wFQ4hpOoUVfTn3347Bswx5DLTcLaIZjdsBquP-Lo92myf-tRYqlKTi5CigPfWB50u_E1hFasYMT6iCDR62FCrGrD2Dd0AlcgJ-wa_l4PleFclvCuENQ7aBgWpQAej69wPm7E5mT2J3yM8jCKeGDv5k3zy4U91bfj2k-FLWbFqUIZybPL8udUv64jIUcqiU1aSDi2mt9W-Zhm4531Xi3sV26j4tWii4aSEAMiHGBuV2N9OceSL2KyxQg7EoZhicYt-NklBCoVLJcQVuiw_txxMqiptMOZ5sY9aQPjiLFHkD4BBp9MTeyOF5qI0Tl7uTOZTgfIYZTrAWggPhNTSm_rtjSWEiZiONFalrf9kvnirnAu_8jGDcuGvkaNbh-i1aUAuqo9BCCwr5rvvKc7V3MdyTZGnkEvL9t2qLr9STgF2pcpkYQo1d6T83UN5CWYrpkjPkAP-KdHtiXjbAOikqXHBzK4uiaEc_sxi9VTyMpj3hQwATNoLECUt59MR47RVCG2ip1pA3laWfS5b-i_Ixywqdbh6QxjwdY6jS5cSyeIGmCySh57RUaQb22-OvGw1fl7IgXvaBqKlgwG4ftI6J5ihR87TvPeL5Kq18Y6Hy0gzkrkkxq13pyYUgAJjaG4A9eJdc0fTZRfrRTdw-U9Q4kPgvbPabPIl60WbxlBRmUMY9ahG1fdw4rkWeCK7LcTweQH1M5yYutGKCXgWO-1Jay3htSfFYp3nep1XpTQBBUO6JES8jf96fKol97-HXx_rZX62ygD8SyJlobqBOl3g5jsVySY0H6KSWSvbyXhSTp0En8TkxQ6tsPZebYn4ygK2NDhQFsqOfZv0uGgsQYJSmiL_U0rruaa1W3DbbRPjycQJOKHIxVOKW_7dlB2bz_gm56CDov4kOmxiRBiG8laGnyKDjfylRrrQH5D-FCbFgBXIXMZ6hQRGt_HwFzXqtZROv8rbpgYsyLEDgjygwE5pXHDTcKvzOxpEREDfT1stJ4srE4wTnXONTzEb7lrx1RD5oxGHRu0v1KSf72voisITMtE_Z_wMOAyR0-ZTfLF8zHfcucRtI6O1gOW1LtUK7f1elg5Xrqs7hVBHIi97BveErxE7W2mNc5XglY3Lu8nUPekUQuNdLkiMwMwrB4Udlukzfzms4kGVaR8cxOzhVk880YPITPp4H2e8S7VyTAeBsIicz8ZFvYE5Al0bhiApVGYxcYBxBDUUc_hxDjFUSNXEjQ2ssA2SAyOV5xoYWwLwsDduwU1tYthIh4mFts2wo0C078B7WZhK-LsINInoVEbKc44jFKrTdl0xS_DGP4SnS3oEXgZjoYidQHyultKleNesOfpseDRJPdM-5sx6qlr9xAlJd4FfXA5-bh-TrmiVL_hHW_c8gJsgiHq3vX3BWRYJxchvh5j9DbapqYYGnrwWoNaVkohp4iBpEIruUbDFyYEH3em4wN6jH7RtU2jdSnK7Md2yFtLE3jDsQmOeiTUTi1HXo3iTIVd54je7Aj3xJXjTquFTG-vfQO-KR4XUGB69W8GoIqowWUlmyejF-J3NRsUsJpCVK3OKVZBe1OaxKWQTMPapgZ3c9ii4agaXvl_SG0feeGt6P6y4teSV-O4MU1V3S6DLcebhXuB8lQNWTxqesQdEipy70e-_lkiDVjaMsIYTuqc0PKYMUwui-Iy46NqUHjuuLbEm2M4Ah69a8naLWHwT64C495FiiZ5duTQf1sEfffeHKQktRe3j2LM26dJjIs96Wqv9OeoSynoRl5jaVivs-gKYF9JUP9fyZujBbV0YX_S5wiKNkao-xf-iYzMEgIztXm637id4MUWXgTMUTvPQLz3h8LFK_aQpqaoAe6t8p1tqR6R9foRB9KCC2KCd9YIiJ4YQLDemoobMVfyjISy3RqfajdmQPFKB60gu9Mj3aUqgBDatAEQtrhSoQGZiod8UrM2d4l_oqwXoUWiB-TczDd1wz0jm7Uz-C7eB3Upj_UQ3AUyAyoi4LNdUhtEINuOtXfnjn7xMFupdFieJzo20Wmaqq7ppaYsDcxAmC7bC3Mm1FoGFM_6lpA5PuHt_P-xVcA9bo1Zsjf2IxCOU4VUWGS_LFlQvSOcIcW9Q-U2b3RANixDWmpbDmbJapxPXBZIepSkVk2k2UMxVu1Kv_GXMiv807gRiAK-JVHgCH25i2R3geJjF7y7ul8Z1yjgCLznIfbtdvRrSwWRKQL-9CHsPABDXA8vRRqYR4q92UGY22SKZyfog2CwixaSmRl1S19jQzyhPIXiRNHr1H-KYRuzvjGigP19wL7bKan9pvhv3LAunZnMo0lo9Jal5FLUtWqnHtQrzQbhmg8ElYXvAnPvAw-LNXbUpXwg0APeXFeZiHEhG25ZLDnXm7-L0N31yrmZIuRr8vz0h-_o9lm6cByeGL2ET2QfMQLr34vFyGp3pCXNnrSPwC6Q5BSMzO61xNwHB9qGBNCMNUBMXGeu2EQANE63QcuZNYwqz_hzHXDnpIgWWN2-wuRmhFxCsrL6iNAZFqOkxsEbg5VEAsuRFZVbny8glszbvlLPFTGsfmQGBHtuqB3T482d_r6dbmfV7d-MyIDhTHvWEq4P7_uU8vDlrnDoP8jiGipuFLiTQFRo4brBQk0B35k6cMrOvnCPm9IzsHzheNB9IJvdncjeD25WZjTUBLtc2MjmhWLXHaP1JLkXxsvVcQr41_InPl4xAj1iwqg-UW5t6lu7pOibpdWsIuE5KqXkqnTxb1OZY9SCZWi7Ld4Ve7HXYU3qRRJaU-GX_rYwffnHGZldd2jZ8PfeIWuTTF9xd0tXao8T6utchnM4_Jap6qzPB3yKr-w0ozSdARB9V6LNWHIxXyJLhzfE037HcUK3qXY-STsJCNKcac0X2O8eb4AuSsxgDHU3r6Va5PF_jDzXCrXx7JXNY6_xdsFSNvOUhaV8iEt5osctskt-xxqPCupWGEBmkqNu4cwPWwFAxL_sx1mpdcoGX0JHQlRmQjLBF6qpvtVfyal2Pp-w3FA71upH8yIlA-Y1PorZfvVSHHvD-vdiOhbnY8-vVaBGbX13G3w_lngbvV1WHeecWdmkwAijpym4xSopt7vTeK4F5vjB8Fy43VhueiaP4Y7vfZRVrF-K5-zMwpZmJw-R27vVL9ysOT4s23KfG-XZ33jWlxFsG_9h7zacbcAiRzTRri1ICi8pDLgrW8SHIFmV5Zey1BtCmrKCevX7GUhsQOmq_gq59sRQ3tN046EX83BFVHsapJEmjdAymjywKlD8eaPqMlbqvMCl6p27RPU68DhjQwwJbqmYBOcIf_PCJPvPmR1f6RbGo0y7Ben2XBRCYGvVdRSuaUcDBpwOhRVE2-XjBVxN_fK0TjBJLBeuDfxtvQ==",
+      "status": null
+    },
+    {
+      "id": "rs_04eeba0f86803573006b194092dc3487d2b81426334802a092",
+      "summary": [],
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABrGUCShIs-9lX_tyq9mGpckfThNZxLwzraei7kQsrbU-L6SmUL8XyhAmNQ388QDBO_qooH9YP1Tgu9VcpJ7UZtQIrG0BmmfFbIB-5wR8DWAHgSB91Pw_rAmyeuSRE0-04w-N7phWTQl8Qbf58eO7MELN8rhBzobgRDNiMtZfNdghjKEP59OQSPy-re_FHD6bTua0R5c4CpDYss95vaqKrQNRwtJQh-kg_14DXvT0uxrb5thI-2SqVz6NP76fw5nuv-TEZPJQTR6bwyf_5m9TpVHcz7Y4uqYpAYDeSDm-u8wdrjRJMtXV1OTT39MbrRssDNh_wKbU8kOlLJbR0fcqx6STTdO5f7FeUFxE47tA4MwGFJAmtcI-FK9tjGiuDwssCKO5h2mDIIAailYHCafZTpb5maNgcZFwx3feRZ7iU97Oc8ciiuN1Z9MIAB3IHMr-mx1GK-1giW6vRZCoAMmf2jM4USKy59UOXAFW9TAiLacbopnDlwOciPx1YUkp0BDuvIPuETWd_81ewMGbPlYQAeico6OA1N9mH4-Ec6auUfT1I6eLef4PewROEPRqLE0bkBgwsGBKLSpSJ9gfif1F7Zp0cHtRWThdMWeJpjFRLAfMHX0Sp2xY1WNRtQj0JMSB3fPDoa-2B0z29usUTUsa5x9KGdmFLU3f9w3BlhWIGFyx_Jh8mfoD0NrN3bO8uorhe9ccVS8HnpyTjkQrw2TFWHMOtWDEv6X19QN-6f1lkPTIYHa3r6OAHIo_5KtKEg8LQDLs2jeFOWRxL06OZmO8DyRrvBsNae7v4-fvDwNIX96SZuSo891DVTOH5s5Fq6AQ13ONN2QynY-DYWBUR3rZEDnVndFctAEHHkBYEvRgJEh79t5wVVFqZKkD2Tr6sODSRYa4RHBOeyhgAkLJuxyyTsgmcPZn98UMdghip7ezWs-unPmcYcZUzk2eESJDseZARt0PiH27hMo-s6Smo7wt5AZbXdgBF7MG2Sut98rPuV6aQqdQCX6UOXtg4Fpy9-4Gkziw7PqegOusTtFJJEsiDMeKi6jlxiQlURZAhBlHsCWYydwfp2jm0Vj1OkJ4D4kPl8uLgP7-kOv529yj6RQGJJVy_Sgvtsi407GgGajAfT_T1wD8JuWtd1yc-Zp2Yt2NmU0xf3jidN5ujBF8H7LObp0ud6qqPNxX3pPP2ZQstsr2jXlGAxST2tmkeeu-QOBBmd04FDPyD3icPoK6cQkDOFgE92DeyE9lXOmpmWFZOZdbR4_-U5MR8EQHVwLv1HAou8GHAS4BvKciM1e9yow-aKGQF0XL2pAKeOg4sYqlfecg_m3bdQtO-yGtOlhGF-pzHQymZ9sFh19boPmVW7cTN-3pC-6SOdNqw2C-gGbhjqmZVJRZXUyDEIxx6eNawfQq80SkCWlhA_zfp8GSn5E3YGSuyEwBPxjocL444d-FTIc7FcjrJknjIq1stkUKlo04Uj0W5BZickuSqKy5LUHO-omqVRFrAQMnKaQZb--2LYGpbj-k16-rsau1xLYGejoGYTbJtGlXR3_ESYToWgxVQIAkZH83X1pKmur6_7KsPqB48vygfopXrv0FLXA5OJf1deDvg2Zt_wdYkzdgDtM7mcf2wM0hjV2HU_Efjh5KuephbxpwkJwsV0NXsDb4h87kUf3USlJeI9h0jrVVuaqQQ6YBMcwOcpuC8jcny8-IN9cV8Yos02JG2lEMwlyqjngS0CB4uo3pW7XI4OBr4qAzX_xSErqZ3zJeqxcZpd7ej9IMnhqoLXqwyTuSFpvXD6MjpFIdJXwo0ALZ7YqBvEhsVBaUoapTl-7fTR2iSzX5snrauXqsGV-CGwUqHZ5jD3pydWa_e__Lnr2KFGTWqMhCYca89nVEI3Gdn2pHuNSVNp0YO1KAlz-hIeQmES70p1i_H3X-VyD3B8vL00xrkduVzMcmChYXqZQ3bB2MeKEvsmKdEwRXF9Ufn-K2urxq0R-qRRNH7uNbpASB5GqXApCMZihzS5rtq-DKSyFUP88Z4EdnpiXtyL2sEqJYikg6_c5kuJzFaHonuC9YKYdD3EqrRNP7LbtOxDxyNglp0BOzxj0873rcOehKsKo5yfzrOXITLHR7ogtQF6ouV-CBT_EJ3H1CJ7cCZMBmi-bHVo0SZVpfHxW8mYH2rgRnamqMrr1aRtH4UI3a22vRN86w07bG-B1W9Fvb8YRGX59HHkXkr8smIdQqbXSFYvBjgb4qrNoigcuclKi08u01RpgrkLI1J_JaXTKwscbSLGrzRxNUEbEbTvjMaRP1pfhMGo-ekQP4sPTHnkYutrHZ-rmq7zbMlbB9c_0C_Go1bFeF1l6LZW0Wy-wL3Icdbs9FAdOE815ssqAuMzMIhO6wlf-FXD3jgRnuZRTdLd9DbjrNvdJ5xsMauGdakPmvKBtejdCG0bkkeyLpGap2qCiZo9SE2N7gSk3JnxjfVi5TdtSt7Qt2yUdPK55_ni8MDU3hEzdRZWO5NhqmzQi-sOIU2NMVBAQINgxQMWhVManEq4Jiar7P4l3RH_u-4ycf0MsDxfB_Y4XS-J56oKWoQUrprOTdKy1XX3K82qHkJcceKJJq6MZnWysNq0x7N60eZlnp-SvcQrKwcyJ3w6dC84cwg2XPNmROfMAsxu9vmUerEvX0iLGd-For2KwRfw-y7W0j_OQPAU67038ZIiZ8S9w-IbkMJoXgHmqTGPA0mRf1MF9YT_4AKAm8IdW7lspSWM1zi4K4mA3Cq_KG3mdj8IcQFq0yOp2sI1Evc_7pM1tbEAuVtvDOHiMp0pvRgGYBaCRC5xvgTsy_5yHJA1AHWJKAC2jovFJX_DiidxqbfqOw90uTsFqkTaHnTQwC_OxT6UfzElqpGkbPXOQByIo8BchDofoUaXYVz5xI-wXA3epz07qkAahQfvDyiSl11GgxWB5j97pTu0EqKksUL8ct9LOFCwzWbq4cJiL0-_KQDYuZbs49LObUfbADoJzZQJQYxrnS41VXj5jKgJqZWhp1klYt4_cjl5p0fY36a_TFamxVaLGFsfsaWtIO2Rxrm6Ajxp82zVnq27t8mrKjh1IRRYYjfbZ4WJOJswxt6clOG1dsoXN4PekKstpLEgx6HraoaQehLvU53uQ3C81O0oW_M2XcV-go1ZOxkhQx78zUIuB50QCkZ8-hlPJzb3og3XTLWbCSQLcq7xdblmawyiDN1zBwbngJsOphL4TUr8pge66jBvVNq6_IpmDY8uJsZNniFRS9IeovsHSSHgBBi17GdrCkBgK7bdCgOgC99v0A_cbVGKd_jNWaPiNFM35YynU9L25VNJo5_-1mAD1tx5lOOV4HdEnd-IslkeCEo16rGLEX5hmn7FMi9ctFQFva_iRdttpiz0ZysHfvZHray_id2324ez2LcAzy7VlZfuvyqnxegK-OTWfk5AhA8SWBUHBznywQA_BW4sPeuM6u_qGhpbyDQuUWTktmIbBvrwD_QMy-t2uo8gKDxUq2frR5y8p7vPxJteR6MqeckXkdocVWm_VFwpxLiPKDPt_6rhnmso1ZUMBaeSVukJ-K1TOjAup3wqOAEc8AZp0JBa_Ua3rz2dIm2999RcwLrXpi5GTv1NSIDUrZH_L_ucla8tYfnr-I1YL4teIfwiR0H60roHh3xgIsfuY-Xd3diG0_cLkqls2-UZ-5VUitqF2Hlc1jIUFmMuRqphby754PNym8OineNI5w4caYBszbrc20DWkvvJjxtk8af2bDmc6fHt4hXkgy6KJHUVqdEJepb69rA_YilbCXDZ1Ujv7eYQdLEa9b1sQ-HlJpxwIqRmuyTO4TVvHun-DaMgA0h2QZ_0VYL0z0emDc3r7-SCqUrQ6xYbZ8sASp8KxLeu3DKLhYFojaIV9ihB9jMOJqmWk2RS6JpAmmf-y3puoa2ouQND3MlQuCdQDFT18EraIvTx1LCWWWhT4rW5OLDSj4F45Go7NoWN36U2kVEEqQXcaIeYzh2XtRQwHPHfT1vR3g0zSpe_31HdS5BccNUVRHhtjNQly09v9uUsGHGZmTozCWqff0c6JsgRGnjs9AAeoNoVCBuJe5DVca9wIMSA4rDB4O-PL4rpkVpX99dy3Su59DsN86T9CYTASOwqodCoRIxDAqHvZE_vLimGDQrkE0ZoddHukOJTN4LlC68_PYxPMXpOtL3GnMoWZAz5rTVcSVuMCSKQyoVZzT4LYocDkDGeYFtILwtXZMUQ-OGxqrHbfuDcATw0WvAu0l2uAEwPUQlisTHAvJDvRcmnc4_pk6jEsY0KuGBA32w71gsVChC28GxO5htuRfvWuPhjQgzQrJKdrwj6KujRcw77brqaKFWXlDa5UBoEG-BDE-M9J9Va5Zp8XGJHV5MuHQDoKtK6du0TTv-dAZmCHVoDFbMa3MTOkcstKyx3uo1Ef9LPar8KzF8HvQ-aHILTM8W1EOnHoDN5hx7ACoj39ABe1CzViEF-kf0v5jH1yH8IDVu0IYIWYB9Fx4-amK8aWF9TFdVmc9avJzQCC0ONhcelULQwKHPUL1G2Ww0RpfCLS5W5CXIz9VcWuy_lFPrwOKntGSRTKSJgbZbryTHwNIIxXYu_BivT2DVjYMv8CF1Wigu857qKTQyz2HYycOvDqFvURGKTzyziwic6bTlucjirCjOtDAlJcSVEweP59Uen2mbB9SrVfty_1-YVKtkshmXD1P259cvS6M2_bIPlnyVHw0QXlUnYafnn3RIk0D5gs2xFTa9JL4_qtKibQythvI9B3whLRaJog5j4mKPP-2p5QXTfewgSSl0YwCU2R4jKVoFTlK6UAbm0-R7AozUAYk-oeH5NS2KUho1WChU7_NtIoHT3ZXu04IQaajrAKi2guxD7uQ7CMmzCe5jxDK-ta7cVOyrAXjiRiZEoVKBWjIhM4joN2aEnJJQavUGMxPiG0egGUAhilsNBl_k4alxyJgGHkzfd4bqhgXkhvLaWX52go4rBw9fFBPMhmKACWkoOBJ56QuzzZQ_4WHG2pQpf-VcfFGyRaakwS-8mOhPvir6J1f1M45lxxDu-2fEzssstsNNjhGg1Fm1oQQd6K85TXIFiZZcrxNTY3b6aeO6L7BX62N1cL7Sanpijw2KrljiswmUTMWV_fGAWAqfRR797w8M-gVR4nQ81HxwTYDOhwXI89DPKT3Ra6A97YxwuvDKDYVIGZ7tCKMwVfEXaHZxJ7D9CkgnwjuWKEEJdkEeblTJZByx_JGxDvuL4yfPaXgRsdvEUFVT98Wq6PplzWheZqDyAjWInfiUovec0FtQR6v1KjzaEbY53XCsjobRBc5Z7GqD9Ry64BgJcg_l27kYcbBDoGZzwxdBKGhwSNtKBZKGSh0QrMxsok05hfrHuwPGf1ncN0WQsIzwHLBVXFDtLNTCvmZtktnt4LIy_H43rLjaGk5PlKXgi1t7-0ExUqeRDlLxlRRBXkqPTh72bq7ZfboOyBpvggZaWEmd346pL5C1egI3uFQxDEXi2R7MZ_PzGcnpspK7A0lACShLixIE67hBNEQlLBLMsdfCUhuOoLkHtNnaRuQAc2UMd2uUTqi9XRbuZsyneRDs3D6kJamN7x1pVXnMFQ1136rF9x5H_gMWIG1UdIr7mwvTWIfnQyli0yNw3FbD39OZu0cCHCtdCMRPUXO7qi7QP9lrevtuPwC0AV8tFDQGjcYS9DKq_Q21-qNM2dYSssOALHBQmvL5q3Rb4m7f475CL9jvzEajaUdkBMu_5M2rH92-IekLN3nwvp11nQsirX-ZbEFuUiiO4sA4-FJtKCNTZzDyElYv_knGSoJPjtG0zZrPcyqARjHCLp08uBK2iwGQDOlt52jpC7ma1mGmf8nWYbfbJB6FsDYwymPuLDd9dCU0Yn-rgg-U46LKba2k2gughD-NbyX5-W3ZZdzOe7_PmDReppmkOwLttfeB-jlOa0LsV0-eKMIQMrbc3c7IUx5rWH4yNLsyJcbVvNiRK4gxw4JSr3N-yHXYqixsDd6nLAu5lSD0_JENTByfBXX7tH0DbZ7zYAuaE5K_qRhaEECrFeWfXGTfI4NqicQZXCi1-Ta278v6Vh9X7mOys8eFIZ4q-tzieYv-vBsFoBwgpMKmC282gmhBWEoO3gY3oGaijXr6bnSGHX9ZBWzEzeXTwPXMPu8uC5qG0NV1Lwi-Kwp5LN8SVl2vzEtlLttC8kDcJOw3X3vvHmGKwoOUSkpt1aKgoiKov0lmuEPaQDuL20sScDNjPdrNgWVVK8uNpOaF4znL7xhCU1-CTYGWtPsNzBcJ2hqJd0JVTk-gN-0IF4OId_QOyr-wB5sI1rZKWAcmWCkJg5NVxlfk2WGHrOiSQhoWrFUUo8ZQLWnxTap3FnTCUOxsMjUExpANwINMSuAHIy8QCsziP9XsqHOy4SKB1eEWdvzk4PG_n2uNHYYFz2NN_1FyhhILKg3whHnDGjUdKNN6bZGbr8b2NGOH3JD6xx0siQYDaZTNyiswRf20865NP8PSMc3p1pUD_Ke_yp79qLfNLwG6gcPVEmhz0XgJZfi5tE2CBNpMS4JDMBgYxj4GzlALADWMTfx4ktyEWpoYCySZ3VbBf59xjU1_KakzENEg6h0qBw3APoFAumuJZT34tj_lpiXuqF3uf1BEksaXx4l_iDM_OCovm01v2fq_nZPoovIPhqC6SMZ7YarsethBd6L41gwszr44C4Dc7JbamPRjyzoTSugkbJm3ZQ0qzBis2yDtkQOPXofTyFdexM82S6WTXJpKd_MIGMCi9IK2o9Gk3WKw7aXveTnzGcn8mieRVP21a9yV1DjvVC1NuRktUZUezpsxjW0RGutuZ8i3T8ZWFmKVjPEtX9NtwRPmTE0i7tbEPgNKNJueNjlUMSGtyiLil2TkRM4xf63CndyMx4It7BfEdmcWVFsyo6KHjY8PqbpohCA==",
+      "status": null
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 26\"}",
+      "call_id": "call_23f28911f5c74d26b9b8af2b318677ed",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194092f03487d29d48d09195ec3468",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 26"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Anhang III\"}",
+      "call_id": "call_7420df65d062420a9ced7abe7c16cc7a",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2892f75be3fd4f364",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Anhang III"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2016/679\", \"norm\": \"Art. 5\"}",
+      "call_id": "call_a4048975b2714c8d8b0b6fd8c35c44a7",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d296b7d88e998b37ff",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2016/679",
+        "norm": "Art. 5"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2016/679\", \"norm\": \"Art. 22\"}",
+      "call_id": "call_852f41d858e040e1891f44cbd1e6f639",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2af93324da40b4565",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2016/679",
+        "norm": "Art. 22"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2016/679\", \"norm\": \"Art. 35\"}",
+      "call_id": "call_1a44902eb96f461f9adc5a5d3a6f09e6",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d297489b674f0998a2",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2016/679",
+        "norm": "Art. 35"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"GG\", \"norm\": \"Art. 3\"}",
+      "call_id": "call_9d171e7a41744fa28a2a1a0e06765a70",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2ba2020d277481bfd",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "GG",
+        "norm": "Art. 3"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"GG\", \"norm\": \"Art. 33\"}",
+      "call_id": "call_ac3a17ef45a848efbc7fa7a5d6dfa85d",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2824391c56ec7869b",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "GG",
+        "norm": "Art. 33"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"AGG\", \"norm\": \"§ 7\"}",
+      "call_id": "call_0631d016b63e41e18436056f37e83556",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2b06b73f0ad8d08ce",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "AGG",
+        "norm": "§ 7"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"AGG\", \"norm\": \"§ 24\"}",
+      "call_id": "call_75ef52e7735b42d8abf57ed8392cc08e",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2a508a5782cee5319",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "AGG",
+        "norm": "§ 24"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"BayHIG\", \"norm\": \"Art. 66\"}",
+      "call_id": "call_b3bcae38402a4c6cadad4f3779b5dbcf",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2abb2f4fdecfb6a1f",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "BayHIG",
+        "norm": "Art. 66"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"SGB 9 2018\", \"norm\": \"§ 164\"}",
+      "call_id": "call_0c40d003dcad496b8f7674f6d742299d",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d29473c4b73246bd06",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "SGB 9 2018",
+        "norm": "§ 164"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"SGB 9 2018\", \"norm\": \"§ 165\"}",
+      "call_id": "call_7b3512b102cd488ab6a5cef24069d8b5",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2a3b7c19153406ca5",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "SGB 9 2018",
+        "norm": "§ 165"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"BayDSG\", \"norm\": \"Art. 35\"}",
+      "call_id": "call_4fb7b1cab219427484c808b635078d14",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2bd8b477767a60433",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "BayDSG",
+        "norm": "Art. 35"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"BayPVG\", \"norm\": \"Art. 75\"}",
+      "call_id": "call_ef71fdcf2a824d0a98d144b808606d34",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_04eeba0f86803573006b194094d1b487d2a4ef7fe005ccf152",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "BayPVG",
+        "norm": "Art. 75"
+      }
+    }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [
+    {
+      "name": "suche_regelwerk",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "stichwort": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stichwort"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Sucht Regelwerke (Gesetze, Verordnungen, EU-Rechtsakte, TV-L) in den vier Quellen nach Stichwort, Abkürzung oder Titel. EU-Rechtsakte am besten als 'Verordnung (EU) JJJJ/NNNN' oder mit Wörtern aus dem amtlichen Titel suchen.",
+      "output_schema": null
+    },
+    {
+      "name": "inhaltsverzeichnis",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "regelwerk": {
+            "description": "Abkürzung (z. B. wie von suche_regelwerk geliefert) oder 'Verordnung (EU) JJJJ/NNNN'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "regelwerk"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Liste aller Artikel/Paragrafen/Anhänge eines Regelwerks mit Überschrift.",
+      "output_schema": null
+    },
+    {
+      "name": "lade_norm",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "norm": {
+            "description": "z. B. 'Art. 78', '§ 165', 'Anhang III'",
+            "type": "string"
+          },
+          "regelwerk": {
+            "description": "Abkürzung oder 'Verordnung (EU) JJJJ/NNNN'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "regelwerk",
+          "norm"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Lädt den Wortlaut einer Norm mit quelle_url und fassung_datum.",
+      "output_schema": null
+    },
+    {
+      "name": "suche_volltext",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "begriff": {
+            "type": "string"
+          },
+          "regelwerk": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "regelwerk",
+          "begriff"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Sucht einen Begriff im Wortlaut eines Regelwerks; liefert bis zu 10 Normen mit Auszug.",
+      "output_schema": null
+    }
+  ],
+  "top_p": 0.98,
+  "background": false,
+  "completed_at": 1796817046.0,
+  "conversation": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": "resp_04eeba0f86803573006b19408605b487d2a6f1139baddaec93",
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+    "format": {
+      "name": "Stufe2Antwort",
+      "schema_": {
+        "$defs": {
+          "FundLLM": {
+            "description": "Ein Fund, wie ihn das Modell in Stufe 2 liefert.",
+            "properties": {
+              "regelwerk": {
+                "description": "Kurzform des Regelwerks, z. B. AI Act",
+                "title": "Regelwerk",
+                "type": "string"
+              },
+              "fundstelle": {
+                "description": "z. B. Art. 26 Abs. 11 oder § 165",
+                "title": "Fundstelle",
+                "type": "string"
+              },
+              "typ": {
+                "enum": [
+                  "zuordnung",
+                  "moegliche_luecke"
+                ],
+                "title": "Typ",
+                "type": "string"
+              },
+              "fehlender_schritt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "nur bei moegliche_luecke, sonst null",
+                "title": "Fehlender Schritt"
+              },
+              "hinweis": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "fehlendes Detail an diesem Task, sonst null",
+                "title": "Hinweis"
+              },
+              "begruendung": {
+                "title": "Begruendung",
+                "type": "string"
+              },
+              "quelle_url": {
+                "title": "Quelle Url",
+                "type": "string"
+              },
+              "fassung_datum": {
+                "title": "Fassung Datum",
+                "type": "string"
+              },
+              "sicherheit": {
+                "enum": [
+                  "sicher",
+                  "unsicher"
+                ],
+                "title": "Sicherheit",
+                "type": "string"
+              }
+            },
+            "required": [
+              "regelwerk",
+              "fundstelle",
+              "typ",
+              "fehlender_schritt",
+              "hinweis",
+              "begruendung",
+              "quelle_url",
+              "fassung_datum",
+              "sicherheit"
+            ],
+            "title": "FundLLM",
+            "type": "object",
+            "additionalProperties": false
+          }
+        },
+        "properties": {
+          "funde": {
+            "items": {
+              "$ref": "#/$defs/FundLLM"
+            },
+            "title": "Funde",
+            "type": "array"
+          }
+        },
+        "required": [
+          "funde"
+        ],
+        "title": "Stufe2Antwort",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "type": "json_schema",
+      "description": null,
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 13761,
+    "input_tokens_details": {
+      "cache_write_tokens": 11142,
+      "cached_tokens": 2616,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 11142
+      }
+    },
+    "output_tokens": 1215,
+    "output_tokens_details": {
+      "reasoning_tokens": 809
+    },
+    "total_tokens": 14976
+  },
+  "user": null,
+  "billing": {
+    "payer": "developer"
+  },
+  "frequency_penalty": 0.0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "input_transformations": [],
+  "presence_penalty": 0.0,
+  "store": true,
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  }
+}

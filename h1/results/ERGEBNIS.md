@@ -1,5 +1,7 @@
 # ERGEBNIS H1 (inkl. H1b)
 
+> **WARNUNG Budget (10.12.2026):** 5,16 von 5,00 USD aus `budget.yaml` verbraucht (seit 21.10.2026). Keine weiteren Läufe, bis `budget.yaml` angehoben ist.
+
 Automatisch erzeugt von `python -m src.evaluate` (Abschnitte 1–4 und Material 5a). Alle Läufe sind gegen die **aktuelle** Soll-Liste ausgewertet und nach (`version`, `konfig`) gruppiert; Werte = Mittelwert ± Standardabweichung über die Läufe. Abschnitte 5–8 unten sind manuell gepflegt. Begriffe: `README.md`, `DECISIONS.md`. Details je Lauf: `results/kennzahlen.csv`, `funde_bewertet.csv`, `luecken_bewertet.csv`, `uebersehen.csv`.
 
 ## 1. Lauf-Metadaten
@@ -591,3 +593,37 @@ immer gefüllt (95 %). BayPVG Art. 75 (Eingruppierung/Einstellung) war die häuf
    Idee zweite Kontrolle („Falle“): Mitbestimmung des Personalrats bei der Einstellung entfällt für Professuren (Art. 4 / Art. 78 BayPVG, prüfen). Meldet der Agent sie als fehlend, ist das eine Fehlmeldung.
 
 <!-- MANUELL ENDE -->
+11. **Agent-Läufe Fall 1 für den H5-Vergleich (Planungs-Assistent, mit Sebastian am 08.12.2026 abgestimmt):**
+   Thesis 4.8 vergleicht in Fall 1 untrainierten und trainierten Cross-Encoder (H5) mit dem Agenten in Konfiguration B.
+   Kennzahl: Trefferquote je Schritt bei gleicher Zahl von Vorschriften (Cross-Encoder erhalten so viele Normen, wie der
+   Agent im Mittel je Schritt nennt). Die Agent-Werte kommen aus den finalen H2-Läufen, ein eigener Lauf ist nicht nötig.
+   Bitte im Auftrag für die finalen Läufe festhalten, dass die Funde je Schritt auf Norm-Ebene (`results/h5/fall1/referenz.csv`)
+   ausgewertet werden. Cross-Encoder-Werte: `h1/results/h5/gerlayqa/ergebnis_gerlayqa.md`.
+12. **Phase A / Phase B (Sebastian, 08.12.2026):** Testdurchlauf H1–H4 mit `gpt-6-luna` auf Fall 1 vorbereitet
+   (`h1/PHASEN.md`, DECISIONS 88–99). Eingaben in `h1/input/fall1/` werden aus der Thesis-Ablauftabelle erzeugt.
+   Vorschläge an den Planungs-Assistenten: (a) Auftrag 004 als überholt markieren; (b) `budget.yaml` vor Phase B anheben
+   (Claude Opus 5.5, 40 Läufe); (c) Falle (Art. 75 BayPVG) und Kontrollschritt in der fachlichen Prüfung mit abfragen.
+13. **Phase A gelaufen (09.12.2026, gpt-6-luna, je 1 Lauf A, B, H4; Auswertung `results/phase_a/zusammenfassung.md`):**
+   Kosten zusammen ca. 0,32 USD (A 0,15, B 0,17, H4 0,01), keine Abbrüche, keine gescheiterten Tasks.
+   Beobachtungen für Phase B: (a) Werkzeuglimit 30 je Task in 9 (A) bzw. 8 (B) von 25 Tasks erreicht, H4 erreicht 40;
+   (b) der Agent nennt im Mittel 11–13 Vorschriften je Task, Genauigkeit auf Task-Ebene nur 0,34, über 100 zusätzliche
+   Funde je Lauf (manuell zu prüfen); (c) die Falle (Art. 75 BayPVG) wird in beiden Konfigurationen als fehlender Schritt
+   gemeldet; (d) H1 übersieht BeamtStG; (e) H3 findet in keinem Lauf Art. 4 AI Act, Art. 75a BayPVG, Art. 26 Abs. 11 AI Act;
+   (f) H4: Zuordnung der Schritte als Vorschlag eingetragen (strenger Wert 0,67, bedingter 1,00), Prüfung durch Sebastian offen.
+14. **Phase B / Phase C (Sebastian, 10.12.2026):** Phase B = ein Testlauf mit Claude Opus 5.5 (Fall 1, je 1 Lauf A, B,
+   H4; `phasen/phase_b.yaml`), Phase C = finale Läufe (`phasen/phase_c.yaml`). Claude-Client gebaut und ohne Kosten
+   getestet (DECISIONS 101–106). Vorschläge an den Planungs-Assistenten: (a) `budget.yaml` vor Phase B um ca. 15–20 USD
+   anheben, vor Phase C nach den Kosten aus Phase B (Schätzung 200–250 USD); (b) ANWEISUNG/Aufträge: „Phase B“ für die
+   finalen Läufe heißt jetzt Phase C.
+15. **Phase B gelaufen mit 5 USD Budget (10.12.2026, Codex auf Sebastians PC, Auswertung `results/phase_b/zusammenfassung.md`):**
+   H4 vollständig (0,73 USD, Werkzeuglimit 40 erreicht): strenger Wert 0,93, bedingter 0,93 (Zuordnung = Vorschlag Claude,
+   P15 Aufbewahren/Löschen steht im selben Task T5.9 und zählt deshalb als nicht erfüllt). Der Entwurf nennt Art. 4 und
+   Art. 26 AI Act, Art. 75a BayPVG und schließt Art. 75 BayPVG ausdrücklich aus (Falle erkannt). Konfig. A nach Stufe 1 und
+   ca. 9 von 25 Tasks am Projektbudget abgebrochen (3,59 USD, Lauf nach `runs_ungueltig/` verschoben, nicht eingecheckt).
+   Hochrechnung: ca. 0,3–0,35 USD je Task, also A und B je ca. 8–9 USD, Phase B ca. 18 USD, Phase C (40 Läufe) ca. 300 USD;
+   die Schätzung aus Phase A (5 USD je A-Lauf) war zu niedrig. Cache-Anteil der Eingabe ca. 77–81 %.
+   Das Budget wurde um 0,16 USD überschritten: Bei 4 parallelen Tasks prüft jeder Aufruf das Budget einzeln mit
+   geschätzten 6 000 Ausgabetokens, mehrere Aufrufe liefen gleichzeitig über die Grenze. Vorschlag: für Opus
+   `max_parallel` 1–2 oder eine höhere Ausgabeschätzung. Vorschlag an den Planungs-Assistenten: `budget.yaml` auf
+   ca. 25 USD für den Rest von Phase B (A und B vollständig) anheben.
+

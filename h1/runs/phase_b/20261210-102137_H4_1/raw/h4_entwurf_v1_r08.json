@@ -1,0 +1,61 @@
+{
+  "id": "msg_011ChsoNdUAaSZ3BdWSghdmr",
+  "container": null,
+  "content": [
+    {
+      "signature": "CAQSpAcKEAgUGAI4AUIIdGhpbmtpbmcSDLrANoHbW5LAPTIR+RoM0Xce7jvfAeStzQMOIjBglbqfORMTHxQElJBxj/8GBuMTs+9VawzgkWWDlewrsf88F9cuckFXNwlzKOu9n1UqwQb8G8lmzJflDVyFS0vqqqiW2JjLKMr0ueuX3N1rCn8ZxfAwGAnDbdF0aLoxc5tm5owwaL0u3fzO6TMa42a96qd3wreqMRU8dl881zxrPRZ+nPwt5qg0sFlSz4dqSre2mIz1z4qbHzP2LwaRwh1jO3teY/wJZXMD1SdYMiOo8BAdBCPihV6YoMN5NO9l351ZifQvU9d02y/aKDNG5IKY/cppXm1Gl55Rhc17ftpOHowrdmdFhUIWUQdgS6jvuYJlRhP3RDiJH842wwwWZhWdzs6wItcGgIqGAK80LNyJqfsuUjYNpXoaQK6jxLhlMhEsRSeRjJUUSVo9AwkMuedPqa3dXSVDeqJ/AsLNhOD28ohIl05KVE3t0sdXGPcmf5qg/b6rHPWlvxuDvTbqJ+TSH8tABTh5rmvDK0ZgiBAtD3pOhXDIumPxbbt4YzWVKIXkA1kK2W6FfUQb934sJI4MKqbTXXuhiSRZnXhwUFvSGMSUh5ld88VTMc4/yTaJ2taRUdSho9gmJqjH3w3dfSjGCh0ir5a5TNPI+jllyeNDKyM93WtzjNw7Lkg6FI4rpSNPD5Uq7p3/phE7PgKPktYS5dV+yDrgWg+QtHGFA5tSuVdkTFEE3vhYxGPZi4cJAVgWh5VB8o2HeOxgjUILWBrzj5SwlseO/C7dG9hW3MlkJySNXp+5PkPFOIo5xl0DdqCDYsJ0ao0DPhoyMTwBkaba7XR+A6iLQY2SBgspiVfPUz5cDR3UzJkIL5rx0u0luhKa9Sh121GStyuHyf5NlMqHyqBp3xIsoW5kfLDeDAoabnpeSMC8nbaZvFdYkDceApoLbIVbs8LqDhbGMb4AiT5myyCpRbPJVJdBuueW89/NcbNTwsNNNDlNOAUgZe7Ss8ckLu2SsFERmpH86rLDgtBqN70ikvlbPgZQiOFJouGHM+2lRxIY/KLEfSUG2Dm1pVzbuEWJyrgX5RKmk/2leCKOR0HUKbDl7FgtSbLknk5lMAHeZrXRFEJ+22TRJfveRKej6rfHpPdpxc79B/E5xwqH3XLG72buC9Xi7c8uEv/Lhzrfl1gBgFp1dq3xw8oYCdoBSD/Yui7wfGOCiaaSJze4IjGE3xgB",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "id": "toolu_01WLTskfh3T4iPgwYpdzKpiL",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "regelwerk": "BayHIG",
+        "norm": "Art. 31"
+      },
+      "name": "lade_norm",
+      "type": "tool_use",
+      "toolset_name": null
+    },
+    {
+      "id": "toolu_01575TdsFTBBpFdtnhmoq41s",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "regelwerk": "BayHIG",
+        "norm": "Art. 22"
+      },
+      "name": "lade_norm",
+      "type": "tool_use",
+      "toolset_name": null
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2679
+    },
+    "cache_creation_input_tokens": 2679,
+    "cache_read_input_tokens": 19416,
+    "inference_geo": "global",
+    "input_tokens": 2,
+    "output_tokens": 245,
+    "output_tokens_details": {
+      "thinking_tokens": 81
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

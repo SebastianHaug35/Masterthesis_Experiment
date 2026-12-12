@@ -381,3 +381,144 @@
   year         = {2026},
   note         = {\url{https://eur-lex.europa.eu/legal-content/DE/ALL/?uri=CELEX:32026R1744}}
 }
+
+@inproceedings{brown2020,
+  author    = {Brown, Tom B. and Mann, Benjamin and Ryder, Nick and Subbiah, Melanie and Kaplan, Jared and others},
+  title     = {Language Models are Few-Shot Learners},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {33},
+  pages     = {1877--1901},
+  year      = {2020}
+}
+
+@inproceedings{sennrich2016,
+  author    = {Sennrich, Rico and Haddow, Barry and Birch, Alexandra},
+  title     = {Neural Machine Translation of Rare Words with Subword Units},
+  booktitle = {Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics},
+  pages     = {1715--1725},
+  year      = {2016}
+}
+
+@inproceedings{mikolov2013,
+  author    = {Mikolov, Tomas and Sutskever, Ilya and Chen, Kai and Corrado, Greg and Dean, Jeffrey},
+  title     = {Distributed Representations of Words and Phrases and their Compositionality},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {26},
+  year      = {2013}
+}
+
+% 30.11.2026: Quellen für Embedding-Vergleich (Bi-/Cross-Encoder) und Feinjustierung des Monitors (LoRA)
+@inproceedings{devlin2019,
+  author    = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  title     = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  booktitle = {Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics (NAACL-HLT)},
+  pages     = {4171--4186},
+  year      = {2019}
+}
+
+@inproceedings{reimers2019,
+  author    = {Reimers, Nils and Gurevych, Iryna},
+  title     = {{Sentence-BERT}: Sentence Embeddings using Siamese {BERT}-Networks},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)},
+  pages     = {3982--3992},
+  year      = {2019}
+}
+
+@misc{nogueira2019,
+  author       = {Nogueira, Rodrigo and Cho, Kyunghyun},
+  title        = {Passage Re-ranking with {BERT}},
+  year         = {2019},
+  howpublished = {arXiv:1901.04085},
+  note         = {\url{https://arxiv.org/abs/1901.04085}}
+}
+
+@inproceedings{hu2022,
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+
+@inproceedings{dettmers2023,
+  author    = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  title     = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {36},
+  year      = {2023}
+}
+
+@inproceedings{buettner2024,
+  author       = {Büttner, Marius and Habernal, Ivan},
+  title        = {Answering legal questions from laymen in {German} civil law system},
+  booktitle    = {Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2024)},
+  year         = {2024},
+  note         = {Datensatz GerLayQA, \url{https://huggingface.co/datasets/ViolaCamille/GerLayQA}, abgerufen am 03.12.2026}
+}
+
+@misc{bge_reranker,
+  author       = {{Beijing Academy of Artificial Intelligence}},
+  title        = {bge-reranker-v2-m3},
+  year         = {2024},
+  note         = {Modellkarte, \url{https://huggingface.co/BAAI/bge-reranker-v2-m3}, abgerufen am 03.12.2026}
+}
+
+@misc{bonifacio2021,
+  author       = {Bonifacio, Luiz and Jeronymo, Vitor and Abonizio, Hugo Queiroz and Campiotti, Israel and Fadaee, Marzieh and Lotufo, Roberto and Nogueira, Rodrigo},
+  title        = {{mMARCO}: A Multilingual Version of the {MS MARCO} Passage Ranking Dataset},
+  year         = {2021},
+  eprint       = {2108.13897},
+  archivePrefix= {arXiv}
+}
+
+@article{wilcoxon1945,
+  author       = {Wilcoxon, Frank},
+  title        = {Individual Comparisons by Ranking Methods},
+  journal      = {Biometrics Bulletin},
+  volume       = {1},
+  number       = {6},
+  pages        = {80--83},
+  year         = {1945}
+}
+
+% 10.12.2026: Quellen für die Verteilungshypothese und das Vokabularproblem (Abschnitt Tokenisierung und Embeddings)
+@article{harris1954,
+  author  = {Harris, Zellig S.},
+  title   = {Distributional Structure},
+  journal = {Word},
+  volume  = {10},
+  number  = {2--3},
+  pages   = {146--162},
+  year    = {1954}
+}
+
+@incollection{firth1957,
+  author    = {Firth, John Rupert},
+  title     = {A Synopsis of Linguistic Theory, 1930--1955},
+  booktitle = {Studies in Linguistic Analysis},
+  publisher = {Blackwell},
+  address   = {Oxford},
+  pages     = {1--32},
+  year      = {1957}
+}
+
+@article{rubenstein1965,
+  author  = {Rubenstein, Herbert and Goodenough, John B.},
+  title   = {Contextual Correlates of Synonymy},
+  journal = {Communications of the ACM},
+  volume  = {8},
+  number  = {10},
+  pages   = {627--633},
+  year    = {1965},
+  doi     = {10.1145/365628.365657}
+}
+
+@article{furnas1987,
+  author  = {Furnas, George W. and Landauer, Thomas K. and Gomez, Louis M. and Dumais, Susan T.},
+  title   = {The Vocabulary Problem in Human-System Communication},
+  journal = {Communications of the ACM},
+  volume  = {30},
+  number  = {11},
+  pages   = {964--971},
+  year    = {1987},
+  doi     = {10.1145/32206.32212}
+}

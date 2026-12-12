@@ -50,6 +50,7 @@ class LLMClient:
     # ------------------------------------------------------------------ öffentlich
     def frage(self, name: str, prompt: str, schema: type[BaseModel], max_werkzeuge: int | None = None) -> BaseModel:
         """Ein Aufruf (bei suche: eigen inkl. Werkzeug-Schleife); liefert das geparste Objekt."""
+        (self.raw_dir / f"prompt_{name}.md").write_text(prompt, encoding="utf-8")
         letzter_fehler = None
         for versuch in range(1, self.cfg.max_retries + 1):
             if self.cfg.suche == "eigen":

@@ -1,20 +1,22 @@
 \section{Einleitung}
 \subsection{Motivation}
-\offen{1.1 Motivation -- Stichpunkte im Entwurf}
+\offen{Motivation}
 
 \subsection{Problemstellung}
-\offen{1.2 Problemstellung -- Stichpunkte im Entwurf}
+\offen{Problemstellung}
 
 \subsection{Forschungsfragen und Hypothesen}\label{sec:forschungsfragen}
 % abgesegnet am 27.10.2026
-\textbf{Zentrale Forschungsfrage:} Kann ein LLM-Agent für einen Geschäftsprozess die geltenden Vorschriften selbst recherchieren, den Arbeitsschritten zuordnen und fehlende Schritte erkennen -- und lassen sich diese Vorschriften in Prüfregeln übersetzen, die das Verhalten eines KI-Agenten zur Laufzeit kontrollieren?
+% Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
+\textbf{Zentrale Forschungsfrage:} Kann ein LLM-Agent für einen Geschäftsprozess die geltenden Vorschriften selbst recherchieren, den Arbeitsschritten zuordnen und fehlende Schritte erkennen, und wie schneidet er dabei gegenüber einem kleinen, eigens trainierten Modell ab?
 
-Die zentrale Forschungsfrage wird entlang einer Kette von fünf Schritten untersucht (Abbildung~\ref{fig:untersuchungskette}). Jeder Schritt verarbeitet das Ergebnis des vorherigen und wird durch eine eigene Hypothese geprüft. Ob die Kette als Ganzes trägt, prüft Hypothese H7. Hypothese H4 kehrt die Blickrichtung um und lässt den Agenten den Prozess selbst entwerfen.
+Die zentrale Forschungsfrage wird entlang einer Kette von drei Schritten untersucht, nämlich Regelwerke bestimmen, Vorschriften zuordnen und fehlende Schritte erkennen (Abbildung~\ref{fig:untersuchungskette}). Jeder Schritt verarbeitet das Ergebnis des vorherigen und wird durch eine eigene Hypothese geprüft. Hypothese H4 kehrt die Blickrichtung um und lässt den Agenten den Prozess selbst entwerfen. Hypothese H5 vergleicht den Agenten mit einem kleinen Modell, das aus den Zuordnungen von Fachleuten gelernt hat. Hypothese H6 prüft, ob ein Laufzeitmonitor die zugeordneten Vorschriften durchsetzt, während ein KI-Agent den Prozess ausführt.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{figures/abb_1_1_untersuchungskette.pdf}
-  \caption[Untersuchungskette der Arbeit]{Untersuchungskette der Arbeit. Die Schritte 1 bis 3 erkennen regulatorische Anforderungen, die Schritte 4 und 5 setzen sie zur Laufzeit durch.}
+  % 11.12.2026 neu gezeichnet (TikZ, Zuschnitt H1 bis H6), Freigabe offen
+  \resizebox{\textwidth}{!}{\input{figures/abb_1_1_untersuchungskette.tex}}
+  \caption[Untersuchungskette der Arbeit]{Untersuchungskette der Arbeit. Die Schritte 1 bis 3 erkennen die geltenden Vorschriften, Schritt 4 setzt sie zur Laufzeit durch. Rechts stehen die Vergleiche, nämlich der Prozessentwurf ohne Vorlage (H4) und das trainierte Modell, das dieselbe Zuordnung wie Schritt 2 vornimmt (H5).}
   \label{fig:untersuchungskette}
 \end{figure}
 
@@ -32,19 +34,28 @@ Hypothese H4 besagt, dass in einem Prozess, den der Agent selbst erzeugt, die re
 \subsubsection{Einfluss von Prompt und Recherchewerkzeug}\label{sec:ff3}
 Die dritte Forschungsfrage (FF3) lautet: Wie beeinflussen die Gestaltung des Prompts und das Recherchewerkzeug die Vollständigkeit, die Genauigkeit, den Anteil erfundener Normen und die Kosten?
 
-\subsubsection{Vorschriften zur Laufzeit durchsetzen}\label{sec:ff4}
-Die vierte Forschungsfrage (FF4) lautet: Lassen sich die zugeordneten Vorschriften in maschinell prüfbare Regeln übersetzen, mit denen sich das Verhalten eines KI-Agenten zur Laufzeit kontrollieren lässt?
-Hypothese H5 besagt, dass sich aus den zugeordneten Vorschriften Prüfregeln erzeugen lassen, die unzulässige Referenzfälle mindestens so zuverlässig erkennen wie die aus der DSGVO erzeugten Regeln bei Kim et al.~\cite{kim2026} (Recall $\geq 0{,}75$).
-Hypothese H6 besagt, dass ein Laufzeitmonitor mit diesen Prüfregeln unzulässige Aktionen eines KI-Agenten mindestens so oft verhindert wie die von einem Sprachmodell erzeugten Regeln bei AgentSpec~\cite{wang2026agentspec} (Anteil blockiert $\geq 0{,}71$).
-Hypothese H7 besagt, dass der Laufzeitmonitor weniger unzulässige Aktionen verhindert als in H6, wenn die Ergebnisse des Agenten aus H2 und H3 ungeprüft weitergegeben werden, und dass der Abstand den Wert der fachlichen Prüfung zeigt.
+% Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
+\subsubsection{Vergleich mit einem trainierten Modell}\label{sec:ff4}
+Die vierte Forschungsfrage (FF4) lautet: Erreicht ein kleines Modell, das aus den Zuordnungen von Fachleuten gelernt hat, bei der Zuordnung von Vorschriften zu Tasks ähnliche Werte wie der Agent?
+Hypothese H5 besagt, dass ein Cross-Encoder (ein kleines Sprachmodell, das bewertet, wie gut ein Rechtsabsatz zu einem Task passt), der auf einer Fallstudie von Sai et al.~\cite{sai2024} feinjustiert wurde, in der jeweils anderen Fallstudie auf Ebene der Tasks eine höhere \fb{trefferquote} erreicht als derselbe Cross-Encoder ohne Training, wenn beide je Task gleich viele Absätze auswählen.
+Zur Einordnung läuft außerdem ein zweites Modell auf Fall~1, das mit deutschen Rechtsfragen aus dem Datensatz GerLayQA trainiert wurde.
+
+% 11.12.2026 H6 (Laufzeit) zurückgeholt (Entscheidung Sebastian), Freigabe offen
+\subsubsection{Vorschriften zur Laufzeit durchsetzen}\label{sec:ff5}
+Die fünfte Forschungsfrage (FF5) lautet: Lassen sich die zugeordneten Vorschriften während der Ausführung eines Prozesses durchsetzen, indem ein Monitor jede Aktion eines KI-Agenten vorher prüft?
+Hypothese H6 besagt, dass ein Laufzeitmonitor (ein Programm, das jede Aktion eines KI-Agenten vor der Ausführung prüft und unzulässige Aktionen blockiert), dessen Prüfregeln ein Sprachmodell aus der geprüften Referenzzuordnung erzeugt, mindestens so viele unzulässige Aktionen blockiert wie die von einem Sprachmodell erzeugten Regeln bei AgentSpec~\cite{wang2026agentspec} (Anteil blockiert $\geq 0{,}71$).
 
 \subsection{Beitrag der Arbeit}
-% Sätze 1-5 abgesegnet am 25.11.2026
-Diese Arbeit untersucht, wie weit ein LLM-Agent die ganze Kette vom Erkennen geltender Vorschriften bis zur Kontrolle eines KI-Agenten zur Laufzeit selbst tragen kann.
-Im ersten Teil recherchiert der Agent die Regelwerke, die für eine Organisation gelten, ordnet ihre Vorschriften den einzelnen Tasks zu und ergänzt rechtlich gebotene Schritte, die im Prozess fehlen (H1 bis H4).
-Im zweiten Teil übersetzt er die zugeordneten Vorschriften in Prüfregeln, und ein Laufzeitmonitor (ein Programm, das jede geplante Aktion eines KI-Agenten vor ihrer Ausführung prüft) setzt diese Regeln durch (H5 und H6).
-H7 misst, wie viel die fachliche Prüfung zwischen beiden Teilen beiträgt, indem die Kette einmal mit geprüften und einmal mit ungeprüften Ergebnissen durchlaufen wird.
-Die verwandten Arbeiten behandeln jeweils einen Teil dieser Kette (Kapitel~\ref{ch:verwandte_arbeiten}), diese Arbeit verbindet beide Teile und misst jeden Schritt an einem Wert aus der Literatur.
+% Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
+Diese Arbeit untersucht, wie weit ein LLM-Agent selbst erkennen kann, welche Vorschriften für einen Geschäftsprozess gelten und bei welchen Schritten sie greifen.
+Der Agent recherchiert die Regelwerke, die für eine Organisation gelten, ordnet ihre Vorschriften den einzelnen Tasks zu und ergänzt rechtlich gebotene Schritte, die im Prozess fehlen (H1 bis H3).
+Außerdem entwirft er einen Prozess selbst, und es wird geprüft, ob die gebotenen Schritte darin in einer zulässigen Reihenfolge stehen (H4).
+Als eigene Entwicklung trainiert die Arbeit einen Cross-Encoder mit den Zuordnungen der Fachleute aus der Studie von Sai et al.\ und mit deutschen Rechtsfragen und vergleicht ihn mit dem Agenten und mit dem untrainierten Verfahren der Studie (H5).
+% 11.12.2026 Satz 9 durch drei Sätze ersetzt (Sebastian: passt)
+Sai et al.~\cite{sai2024} ordnen Vorschriften den Schritten eines Prozesses zu, geben die Rechtstexte aber vor, und Agenten wie L-MARS~\cite{yuan2025} suchen selbst nach Rechtsquellen, allerdings zu einzelnen Rechtsfragen (Kapitel~\ref{ch:verwandte_arbeiten}).
+Grohs et al.~\cite{grohs2025} erkennen übersprungene Schritte in Abläufen, und Kourani et al.~\cite{kourani2024} lassen Sprachmodelle Prozessmodelle entwerfen, beide ohne Bezug zu Vorschriften.
+Diese Arbeit verbindet diese Teile in einem Agenten und misst jeden Schritt an einem Wert aus der jeweiligen Studie.
+Schließlich übersetzt ein Sprachmodell die geprüften Zuordnungen in Prüfregeln, mit denen ein Laufzeitmonitor die Vorschriften während der Ausführung des Prozesses durchsetzt (H6).
 
 \subsection{Aufbau der Arbeit}
-\offen{1.5 Aufbau -- wird zuletzt geschrieben}
+\offen{Aufbau der Arbeit}

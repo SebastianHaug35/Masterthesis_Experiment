@@ -1,0 +1,43 @@
+{
+  "id": "msg_011ChsoRbzCwkYnVgzKB27UP",
+  "container": null,
+  "content": [
+    {
+      "id": "toolu_01DUh9k4P82TvQg3dgEDoWDn",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "regelwerk": "BayPVG",
+        "norm": "Art. 4"
+      },
+      "name": "lade_norm",
+      "type": "tool_use",
+      "toolset_name": null
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2197
+    },
+    "cache_creation_input_tokens": 2197,
+    "cache_read_input_tokens": 45662,
+    "inference_geo": "global",
+    "input_tokens": 2,
+    "output_tokens": 83,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "prozess": "Berufungsverfahren für eine W2-Professur im Beamtenverhältnis an der Hochschule München (HAW), mit KI-gestützter Vorauswahl",
+  "beschreibung": "Ablauf von der Freigabe der Professur bis zur Ernennung. Grundlage sind das BayHIG (Art. 66 zum Berufungsverfahren, Art. 57 Abs. 3 zu den Einstellungsvoraussetzungen an Hochschulen für angewandte Wissenschaften, Art. 58 und 60), das SGB IX für die Beteiligung schwerbehinderter Menschen, das BayBG, das BayPVG, die DSGVO und die KI-Verordnung (EU) 2024/1689. Das Ranking-Werkzeug fällt unter Anhang III Nr. 4 Buchst. a. Weil es ein Profiling vornimmt, gilt es nach Art. 6 Abs. 3 Unterabs. 3 immer als hochriskant. Die Betreiberpflichten nach Art. 26 und 27 gelten nach Art. 113 Buchst. c Ziff. i der konsolidierten Fassung ab dem 2.12.2027; Art. 4 (KI-Kompetenz) gilt schon jetzt. TP1 wird deshalb einmal vor der ersten Nutzung des Werkzeugs erledigt und danach nur bei Änderungen erneut. Die Professur selbst unterliegt nicht der Mitbestimmung des Personalrats, weil Personen nach Art. 58 BayHIG nach Art. 4 Abs. 4 BayPVG keine Beschäftigten im Sinne des BayPVG sind. Die Einführung des KI-Werkzeugs hingegen ist mitbestimmungspflichtig. Hinweis: Hochschulinterne Regelungen (Berufungsordnung, Gleichstellungskonzept) sowie Rechtsquellen, die nicht recherchiert werden konnten (z. B. AGG, Informationspflichten nach DSGVO, BayBesG), sind nicht mit Vorschriften belegt und gesondert zu prüfen.",
+  "teilprozesse": [
+    {
+      "id": "TP1",
+      "name": "Rechtskonforme Einführung des KI-Ranking-Werkzeugs (einmalig, vor der ersten Verwendung)",
+      "tasks": [
+        {
+          "id": "T1.1",
+          "name": "Einstufung als Hochrisiko-KI-System dokumentieren",
+          "beschreibung": "Die Personalabteilung stuft das KI-Ranking-Werkzeug gemeinsam mit der bzw. dem Datenschutzbeauftragten als Hochrisiko-KI-System für die Auswahl von Bewerbungen ein (Profiling, daher keine Ausnahme möglich) und hält fest, ab wann die Pflichten gelten; Grundlage ist das KI-Register der Hochschule.",
+          "vorschriften": [
+            "Art. 6 Abs. 2 und 3 Verordnung (EU) 2024/1689",
+            "Anhang III Nr. 4 Buchst. a Verordnung (EU) 2024/1689",
+            "Art. 113 Verordnung (EU) 2024/1689"
+          ]
+        },
+        {
+          "id": "T1.2",
+          "name": "Datenschutz-Folgenabschätzung durchführen",
+          "beschreibung": "Die Hochschule als Verantwortliche führt mit der bzw. dem Datenschutzbeauftragten eine Datenschutz-Folgenabschätzung für das Ranking im Bewerbungsportal durch und nutzt dafür die Informationen des Anbieters.",
+          "vorschriften": [
+            "Art. 35 DSGVO",
+            "Art. 26 Abs. 9 Verordnung (EU) 2024/1689",
+            "Art. 103 BayBG"
+          ]
+        },
+        {
+          "id": "T1.3",
+          "name": "Grundrechte-Folgenabschätzung erstellen und melden",
+          "beschreibung": "Die Hochschule ist eine Einrichtung des öffentlichen Rechts; sie erstellt vor der Inbetriebnahme eine Grundrechte-Folgenabschätzung (Verfahren, Zeitraum, betroffene Personengruppen, Risiken, menschliche Aufsicht, Beschwerdeweg), kann dabei auf die DSFA verweisen und meldet das Ergebnis mit dem Muster des KI-Büros an die Marktüberwachungsbehörde.",
+          "vorschriften": [
+            "Art. 27 Abs. 1 bis 5 Verordnung (EU) 2024/1689"
+          ]
+        },
+        {
+          "id": "T1.4",
+          "name": "Personalrat beteiligen und Beschäftigtenvertretungen informieren",
+          "beschreibung": "Die Hochschulleitung holt vor der Einführung des automatisierten Verfahrens zur Personalverwaltung die Zustimmung des Personalrats ein und informiert Personalrat, Schwerbehindertenvertretung und die betroffenen Beschäftigten über den Einsatz des Hochrisiko-KI-Systems.",
+          "vorschriften": [
+            "Art. 75a Abs. 1 BayPVG",
+            "Art. 26 Abs. 7 Verordnung (EU) 2024/1689",
+            "§ 178 Abs. 2 SGB IX"
+          ]
+        },
+        {
+          "id": "T1.5",
+          "name": "Menschliche Aufsicht benennen und KI-Kompetenz sicherstellen",
+          "beschreibung": "Die Hochschulleitung überträgt die menschliche Aufsicht über das Werkzeug qualifizierten Personen in der Personalabteilung und schult diese Personen sowie die Mitglieder der Berufungsausschüsse, die das Werkzeug nutzen.",
+          "vorschriften": [
+            "Art. 4 Verordnung (EU) 2024/1689",
+            "Art. 26 Abs. 2 Verordnung (EU) 2024/1689"
+          ]
+        },
+        {
+          "id": "T1.6",
+          "name": "Technische und organisatorische Betriebsmaßnahmen festlegen",
+          "beschreibung": "Die IT und die Personalabteilung richten das Werkzeug nach der Betriebsanleitung ein und legen fest: zweckgemäße und repräsentative Eingabedaten, Aufbewahrung der Protokolle für mindestens sechs Monate, Ablauf zur Überwachung und Meldung von Vorfällen sowie den Grundsatz, dass das System keine Entscheidung allein trifft.",
+          "vorschriften": [
+            "Art. 26 Abs. 1, 4, 5 und 6 Verordnung (EU) 2024/1689",
+            "Art. 22 DSGVO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TP2",
+      "name": "Freigabe der Professur und Ausschreibung",
+      "tasks": [
+        {
+          "id": "T2.1",
+          "name": "Über die Wiederbesetzung entscheiden",
+          "beschreibung": "Die Hochschulleitung prüft nach Anhörung des betroffenen Fakultätsrats, ob die W2-Professur besetzt wird, mit welcher fachlichen Ausrichtung und ob als Tenure-Track-Professur; die Entscheidung wird im Stellenverwaltungssystem dokumentiert.",
+          "vorschriften": [
+            "Art. 66 Abs. 1 Satz 1 bis 4 BayHIG"
+          ]
+        },
+        {
+          "id": "T2.2",
+          "name": "Besetzung mit schwerbehinderten Menschen prüfen",
+          "beschreibung": "Die Personalabteilung prüft unter Beteiligung der Schwerbehindertenvertretung, ob die Stelle mit schwerbehinderten Menschen besetzt werden kann, nimmt frühzeitig Kontakt zur Agentur für Arbeit auf und meldet ihr die Stelle, sobald keine interne Besetzung möglich ist.",
+          "vorschriften": [
+            "§ 164 Abs. 1 SGB IX",
+            "§ 165 Satz 1 und 2 SGB IX",
+            "§ 178 Abs. 2 SGB IX"
+          ]
+        },
+        {
+          "id": "T2.3",
+          "name": "Berichterstatterin oder Berichterstatter bestellen",
+          "beschreibung": "Die Hochschulleitung bestellt in der Regel eine Professorin oder einen Professor, die bzw. der das Berufungsverfahren begleitet.",
+          "vorschriften": [
+            "Art. 66 Abs. 2 BayHIG"
+          ]
+        },
+        {
+          "id": "T2.4",
+          "name": "Berufungsausschuss bilden",
+          "beschreibung": "Der Fakultätsrat bildet im Einvernehmen mit der Hochschulleitung den Berufungsausschuss. Die Hochschullehrerinnen und Hochschullehrer haben die Stimmenmehrheit. Mitglieder sind mindestens je eine Vertretung der wissenschaftlichen Mitarbeitenden und der Studierenden, die Frauenbeauftragte mit Stimmrecht, eine auswärtige Professorin oder ein auswärtiger Professor und mindestens eine Professorin; insgesamt sollen Frauen und Männer angemessen vertreten sein.",
+          "vorschriften": [
+            "Art. 66 Abs. 4 BayHIG",
+            "Art. 22 Abs. 2 und 3 BayHIG"
+          ]
+        },
+        {
+          "id": "T2.5",
+          "name": "Ausschreibungstext erstellen",
+          "beschreibung": "Der Berufungsausschuss formuliert mit der Personalabteilung einen geschlechtsneutralen Ausschreibungstext. Er nennt die Einstellungsvoraussetzungen für HAW-Professuren (darunter mindestens fünf Jahre Berufspraxis, davon mindestens drei außerhalb der Hochschule), weist auf die Altersgrenze und den Einsatz der KI-Vorauswahl hin und lädt ausdrücklich Frauen und schwerbehinderte Menschen zur Bewerbung ein.",
+          "vorschriften": [
+            "Art. 57 Abs. 3 BayHIG",
+            "Art. 66 Abs. 3 BayHIG",
+            "Art. 60 Abs. 3 BayHIG",
+            "Art. 22 Abs. 1 BayHIG",
+            "Art. 7 BayGlG",
+            "Art. 20 BayBG"
+          ]
+        },
+        {
+          "id": "T2.6",
+          "name": "Staatsministerium informieren",
+          "beschreibung": "Die Hochschulleitung informiert das Staatsministerium für Wissenschaft und Kunst rechtzeitig vor der Veröffentlichung über die Ausschreibung.",
+          "vorschriften": [
+            "Art. 66 Abs. 1 Satz 6 BayHIG"
+          ]
+        },
+        {
+          "id": "T2.7",
+          "name": "Professur öffentlich ausschreiben",
+          "beschreibung": "Die Personalabteilung veröffentlicht die Ausschreibung öffentlich und in der Regel international über Stellenportale und das Bewerbungsportal der Hochschule.",
+          "vorschriften": [
+            "Art. 66 Abs. 3 Satz 1 BayHIG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TP3",
+      "name": "Bewerbungseingang und KI-gestützte Vorauswahl",
+      "tasks": [
+        {
+          "id": "T3.1",
+          "name": "Bewerbungen erfassen",
+          "beschreibung": "Die Personalabteilung nimmt die Bewerbungen im Bewerbungsportal entgegen und verarbeitet die Daten nur, soweit dies für das Verfahren erforderlich ist.",
+          "vorschriften": [
+            "Art. 103 BayBG"
+          ]
+        },
+        {
+          "id": "T3.2",
+          "name": "Schwerbehindertenvertretung über Bewerbungen unterrichten",
+          "beschreibung": "Die Personalabteilung unterrichtet die Schwerbehindertenvertretung sofort nach Eingang über Bewerbungen schwerbehinderter Menschen und über Vermittlungsvorschläge der Agentur für Arbeit und gewährt ihr Einsicht in die entscheidungsrelevanten Unterlagen; das entfällt, wenn die bewerbende Person die Beteiligung ausdrücklich ablehnt.",
+          "vorschriften": [
+            "§ 164 Abs. 1 Satz 4 und 10 SGB IX",
+            "§ 178 Abs. 2 Satz 4 SGB IX"
+          ]
+        },
+        {
+          "id": "T3.3",
+          "name": "KI-Ranking unter menschlicher Aufsicht erstellen",
+          "beschreibung": "Die benannte Aufsichtsperson lässt das KI-Werkzeug nur mit zweckgemäßen Eingabedaten ein Ranking erstellen. Das Ranking wird dem Berufungsausschuss ausschließlich als Hilfsmittel übergeben; eine Bewerbung wird nie allein aufgrund des Rankings abgelehnt.",
+          "vorschriften": [
+            "Art. 26 Abs. 1, 2 und 4 Verordnung (EU) 2024/1689",
+            "Art. 22 Abs. 1 DSGVO"
+          ]
+        },
+        {
+          "id": "T3.4",
+          "name": "Einstellungsvoraussetzungen selbst prüfen",
+          "beschreibung": "Der Berufungsausschuss prüft jede Bewerbung selbst und unabhängig vom KI-Ergebnis: Hochschulstudium, pädagogische Eignung, Promotion bzw. künstlerische Befähigung, Berufspraxis sowie die Altersgrenze von 52 Jahren für die Verbeamtung.",
+          "vorschriften": [
+            "Art. 57 Abs. 3 BayHIG",
+            "Art. 60 Abs. 3 BayHIG",
+            "Art. 66 Abs. 5 Satz 6 BayHIG"
+          ]
+        },
+        {
+          "id": "T3.5",
+          "name": "Betrieb des KI-Systems überwachen",
+          "beschreibung": "Die Aufsichtsperson überwacht das Werkzeug während des Verfahrens, bewahrt die Protokolle auf und setzt die Nutzung aus, wenn ein Risiko auftritt; in diesem Fall oder bei schwerwiegenden Vorfällen informiert sie Anbieter und Marktüberwachungsbehörde.",
+          "vorschriften": [
+            "Art. 26 Abs. 5 und 6 Verordnung (EU) 2024/1689"
+          ]
+        },
+        {
+          "id": "T3.6",
+          "name": "Zu Probelehrveranstaltung und Gespräch einladen",
+          "beschreibung": "Der Berufungsausschuss lädt die ausgewählten Personen zu Probelehrveranstaltung und Vorstellungsgespräch ein. Schwerbehinderte Bewerbende werden immer eingeladen, außer ihnen fehlt offensichtlich die fachliche Eignung. Die Schwerbehindertenvertretung darf an den Gesprächen teilnehmen.",
+          "vorschriften": [
+            "§ 165 Satz 3 und 4 SGB IX",
+            "§ 178 Abs. 2 Satz 4 SGB IX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TP4",
+      "name": "Aufstellung des Berufungsvorschlags",
+      "tasks": [
+        {
+          "id": "T4.1",
+          "name": "Probelehrveranstaltungen und Gespräche durchführen",
+          "beschreibung": "Der Berufungsausschuss führt die Probelehrveranstaltungen und Gespräche durch; die Studiendekanin oder der Studiendekan und die Studierendenvertretung im Fakultätsrat nehmen zur Eignung in der Lehre Stellung.",
+          "vorschriften": [
+            "Art. 66 Abs. 5 Satz 5 BayHIG"
+          ]
+        },
+        {
+          "id": "T4.2",
+          "name": "Auswärtige vergleichende Gutachten einholen",
+          "beschreibung": "Der Berufungsausschuss holt auswärtige und vergleichende Gutachten über die Kandidatinnen und Kandidaten ein; das auswärtige Ausschussmitglied kann eines davon erstatten.",
+          "vorschriften": [
+            "Art. 66 Abs. 5 Satz 1 und 2 BayHIG"
+          ]
+        },
+        {
+          "id": "T4.3",
+          "name": "Berufungsvorschlag beschließen",
+          "beschreibung": "Der Berufungsausschuss beschließt einen Berufungsvorschlag, der drei Namen enthalten soll. Er würdigt darin die fachliche, pädagogische und persönliche Eignung vergleichend, begründet die Reihenfolge, beachtet die Zielvorgaben für den Frauenanteil und dokumentiert, welche Rolle das KI-Ranking gespielt hat.",
+          "vorschriften": [
+            "Art. 66 Abs. 5 Satz 1, 3, 4 und 6 BayHIG",
+            "Art. 23 Abs. 2 BayHIG",
+            "Art. 22 Abs. 1 BayHIG"
+          ]
+        },
+        {
+          "id": "T4.4",
+          "name": "Sondervoten beifügen",
+          "beschreibung": "Stimmberechtigte Ausschussmitglieder sowie Professorinnen und Professoren der Fakultät können Sondervoten abgeben; sie werden dem Berufungsvorschlag beigefügt.",
+          "vorschriften": [
+            "Art. 66 Abs. 5 Satz 7 BayHIG"
+          ]
+        },
+        {
+          "id": "T4.5",
+          "name": "Stellungnahme der Berichterstattung",
+          "beschreibung": "Die Berichterstatterin oder der Berichterstatter nimmt zum Berufungsvorschlag Stellung und beteiligt sich an den Beratungen in den zuständigen Gremien.",
+          "vorschriften": [
+            "Art. 66 Abs. 2 Satz 2 BayHIG"
+          ]
+        },
+        {
+          "id": "T4.6",
+          "name": "Stellungnahme des Senats",
+          "beschreibung": "Der Senat nimmt zum Berufungsvorschlag und zu etwaigen Sondervoten Stellung; die Frauenbeauftragte der Hochschule wirkt als Mitglied mit.",
+          "vorschriften": [
+            "Art. 66 Abs. 5 Satz 8 BayHIG",
+            "Art. 22 Abs. 3 Satz 4 BayHIG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TP5",
+      "name": "Berufungsentscheidung, Ruf und Ernennung",
+      "tasks": [
+        {
+          "id": "T5.1",
+          "name": "Schwerbehindertenvertretung vor der Entscheidung anhören",
+          "beschreibung": "Bewirbt sich ein schwerbehinderter Mensch und hat er die Beteiligung nicht abgelehnt, hört die Präsidentin oder der Präsident die Schwerbehindertenvertretung vor der Berufungsentscheidung an.",
+          "vorschriften": [
+            "§ 178 Abs. 2 Satz 1 und 2 SGB IX",
+            "§ 164 Abs. 1 SGB IX"
+          ]
+        },
+        {
+          "id": "T5.2",
+          "name": "Über die Berufung entscheiden",
+          "beschreibung": "Die Präsidentin oder der Präsident entscheidet über die Berufung, ohne an die Reihung gebunden zu sein, oder gibt den Vorschlag insgesamt zurück; die Entscheidung trifft ein Mensch, nicht das KI-System.",
+          "vorschriften": [
+            "Art. 66 Abs. 6 Satz 1 und 2 BayHIG",
+            "Art. 22 Abs. 1 DSGVO"
+          ]
+        },
+        {
+          "id": "T5.3",
+          "name": "Fakultät Gelegenheit zur Stellungnahme geben",
+          "beschreibung": "Die Präsidentin oder der Präsident gibt der zuständigen Fakultät Gelegenheit, zur Entscheidung Stellung zu nehmen.",
+          "vorschriften": [
+            "Art. 66 Abs. 6 Satz 3 BayHIG"
+          ]
+        },
+        {
+          "id": "T5.4",
+          "name": "Entscheidung der Schwerbehindertenvertretung mitteilen",
+          "beschreibung": "Die Personalabteilung teilt der Schwerbehindertenvertretung und den Beteiligten die Entscheidung unverzüglich mit Begründung mit.",
+          "vorschriften": [
+            "§ 178 Abs. 2 Satz 1 SGB IX",
+            "§ 164 Abs. 1 Satz 9 SGB IX"
+          ]
+        },
+        {
+          "id": "T5.5",
+          "name": "Ruf erteilen und Berufung verhandeln",
+          "beschreibung": "Die Präsidentin oder der Präsident erteilt der ausgewählten Person den Ruf und verhandelt mit ihr die Bedingungen der Berufung; alle Beteiligten wirken auf eine rasche Besetzung hin.",
+          "vorschriften": [
+            "Art. 66 Abs. 2 Satz 3 und Abs. 6 BayHIG"
+          ]
+        },
+        {
+          "id": "T5.6",
+          "name": "Beamtenrechtliche Voraussetzungen feststellen",
+          "beschreibung": "Die Personalabteilung stellt die gesundheitliche Eignung (ärztliche Untersuchung oder Selbstauskunft) fest, prüft die Altersgrenze und klärt, ob zunächst ein Beamtenverhältnis auf Probe erforderlich ist, weil noch keine drei Jahre hauptberufliche Hochschultätigkeit vorliegen.",
+          "vorschriften": [
+            "Art. 19 Abs. 1 BayBG",
+            "Art. 60 Abs. 3 BayHIG",
+            "Art. 58 Abs. 1 BayHIG"
+          ]
+        },
+        {
+          "id": "T5.7",
+          "name": "Nicht berücksichtigte Bewerbende informieren",
+          "beschreibung": "Die Personalabteilung teilt den nicht berücksichtigten Bewerbenden das Ergebnis mit und erklärt auf Verlangen, welche Rolle das KI-System gespielt hat und was für die Entscheidung wesentlich war.",
+          "vorschriften": [
+            "Art. 86 Abs. 1 Verordnung (EU) 2024/1689"
+          ]
+        },
+        {
+          "id": "T5.8",
+          "name": "Ernennen",
+          "beschreibung": "Die Präsidentin oder der Präsident als Dienstvorgesetzte bzw. Dienstvorgesetzter ernennt die berufene Person zur Professorin bzw. zum Professor, je nach Lage auf Probe oder auf Lebenszeit; die Ernennung wird im Personalverwaltungssystem vollzogen.",
+          "vorschriften": [
+            "Art. 58 Abs. 1 BayHIG",
+            "Art. 31 Abs. 10 BayHIG"
+          ]
+        },
+        {
+          "id": "T5.9",
+          "name": "Verfahren abschließen und Daten löschen",
+          "beschreibung": "Die Personalabteilung dokumentiert das Verfahren, bewahrt die KI-Protokolle mindestens für die vorgeschriebene Frist auf, löscht danach die nicht mehr erforderlichen Bewerbungsdaten und aktualisiert die Grundrechte-Folgenabschätzung, falls sich etwas geändert hat.",
+          "vorschriften": [
+            "Art. 103 BayBG",
+            "Art. 26 Abs. 6 Verordnung (EU) 2024/1689",
+            "Art. 27 Abs. 2 Verordnung (EU) 2024/1689"
+          ]
+        }
+      ]
+    }
+  ]
+}

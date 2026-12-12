@@ -1,0 +1,574 @@
+{
+  "id": "resp_0f7c283f5a0b1b9b006b19408a2c2087d29d336e53a4cd9d4f",
+  "access_programs": null,
+  "created_at": 1796817034.0,
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-6-luna",
+  "object": "response",
+  "output": [
+    {
+      "id": "rs_0f7c283f5a0b1b9b006b19408dd9a087d2af0dd95b75118617",
+      "summary": [],
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABrGUCN66ydNktNczjKIySe8nmTDEB1p-tKOecDh2uF_Zr851L8b6rYeLaK2iNWwMx_B6BafmSnKTEwDwudlR1hlPXBJGrWTs4IoKKYFv2w1ccfwBvl-ovOyr_zeJ4Z4cUuCRQkaE1cnngGysv-SjPLpNbd-V5jGgXaAhEw1gh9-aMoqX-VTwyelZgI-hEA1ejr8hh-KLx_OZUbksIhvAImLrX7M4hJQEnaWoPFWyAxWKiINc--5OhFAv9qHHhBPh4zHRk0TjAXESHEQKiDwYsiwLa6lAXdJiriTGj_TbrWdtHYXI-yatoXPyk3JbWVVytHRaiXFYeiOR6Nw4UbWg-SHp1vVsrBMr6CK6QGvJKLxOgRBLf9b4XDlucxVHHysmUhh4AtPXVeBOg6ZDT51FYM0qa8WHJzIfxFfN9OiXxW5HS3j2j1hmZ8VeVczje7sMWhjnvw1SMgIdl1ZZJrMQd0PCIOuRKQAAAD79JAPpAreVWww3Db6rYGSoaZ1r1ZtH40TpVUrkcNGtE5AXNAOoRz6oCBdM3sIt66yL44DV8XU64mYxXMTs3b41ZSp7LqCl44Ch9ZvNKoMo8rwjlKz-ksESnoWjdlnaJhajmuRU_ENqL8ttwiV7FVsdR9wqM-aJsbx_dSLn6530wN_c-Aid59XewHHweoLgGwkAScqtm3IetNUTUDLHBDG_9AcNc9o1mJkY7pf0r6OJVHIGgwRL6B2FlE4fo8HiRj68n_idzETZEhgdz6ZLp2Tki2rOtg_ZOkAk241rYQ6NSxPsyXNN-DVsAcXjNPPcq_2mb6ZYOV1omZ5nsKTNdZOPGJQsftSzlgfQf2FWWIVRDjxxDT4mYDXokLrNNDjvKaVq_iYVk8plLA9nU96xjdLmemfvQ2MKYb0X3rVTsXnqDSrr_s1sYRnuzgiVx91x3WjysIO4KHu7iEaRmrqOUY1E4LxsWzHR_DM1LTHu8mo2Ak08PY4aan2g_0MR3s3R5MvzZ-M1uECLXnVzyWyRzHSRs3nZWRjgBMAe-kl1WuS-GdeY4BOPJ5fD5oBmXxv2e5XnzEsvGoPNmaV48AN3b0_SQJrmOwg9-nZ_PYsMvtj0aSLgXMLClnfvTQEbC14wjNUf01K5ehpWlNyX_DtW5y1EfshLoLGswauninfLu6fcdytoz6cQ2wqGyLU--FJJ_MBfH8aLiRAaFPP-U2pn6Gf8tcSgyGjzkfoKsrCrMkzkBAKUQaL9zLU3AP8oELcoPljxfBpowx0sFnSDzoRtqxK7vvkfLzPsyipoFpg-9brgmEW0dy6h2jrjFjzh9iro7_dxmbGDht5Exe6PpKkPhwCkuN2--bRU4J-bhAXje0x0tUFT9yI5qrdtTGMek6k0_XoT82dlsq7YbJA_335-tWHIMV3tYwSEyap_GXdh7yEY5lSJc6hHZC3xl-RcxrQL5UFNM3D9R-pPNSCR6kgB6gSykOBDHfeDhF4vozv1oo29G_DM6EXUZQGWjQy-sl23oAc4TaNkuSkKEEW29TWdXqPwpP3JWPX1kk7-S2_axf-J__LBf1xz8vWmXv8TCXjHE4cRSYPuVQLERqAPi0IcKCxZ4KQVNhrzDlf-WspTdInQ32f7Y1bweuStjAnQAAWjzF1dQGZBia_xMQc9jFN1vUr77PV7tY2CU4E_xlXIJXF2oZZwA8qDRuu6PcjcrNJF2Wb50ObmrL7oMVZKGT3cQ3DXz6yvEg7klaswOZbokE3cJyZu7R9CoT_8NkmK2IPMpKJi-G52ktCZXaUD7KjLC14QEEQg9qHRK8pbR_QKy-baPaoV9Z9iCWcAy7ZF248-wpHH5XFZGSBlRWOX7OlNs18CjA2Xgnf-_HrYkfkIWGTP7-miNAwu91AfMF1lL46KIZ_EUt_I09tPYKisokdIA94CyR3q4tebcboU_Xz21OxxkMOFdTfdNv_rmiOmU5aY3jyi9SlbmrI1-XmAR-dRHaJKCcwHyrJF3_yeQnxubJ58bUPQgoWAz0wOgN_6V_b_sVHSxQxOU2i0OOgKv6OZqADP9010Ydt5sVwCkyoPxxqulfEbf4Q3tOSBDIaqlI0bcm73ncyrP3mJbfc5iQzf2HzbKVV4JcijMbQ_W05J1aN3lnBeol3VMSJkNdpwMyaXq59pyLR34-BWDVnA7CDHffB39DubqLAUzD4k45bH58uw4kbXJTDUiYeQ5vyP_PfOaPCkhDGZtS_AjRRoWQdwKIs9eTI1RwtjUQdVe7R4c0qNZxGRExL5Cw7pE6Xl_gLRHZdCsOCpNoDCVzjXJPPALMiz7sbgUcDAChR-h8368h1x5RiTg31gBJX1iHJYvWz-1CfFWKKKkWgiPJL9btKIX7n6tAud0v-lf8JyHqc6N716trq71F9BFGLzWH26IUzaZMdcM56HpofBSC4iTqEn_vLJkVbyN1d272__rpmwoxTLG8-KqcIKOnyj2uel8ECv2IXQPwfmXQ7-CEgUJkvIsX1AbvGIOqA2ZlagLgROu46gAQdpuioP3iAaaN9cEfcSLbMXR8QQQfN4afF2dceACDCyHRF0lwiOq6B89Clha6uBCE3Pm3-DvFnnacJoGMnOOM6sNp1nDMUGI3EO7G4Cv1QFzUQX2KDNsoGonEmap11nKTp6pIYUvsUXku5G1NN6YIFsHnICHIUv-rKU0DLNVgHigQPFsYX6Ta49i1VgEBLbyAQ6ez1af7ciMCkzGW4wFsmF6uBhBxUaQ_2LHtCi4FNbfdpPyRCLT5U4Qs8PXGYIp7TWNCWCws-7pKCWiUX63yGtjA543oZb41O34JRgGHpeVG_4lb3Axcyb9SUJZBQ0lV35ww4tQQrD0XQkW33ofTBn0PsXmTO7NGDB8F8SeICaRzvE7aj1j9wyOz4Tl2QzqCoGTztsbQ_Vt33-F4pXrSp2pDkJ2SLjo8MasRR69Y13H6VH0Xbql6KTzsTaAacbO0-1WVLbdYeQeuzJufl6_Fds32_oxk99vkKKmp6_VxkZb5SDdh1y8yAaDVSr7v0QOV5XNJU5bmozMHFpZwqPNm55pR8bcai5mIzJkY7lt-uXH96vreuWB0c5C-drhEbFh-HaJEqyKTvOljnLCQ77fufOr81T5ef2_kX3kyO0ZUnaCh-Sxs8U1eVbVc13mBwJ_NTGwwBQ5VPyAaBjkk_-0LxbSys3qeT7fbJxebMI0ghKxb7Xc2IlikUcKB96CBkK0_P_cIoyc4Vyql0cbHDHEPYnemn-dDWgyG3oyXscMB3L86hnR7JdM3vOQ4wSvviO1EZZDbrlkBpmz56cxPuPFKgLs9W3_nFBsonkaKLiwKqt-4Ky15PbAC7mFLIjHwFmLmSDRP0a_1o19XQIYFNseaOvj-sS0OiXmoM021chrPHTu9cLB3uGrhXcNja7c6edzlLGCg3tootQlbpzYiqX_rkn41oTEt2iHoreuCLu3xa7EiBQjUp63mtTc0Frdsk2cqSTdSus4xbcWdLl1nZy6L81QFGffmrvC2_pgzjwmyh6tBNvN9Ha5MHzb98NG-m0e-_kachsDqKMTMC11wFx4pEVUrxe1s5pW1sm6sNeC1_QTSsEq7jB6n_TWfrr5wS6vLsCg1juuQIfzZlFh7_lu194-zxWYJWkaAedGoeQdVK-f3gnFRY1kxLrr_sQ4jcvhzqXR0avzsQ2CPF1PHVvRci_3gZim3SX5HEJzCRnsNuFtYgfrLssXwqNfxVm7blnFYS6pxoYBQ2cL8YGnmBQk1GHl8WCIbIkVychAAaIYcjNH8oJVa25P06yrhzzjGwsITqgjYvd4H5qxeHXEvevPG_k5ZqG5d1U3dFOfK8ADgsvxrUs7xCfvHiV90QnikUH8r670Rncnja9hc2dgR53rdfh65VLfEtIYDTsQBdTN-EQsPh3mzvQw9JDbr44Hu7AVBVn3jXBRqYLJrp63h_XddxT4PU25MGGVq6jU8TUJf74v_Eq0Fw0g1TZ4cRj1IicisZcsxL13ORjIxvfb2Y0Y_ziEaCIQHysXsON6HEH1SOaqwqWlwv3jwE7BNYHPTezJJ0-Wx1olaIQL4gQmFJ3UiBz8FGarD1ARYfiJJUWuXJclK7GnbtSAyGtP8A78bJpMlvF3yzlJifwQKVx51xPC814ne4OOn2OXgIgDdM3K5GEug3J7zJ8D7F3QuY4d7OBbVOi7SYYKMispd0HSoMywAfTiMjWpKF_Epr6mm5of7BxMbEtjlqETcMtp84m_WZuslDAnukZa6MgtgKZf3TUiaU6zLrhvszr7ke-1NsB7NscsGmpxiAEdZ7PfX6PLBQLCZ6aPkaSe2lMKOsXe8UZYWOkr2lsoxa84uu9zSGqSZ1x_XHMWl4uTx2DYYjIHMevnvOw7oa1gjA_jyux0CK6InVjOS5zyqj8SaCMkT0OlXpWgpdobUAP21cPaT3xSv8BZ5OpeoZd9YHSTxr2ZvBFa9Zyn-gclPj9hlF6yN5QOLic3KcGNu5QGakp8Czp2TbUrnZtJ59gSq25cfVFilY-zhcSOdPpPcXDUAoXcDewXLqfa5W52ZjqWimU4BVT41FmQC2uESAw9rVNmL1-S_orDYNL5H50e-mgmVgmMDcJLghMt_NOQp2cW0jvwSazXW8SZTYbe6hnoUhcQuOXR4lbsV79rA1bpp28KwlkZlXNRyw9KIiMAc-u64YhXEAanNn_wAb8M5UK0yQ3MLIyxnhDlwIdwpahNCzQeH2cUuiFhKuJcrqTYDz0h_cZac6UsmQ5GdsHb2eM8OvojnYcxU-VibVKaQbUXekXHicjBVgJTTh8tEXjTKGHEcDXYLAcyY-6gZ0W97WkEYYUySTTfAib6HkTFxiHFEGyIGdniH0fWdATUtGewGo2hIR7qeH3sDvb6RwlWOPWl79tMK3-I60G-lKu2KebQaEgm_D5A0hcAzPcGr7I64UXp-sNvyZtgBylW3Xjxm5TidnM-0lFMklfytUtP0LRn3ciD2wieEeDMvq8Mvy4_Oy5Q42Bq5nqIscecXckm9Dsl8WDtIAtlIYmm2Jy0P6kMDJaXX3T53prxIMbt0Q1CAga_TY-u-xyzyh87v1vWK6Wo3kGOPhJl97OeSeIoFjKYausE01ekp2D7vsnYeMj6AEeE6fUrnQDf4aaeOhQmv9Gx1volXX0XruOm6600-KWIT-q0uxJSO8e6s5feABZg_b5QnEkn5PhMALYKo-4mKWficMHYOePXus50xMZG6nHBmkXqXe4ZntbaSC4Br3IaVSCjz3un4BcXmE3fyVKHVjaICgQJMdvQBKRWuN8V046Fjpz-Nsa-AwkQjpaxvg0NP2MN635bjeM5vQUZOkwMpAWlYacgs1dJHMqbjHCP_NykKarmLjNqx7Aj0wbsPanhA6SXmfSPKceyijcaICtHSYWxZ927mgBUHYEbAPWsOrW05UHvHl-GWr4Hqim1u_1wLHY-tw83Ybb-nGW2mpfjGlwkL3lM4RVbBlWM9N02axZzLuSiHn4Q-O3MW79U5NZ2Zd5PPXIc2R1BVW1vdIwyerjiIQPTevL2cB_0U-2JRXNa8lYOmeecf6UMKKeQYh52JfnD-7-G7ibRvfp6Mob7gTuSJtCoYrNAiGyVP0Ky_Ta18I8HwM94qBzv-uigv0GOp6Hb-9T1XxuIMdKUnVcY2DJDpHY5w4oUsN3Q3DCpSmtwGcv1aRmvZL0Pr6URP4pSMjDnrftKRKhRvOAokbRlB-OjDuHTcVhDUOSPU1PmUQZeTKpn6GdmFyoWLKrIXbQVzPA_qSQW1K2HzuQygLWNShhq3zR74RQPCCntQoea1cmSk80zGfYX41-syFj2zlDxUjrBZc8hLNuItZAVRnCWcLKNJPmSggVgzn0YiBghT0mQAQ6_x2JfKpX9GxbnnREvPYzQQe0atNo6w-Msk0mdUCphlYN1bAd6_mCGKz8gGcf24S0QMXx4GEqyu7ddZT58YyZ1TfGdLxQqcFZ5XvZ6NsFemVw3zSD1q4jhTPA8CzjJWS5LIgeI6VAcInyCj24q5ati1lkXU2ZKmHXVW7F16qgWAElJKlxSwv9fGIgqBmH0aY3otOpyT43MXW6Dh1YVe6xarQJ3aHQsyUgIeAHPRX9xLWV5V3XYbGdHF11aBMQ5enI5_zX7OjY08asadM0BBNt6RdDE07V6csaETi5r_bW8aE0nBc4Zyt9pOd7JZjr-UW0RfHTribo5onvJo2d4UJZWutLc4LKDYKGesylrAX4-eSVyzHe4Vu1tmUL7a4DOwqglsMrX7lSfY4bjn12Lcf9-MjO_2poJE3AX7Y6T-QBfLCCVgtfR5Yx51lNEwlcrS43Tuabz-6iyRIAbQFTXbISRqAsvxAxvgNqvHPwsGNj5jx2BDe8ALnL97J1SI2K-D1XvYzwN4Ll8aBemN1kUL8418wE_1kNvBiUBYHcJ9h0QOJ6YSEvy0NolYUO3DLAyxZEOvgBh6W9Q5rsmG2T3Huy19eJXXYWC2Utl2xixpYSrSSGBgOvPJ3mJDMtz8AUOyWlJRYK2tFLa2GV9E9n2nyCbRPCbtf3Epr01QjRcz4ZnQyun6eNAXLWcdwyIvRJG9Dy9fqLzG1TPPz3n_10HKK4ZkvBJzvZP-i9Iq8l4uRNV9jNM924lIKb3JtoG2J1CW-qXp9pcP0U6b6HDfOPWWJhIMEgiazWqEd8wF_imKK1EWmgRTXQmGIkMcwywqra--bdQ6H9qUt834VVBLCzehgf1LSP7HkhJNEK5rU9ccf6UtymQoldjU0bufFClTtxcJz4NvxGeMIsiePRyQqgpGgaoaoXxlksw_wdPjoUA-awv51fGOI_yrjGlBIEm9jEifJDv83tzxMbc86HNuYBez-J4jTtjJWbbLvSFeAGV1UMGEqwwJOCVdQiaeDuPyhqjFU5RQ6hStZHSPo5xpQkmAkbxmlyCWnkMpx7G-pcKG14ilhw6LjuQq4j_cPgR5jK7tiVPN0A_tJ8hJ_nCcsIhdSDmL6W0WUj5WXEdwzx6rSKQ-9OXxYPcJ5j3R09ofsdzApgp0hu-pbwpg8o4tXfKC6jHBkXjhhVZBuVEgOdvxf2f6m5NVNVhHyItnV7cO8mR9ARbK5c8dItZbX-1rOq_BQTXhVcBp9g2RWpCO0xlvj-_c63iahgorxIfjgtaGnVIQlTBm8Atl70elxxL-yokY9b2QMVaACRYe9OoJ_8VbMGp7x7FYe6nkiO0BIvSbO9sl0RcsLdlj41VpQqlkv-1iw6-TV1YxxpK6b3-hjQ14PtPqQgY60DYok2bR9FG3sOUSOtQquOtSX4DRQHeYF_SOSQXblz0P5qdZir0NPtMIwRVQzTCe8kqXrlYM7nygBNlxleTG5YRHGEQzPIdbpAJeDiNvrrqjOCzjMeWJRQhelBzNLt-7hgooi21pyhyQoUiLgyWqDVGvfsihl0CkeWQqevhSzz7lAgPk6EI0vzW59qV_eiZCbvErHvcQ6vpzvcNp2A7EidCbGllMpEPhyTxCKPe6i2vZBwsxadSJU7pWMdqIgocJzMk5-Hi1H7jDf_wlWw5ncjk8Q-N-GeceVfR25YJkZrHadetvrDTfFg97SJWGsnF0YcPG-UwszyRcaPKR2R3rFHrgaV15Uf64s6nNFeHf_7cc6-j6TYe1LHe9-UsM-yAkpH2HcYeI-u9d7dj9XbzVSzF9WlJSyubIn2aUSiHrtFxGvBiZkN742wLiOIAiN4EjMrsfxyWvmJF8Gu_uhkXM02-9M6RfkKJJyP9tVlQmAfCY30_NgVHH5v_lGfg_auLcsyXBd4kLn34fxKxFF4Veo3QmOHuho-3iwwuDVrOKdOEH6bLWkjosmkhHh4DyMudpQ0aEIeJqqLVsDbAqN2tEkMJGGxJI8fALZt5LAWhrGtZo3F5uUAuAUEMA15BPo8KTMxhM5O9AcdxwtQLUGsEUni6nssqvCCfcp_4cukHAZ06ElfC2XpSPCVJba0Rpv0o4LM7cMURtsMYU8cIbwGrnynMYbcz8fHB4guS7PcTdumSFpwFV6MyiIIxuCBZ8asKB1LjyVIBDY4BjCqEXVF6uPITsJTdi03naL7qSk3GlpTov3q51cPjFKD9G7kFXL0kMuolr--z8VKhuSa8l1IIU0Wgsnf3p6i6u3a3XXpJKYZibl0jUzaus4OnR7KGIHVmb1g0KyblYO1WWQMlcCET4jfUKst__nAjPs2KCvP_9gpotNDxdNUUBAM5nMME76tLzBAwb2pxBFthWYBL-Bw06xH9o5VT-n7fGmwKsnR8A38eM2oHbhEA8ZOfrPyrearaq_GIEeUfQRoo02_EeAc6QdW62eVX3Bd-ZC9glouZ8vSqHipxF4gG0uqeJO9kJ0jVcEqNs5RCkF7_N4h_DlcuThLJiBpwhK3fjy5h-ZWwoqgVn8-sM7JNcBRcUlubmaMp7_PBS4KFh2WAUwVLQid4eG2ow5W_UyrHpMqSJkywcpbXG5_OqNygNThWBr_pH8fbxvaQi6WCrDjNT9HzpNBbxo1ppURw6k3ytQ3Ll2hpgTtHvUDGgQsRIL6QSIH51-TrfaUz2vhUy5X-RxT5_X5snrt6IAsJ9JfuLw7yVclcPMVK4TI35-svxoZHVM9yxfqnFc17Oi6G6pzIrg-L7NqnODkdupz7TtAD66k6g1Zx6Y946pdPY_WUR7jFBkD5Vv5BruH363LZXSXCThXNUSME_B0YUA3_eWd7jJ7z5asVIJhfG1aiFJtxJYaIwmRS4YzwaRLSpcLGmPazJx7yYnI-cf-LCZZcv81XwGih8GoY0e4mN8Ja-T85KFn2A-3rZ9RCeJJwsztzGY_r3sIpM6Qoopu3fQearC3pSJE--fI6Iu8X__-6EWfYA-rKLyL1xj3KJx-C1BFn6QafG8ogWp0zwzPO3O2zotnfyzad8T3R2xtR_Aj8JFAz9OK9tg8x0HoyzOMl6IdXTiZIOk8xtXHvu2Xd552bZ1AjbdZUWWNyuk7BpYYFCEBq0VSlObuMP-g_WfOcASbVawYKwVe2XCID28mJTBp_P5sI3bo5Trkar7QK_clfXIVhEBGAosJ4CmIGlAFUkI85gUd2p_i7VqhdjapYP_lQuTtYpufKATlrpUQkcVIanLURZgClhpDP0um1YV4FMoo2axptOo5-CwFE9niJf4eFUmViUR82NSbl6V-XO7wkX19v4dLFVsTfyISsoRGjV2UPnLB87Lxh4gchmwzjxDNEOmPUrYXQxtZkkOeTAf5W4c7Fc2nB0YEA4OZ-PVfGBAkbhB-v0Xfsm3d7x3uhRmWAqb97kx43iHgJKieSm",
+      "status": null
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2016/679\", \"norm\": \"Art. 5\"}",
+      "call_id": "call_eac1ed76361f4a69bd27147b5938177b",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b19408dec4887d2ab043f4f9bfe7d24",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2016/679",
+        "norm": "Art. 5"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2016/679\", \"norm\": \"Art. 6\"}",
+      "call_id": "call_93ec45176f5d4ac7a750e2e1648e6ab1",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d2bf4259a5ce986d71",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2016/679",
+        "norm": "Art. 6"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2016/679\", \"norm\": \"Art. 9\"}",
+      "call_id": "call_1765426aa7194d7f95373e1a4f89d8d5",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d299afeb6453e71415",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2016/679",
+        "norm": "Art. 9"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2016/679\", \"norm\": \"Art. 22\"}",
+      "call_id": "call_b8a85b85fffb4b0092e296cd994606a2",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d2a29d27760d2070c5",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2016/679",
+        "norm": "Art. 22"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2016/679\", \"norm\": \"Art. 25\"}",
+      "call_id": "call_2d2ed16e033f4f6c940ebe774dcee3c3",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d2bc7f3e70e70ddc32",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2016/679",
+        "norm": "Art. 25"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2016/679\", \"norm\": \"Art. 35\"}",
+      "call_id": "call_fbdc4ee4cad949baa8ca455684e197a8",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d28b9a4684d6ea3dc0",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2016/679",
+        "norm": "Art. 35"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 6\"}",
+      "call_id": "call_9fc320989a8f410dbf956d8c955e8cf9",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d281d84112ee2fab89",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 6"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Anhang III\"}",
+      "call_id": "call_522a86738aa24c638bdb20624710c54b",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d2aafb3d7d3f98e89d",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Anhang III"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 26\"}",
+      "call_id": "call_b2ef3dd825b245f6a7cdf5215cc3d521",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d29a5fe509dba6792f",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 26"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 27\"}",
+      "call_id": "call_92fa7c0bbd6a4c638ab6e60795ad269b",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d2ab182561d6f927cd",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 27"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 14\"}",
+      "call_id": "call_6079888a88274298a861b3fc00b7a9d5",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d2b59ad967dac5154c",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 14"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 13\"}",
+      "call_id": "call_bebed896d4504eb2a1698a9a3a6831c3",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d281836d90c0c25e29",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 13"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 4\"}",
+      "call_id": "call_6861a783906049a5843859bf8518adb9",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d2ae46776faaf5bba2",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 4"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"BayHIG\", \"norm\": \"Art. 66\"}",
+      "call_id": "call_f626c23e572a4e4a8b42540262e722fc",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d28a821a9c39e956c4",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "BayHIG",
+        "norm": "Art. 66"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"BeamtStG\", \"norm\": \"§ 9\"}",
+      "call_id": "call_60ef0f012c9945008a5e2f225261c0d1",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ec887d2832a21d49d82d1bc",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "BeamtStG",
+        "norm": "§ 9"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"AGG\", \"norm\": \"§ 1\"}",
+      "call_id": "call_08d10ea96f864e22981414cec54fa4ab",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ecc87d2990d24bddc84b2c3",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "AGG",
+        "norm": "§ 1"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"AGG\", \"norm\": \"§ 3\"}",
+      "call_id": "call_6056f70a2e5040109c490b70d5a0c61b",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ecc87d2ae2d918eb2c9841b",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "AGG",
+        "norm": "§ 3"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"SGB IX\", \"norm\": \"§ 164\"}",
+      "call_id": "call_a9b09ab830c940fa81048af57b22a697",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0f7c283f5a0b1b9b006b1940909ecc87d2a6862cc2dec7a29b",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "SGB IX",
+        "norm": "§ 164"
+      }
+    }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [
+    {
+      "name": "suche_regelwerk",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "stichwort": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stichwort"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Sucht Regelwerke (Gesetze, Verordnungen, EU-Rechtsakte, TV-L) in den vier Quellen nach Stichwort, Abkürzung oder Titel. EU-Rechtsakte am besten als 'Verordnung (EU) JJJJ/NNNN' oder mit Wörtern aus dem amtlichen Titel suchen.",
+      "output_schema": null
+    },
+    {
+      "name": "inhaltsverzeichnis",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "regelwerk": {
+            "description": "Abkürzung (z. B. wie von suche_regelwerk geliefert) oder 'Verordnung (EU) JJJJ/NNNN'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "regelwerk"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Liste aller Artikel/Paragrafen/Anhänge eines Regelwerks mit Überschrift.",
+      "output_schema": null
+    },
+    {
+      "name": "lade_norm",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "norm": {
+            "description": "z. B. 'Art. 78', '§ 165', 'Anhang III'",
+            "type": "string"
+          },
+          "regelwerk": {
+            "description": "Abkürzung oder 'Verordnung (EU) JJJJ/NNNN'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "regelwerk",
+          "norm"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Lädt den Wortlaut einer Norm mit quelle_url und fassung_datum.",
+      "output_schema": null
+    },
+    {
+      "name": "suche_volltext",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "begriff": {
+            "type": "string"
+          },
+          "regelwerk": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "regelwerk",
+          "begriff"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Sucht einen Begriff im Wortlaut eines Regelwerks; liefert bis zu 10 Normen mit Auszug.",
+      "output_schema": null
+    }
+  ],
+  "top_p": 0.98,
+  "background": false,
+  "completed_at": 1796817040.0,
+  "conversation": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": "resp_0f7c283f5a0b1b9b006b194082886887d286a9e9b8890e15e0",
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+    "format": {
+      "name": "Stufe2Antwort",
+      "schema_": {
+        "$defs": {
+          "FundLLM": {
+            "description": "Ein Fund, wie ihn das Modell in Stufe 2 liefert.",
+            "properties": {
+              "regelwerk": {
+                "description": "Kurzform des Regelwerks, z. B. AI Act",
+                "title": "Regelwerk",
+                "type": "string"
+              },
+              "fundstelle": {
+                "description": "z. B. Art. 26 Abs. 11 oder § 165",
+                "title": "Fundstelle",
+                "type": "string"
+              },
+              "typ": {
+                "enum": [
+                  "zuordnung",
+                  "moegliche_luecke"
+                ],
+                "title": "Typ",
+                "type": "string"
+              },
+              "fehlender_schritt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "nur bei moegliche_luecke, sonst null",
+                "title": "Fehlender Schritt"
+              },
+              "hinweis": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "fehlendes Detail an diesem Task, sonst null",
+                "title": "Hinweis"
+              },
+              "begruendung": {
+                "title": "Begruendung",
+                "type": "string"
+              },
+              "quelle_url": {
+                "title": "Quelle Url",
+                "type": "string"
+              },
+              "fassung_datum": {
+                "title": "Fassung Datum",
+                "type": "string"
+              },
+              "sicherheit": {
+                "enum": [
+                  "sicher",
+                  "unsicher"
+                ],
+                "title": "Sicherheit",
+                "type": "string"
+              }
+            },
+            "required": [
+              "regelwerk",
+              "fundstelle",
+              "typ",
+              "fehlender_schritt",
+              "hinweis",
+              "begruendung",
+              "quelle_url",
+              "fassung_datum",
+              "sicherheit"
+            ],
+            "title": "FundLLM",
+            "type": "object",
+            "additionalProperties": false
+          }
+        },
+        "properties": {
+          "funde": {
+            "items": {
+              "$ref": "#/$defs/FundLLM"
+            },
+            "title": "Funde",
+            "type": "array"
+          }
+        },
+        "required": [
+          "funde"
+        ],
+        "title": "Stufe2Antwort",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "type": "json_schema",
+      "description": null,
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 6418,
+    "input_tokens_details": {
+      "cache_write_tokens": 3798,
+      "cached_tokens": 2617,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 3798
+      }
+    },
+    "output_tokens": 999,
+    "output_tokens_details": {
+      "reasoning_tokens": 435
+    },
+    "total_tokens": 7417
+  },
+  "user": null,
+  "billing": {
+    "payer": "developer"
+  },
+  "frequency_penalty": 0.0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "input_transformations": [],
+  "presence_penalty": 0.0,
+  "store": true,
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  }
+}

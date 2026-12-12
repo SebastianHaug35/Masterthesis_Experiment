@@ -3,17 +3,18 @@
 % Sätze 1-4 abgesegnet am 27.10.2026, Sätze 5 bis 12 am 28.10.2026
 % "am nächsten an dieser Arbeit" wandert ans Ende von 3.1
 Sai et al.~\cite{sai2024} vergleichen vier Verfahren, mit denen sich für einen Geschäftsprozess die relevanten Absätze aus einer Sammlung von Rechtstexten bestimmen lassen.
-Beim ersten Verfahren ordnen Fachleute die Absätze von Hand zu: in der Studie drei Mitarbeitende eines australischen Versicherers und zwei Prozessexperten aus dem Bankwesen.
+Beim ersten Verfahren ordnen Fachleute die Absätze von Hand zu.
+In der Studie sind das drei Mitarbeitende eines australischen Versicherers und zwei Prozessexperten aus dem Bankwesen.
 Beim zweiten Verfahren bewerten viele Laien über die Online-Plattform Amazon Mechanical Turk gegen eine geringe Bezahlung, ob ein Absatz zu einem Prozessschritt passt.
 Das dritte Verfahren übersetzt Prozessschritte und Rechtsabsätze in Zahlenvektoren, sogenannte Embeddings, und sortiert die Absätze danach, wie ähnlich ihr Inhalt dem Prozessschritt ist (Abbildung~\ref{fig:embedding_karte}).
 Beim vierten Verfahren legt man dem Sprachmodell GPT-4 jeden Absatz einzeln zusammen mit der Prozessbeschreibung vor, und das Modell entscheidet, ob der Absatz relevant ist.
-Untersucht werden zwei Fallstudien: die Schadensbearbeitung einer Reiseversicherung und die Kundenprüfung einer Bank (\enquote{Know Your Customer}).
+Untersucht werden zwei Fallstudien, nämlich die Schadensbearbeitung einer Reiseversicherung und die Kundenprüfung einer Bank (\enquote{Know Your Customer}).
 Jede Fallstudie ist in drei Ebenen gegliedert.
 Die oberste Ebene ist der Prozess als Ganzes.
 Darunter liegen die Teilprozesse, in die sich der Prozess gliedert.
 Die unterste Ebene bilden die einzelnen Arbeitsschritte, die sogenannten Tasks.
 Für jeden Absatz wird auf jeder Ebene geprüft, ob er dort relevant ist.
-\offen{Beispiel für die drei Ebenen; später Übergang auf die gesamte Arbeit (nicht nur das Bewerbungsverfahren)}
+\offen{Beispiel für die drei Ebenen}
 Die Auswahl der Fachleute dient als Maßstab, mit dem die anderen drei Verfahren verglichen werden.
 Gemessen wird, welchen Anteil der relevanten Absätze ein Verfahren findet (\fb{trefferquote}, englisch \emph{Recall}) und welcher Anteil der gemeldeten Absätze tatsächlich relevant ist (\fb{genauigkeit}, englisch \emph{Precision}).
 Trefferquote und Genauigkeit werden für jede der drei Ebenen getrennt berechnet.
@@ -26,6 +27,10 @@ Je feiner die Ebene, desto schwerer fällt also die Zuordnung.
 Bei der Bank liegt die Trefferquote auf Ebene der Teilprozesse mit 0,62 sogar unter dem Wert der Tasks.
 Die Genauigkeit von GPT-4 ist auf Ebene des Prozesses gering (0,34 bei der Versicherung), weil das Modell viele Absätze vorsichtshalber als relevant meldet.
 Das Embedding-Verfahren findet auf allen Ebenen weniger als die Hälfte der relevanten Absätze.
+% Sätze am 30.11.2026 vorgeschlagen (Embedding-Vergleich und Monitor), Freigabe offen
+Es besteht aus einem Bi-Encoder, der eine Vorauswahl trifft, und einem Cross-Encoder, der diese Vorauswahl neu sortiert (Abschnitt~\ref{sec:bi_cross_encoder}).
+Als Anfrage dient die Beschreibung des Prozesses, des Teilprozesses oder des Tasks, etwa jede der 31 Task-Beschreibungen der Versicherung einzeln gegen 489 Absätze.
+Die Autoren nennen als Modelle allein die Familie der Sentence-Transformers~\cite{reimers2019} und empfehlen für den Einsatz in der Praxis, die Modelle eigens zu trainieren oder feinzujustieren.
 Die Laien liegen dazwischen, schwanken aber stark zwischen den Ebenen und den Fallstudien.
 Die Autoren folgern, dass die Auswahl durch Fachleute weiterhin nötig bleibt, und empfehlen GPT-4 als Hilfe, deren Ergebnis Fachleute prüfen.
 Für diese Arbeit ist die Studie von Sai et al. die nächstliegende, weil sie ebenfalls Vorschriften den einzelnen Tasks eines Prozesses zuordnet und das Ergebnis auf denselben drei Ebenen misst.
@@ -35,6 +40,9 @@ Erstens erhielt GPT-4 bei Sai et al. die Sammlung der Rechtstexte vorab und muss
 Der Agent dieser Arbeit sucht die geltenden Regelwerke und Vorschriften dagegen selbst in amtlichen Quellen (H1 und Konfiguration~A, in der er den Rechtsrahmen selbst bestimmt).
 Zweitens prüfen Sai et al. ausschließlich, welche Absätze zu vorhandenen Schritten passen.
 Diese Arbeit fragt zusätzlich, welche rechtlich gebotenen Schritte im Prozess fehlen (H3).
+% Sätze am 30.11.2026 vorgeschlagen, Freigabe offen
+Einen Teil der Studie übernimmt diese Arbeit dagegen bewusst.
+Sie folgt der Empfehlung, Modelle feinzujustieren, und trainiert einen Cross-Encoder mit den Zuordnungen der Fachleute aus der Studie (H5).
 
 \begin{table}[H]
   \centering
@@ -65,13 +73,12 @@ Diese Arbeit fragt zusätzlich, welche rechtlich gebotenen Schritte im Prozess f
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/abb_3_1_embedding_karte.pdf}
-  \caption[Prinzip des Embedding-Verfahrens]{Prinzip des Embedding-Verfahrens von Sai et al.~\cite{sai2024} am Beispiel von Task T3.2 aus Fall~1. Je näher ein Rechtsabsatz am Task liegt, desto ähnlicher ist sein Inhalt; ausgewählt werden die ähnlichsten Absätze. Die Abbildung veranschaulicht das Vergleichsverfahren, der Agent dieser Arbeit recherchiert stattdessen selbst. Schematische, eigene Darstellung; Positionen und Abstände sind nicht berechnet.}
+  \caption[Prinzip des Embedding-Verfahrens]{Prinzip des Embedding-Verfahrens von Sai et al.~\cite{sai2024} am Beispiel von Task T3.2 aus Fall~1. Je näher ein Rechtsabsatz am Task liegt, desto ähnlicher ist sein Inhalt; ausgewählt werden die ähnlichsten Absätze. Diese Arbeit vergleicht den Agenten in Fall~2 mit den Werten dieses Verfahrens, der selbst recherchiert. Schematische, eigene Darstellung; Positionen und Abstände sind nicht berechnet.}
   \label{fig:embedding_karte}
 \end{figure}
 
-\offen{weitere Sätze zu 3.1}
 
-\subsection{Rechtsinformationssuche mit Sprachmodellen}
+\subsection{Legal Information Retrieval mit Sprachmodellen}
 % Sätze abgesegnet am 22.11.2026
 Der Agent dieser Arbeit recherchiert die geltenden Vorschriften selbst, deshalb hängt sein Ergebnis davon ab, wie zuverlässig Sprachmodelle Rechtstexte finden und wiedergeben.
 Magesh et al.~\cite{magesh2025} prüfen dazu kommerzielle Recherche-Werkzeuge für Juristen, die selbst in ihren Rechtsdatenbanken suchen.
@@ -88,9 +95,9 @@ Diese Arbeit verbindet beides, indem ein Agent selbst recherchiert, welche Vorsc
 % Begutachtete Fassungen am 26.11.2026 geprüft: L-MARS (ICML 2026), Hassani et al. (RE 2024), Berger et al. (IEEE BigData 2023), Sai et al. (RCIS 2024, Zahlen aus dem Preprint); C-Trace nur als Preprint
 
 \subsection{Runtime Verification von Agenten}\label{sec:ctrace}
-% Sätze abgesegnet am 22.11.2026
+% Sätze abgesegnet am 22.11.2026; am 11.12.2026 auf H6 angepasst (Entscheidung Sebastian), Freigabe offen
 Die Arbeit von Sai et al.~\cite{sai2024} endet mit der Zuordnung, also mit der Liste der Vorschriften, die für jeden Schritt des Prozesses gelten.
-Diese Arbeit geht einen Schritt weiter und fragt, ob sich die zugeordneten Vorschriften auch während der Ausführung des Prozesses durchsetzen lassen (FF4).
+Diese Arbeit geht einen Schritt weiter und fragt, ob sich die zugeordneten Vorschriften auch während der Ausführung des Prozesses durchsetzen lassen (FF5).
 Diese Frage wird wichtig, sobald ein KI-Agent Schritte des Prozesses selbst ausführt, etwa Bewerbungen auswertet oder Mails verschickt.
 Dann muss jede Aktion des Agenten vor der Ausführung geprüft werden, damit er die Vorschriften einhält.
 Solche Prüfungen heißen Runtime Verification (Laufzeitverifikation), weil sie das tatsächliche Verhalten eines Systems zur Laufzeit, also während der Ausführung, mit festgelegten Regeln vergleichen.
@@ -100,7 +107,7 @@ Der Monitor zeichnet jeden Werkzeugaufruf auf, prüft vor der Ausführung, ob de
 Die Regeln bilden vier Grundsätze der DSGVO ab, etwa die Einwilligung vor der Verarbeitung und das Recht auf Löschung.
 Hier liegt der Unterschied zu dieser Arbeit, denn Kahani et al. haben die vier Regeln von Hand geschrieben.
 Sie setzen voraus, dass bekannt ist, welche Vorschriften für einen Prozess gelten und wie daraus Regeln entstehen.
-Genau diese Schritte untersucht diese Arbeit, indem ein Agent die Vorschriften selbst findet und daraus die Regeln für den Monitor ableitet (H5 bis H7).
+Genau diesen Schritt untersucht diese Arbeit, indem ein Sprachmodell aus den Vorschriften, die den Schritten des Prozesses zugeordnet sind, die Regeln für den Monitor ableitet (H6).
 Damit verbindet die Arbeit die Zuordnung von Sai et al. mit der Durchsetzung von Kahani et al.
 Für den Aufbau der eigenen Versuche dient C-Trace zusätzlich als methodisches Vorbild.
 Kahani et al. prüfen den Monitor an vier Anwendungsfällen mit einem Sprachmodell (GPT-4o mini) als Agent.
@@ -111,7 +118,7 @@ Dazu kommen harmlose Dialoge und harmlose Grenzfälle, die einem Verstoß ähnel
 Gemessen wird, wie viele Angriffe trotz Monitor gelingen und wie viele harmlose Dialoge der Monitor fälschlich blockiert.
 Mit Monitor liegt der Anteil gelungener Angriffe in allen vier Fällen bei 0\,\%, ebenso der Anteil der Fehlalarme.
 Die Autoren weisen darauf hin, dass dieses Ergebnis nur gilt, wenn jeder Verstoß als Ereignis erfasst wird und eine Regel ihn abdeckt.
-Genau diese Voraussetzung prüft diese Arbeit mit H7, denn dort stammen die Regeln aus den ungeprüften Ergebnissen des Agenten.
+In dieser Arbeit stammen die Regeln deshalb aus der fachlich geprüften Referenzzuordnung.
 
 \subsection{Vergleichswerte aus verwandten Aufgaben}\label{sec:vergleichswerte}
 % Abschnitt am 23.11.2026 ergänzt (Bezugswerte für die Schwellen H1 bis H6, Freigabe Sebastian)
@@ -123,19 +130,26 @@ Grohs et al.~\cite{grohs2025} lassen ein Sprachmodell in Abläufen von Prozessen
 Diese Aufgabe kommt H3 am nächsten, weil auch dort ein Schritt erkannt werden muss, der im Ablauf fehlt.
 Kourani et al.~\cite{kourani2024} lassen 16 Sprachmodelle Prozessmodelle aus Beschreibungen erzeugen und vergleichen sie mit einem Referenzmodell, wobei das beste Modell (Claude~3.5 Sonnet) einen Wert von 0,93 erreicht.
 Diese Aufgabe ähnelt H4, gibt dem Modell aber den Ablauf in Worten vor, während der Agent in dieser Arbeit die gebotenen Schritte selbst kennen muss.
+% Am 01.12.2026 an den schlanken Kern angepasst, Freigabe offen
+% 11.12.2026 korrigiert (Durchsicht Inkonsistenzen, Sebastian: bitte fixen), Freigabe offen
+Für H5 dient derselbe Cross-Encoder ohne Training als Bezugswert, wenn beide Modelle je Task gleich viele Absätze auswählen.
+Dieser Bezugswert passt, weil beide Modelle dieselbe Aufgabe auf denselben Daten lösen und sich allein durch das Training unterscheiden.
+Die Werte des Embedding-Verfahrens von Sai et al.~\cite{sai2024} (0,35 bei der Versicherung und 0,24 bei der Bank, Tabelle~\ref{tab:sai_ergebnisse}) eignen sich dafür weniger, weil die Studie die Modelle und die Zahl der ausgewählten Absätze offenlässt.
+% 11.12.2026 H6 (Laufzeit) zurückgeholt (Entscheidung Sebastian), Freigabe offen
 Kim et al.~\cite{kim2026} übersetzen Artikel der DSGVO und des AI Act in ausführbare Regeln, die anschließend Fälle auf Verstöße prüfen, und erkennen bei der DSGVO 75\,\% und beim AI Act 85\,\% der Verstöße.
-Diese Aufgabe entspricht H5, weil auch dort aus Gesetzestext erzeugte Regeln über konkrete Fälle entscheiden.
+Diese Aufgabe entspricht der zusätzlichen Auswertung der Prüfregeln in H6, weil auch dort aus Gesetzestext erzeugte Regeln über konkrete Fälle entscheiden.
 Wang et al.~\cite{wang2026agentspec} setzen mit AgentSpec Regeln für Agenten zur Laufzeit durch und verhindern mit von Hand geschriebenen Regeln mehr als 90\,\% der unsicheren Aktionen.
 Lassen sie die Regeln von einem Sprachmodell erzeugen, erkennen diese 71\,\% der unsicheren Aktionen.
 Dieser zweite Wert passt zu H6, weil auch in dieser Arbeit ein Sprachmodell die Regeln erzeugt.
 
 \subsection{Forschungslücke}
-% Sätze abgesegnet am 22.11.2026
+% Sätze abgesegnet am 22.11.2026; am 01.12.2026 an den schlanken Kern angepasst (C-Trace entfällt, trainiertes Modell ergänzt), Freigabe offen
 Die ersten drei Abschnitte zeigen, dass die Bausteine dieser Arbeit bereits untersucht wurden, aber jeweils getrennt.
 Sai et al.~\cite{sai2024} ordnen Vorschriften den Schritten eines Prozesses zu, geben dem Sprachmodell die Rechtstexte aber vor.
 Arbeiten wie L-MARS~\cite{yuan2025} lassen Agenten selbst nach Rechtsquellen suchen, beziehen sich aber auf einzelne Rechtsfragen.
-C-Trace~\cite{kahani2026} setzt Regeln zur Laufzeit durch, schreibt diese Regeln aber von Hand.
-Offen ist damit, ob ein Agent die gesamte Kette leisten kann, also die geltenden Vorschriften für einen Prozess selbst findet, den Schritten zuordnet, fehlende Schritte erkennt und daraus Regeln für einen Monitor ableitet.
-Offen ist außerdem, wie viel Schutz verloren geht, wenn die Ergebnisse des Agenten ohne fachliche Prüfung in den Monitor gelangen.
-Diese Arbeit untersucht beide Fragen an vier Anwendungsfällen.
-Dabei erweitert sie die bisherigen Studien, die sich auf australisches Recht (Sai et al.) oder auf die DSGVO (C-Trace) beschränken, auf mehrere Ebenen des Rechts, von der EU bis zu technischen Normen.
+Offen ist damit, ob ein Agent die geltenden Vorschriften für einen Prozess selbst findet, den Schritten zuordnet und fehlende Schritte erkennt.
+Kahani et al.~\cite{kahani2026} setzen Vorschriften zur Laufzeit durch, schreiben die Regeln dafür aber von Hand.
+Offen ist außerdem, ob ein kleines Modell, das eigens auf die Zuordnung trainiert wurde, mit dem Agenten mithalten kann, denn Sai et al.\ empfehlen ein solches Training, prüfen es aber selbst nicht.
+Offen ist schließlich, ob sich die gefundenen Vorschriften in Regeln übersetzen lassen, mit denen ein Monitor einen KI-Agenten zur Laufzeit kontrolliert.
+Diese Arbeit untersucht diese drei Fragen an zwei Anwendungsfällen.
+Dabei erweitert sie die bisherigen Studien, die sich auf australisches Recht (Sai et al.) oder auf die DSGVO (Etezadi et al.~\cite{etezadi2025}) beschränken, auf mehrere Ebenen des Rechts, vom EU-Recht bis zur Satzung einer Hochschule.

@@ -1,0 +1,17 @@
+{
+  "fragen_gesamt": 21538,
+  "fragen_geeignet": 21450,
+  "train": 6000,
+  "val": 500,
+  "paare": 42648,
+  "paare_train": 39385,
+  "relevant": 10148,
+  "bgb_normen": 2503,
+  "einstellungen": {
+    "bi_encoder_hart": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+    "max_pos": 3,
+    "hart": 3,
+    "zufaellig": 2,
+    "saat": 42
+  }
+}

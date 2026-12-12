@@ -1,0 +1,476 @@
+{
+  "id": "resp_0d7a6e352937d359006b193f04073c87d28a88209ad77586ad",
+  "access_programs": null,
+  "created_at": 1796816644.0,
+  "error": null,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-6-luna",
+  "object": "response",
+  "output": [
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 6\"}",
+      "call_id": "call_336dabb68d16423bb0198ebbda121604",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f045e2087d2832868e18c6e1aba",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 6"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Anhang III\"}",
+      "call_id": "call_85550ab4873847ee90e97309f3aa6b64",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d2969136bcba5d18d8",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Anhang III"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 26\"}",
+      "call_id": "call_3594136653084ff3ae5cde4c87b29264",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d29dd595fad3e231cd",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 26"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 14\"}",
+      "call_id": "call_c444bbf27c9a4d9eba69ac54e799c862",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d2ae5b60712d9f6a19",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 14"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"Verordnung (EU) 2024/1689\", \"norm\": \"Art. 27\"}",
+      "call_id": "call_98ea2dc1a26d4b2b911ccc0a776dcdd1",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d2a6b4590f08df80b5",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "Verordnung (EU) 2024/1689",
+        "norm": "Art. 27"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"DSGVO\", \"norm\": \"Art. 5\"}",
+      "call_id": "call_4f39a001d10a45938124c5b703e7d141",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d2b2c0506fc6b8cdf0",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "DSGVO",
+        "norm": "Art. 5"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"DSGVO\", \"norm\": \"Art. 6\"}",
+      "call_id": "call_19c7cd01b20243139c185a120978e7b5",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d2980d4bb6366cd25e",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "DSGVO",
+        "norm": "Art. 6"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"DSGVO\", \"norm\": \"Art. 22\"}",
+      "call_id": "call_b4deac3f259542f6afbdbb749645cd7d",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d284ecafaa330053c5",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "DSGVO",
+        "norm": "Art. 22"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"GG\", \"norm\": \"Art. 33\"}",
+      "call_id": "call_583210d37f864d7fabcc6b75679d24cb",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d28efcb486cae63ddd",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "GG",
+        "norm": "Art. 33"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"agg\", \"norm\": \"§ 7\"}",
+      "call_id": "call_a824a5092fbb4b068eb4c883840cf3f4",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d28105dcdb6154aed8",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "agg",
+        "norm": "§ 7"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"BayHIG\", \"norm\": \"Art. 66\"}",
+      "call_id": "call_14f5654416c64cc09506fefabf77ad7e",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d29833f30e6c075b31",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "BayHIG",
+        "norm": "Art. 66"
+      }
+    },
+    {
+      "arguments": "{\"regelwerk\": \"sgb9ua_ndg\", \"norm\": \"§ 164\"}",
+      "call_id": "call_7a365d2f646f4542a4d6eff880851c79",
+      "name": "lade_norm",
+      "type": "function_call",
+      "id": "fc_0d7a6e352937d359006b193f0627f487d29be1e211a7519711",
+      "async_": null,
+      "caller": null,
+      "namespace": null,
+      "status": "completed",
+      "parsed_arguments": {
+        "regelwerk": "sgb9ua_ndg",
+        "norm": "§ 164"
+      }
+    }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [
+    {
+      "name": "suche_regelwerk",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "stichwort": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "stichwort"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Sucht Regelwerke (Gesetze, Verordnungen, EU-Rechtsakte, TV-L) in den vier Quellen nach Stichwort, Abkürzung oder Titel. EU-Rechtsakte am besten als 'Verordnung (EU) JJJJ/NNNN' oder mit Wörtern aus dem amtlichen Titel suchen.",
+      "output_schema": null
+    },
+    {
+      "name": "inhaltsverzeichnis",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "regelwerk": {
+            "description": "Abkürzung (z. B. wie von suche_regelwerk geliefert) oder 'Verordnung (EU) JJJJ/NNNN'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "regelwerk"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Liste aller Artikel/Paragrafen/Anhänge eines Regelwerks mit Überschrift.",
+      "output_schema": null
+    },
+    {
+      "name": "lade_norm",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "norm": {
+            "description": "z. B. 'Art. 78', '§ 165', 'Anhang III'",
+            "type": "string"
+          },
+          "regelwerk": {
+            "description": "Abkürzung oder 'Verordnung (EU) JJJJ/NNNN'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "regelwerk",
+          "norm"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Lädt den Wortlaut einer Norm mit quelle_url und fassung_datum.",
+      "output_schema": null
+    },
+    {
+      "name": "suche_volltext",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "begriff": {
+            "type": "string"
+          },
+          "regelwerk": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "regelwerk",
+          "begriff"
+        ],
+        "type": "object"
+      },
+      "strict": true,
+      "type": "function",
+      "allowed_callers": null,
+      "async_": null,
+      "defer_loading": null,
+      "description": "Sucht einen Begriff im Wortlaut eines Regelwerks; liefert bis zu 10 Normen mit Auszug.",
+      "output_schema": null
+    }
+  ],
+  "top_p": 0.98,
+  "background": false,
+  "completed_at": 1796816646.0,
+  "conversation": null,
+  "max_output_tokens": null,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "all_turns",
+    "effort": "medium",
+    "generate_summary": null,
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+    "format": {
+      "name": "Stufe2Antwort",
+      "schema_": {
+        "$defs": {
+          "FundLLM": {
+            "description": "Ein Fund, wie ihn das Modell in Stufe 2 liefert.",
+            "properties": {
+              "regelwerk": {
+                "description": "Kurzform des Regelwerks, z. B. AI Act",
+                "title": "Regelwerk",
+                "type": "string"
+              },
+              "fundstelle": {
+                "description": "z. B. Art. 26 Abs. 11 oder § 165",
+                "title": "Fundstelle",
+                "type": "string"
+              },
+              "typ": {
+                "enum": [
+                  "zuordnung",
+                  "moegliche_luecke"
+                ],
+                "title": "Typ",
+                "type": "string"
+              },
+              "fehlender_schritt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "nur bei moegliche_luecke, sonst null",
+                "title": "Fehlender Schritt"
+              },
+              "hinweis": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "fehlendes Detail an diesem Task, sonst null",
+                "title": "Hinweis"
+              },
+              "begruendung": {
+                "title": "Begruendung",
+                "type": "string"
+              },
+              "quelle_url": {
+                "title": "Quelle Url",
+                "type": "string"
+              },
+              "fassung_datum": {
+                "title": "Fassung Datum",
+                "type": "string"
+              },
+              "sicherheit": {
+                "enum": [
+                  "sicher",
+                  "unsicher"
+                ],
+                "title": "Sicherheit",
+                "type": "string"
+              }
+            },
+            "required": [
+              "regelwerk",
+              "fundstelle",
+              "typ",
+              "fehlender_schritt",
+              "hinweis",
+              "begruendung",
+              "quelle_url",
+              "fassung_datum",
+              "sicherheit"
+            ],
+            "title": "FundLLM",
+            "type": "object",
+            "additionalProperties": false
+          }
+        },
+        "properties": {
+          "funde": {
+            "items": {
+              "$ref": "#/$defs/FundLLM"
+            },
+            "title": "Funde",
+            "type": "array"
+          }
+        },
+        "required": [
+          "funde"
+        ],
+        "title": "Stufe2Antwort",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "type": "json_schema",
+      "description": null,
+      "strict": true
+    },
+    "verbosity": "medium"
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 5208,
+    "input_tokens_details": {
+      "cache_write_tokens": 5205,
+      "cached_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5205
+      }
+    },
+    "output_tokens": 356,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5564
+  },
+  "user": null,
+  "billing": {
+    "payer": "developer"
+  },
+  "frequency_penalty": 0.0,
+  "image": {
+    "context_compression": "disabled"
+  },
+  "input_transformations": [],
+  "presence_penalty": 0.0,
+  "store": true,
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  }
+}

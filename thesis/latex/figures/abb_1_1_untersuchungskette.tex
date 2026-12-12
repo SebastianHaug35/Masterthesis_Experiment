@@ -1,0 +1,31 @@
+% Abb. 1.1: Untersuchungskette der Arbeit (neu am 11.12.2026, Zuschnitt H1-H6). Eingebunden mit \input.
+\begin{tikzpicture}[
+  >={Latex[length=2.5mm]},
+  schritt/.style={draw, rounded corners=3pt, text width=6.2cm, execute at begin node={\hyphenpenalty=10000}, minimum height=1.0cm, align=center, font=\small},
+  ein/.style={schritt, fill=black!5, draw=black!35},
+  erk/.style={schritt, fill=cg!12, draw=cg},
+  dur/.style={schritt, fill=cv!12, draw=cv},
+  neben/.style={draw, rounded corners=3pt, text width=4.4cm, execute at begin node={\hyphenpenalty=10000}, minimum height=1.0cm, align=center, font=\small, fill=co!12, draw=co},
+  klammer/.style={draw, dashed, rounded corners=3pt},
+  hyp/.style={font=\scriptsize}]
+  \definecolor{cg}{HTML}{3C8C5A}\definecolor{cv}{HTML}{5B5BB5}\definecolor{co}{HTML}{C07A2C}
+  \node[ein] (in) at (0,0) {\textbf{Prozess und Profil der Organisation}};
+  \node[erk] (s1) at (0,-1.6) {\textbf{1 Regelwerke bestimmen}\\[-1pt]{\scriptsize H1}};
+  \node[erk] (s2) at (0,-3.0) {\textbf{2 Vorschriften zuordnen}\\[-1pt]{\scriptsize H2}};
+  \node[erk] (s3) at (0,-4.4) {\textbf{3 Fehlende Schritte erkennen}\\[-1pt]{\scriptsize H3}};
+  \node[dur] (s4) at (0,-6.0) {\textbf{4 Zur Laufzeit durchsetzen}\\[-1pt]{\scriptsize H6}};
+  \node[ein] (out) at (0,-7.6) {\textbf{KI-Agent handelt regelkonform}};
+  \foreach \a/\b in {in/s1, s1/s2, s2/s3, s3/s4, s4/out} \draw[->] (\a) -- (\b);
+  % Klammern links
+  \draw[klammer, draw=cg] (-6.4,-0.95) rectangle (-3.9,-5.05);
+  \node[align=center, font=\small, text=cg] at (-5.15,-3.0) {\textbf{Erkennen}\\{\scriptsize FF1, FF2}};
+  \draw[klammer, draw=cv] (-6.4,-5.45) rectangle (-3.9,-6.55);
+  \node[align=center, font=\small, text=cv] at (-5.15,-6.0) {\textbf{Durchsetzen}\\{\scriptsize FF5}};
+  % Vergleiche rechts
+  \node[neben] (h4) at (6.6,-1.6) {\textbf{Prozess selbst entwerfen}\\[-1pt]{\scriptsize H4, FF2}};
+  \node[neben] (h5) at (6.6,-3.0) {\textbf{Trainiertes Modell}\\[-1pt]{\scriptsize H5, FF4}};
+  \draw[->] (in.east) -| (h4.north);
+  \draw[<->, dashed] (s2.east) -- (h5.west);
+  % Querschnitt
+  \node[ein, text width=15.0cm, font=\small] at (0.5,-8.9) {Einfluss von Prompt und Recherchewerkzeug auf alle Schritte (FF3)};
+\end{tikzpicture}

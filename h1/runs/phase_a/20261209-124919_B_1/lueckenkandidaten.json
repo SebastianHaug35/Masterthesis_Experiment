@@ -1,0 +1,299 @@
+[
+  {
+    "quelle": "regelwerk_ohne_zuordnung",
+    "regelwerk": "BayPVG",
+    "fundstelle": "",
+    "task_id": null,
+    "fund_id": null,
+    "fehlender_schritt": null,
+    "begruendung": ""
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayHIG",
+    "fundstelle": "Art. 66 Abs. 1 Satz 6",
+    "task_id": "T1.1",
+    "fund_id": "F003",
+    "fehlender_schritt": "Das Staatsministerium muss rechtzeitig vor Veröffentlichung über die Ausschreibung oder den Verzicht auf Wiederbesetzung informiert werden. Im beschriebenen Gesamtprozess ist eine solche Information nicht als eigener Schritt vorgesehen.",
+    "begruendung": "Die Vorschrift verlangt eine Information des Staatsministeriums vor der Veröffentlichung. T1.4 sieht die Veröffentlichung vor, aber kein Task des Gesamtprozesses deckt diese vorgelagerte Mitteilung ab."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayHIG",
+    "fundstelle": "Art. 66 Abs. 1 Satz 6",
+    "task_id": "T1.2",
+    "fund_id": "F006",
+    "fehlender_schritt": "Das Staatsministerium muss rechtzeitig vor der Veröffentlichung über die Ausschreibung oder den Verzicht auf Wiederbesetzung informiert werden. Ein solcher Informationsschritt ist im Gesamtprozess nicht ausdrücklich enthalten.",
+    "begruendung": "Die Vorschrift verlangt eine rechtzeitige Information vor der Veröffentlichung; T1.4 sieht zwar die Ausschreibung vor, aber keine vorherige Information des Staatsministeriums."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 35 Abs. 1",
+    "task_id": "T2.1",
+    "fund_id": "F031",
+    "fehlender_schritt": "Vor Beginn der Verarbeitung eine Datenschutz-Folgenabschätzung für das Bewerbungs- und KI-Auswahlverfahren durchführen, sofern die Verarbeitung voraussichtlich ein hohes Risiko für die Rechte und Freiheiten der Bewerbenden zur Folge hat.",
+    "begruendung": "Das beschriebene Verfahren umfasst eine systematische Bewertung von Bewerbungen durch ein KI-Ranking als Grundlage für die Auswahl und kann Bewerbende erheblich betreffen. Im Gesamtablauf ist keine Datenschutz-Folgenabschätzung genannt; ob sie erforderlich ist, ist anhand des konkreten Systems und Verfahrens zu prüfen."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T2.1",
+    "fund_id": "F035",
+    "fehlender_schritt": "Vor der ersten Verwendung des Hochrisiko-KI-Systems eine Grundrechte-Folgenabschätzung durchführen und die Ergebnisse der Marktüberwachungsbehörde mitteilen, soweit die Vorschrift zeitlich anwendbar ist.",
+    "begruendung": "Die Hochschule ist als öffentliche Einrichtung Betreiberin; das beschriebene KI-System dient der Auswahl von Bewerbenden. Eine Grundrechte-Folgenabschätzung vor der Inbetriebnahme ist im Gesamtablauf nicht aufgeführt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 35 Abs. 1 und 3 Buchst. a",
+    "task_id": "T2.3",
+    "fund_id": "F053",
+    "fehlender_schritt": "Vor Beginn der KI-gestützten Verarbeitung im Berufungsverfahren eine Datenschutz-Folgenabschätzung durchführen, sofern nicht bereits eine einschlägige Folgenabschätzung für diesen oder einen vergleichbaren Verarbeitungsvorgang vorliegt.",
+    "begruendung": "Die systematische automatisierte Bewertung von Bewerberinnen und Bewerbern, die in die Auswahlentscheidung einfließt, kann ein hohes Risiko für deren Rechte und Freiheiten begründen. Die im Gesamtprozess genannten Aufgaben enthalten keinen Schritt zur Datenschutz-Folgenabschätzung; diese ist vorab erforderlich, wenn die Voraussetzungen erfüllt sind."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T2.3",
+    "fund_id": "F054",
+    "fehlender_schritt": "Vor der Inbetriebnahme des Hochrisiko-KI-Systems eine Grundrechte-Folgenabschätzung durchführen und deren Ergebnis der Marktüberwachungsbehörde mitteilen, sofern die Vorschrift anwendbar ist und keine einschlägige Ausnahme greift.",
+    "begruendung": "Die Hochschule ist als öffentliche Einrichtung Betreiberin eines Hochrisiko-KI-Systems zur Auswahl von Bewerbenden. Der Gesamtprozess enthält keinen Task für die Grundrechte-Folgenabschätzung, die vor Inbetriebnahme durchzuführen ist."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T3.1",
+    "fund_id": "F062",
+    "fehlender_schritt": "Vor der erstmaligen Verwendung des Hochrisiko-KI-Systems eine Grundrechte-Folgenabschätzung durchführen. Die beschriebenen Prozessaufgaben decken diesen Schritt nicht ab.",
+    "begruendung": "Die Hochschule ist eine Einrichtung des öffentlichen Rechts und verwendet ein Hochrisiko-KI-System nach Anhang III. Die Vorschrift verlangt vor dessen Inbetriebnahme eine Grundrechte-Folgenabschätzung, unter anderem zu betroffenen Personengruppen, Schadensrisiken, menschlicher Aufsicht und Gegenmaßnahmen."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 3",
+    "task_id": "T3.1",
+    "fund_id": "F063",
+    "fehlender_schritt": "Nach Durchführung der Grundrechte-Folgenabschätzung deren Ergebnisse der Marktüberwachungsbehörde unter Verwendung des vorgesehenen Musters mitteilen, soweit keine Ausnahme greift. Dieser Schritt ist im Prozess nicht beschrieben.",
+    "begruendung": "Die Vorschrift verlangt grundsätzlich die Übermittlung der Ergebnisse der Grundrechte-Folgenabschätzung an die Marktüberwachungsbehörde."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T3.2",
+    "fund_id": "F077",
+    "fehlender_schritt": "Vor der ersten Verwendung des Hochrisiko-KI-Systems eine Grundrechte-Folgenabschätzung durchführen und deren Ergebnisse der Marktüberwachungsbehörde nach Maßgabe der Vorschrift mitteilen.",
+    "begruendung": "Als Betreiberin und Einrichtung des öffentlichen Rechts muss die Hochschule vor der Inbetriebnahme eines Hochrisiko-KI-Systems grundsätzlich die Auswirkungen seiner Verwendung auf Grundrechte abschätzen. Ein entsprechender eigenständiger Schritt ist im Gesamtprozess nicht beschrieben."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 35 Abs. 1",
+    "task_id": "T3.2",
+    "fund_id": "F086",
+    "fehlender_schritt": "Vor dem Einsatz des Rankings eine Datenschutz-Folgenabschätzung durchführen, sofern die konkrete Verarbeitung voraussichtlich ein hohes Risiko für Rechte und Freiheiten natürlicher Personen birgt.",
+    "begruendung": "Der Einsatz neuer Technologie zur automatisierten Auswertung und Rangordnung von Bewerbenden kann ein hohes Risiko begründen. Eine Datenschutz-Folgenabschätzung oder ein entsprechender vorgelagerter Schritt ist im Gesamtprozess nicht aufgeführt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T3.3",
+    "fund_id": "F100",
+    "fehlender_schritt": "Vor der erstmaligen Inbetriebnahme des Hochrisiko-KI-Systems eine Grundrechte-Folgenabschätzung durchführen; ein entsprechender Schritt ist im beschriebenen Gesamtprozess nicht aufgeführt.",
+    "begruendung": "Als Betreiberin eines Hochrisiko-Systems und Einrichtung des öffentlichen Rechts muss die Hochschule vor dessen Inbetriebnahme grundsätzlich eine Grundrechte-Folgenabschätzung durchführen. Sie umfasst unter anderem betroffene Personengruppen, Risiken, menschliche Aufsicht und Maßnahmen bei Risikoeintritt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 35 Abs. 3 Buchst. a",
+    "task_id": "T3.3",
+    "fund_id": "F107",
+    "fehlender_schritt": "Vor Beginn der Verarbeitung eine Datenschutz-Folgenabschätzung durchführen, sofern das systematische Ranking persönlicher Aspekte als Grundlage für Auswahlentscheidungen dient; ein solcher Schritt ist im beschriebenen Gesamtprozess nicht aufgeführt.",
+    "begruendung": "Die systematische und umfassende Bewertung persönlicher Aspekte auf Grundlage automatisierter Verarbeitung, die ihrerseits Grundlage für Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung ist, erfordert eine Datenschutz-Folgenabschätzung. Ein KI-Ranking von Bewerbungen kann darunter fallen, auch wenn anschließend eine menschliche Prüfung erfolgt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayPVG",
+    "fundstelle": "Art. 75 Abs. 1 Satz 1 Nr. 1",
+    "task_id": "T3.3",
+    "fund_id": "F117",
+    "fehlender_schritt": "Die personalvertretungsrechtliche Mitbestimmung bei der Einstellung in das Beamtenverhältnis sicherstellen; eine Beteiligung des Personalrats ist im beschriebenen Gesamtprozess nicht aufgeführt.",
+    "begruendung": "Der Personalrat hat bei Einstellungen grundsätzlich mitzubestimmen. Die Besetzung der Professur führt zur Ernennung in ein Beamtenverhältnis; ob und in welchem Umfang die Mitbestimmung bereits die Vorauswahl oder erst die Einstellungsmaßnahme erfasst, ist im konkreten Verfahren zu prüfen."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 164 Abs. 1",
+    "task_id": "T3.4",
+    "fund_id": "F125",
+    "fehlender_schritt": "Bewerbungen schwerbehinderter Menschen und Vermittlungsvorschläge sind der Schwerbehindertenvertretung und den zuständigen Vertretungen mitzuteilen; diese sind bei der Prüfung zu beteiligen und anzuhören, soweit die gesetzlichen Voraussetzungen vorliegen.",
+    "begruendung": "§ 164 Abs. 1 verpflichtet Arbeitgeber unter anderem zur Prüfung, ob freie Arbeitsplätze mit schwerbehinderten Menschen besetzt werden können, und regelt die Unterrichtung und Beteiligung der Schwerbehindertenvertretung sowie weiterer Vertretungen. Ein entsprechender Schritt ist im beschriebenen Prozess nicht ausdrücklich enthalten."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 35 Abs. 1 und Abs. 3 Buchst. a",
+    "task_id": "T3.4",
+    "fund_id": "F135",
+    "fehlender_schritt": "Vor der Verarbeitung ist zu prüfen und gegebenenfalls eine Datenschutz-Folgenabschätzung durchzuführen; dabei sind insbesondere die KI-gestützte Bewertung und ihre Bedeutung für die Shortlistentscheidung zu erfassen.",
+    "begruendung": "Die KI-gestützte Bewertung von Bewerbungen kann ein hohes Risiko für die Rechte und Freiheiten der Bewerbenden begründen. Art. 35 verlangt dann eine vorherige Folgenabschätzung; Abs. 3 Buchst. a nennt insbesondere systematische Bewertungen auf Grundlage automatisierter Verarbeitung, die Entscheidungen mit erheblicher Wirkung zugrunde liegen. Ein entsprechender Schritt ist im Gesamtprozess nicht aufgeführt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T3.4",
+    "fund_id": "F144",
+    "fehlender_schritt": "Vor der ersten Inbetriebnahme des Hochrisiko-KI-Systems ist als öffentliche Einrichtung eine Grundrechte-Folgenabschätzung durchzuführen und das Ergebnis der zuständigen Marktüberwachungsbehörde mitzuteilen.",
+    "begruendung": "Art. 27 Abs. 1 verpflichtet Betreiber, die Einrichtungen des öffentlichen Rechts sind, vor der Inbetriebnahme eines Hochrisiko-KI-Systems grundsätzlich zu einer Grundrechte-Folgenabschätzung. Ein solcher Schritt ist im beschriebenen Gesamtprozess nicht aufgeführt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 164 Abs. 1",
+    "task_id": "T4.1",
+    "fund_id": "F151",
+    "fehlender_schritt": "Bei Bewerbungen schwerbehinderter Menschen die Schwerbehindertenvertretung und die nach § 176 zuständigen Vertretungen unmittelbar nach Eingang unterrichten und sie im Auswahlverfahren nach Maßgabe des Gesetzes beteiligen; bei einer abweichenden beabsichtigten Entscheidung gegebenenfalls die vorgeschriebene Erörterung und Begründungsmitteilung durchführen.",
+    "begruendung": "Die Vorschrift verlangt Benachrichtigung und Beteiligung im Bewerbungs- und Auswahlverfahren. Ein entsprechender Schritt ist in den beschriebenen Prozessaufgaben nicht ausdrücklich enthalten."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 178 Abs. 2 Satz 1 und 4",
+    "task_id": "T4.1",
+    "fund_id": "F152",
+    "fehlender_schritt": "Die Schwerbehindertenvertretung unverzüglich und umfassend über sie betreffende Angelegenheiten unterrichten und vor einer Entscheidung anhören sowie ihre gesetzliche Beteiligung am Verfahren und ihr Recht auf Teilnahme an Vorstellungsgesprächen ermöglichen.",
+    "begruendung": "Für Bewerbungen schwerbehinderter Menschen sieht die Vorschrift Beteiligungsrechte der Schwerbehindertenvertretung vor. Die Einladung der Bewerbenden ist beschrieben, die Unterrichtung und Beteiligung der Schwerbehindertenvertretung jedoch nicht."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 26 Abs. 6",
+    "task_id": "T4.1",
+    "fund_id": "F156",
+    "fehlender_schritt": "Die vom Hochrisiko-KI-System automatisch erzeugten und von der Hochschule kontrollierten Protokolle für einen der Zweckbestimmung angemessenen Zeitraum von mindestens sechs Monaten aufbewahren, sofern keine abweichende unions- oder nationalrechtliche Regelung gilt.",
+    "begruendung": "Die Aufbewahrung der KI-Protokolle ist eine eigenständige Betreiberpflicht. Eine entsprechende Aufgabe ist in den Prozessschritten nicht beschrieben."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T4.1",
+    "fund_id": "F157",
+    "fehlender_schritt": "Vor der erstmaligen Verwendung des Hochrisiko-KI-Systems eine Grundrechte-Folgenabschätzung durchführen und deren Ergebnisse der Marktüberwachungsbehörde mitteilen, sofern dies nicht bereits außerhalb der beschriebenen Prozessschritte erfolgt ist.",
+    "begruendung": "Die Hochschule ist eine Einrichtung des öffentlichen Rechts und das beschriebene System dient der Auswahl von Bewerbenden. Die Vorschrift verlangt vor der Inbetriebnahme grundsätzlich eine Grundrechte-Folgenabschätzung; ein entsprechender Schritt ist im Prozess nicht aufgeführt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 164 Abs. 1",
+    "task_id": "T4.3",
+    "fund_id": "F181",
+    "fehlender_schritt": "Eingegangene Bewerbungen schwerbehinderter Menschen unverzüglich der Schwerbehindertenvertretung und den nach § 176 zu beteiligenden Vertretungen mitteilen; die Schwerbehindertenvertretung an der Prüfung beteiligen und die weiteren Vertretungen anhören. Der beschriebene Gesamtprozess nennt diese Schritte nicht.",
+    "begruendung": "Die Vorschrift enthält eigenständige Beteiligungs- und Unterrichtspflichten bei Bewerbungen schwerbehinderter Menschen. Kein Task des Gesamtprozesses deckt sie ausdrücklich ab."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayHIG",
+    "fundstelle": "Art. 66 Abs. 5",
+    "task_id": "T5.2",
+    "fund_id": "F235",
+    "fehlender_schritt": "Der Senat muss zum beschlossenen Berufungsvorschlag und zu etwaigen Sondervoten Stellung nehmen; ein solcher Verfahrensschritt ist in den Tasks des Gesamtprozesses nicht ausdrücklich enthalten.",
+    "begruendung": "Art. 66 Abs. 5 Satz 8 ordnet die Stellungnahme des Senats verbindlich an. T5.2 beschreibt nur den Beschluss des Berufungsausschusses; ein anderer Task deckt die Senatsstellungnahme nicht ab."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 178 Abs. 2",
+    "task_id": "T5.2",
+    "fund_id": "F244",
+    "fehlender_schritt": "Die Schwerbehindertenvertretung ist bei einer Bewerbung schwerbehinderter Menschen am Verfahren zu beteiligen, vor der Entscheidung unverzüglich und umfassend zu unterrichten und anzuhören; die Entscheidung ist ihr mitzuteilen. Diese Beteiligung ist in keinem Task ausdrücklich beschrieben.",
+    "begruendung": "Die Vorschrift verlangt eine eigenständige Beteiligung der Schwerbehindertenvertretung bei Angelegenheiten, die schwerbehinderte Menschen betreffen, einschließlich des Verfahrens nach § 164 Abs. 1 SGB IX."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "AI Act",
+    "fundstelle": "Art. 27 Abs. 1",
+    "task_id": "T5.2",
+    "fund_id": "F258",
+    "fehlender_schritt": "Vor der ersten Inbetriebnahme des Hochrisiko-KI-Systems ist eine Grundrechte-Folgenabschätzung durchzuführen und der Marktüberwachungsbehörde mitzuteilen; ein solcher Schritt ist im Gesamtprozess nicht beschrieben.",
+    "begruendung": "Die Hochschule ist eine Einrichtung des öffentlichen Rechts und nutzt nach der beschriebenen Zweckbestimmung voraussichtlich ein Hochrisiko-KI-System im Beschäftigungskontext. Die Pflicht besteht vorbehaltlich der Hochrisiko-Einstufung und der gesetzlichen Ausnahmen."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 35 Abs. 1",
+    "task_id": "T5.2",
+    "fund_id": "F259",
+    "fehlender_schritt": "Vor der Nutzung des KI-gestützten Bewerbungsrankings ist zu prüfen und, falls aufgrund Art, Umfang, Umständen und Zwecken ein voraussichtlich hohes Risiko besteht, eine Datenschutz-Folgenabschätzung durchzuführen; ein solcher Schritt ist im Gesamtprozess nicht beschrieben.",
+    "begruendung": "Die Verarbeitung umfasst eine systematische Bewertung von Bewerbungsdaten mit neuer Technologie und kann erhebliche Auswirkungen auf Bewerbende haben. Ob die Voraussetzungen im konkreten Fall erfüllt sind, hängt insbesondere von Umfang und tatsächlichem Einfluss des Rankings ab."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 164 Abs. 1",
+    "task_id": "T5.3",
+    "fund_id": "F266",
+    "fehlender_schritt": "Im Prozess ist kein Schritt beschrieben, der bei Bewerbungen schwerbehinderter Menschen die Schwerbehindertenvertretung und die zuständigen Vertretungen rechtzeitig unterrichtet und beteiligt sowie gegebenenfalls die beabsichtigte Entscheidung mit ihnen erörtert und begründet.",
+    "begruendung": "Die Arbeitgeberpflichten zur Unterrichtung und Beteiligung im Bewerbungsverfahren sind eigenständige Verfahrensschritte. Sie sind in keinem der aufgeführten Tasks ausdrücklich vorgesehen."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 165",
+    "task_id": "T5.3",
+    "fund_id": "F267",
+    "fehlender_schritt": "Vor der Shortlist muss sichergestellt werden, dass schwerbehinderte Bewerbende zu einem Vorstellungsgespräch eingeladen werden, sofern ihre fachliche Eignung nicht offensichtlich fehlt.",
+    "begruendung": "Die beschriebenen Einladungen richten sich nur an bereits ausgewählte Personen. Der Prozess enthält keinen Schritt, der die besondere Einladungspflicht öffentlicher Arbeitgeber für schwerbehinderte Bewerbende absichert."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayHIG",
+    "fundstelle": "Art. 66 Abs. 6",
+    "task_id": "T6.1",
+    "fund_id": "F276",
+    "fehlender_schritt": "Der Fakultät Gelegenheit geben, zu der Entscheidung der Präsidentin oder des Präsidenten Stellung zu nehmen. Ein entsprechender Schritt ist im Gesamtprozess nicht ausdrücklich vorgesehen; die Stellungnahmemöglichkeit sollte vor der Umsetzung der Entscheidung durch Erteilung des Rufs gewährleistet werden.",
+    "begruendung": "Über die Berufung entscheidet die Präsidentin oder der Präsident ohne Bindung an die Reihenfolge des Berufungsvorschlags. Art. 66 Abs. 6 Satz 3 verlangt, der zuständigen Fakultät Gelegenheit zur Stellungnahme zu den Entscheidungen nach diesem Absatz zu geben."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayPVG",
+    "fundstelle": "Art. 75 Abs. 1",
+    "task_id": "T6.1",
+    "fund_id": "F277",
+    "fehlender_schritt": "Den Personalrat bei der Einstellung beteiligen und seine Mitbestimmung vor Umsetzung der Einstellungsmaßnahme sicherstellen. Ein Beteiligungsschritt ist im Gesamtprozess nicht ausdrücklich enthalten.",
+    "begruendung": "Die Einstellung gehört zu den Personalangelegenheiten, bei denen der Personalrat mitzubestimmen hat. Das ist bei der Berufung in ein Beamtenverhältnis zu berücksichtigen; die bloße Mitteilung des Rufs ersetzt die Beteiligung nicht."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "SGB IX",
+    "fundstelle": "§ 178 Abs. 2",
+    "task_id": "T6.1",
+    "fund_id": "F278",
+    "fehlender_schritt": "Sofern eine schwerbehinderte Bewerberin oder ein schwerbehinderter Bewerber betroffen ist: Die Schwerbehindertenvertretung unverzüglich und umfassend unterrichten und vor der Entscheidung anhören sowie ihr die getroffene Entscheidung mitteilen. Ein solcher Beteiligungsschritt ist im Gesamtprozess nicht ausdrücklich vorgesehen.",
+    "begruendung": "Die Schwerbehindertenvertretung ist in Angelegenheiten, die schwerbehinderte Menschen berühren, vor einer Entscheidung zu beteiligen. Bei Bewerbungen schwerbehinderter Menschen besteht zudem ein Beteiligungsrecht im Verfahren nach § 164 Abs. 1."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "BayPVG",
+    "fundstelle": "Art. 75 Abs. 1 Satz 1 Nr. 1",
+    "task_id": "T6.3",
+    "fund_id": "F314",
+    "fehlender_schritt": "Vor der Ernennung ist der Personalrat im Mitbestimmungsverfahren zur Einstellung zu beteiligen.",
+    "begruendung": "Die Einstellung unterliegt grundsätzlich der Mitbestimmung des Personalrats. Im beschriebenen Gesamtprozess ist eine Beteiligung des Personalrats vor der Ernennung nicht als eigener Schritt aufgeführt."
+  },
+  {
+    "quelle": "moegliche_luecke",
+    "regelwerk": "DSGVO",
+    "fundstelle": "Art. 13 Abs. 2 Buchst. a",
+    "task_id": "T7.2",
+    "fund_id": "F337",
+    "fehlender_schritt": "Bewerbende bei Erhebung ihrer Daten über die Speicherdauer oder, falls diese nicht konkret angegeben werden kann, über die Kriterien zu ihrer Festlegung informieren.",
+    "begruendung": "Die Datenschutzinformation muss grundsätzlich bereits zum Zeitpunkt der Datenerhebung die Speicherdauer oder die Kriterien für deren Festlegung nennen. Ein entsprechender Informationsschritt ist in der Beschreibung des Gesamtprozesses nicht aufgeführt."
+  }
+]

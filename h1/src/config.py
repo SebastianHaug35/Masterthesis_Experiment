@@ -12,6 +12,10 @@ BASIS = Path(__file__).resolve().parent.parent
 @dataclass
 class Config:
     version: str
+    phase: str | None
+    anbieter: str
+    fall: str | None
+    max_werkzeugaufrufe_h4: int
     auftrag: str
     suche: str
     max_werkzeugaufrufe_stufe1: int
@@ -34,18 +38,30 @@ class Config:
 
     @property
     def api_key(self) -> str:
-        key = os.environ.get("OPENAI_API_KEY", "").strip()
+        variable = {"openai": "OPENAI_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}.get(self.anbieter)
+        if not variable:
+            raise SystemExit(f"Anbieter '{self.anbieter}' ist nicht umgesetzt (openai oder anthropic).")
+        key = os.environ.get(variable, "").strip()
         if not key:
-            raise SystemExit("OPENAI_API_KEY fehlt (in .env eintragen, siehe .env.example).")
+            raise SystemExit(f"{variable} fehlt (in .env eintragen, siehe .env.example).")
         return key
 
 
-def lade_config(pfad: Path | None = None) -> Config:
+def lade_config(pfad: Path | str | None = None) -> Config:
+    """Ohne Pfad: config.yaml (alte Läufe v1–v3). Mit Pfad, z. B. phasen/phase_a.yaml: Konfiguration einer Phase.
+    Relative Pfade gelten ab h1/."""
     load_dotenv(BASIS / ".env")
-    roh = yaml.safe_load((pfad or BASIS / "config.yaml").read_text(encoding="utf-8"))
+    pfad = Path(pfad) if pfad else BASIS / "config.yaml"
+    if not pfad.is_absolute():
+        pfad = BASIS / pfad
+    roh = yaml.safe_load(pfad.read_text(encoding="utf-8"))
     pfade = roh.get("pfade", {})
     return Config(
         version=str(roh.get("version", "v1")),
+        phase=roh.get("phase"),
+        anbieter=str(roh.get("anbieter", "openai")),
+        fall=roh.get("fall"),
+        max_werkzeugaufrufe_h4=int(roh.get("max_werkzeugaufrufe_h4", 30)),
         auftrag=str(roh.get("auftrag", "")),
         suche=str(roh.get("suche", "openai")),
         max_werkzeugaufrufe_stufe1=int(roh.get("max_werkzeugaufrufe_stufe1", 30)),

@@ -1,0 +1,25 @@
+% Abb. 2.8: Ein Vektor je Token und Vektoren im Zusammenhang (schematisch). Eingebunden mit \input.
+\begin{tikzpicture}[
+  pt/.style={circle, inner sep=0pt, minimum size=5pt},
+  gr/.style={circle, inner sep=0pt, minimum size=7pt},
+  lb/.style={font=\footnotesize, inner sep=2pt},
+  feld/.style={rounded corners=4pt, fill=black!3, draw=black!25}]
+  \definecolor{cb}{HTML}{4A7BBF}\definecolor{cg}{HTML}{3C8C5A}\definecolor{co}{HTML}{E8A33D}
+  \draw[feld] (0,0) rectangle (5.0,4.2);
+  \draw[feld] (8.6,0) rectangle (13.6,4.2);
+  \node[font=\small] at (2.5,4.5) {Embedding-Tabelle};
+  \node[font=\small] at (11.1,4.5) {nach den Transformer-Schichten};
+  \foreach \ox in {0, 8.6} {
+    \foreach \x/\y/\w in {0.6/3.5/Geld, 1.2/3.0/Konto, 0.6/2.6/Kredit}
+      \node[pt, fill=cb, label={[lb]right:\w}] at (\ox+\x,\y) {};
+    \foreach \x/\y/\w in {3.5/1.6/Park, 4.0/1.1/Holz, 3.4/0.6/sitzen}
+      \node[pt, fill=cg, label={[lb]right:\w}] at (\ox+\x,\y) {};
+  }
+  \node[gr, fill=co, label={[lb]right:$\mathbf{e}_{\text{Bank}}$}] at (2.5,2.1) {};
+  \node[gr, fill=co!30] (alt) at (11.1,2.1) {};
+  \node[gr, fill=co, label={[lb]right:$\mathbf{h}^{(1)}_{\text{Bank}}$}] (h1) at (10.7,2.8) {};
+  \node[gr, fill=co, label={[lb]below left:$\mathbf{h}^{(2)}_{\text{Bank}}$}] (h2) at (11.8,1.5) {};
+  \draw[co, dashed, thick] (alt) -- (h1) (alt) -- (h2);
+  \draw[-{Latex[length=3mm]}, thick, black!70] (5.3,2.1) -- (8.3,2.1);
+  \node[font=\scriptsize] at (6.8,2.6) {$\mathbf{h}_i = \sum_{j} \alpha_{ij}\, \mathbf{v}_j$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+{
+  "python": "3.13.18",
+  "plattform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+  "torch": "2.15.0+cu132",
+  "threads": 4,
+  "sentence_transformers": "6.3.0",
+  "transformers": "5.25.0"
+}

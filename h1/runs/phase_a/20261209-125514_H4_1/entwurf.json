@@ -1,0 +1,251 @@
+{
+  "prozess": "Berufungsverfahren für eine W2-Professur im Beamtenverhältnis an der Hochschule München",
+  "beschreibung": "Der Ablauf deckt die Planung und Ausschreibung der Professur, die rechtskonforme KI-gestützte Vorauswahl, die fachliche Auswahl und den Berufungsvorschlag sowie die Berufungsentscheidung und Vorbereitung der Ernennung ab.",
+  "teilprozesse": [
+    {
+      "id": "TP1",
+      "name": "Bedarf, Ausrichtung und Verfahrensvorbereitung",
+      "tasks": [
+        {
+          "id": "T1.1",
+          "name": "Wiederbesetzung prüfen und festlegen",
+          "beschreibung": "Die Hochschulleitung prüft im Hochschulverwaltungssystem, ob die Professur neu- oder wiederbesetzt werden soll und welche fachliche Ausrichtung sowie gegebenenfalls Tenure-Track-Ausgestaltung vorgesehen ist.",
+          "vorschriften": [
+            "Art. 66 Abs. 1 BayHIG"
+          ]
+        },
+        {
+          "id": "T1.2",
+          "name": "Fakultätsrat anhören und Ministerium informieren",
+          "beschreibung": "Die Hochschulleitung hört den betroffenen Fakultätsrat zur Wiederbesetzung und Ausrichtung an und informiert das Staatsministerium im Verfahrenssystem rechtzeitig vor einer Ausschreibung.",
+          "vorschriften": [
+            "Art. 66 Abs. 1 BayHIG"
+          ]
+        },
+        {
+          "id": "T1.3",
+          "name": "Berichterstattung für das Verfahren bestellen",
+          "beschreibung": "Die Hochschulleitung bestellt im Berufungsverwaltungssystem in der Regel eine Professorin oder einen Professor als Berichterstatterin oder Berichterstatter und sorgt für die Begleitung des Verfahrens.",
+          "vorschriften": [
+            "Art. 66 Abs. 2 BayHIG"
+          ]
+        },
+        {
+          "id": "T1.4",
+          "name": "Anforderungsprofil festlegen",
+          "beschreibung": "Die Fakultät und die Hochschulleitung legen im Anforderungsprofil die Aufgaben und Auswahlkriterien fest und berücksichtigen dabei die Einstellungsvoraussetzungen für Professuren an Hochschulen für angewandte Wissenschaften.",
+          "vorschriften": [
+            "Art. 57 Abs. 3 BayHIG",
+            "Art. 66 Abs. 3 BayHIG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TP2",
+      "name": "Ausschreibung und Vorbereitung der KI-Vorauswahl",
+      "tasks": [
+        {
+          "id": "T2.1",
+          "name": "Ausschreibung diskriminierungsfrei erstellen",
+          "beschreibung": "Die Personalstelle erstellt im Ausschreibungsportal eine öffentliche und in der Regel internationale Ausschreibung, die die einschlägigen Anforderungen und Auswahlkriterien ausweist und nicht gegen das Benachteiligungsverbot verstößt.",
+          "vorschriften": [
+            "Art. 66 Abs. 3 BayHIG",
+            "§ 7 AGG",
+            "§ 11 AGG"
+          ]
+        },
+        {
+          "id": "T2.2",
+          "name": "Gleichstellungsanforderungen in der Ausschreibung umsetzen",
+          "beschreibung": "Die Personalstelle weist im Ausschreibungsportal auf Teilzeitmöglichkeit und gegebenenfalls besonders auf die Bewerbung des unterrepräsentierten Geschlechts hin und verwendet die weibliche und männliche Berufsbezeichnung.",
+          "vorschriften": [
+            "Art. 7 BayGlG",
+            "Art. 22 BayHIG",
+            "Art. 23 BayHIG"
+          ]
+        },
+        {
+          "id": "T2.3",
+          "name": "Berufungsausschuss ordnungsgemäß bilden",
+          "beschreibung": "Der Fakultätsrat bildet im Einvernehmen mit der Hochschulleitung im Gremienverwaltungssystem den Berufungsausschuss mit den gesetzlich erforderlichen Gruppen, der erforderlichen Professorenmehrheit, einer auswärtigen Professorin oder einem auswärtigen Professor sowie der zuständigen Gleichstellungsbeauftragten.",
+          "vorschriften": [
+            "Art. 66 Abs. 4 BayHIG"
+          ]
+        },
+        {
+          "id": "T2.4",
+          "name": "Zusammensetzung des Ausschusses auf Geschlechtervertretung prüfen",
+          "beschreibung": "Die Hochschulleitung und der Fakultätsrat prüfen im Gremienverwaltungssystem, ob der Berufungsausschuss eine angemessene Vertretung von Frauen und Männern und mindestens eine Professorin zusätzlich zur zuständigen Gleichstellungsbeauftragten umfasst.",
+          "vorschriften": [
+            "Art. 22 Abs. 2 BayHIG",
+            "Art. 66 Abs. 4 BayHIG"
+          ]
+        },
+        {
+          "id": "T2.5",
+          "name": "KI-System und Datenschutz vor der Nutzung prüfen",
+          "beschreibung": "Die für das KI-Ranking verantwortliche Hochschulstelle prüft vor der Nutzung im KI- und Datenschutzmanagement, ob das System als Hochrisiko-KI für Auswahl und Bewertung von Bewerbungen einzustufen ist, und führt vor seiner Inbetriebnahme die erforderliche Grundrechte-Folgenabschätzung sowie eine Prüfung der Datenschutz-Folgen durch.",
+          "vorschriften": [
+            "Art. 6 Abs. 2 und 3 Verordnung (EU) 2024/1689",
+            "Anhang III Nr. 4 Buchst. a Verordnung (EU) 2024/1689",
+            "Art. 27 Verordnung (EU) 2024/1689",
+            "Art. 35 DSGVO"
+          ]
+        },
+        {
+          "id": "T2.6",
+          "name": "KI-Nutzung organisatorisch absichern",
+          "beschreibung": "Die Hochschule richtet im KI-Betriebssystem vor dem Ranking menschliche Aufsicht durch entsprechend kompetente und befugte Personen ein, prüft die Zweckmäßigkeit und Repräsentativität der Eingabedaten und dokumentiert die Nutzung nach den einschlägigen Betriebsanleitungen.",
+          "vorschriften": [
+            "Art. 4 Verordnung (EU) 2024/1689",
+            "Art. 26 Abs. 1, 2 und 4 Verordnung (EU) 2024/1689"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TP3",
+      "name": "Bewerbungseingang und Vorauswahl",
+      "tasks": [
+        {
+          "id": "T3.1",
+          "name": "Bewerbungen erfassen und informieren",
+          "beschreibung": "Die Personalstelle erfasst Bewerbungen im Bewerbungsmanagementsystem, stellt den Bewerberinnen und Bewerbern die erforderlichen Datenschutzinformationen bereit und beschränkt den Zugriff auf die für das Verfahren erforderlichen Personen.",
+          "vorschriften": [
+            "Art. 5 DSGVO",
+            "Art. 6 DSGVO",
+            "Art. 13 DSGVO"
+          ]
+        },
+        {
+          "id": "T3.2",
+          "name": "Bewerbungen anhand des Anforderungsprofils prüfen",
+          "beschreibung": "Die Personalstelle prüft im Bewerbungsmanagementsystem die formalen Voraussetzungen und die für eine Professur an einer Hochschule für angewandte Wissenschaften maßgeblichen Qualifikationen anhand der festgelegten Kriterien.",
+          "vorschriften": [
+            "Art. 57 Abs. 3 BayHIG",
+            "§ 7 AGG"
+          ]
+        },
+        {
+          "id": "T3.3",
+          "name": "KI-Ranking als unterstützende Vorauswahl durchführen",
+          "beschreibung": "Kompetente Beschäftigte der Hochschule lassen im KI-System ein Ranking als Unterstützung der Vorauswahl erstellen, prüfen dessen Ergebnisse eigenständig und stellen sicher, dass keine Auswahlentscheidung ausschließlich automatisiert getroffen wird.",
+          "vorschriften": [
+            "Art. 26 Abs. 1, 2 und 4 Verordnung (EU) 2024/1689",
+            "Art. 22 DSGVO",
+            "§ 7 AGG"
+          ]
+        },
+        {
+          "id": "T3.4",
+          "name": "KI-Nutzung und Protokolle überwachen",
+          "beschreibung": "Die zuständige Hochschulstelle überwacht den KI-Betrieb im KI-System, dokumentiert die Verwendung und bewahrt die automatisch erzeugten Protokolle im gesetzlich erforderlichen Rahmen auf.",
+          "vorschriften": [
+            "Art. 26 Abs. 5 und 6 Verordnung (EU) 2024/1689"
+          ]
+        },
+        {
+          "id": "T3.5",
+          "name": "Bewerbungen vergleichend beurteilen und Auswahl festlegen",
+          "beschreibung": "Der Berufungsausschuss bewertet im Berufungsverwaltungssystem alle Bewerbungen anhand der veröffentlichten Kriterien, überprüft KI-Ergebnisse unabhängig und nachvollziehbar und berücksichtigt bei der Auswahl die gesetzlich genannten Einstellungsvoraussetzungen sowie die Gleichstellungsziele.",
+          "vorschriften": [
+            "Art. 57 Abs. 3 BayHIG",
+            "Art. 22 BayHIG",
+            "Art. 23 BayHIG",
+            "Art. 66 Abs. 5 BayHIG",
+            "Art. 8 BayGlG",
+            "§ 7 AGG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TP4",
+      "name": "Fachliche Prüfung und Berufungsvorschlag",
+      "tasks": [
+        {
+          "id": "T4.1",
+          "name": "Auswärtige und vergleichende Gutachten einholen",
+          "beschreibung": "Der Berufungsausschuss holt im Berufungsverwaltungssystem auswärtige und vergleichende Gutachten zu den in die engere Auswahl genommenen Bewerberinnen und Bewerbern ein.",
+          "vorschriften": [
+            "Art. 66 Abs. 5 BayHIG"
+          ]
+        },
+        {
+          "id": "T4.2",
+          "name": "Lehrfähigkeiten in die Bewertung einbeziehen",
+          "beschreibung": "Die Studiendekanin oder der Studiendekan gibt dem Berufungsausschuss im Berufungsverwaltungssystem die vorgesehene Stellungnahme zu Fähigkeiten und Erfahrungen der Bewerberinnen und Bewerber in der Lehre ab.",
+          "vorschriften": [
+            "Art. 66 Abs. 5 BayHIG"
+          ]
+        },
+        {
+          "id": "T4.3",
+          "name": "Drei-Personen-Vorschlag vergleichend begründen",
+          "beschreibung": "Der Berufungsausschuss erstellt im Berufungsverwaltungssystem einen Berufungsvorschlag, der grundsätzlich drei Namen enthält, und würdigt die fachliche, pädagogische und persönliche Eignung eingehend vergleichend mit begründeter Reihenfolge.",
+          "vorschriften": [
+            "Art. 66 Abs. 5 BayHIG"
+          ]
+        },
+        {
+          "id": "T4.4",
+          "name": "Sondervoten beifügen und Senat beteiligen",
+          "beschreibung": "Der Berufungsausschuss fügt im Gremienverwaltungssystem eingegangene Sondervoten dem Berufungsvorschlag bei und leitet den Vorschlag samt Sondervoten dem Senat zur Stellungnahme zu.",
+          "vorschriften": [
+            "Art. 66 Abs. 5 BayHIG"
+          ]
+        },
+        {
+          "id": "T4.5",
+          "name": "Personalrat rechtzeitig beteiligen, soweit erforderlich",
+          "beschreibung": "Die Dienststellenleitung unterrichtet den Personalrat im Personalverwaltungssystem rechtzeitig und umfassend und beantragt vor der endgültigen Entscheidung dessen Zustimmung, soweit die konkrete Maßnahme der Mitbestimmung unterliegt.",
+          "vorschriften": [
+            "Art. 69 Abs. 2 BayPVG",
+            "Art. 70 Abs. 1 und 2 BayPVG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TP5",
+      "name": "Berufungsentscheidung und Ernennungsvorbereitung",
+      "tasks": [
+        {
+          "id": "T5.1",
+          "name": "Berufung entscheiden und Fakultät anhören",
+          "beschreibung": "Die Präsidentin oder der Präsident entscheidet im Berufungsverwaltungssystem über die Berufung, ist dabei nicht an die Reihenfolge des Vorschlags gebunden und gibt der zuständigen Fakultät Gelegenheit zur Stellungnahme, bevor sie oder er vom Vorschlag abweicht oder ihn zurückgibt.",
+          "vorschriften": [
+            "Art. 66 Abs. 6 BayHIG"
+          ]
+        },
+        {
+          "id": "T5.2",
+          "name": "Berufungsangebot vorbereiten",
+          "beschreibung": "Die Personalstelle bereitet im Personalverwaltungssystem das Berufungsangebot für die ausgewählte Person vor und prüft die dokumentierte Auswahl anhand der Anforderungen der Professur und der allgemeinen dienstrechtlichen Voraussetzungen.",
+          "vorschriften": [
+            "Art. 57 Abs. 3 BayHIG",
+            "Art. 66 Abs. 5 und 6 BayHIG"
+          ]
+        },
+        {
+          "id": "T5.3",
+          "name": "Beamtenverhältnis und Ernennungsvoraussetzungen berücksichtigen",
+          "beschreibung": "Die zuständige Hochschulstelle bereitet im Personalverwaltungssystem die Ernennung im vorgesehenen Beamtenverhältnis vor und berücksichtigt, dass Professorinnen und Professoren in der Regel auf Lebenszeit ernannt werden sowie bei weniger als drei Jahren hauptberuflicher Hochschultätigkeit grundsätzlich zunächst eine mindestens eineinhalbjährige Tätigkeit im Beamtenverhältnis auf Probe erforderlich ist.",
+          "vorschriften": [
+            "Art. 58 Abs. 1 BayHIG"
+          ]
+        },
+        {
+          "id": "T5.4",
+          "name": "Entscheidung und Verfahrensunterlagen dokumentieren",
+          "beschreibung": "Die Personalstelle vervollständigt in der Berufungsakte die Auswahlbegründung, die Stellungnahmen, die Gutachten und die für das KI-System geltenden Protokolle und beschränkt deren Aufbewahrung auf den rechtlich erforderlichen Zeitraum.",
+          "vorschriften": [
+            "Art. 5 DSGVO",
+            "Art. 26 Abs. 6 Verordnung (EU) 2024/1689"
+          ]
+        }
+      ]
+    }
+  ]
+}

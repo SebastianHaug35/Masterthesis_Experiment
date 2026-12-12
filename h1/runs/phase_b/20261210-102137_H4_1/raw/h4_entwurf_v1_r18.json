@@ -1,0 +1,61 @@
+{
+  "id": "msg_011ChsoSop8kgMZK6oNvYCMq",
+  "container": null,
+  "content": [
+    {
+      "signature": "CAQShwkKEAgUGAI4AUIIdGhpbmtpbmcSDP4e7D7qO+nku+GGoxoMH+w+TC0J2Qr5h7lxIjC4u1ZkwtBfoHL3s3uxP/Myk+KKmpIp+8P3pGSmQS3UUimrnqGzg/cc+x3lEgxRpBIqpAg3c8UsP9LtGGxl4nPIIQ6cTS3+f6n9EaW/GEtrKywiIDoesLvrQ1KSfeUrOi7wqxJufixDwiCye6qw/b0S/5Po3bNP1HvnOyYv+Ql+HL83ucwT6sIbcYqVixLw848N9hCI5FO/4l//BeCIbcmHHRAMSTOMP4vIRVeCK6Rm5lt11CurmjHzAMzZE1F81VK5vHFDbGzqMmKFQ1o4vxIt7WPxhDgaCZHZy9BQQU0Hn47JUVWIf7d5bLqx2/Q3vgO/dQf2y/YXC0sQGP3MjLO0VnuEd7qgrqRNghlJJFxcmjaro7fKJ7a+Hy9ii44xw2EVke4VM3V2RCl4lGKofRVj3UenqNNhv77HGJMtPKQ6tH+OFJlO5pTUhgT4G7TvhpbS1Loek+waFr+d6AjWo6Hm3n5c/YNPK6XvBeQ39WIlOV6RoIVfkD+vqm2/JsR8VdwHakjPRfPiIuz/iPsCwAwmaM9VS0G5OHBfVIop0N7aLsYQoyVUSo52QTXGegwob8CXOFlSDNQtugqNjitRSvhpZ1nGpftKlHr4ZJo/Ztih2BQrQevAT0bQih6qFMZ8duk1fidsSP3tH+edCInViaUByTciLNO1TILUNrGsp/fVnNk+IZxh1FdFUHbQOD7QoQZhLEwcQH4/VMAEhxXXmRgaRhb4/zWOwT04v5HDotekYMzFvyqSwtPtWIin3akWtpZecOOoLLHux8Fhdh7m3gN309H361jlfe95v2Bx5/QoHZgqakXuOSh/d4tThGmnjr+1f/P61/XjJOZ97kceGC8ndpcoKN4IHGJ9XOF1Eqwm/eYe1zURzt0yraR1GrmlUFSsQwG1enwGQ3lvfP4UPajmbrVkBdjhHLj117wPe+MQdGKgY2F4dm0Z7Ayp0BVuQvQE4gRMqimaRSBd/hTa1vzf/2NqOC8sr+9EYERmd7KFKKzPkmtVB9d7BavoCk7ApSLZN9yVvg59p/HRSaB9qOz5oKNmFB0TYF5oDnAG7ePXt8dIIJ0j2sL9C8NiFXQpgah7Ash7Rs1Wzut78QU0rHM+Y+n9m4+2iB1OXZz+c8pO/qfat3AXNVV9Pj9zGf7bboiPOGk8ceQQqly94T14QyDEYUEcEqNNGuFvgJT6htsPqbbYcK8ljVjfehhC3KskKoTvpu1aAUX99LZqeAD/dNEuu6lcC78a29nJE+jcaGEX2pL8Br1UtouUF5ZYJ50Us7a49F0kBuhVrPwoRSqrFdcUnY0Fa7/xE7AAgR/33zkJ2EzFrdhicZc9MyutixdPdfRMX3Wk10u3LDD/fMaQKgJb7/Sr40FTI3qujHbvbX0lE76ktx+69CT35EhCHyFGO1rV2Lmk4VlzpQzPVraH7GQtfOeCixPR+QE1Mp0NNlErLokfOhblDowJgQwCCANaErBJo2CTjJFWGAE=",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "id": "toolu_017QkyTH26aJT99R8hPa1ha4",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "regelwerk": "BayGlG",
+        "begriff": "Hochschul"
+      },
+      "name": "suche_volltext",
+      "type": "tool_use",
+      "toolset_name": null
+    },
+    {
+      "id": "toolu_01LRXA8CfVuNjWwQc4LY3q4z",
+      "caller": {
+        "type": "direct"
+      },
+      "input": {
+        "regelwerk": "BayBG",
+        "begriff": "Bewerber"
+      },
+      "name": "suche_volltext",
+      "type": "tool_use",
+      "toolset_name": null
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-opus-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 6031
+    },
+    "cache_creation_input_tokens": 6031,
+    "cache_read_input_tokens": 51404,
+    "inference_geo": "global",
+    "input_tokens": 2,
+    "output_tokens": 373,
+    "output_tokens_details": {
+      "thinking_tokens": 206
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

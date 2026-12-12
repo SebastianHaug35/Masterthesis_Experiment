@@ -1,3 +1,53 @@
 \section{Implementierung}
-\offen{Kapitel 5 -- Stichpunkte im Entwurf}
-\offen{Sprachmodell des Agenten: Anbieter (OpenAI, USA), Modell mit allgemeinem Verwendungszweck nach AI Act (Art.~51\,ff., Pflichten beim Anbieter); Datenfluss zum Anbieter}
+% Platzhalter am 30.11.2026 ergänzt (Embedding-Vergleich und Monitor-Training)
+\subsection{Training des Cross-Encoders (H5)}\label{sec:impl_h5}
+% am 08.12.2026 vorgeschlagen, Freigabe offen
+Tabelle~\ref{tab:h5_modelle} zeigt die Modelle, die für H5 verwendet wurden, und Tabelle~\ref{tab:h5_skripte} die Skripte im Ordner \texttt{h1/src/h5}.
+Alle Modelle stammen von Hugging Face und sind frei verfügbar.
+Der Container für die Experimente hat vier Prozessorkerne und keine Grafikkarte.
+Auf dieser Hardware schafft bge-reranker-v2-m3 im Training etwa 0,1 Paare je Sekunde, deshalb lief dieses Training auf Kaggle mit einer Grafikkarte NVIDIA~T4 (16~GB).
+Damit das Modell in den Speicher passt, rechnet das Training mit halber Genauigkeit (fp16), in Teilstapeln von vier Paaren und mit Gradient-Checkpointing.
+Eine Epoche auf GerLayQA dauert auf der T4 etwa 75~Minuten.
+Beide Varianten trainieren mit binärer Kreuzentropie, einem höheren Gewicht für relevante Paare, AdamW und einer Lernrate von $2 \cdot 10^{-5}$.
+In Variante~1 wählt der zurückgehaltene Teilprozess die Zahl der Epochen (eine bis drei), in Variante~2 wird eine Epoche trainiert.
+Jede Variante läuft mit drei Saaten (42, 1 und 2).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm} l r X}
+    \toprule
+    \textbf{Modell} & \textbf{Art} & \textbf{Parameter} & \textbf{Rolle} \\
+    \midrule
+    multi-qa-mpnet-base-cos-v1 & Bi-Encoder & 110~Mio. & Vorauswahl der Kandidaten und schwierige nicht relevante Paare in Variante~1 \\
+    paraphrase-multilingual-mpnet-base-v2 & Bi-Encoder & 280~Mio. & schwierige nicht relevante Paare in Variante~2, Vergleichswert in Fall~1 \\
+    mmarco-mMiniLMv2-L12-H384-v1 & Cross-Encoder & 120~Mio. & trainiert in Variante~1 auf dem Prozessor \\
+    bge-reranker-v2-m3 & Cross-Encoder & 570~Mio. & trainiert in Variante~1 und~2 auf der Grafikkarte \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Modelle für H5}
+  \label{tab:h5_modelle}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{3.6cm} X}
+    \toprule
+    \textbf{Schritt} & \textbf{Skript} & \textbf{Aufgabe} \\
+    \midrule
+    1 & \texttt{daten.py} & Absätze, Anfragen und Urteil der Fachleute aus den Daten von Sai et al.\ einlesen \\
+    2 & \texttt{basislinie.py} & untrainiertes Verfahren von Sai et al.\ nachbauen (Bi-Encoder und Cross-Encoder) \\
+    3 & \texttt{trainingsdaten.py} & Trainingspaare für Variante~1 bilden \\
+    4 & \texttt{training.py} & Variante~1 trainieren und auf der anderen Fallstudie prüfen \\
+    5 & \texttt{fall1\_daten.py} & Schritte, Referenz und Absätze der Regelwerke von Fall~1 erzeugen \\
+    6 & \texttt{gerlayqa.py} & Trainingspaare für Variante~2 aus GerLayQA bilden \\
+    7 & \texttt{training\_gerlayqa.py} & Variante~2 trainieren und auf Fall~1 prüfen \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Skripte für H5 im Ordner \texttt{h1/src/h5}}
+  \label{tab:h5_skripte}
+\end{table}
+\offen{Sprachmodell des Agenten: Anbieter und Datenfluss zum Anbieter}
+% 11.12.2026 H6 (Laufzeit) zurückgeholt (Entscheidung Sebastian), Freigabe offen
+\offen{Prüfregeln und Laufzeitmonitor (H6): Format der Regeln, Erzeugung durch den Agenten, simulierte Werkzeuge, ausführender Agent und Versuchungen}

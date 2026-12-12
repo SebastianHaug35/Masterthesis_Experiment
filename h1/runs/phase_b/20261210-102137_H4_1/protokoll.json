@@ -1,0 +1,15 @@
+{
+  "fehler": [
+    "h4_entwurf: Werkzeuglimit 40 erreicht, Endantwort ohne Werkzeuge angefordert"
+  ],
+  "stufe2_fehlgeschlagen": [],
+  "abgebrochen": false,
+  "web_search_aufrufe": 0,
+  "werkzeugaufrufe": 40,
+  "werkzeugaufrufe_nicht_gefunden": 5,
+  "werkzeuglimit_erreicht": [
+    "h4_entwurf"
+  ],
+  "tokens_cached": 586143,
+  "tokens_cache_write": 61149
+}

@@ -1,2 +1,53 @@
 \section{Ergebnisse}
-\offen{Kapitel 6 -- nach den finalen Läufen}
+\offen{Ergebnisse der finalen Läufe}
+\offen{Untrainierter Cross-Encoder (Fall~1) und Embedding-Verfahren von Sai et al.\ (Fall~2) im Vergleich zum Agenten (Trefferquote je Ebene)}
+\subsection{H5: Trainierter Cross-Encoder}\label{sec:erg_h5}
+% am 08.12.2026 vorgeschlagen, Freigabe offen
+Tabelle~\ref{tab:erg_h5_sai} zeigt Variante~1.
+In allen sechs Läufen mit bge-reranker-v2-m3 liegt die Trefferquote des trainierten Modells unter der des untrainierten Modells bei gleicher Zahl ausgewählter Absätze je Task.
+Mit mMiniLM ergibt sich dasselbe Bild.
+Innerhalb der Trainingsfallstudie lernt das Modell dagegen, so erreicht es am zurückgehaltenen Teilprozess der Bank einen F1-Wert von 0,53 bis 0,58.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Richtung} & \textbf{untrainiert} & \textbf{Saat 42} & \textbf{Saat 1} & \textbf{Saat 2} \\
+    \midrule
+    Versicherung $\rightarrow$ Bank & 0,45 & 0,34 & 0,19 & 0,14 \\
+    Bank $\rightarrow$ Versicherung & 0,30 & 0,22 & 0,26 & 0,26 \\
+    \bottomrule
+  \end{tabular}
+  \caption{H5 Variante~1, Trefferquote auf Ebene der Tasks mit bge-reranker-v2-m3 (etwa 11 Absätze je Task wie bei Sai et al.)}
+  \label{tab:erg_h5_sai}
+\end{table}
+
+Tabelle~\ref{tab:erg_h5_fall1} zeigt Variante~2.
+Auf den Validierungsfragen von GerLayQA steigt der MRR durch das Training von 0,55 auf 0,95 bis 0,96.
+Auf Fall~1 sinken alle Kennzahlen in allen drei Läufen deutlich, und der Wilcoxon-Test findet keine Verbesserung ($p \geq 0{,}998$).
+Die trainierten Modelle liegen damit etwa auf der Höhe des untrainierten Bi-Encoders (Trefferquote unter den ersten 10 Normen 0,35, MRR 0,27).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{l c c c c c}
+    \toprule
+    \textbf{Modell} & \textbf{MRR GerLayQA} & \textbf{R@5} & \textbf{R@10} & \textbf{R@20} & \textbf{MRR Fall~1} \\
+    \midrule
+    untrainiert & 0,55 & 0,60 & 0,63 & 0,67 & 0,64 \\
+    trainiert, Saat 42 & 0,95 & 0,25 & 0,35 & 0,38 & 0,21 \\
+    trainiert, Saat 1 & 0,96 & 0,16 & 0,28 & 0,35 & 0,13 \\
+    trainiert, Saat 2 & 0,96 & 0,29 & 0,38 & 0,41 & 0,32 \\
+    \bottomrule
+  \end{tabular}
+  \caption{H5 Variante~2, bge-reranker-v2-m3 auf GerLayQA trainiert und auf Fall~1 geprüft (34 Schritte, 1\,169 Normen)}
+  \label{tab:erg_h5_fall1}
+\end{table}
+
+H5 wird in beiden Varianten verworfen.
+\offen{Vergleich in Fall~1 mit dem Agenten (Konfiguration~B) bei gleicher Zahl von Vorschriften je Schritt, nach den finalen Läufen}
+
+% 11.12.2026 H6 (Laufzeit) zurückgeholt (Entscheidung Sebastian), Freigabe offen
+\subsection{H6: Laufzeitmonitor}\label{sec:erg_h6}
+\offen{Anteil blockierter unzulässiger Aktionen, Anteil fälschlich blockierter zulässiger Aktionen, Trefferquote der Regeln auf den Referenzfällen}
