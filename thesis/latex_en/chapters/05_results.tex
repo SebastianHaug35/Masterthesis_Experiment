@@ -1,0 +1,64 @@
+\newpage
+\section{Results}\label{ch:results}
+The following sections present the results for each hypothesis.
+
+\subsection{Results of the First Hypothesis}\label{sec:res_h1}
+\placeholder{Recall and precision of the regulations in configuration A, case 1 (mean and range over five runs)}
+
+\subsection{Results of the Second Hypothesis}\label{sec:res_h2}
+\placeholder{Recall and precision on the levels of tasks, subprocesses and process in configuration B (cases 1 and 2) and in configuration A (case 1)}
+
+\placeholder{Comparison with the untrained cross-encoder (case 1) and the embedding-based ranking of Sai et al.\ (case 2)}
+
+\subsection{Results of the Third Hypothesis}\label{sec:res_h3}
+\placeholder{F1 score, recall and number of false reports for the missing steps, including control step and trap}
+
+\subsection{Results of the Fourth Hypothesis}\label{sec:res_h4}
+\placeholder{Strict and conditional score of the 15 order pairs in the designed processes}
+
+\subsection{Results of the Fifth Hypothesis}\label{sec:res_h5}
+\begin{itemize}
+  \item Variant~1 (case studies of Sai et al.): in all six runs with bge-reranker-v2-m3, the trained model reaches a lower recall on the task level than the untrained model with the same number of selected paragraphs per task (Table~\ref{tab:res_h5_sai}).
+  \item The smaller mMiniLM shows the same picture.
+  \item Within the training case study the model does learn, reaching an F1 score of 0.53 to 0.58 on the held-out subprocess of the bank.
+  \item Variant~2 (GerLayQA to case~1): training raises the MRR on the validation questions of GerLayQA from 0.55 to 0.95--0.96, but all metrics on case~1 drop clearly in all three runs (Table~\ref{tab:res_h5_case1}), and the Wilcoxon test finds no improvement ($p \geq 0.998$).
+  \item The trained models fall to about the level of the untrained bi-encoder (recall among the first ten provisions 0.35, MRR 0.27).
+  \item The fifth hypothesis is rejected in both variants.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Direction} & \textbf{untrained} & \textbf{seed 42} & \textbf{seed 1} & \textbf{seed 2} \\
+    \midrule
+    Insurer $\rightarrow$ bank & 0.45 & 0.34 & 0.19 & 0.14 \\
+    Bank $\rightarrow$ insurer & 0.30 & 0.22 & 0.26 & 0.26 \\
+    \bottomrule
+  \end{tabular}
+  \caption[Results of the fifth hypothesis, variant 1]{Fifth hypothesis, variant~1. Recall on the task level with bge-reranker-v2-m3 (about 11 paragraphs per task as in Sai et al.)}
+  \label{tab:res_h5_sai}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c c c c c}
+    \toprule
+    \textbf{Model} & \textbf{MRR GerLayQA} & \textbf{R@5} & \textbf{R@10} & \textbf{R@20} & \textbf{MRR case~1} \\
+    \midrule
+    untrained & 0.55 & 0.60 & 0.63 & 0.67 & 0.64 \\
+    trained, seed 42 & 0.95 & 0.25 & 0.35 & 0.38 & 0.21 \\
+    trained, seed 1 & 0.96 & 0.16 & 0.28 & 0.35 & 0.13 \\
+    trained, seed 2 & 0.96 & 0.29 & 0.38 & 0.41 & 0.32 \\
+    \bottomrule
+  \end{tabular}
+  \caption[Results of the fifth hypothesis, variant 2]{Fifth hypothesis, variant~2. bge-reranker-v2-m3 trained on GerLayQA and tested on case~1 (34 steps, 1\,169 provisions)}
+  \label{tab:res_h5_case1}
+\end{table}
+
+\placeholder{Comparison with the agent in configuration B on case 1 with the same number of provisions per step}
+
+\subsection{Results of the Sixth Hypothesis}\label{sec:res_h6}
+\placeholder{Share of blocked inadmissible actions, share of wrongly blocked admissible actions and accuracy of the rules on the reference cases}

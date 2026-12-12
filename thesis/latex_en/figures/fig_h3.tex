@@ -1,0 +1,13 @@
+% Figure H3: given process with a missing step required by a provision
+\begin{tikzpicture}[fig]
+  \node[task] (t1) {$t_1$};
+  \node[task, right=8mm of t1] (t2) {$t_2$};
+  \node[gap, right=8mm of t2] (g) {$t^{*}$};
+  \node[task, right=8mm of g] (t3) {$t_3$};
+  \node[task, right=8mm of t3] (t4) {$t_4$};
+  \draw[flow] (t1) -- (t2); \draw[flow, dashed, draw=figred] (t2) -- (g); \draw[flow, dashed, draw=figred] (g) -- (t3); \draw[flow] (t3) -- (t4);
+  \node[docn, above=10mm of g] (G) {$r$};
+  \draw[->, draw=figred, line width=0.8pt] (G) -- (g);
+  \node[lbl, right=2mm of G] {Provision};
+  \node[lbl, below=2mm of g, text=figred] {missing step};
+\end{tikzpicture}

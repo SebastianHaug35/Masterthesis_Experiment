@@ -1,0 +1,75 @@
+% Layout as in the Bachelor's thesis (2024): KOMA scrartcl, 12 pt, A4, top/bottom margins 25 mm,
+% one-and-a-half line spacing, Times New Roman, biblatex numeric-comp with back references.
+\usepackage[a4paper,top=25mm,bottom=25mm]{geometry}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}}
+% English as main language, German for the German title page and abstract
+\IfFileExists{ngerman.ldf}{\usepackage[ngerman,english]{babel}}{\usepackage[english]{babel}\babelprovide[import]{ngerman}}
+\usepackage[babel]{csquotes}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{mygreen}{rgb}{0.0,0.5,0.0}
+\definecolor{mycyan}{HTML}{33CCCC}
+\definecolor{mygrey}{rgb}{0.5,0.5,0.5}
+\usepackage{graphicx,float,url}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tabularx,booktabs,array,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\input{figures/style}
+\usepackage{footnote}
+\makesavenoteenv{tabular}
+\usepackage{listings,tcolorbox}
+\tcbuselibrary{listingsutf8}
+\usepackage[locale=US]{siunitx}
+\usepackage[nottoc,notlot,notlof]{tocbibind}
+% References as in the Bachelor's thesis
+\usepackage[backend=biber,sorting=none,maxbibnames=10,backref=true,citestyle=numeric-comp,giveninits=true]{biblatex}
+\addbibresource{literature.bib}
+\setcounter{biburllcpenalty}{10000}
+\setcounter{biburlucpenalty}{10000}
+\setcounter{biburlnumpenalty}{10000}
+\DefineBibliographyStrings{english}{
+  backrefpage  = {cited on page},
+  backrefpages = {cited on pages},
+}
+\usepackage{hyperref}
+\usepackage[labelfont=bf]{caption}
+% Files in the public experiment repository (branch main)
+\newcommand{\repourl}{https://github.com/SebastianHaug35/Masterthesis_Experiment}
+\newcommand{\repofile}[1]{\href{\repourl/blob/main/#1}{\nolinkurl{#1}}}
+
+% Glossary as in the Bachelor's thesis: the footnote shows the linked term
+% ("LLM: Large Language Model"), the explanation stands in the glossary at the end.
+% \glossentry{key}{Term: Long form}{Explanation}; in the text \gls{key} sets the footnote at first use.
+\newcommand{\glossarylist}{}
+\newcommand{\glossentry}[3]{%
+  \expandafter\def\csname gl@name@#1\endcsname{#2}%
+  \expandafter\def\csname gl@desc@#1\endcsname{#3}%
+  \expandafter\def\expandafter\glossarylist\expandafter{\glossarylist\glossaryitem{#1}}}
+\newcommand{\glossaryitem}[1]{\item[\hypertarget{gl:#1}{\csname gl@name@#1\endcsname}] \csname gl@desc@#1\endcsname}
+\newcommand{\gls}[1]{%
+  \expandafter\ifx\csname gl@used@#1\endcsname\relax
+    \footnote{\hyperlink{gl:#1}{\csname gl@name@#1\endcsname}}%
+    \global\expandafter\let\csname gl@used@#1\endcsname\empty
+  \fi}
+\newcommand{\printglossary}{\section*{Glossary}\addcontentsline{toc}{section}{Glossary}
+  \begin{description}[style=nextline,leftmargin=1.5em]\glossarylist\end{description}}
+\input{glossary}
+
+\setlength{\parskip}{1pt}\parindent 0mm
+\setcounter{tocdepth}{3}
+\usepackage[headsepline=true]{scrlayer-scrpage}
+\clearpairofpagestyles\ihead{\headmark}\ohead{\pagemark}\cfoot{}\pagestyle{scrheadings}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\simclearpage}{\clearpage\thispagestyle{empty}\vspace*{\fill}\begin{center}\textbf{This page was intentionally left blank.}\end{center}\vspace*{\fill}\clearpage}
+% Placeholder for missing content (red in the PDF, none may remain at submission)
+\newcommand{\placeholder}[1]{\textcolor{red}{\textbf{[PLACEHOLDER: #1]}}}
+
+% JSON listings in the style of the Bachelor's thesis boxes
+\lstdefinelanguage{json}{morestring=[b]", stringstyle=\color{mygreen}, literate={:}{{\textcolor{blue}{:}}}1}
+\newtcblisting{jsonbox}[2][]{colback=mygrey!5!white,colframe=mycyan!75!black,fonttitle=\bfseries,
+  listing only,listing options={language=json,basicstyle=\ttfamily\footnotesize,breaklines=true,showstringspaces=false},
+  title=#2,#1,boxsep=4pt,left=2pt,right=2pt,top=2pt,bottom=2pt}

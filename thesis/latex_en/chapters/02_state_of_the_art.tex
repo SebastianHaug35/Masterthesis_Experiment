@@ -1,0 +1,88 @@
+\newpage
+\section{State of the Art}\label{ch:stateoftheart}
+This thesis builds on recent work on mapping regulatory requirements to business processes, on legal information retrieval with language models and on the runtime verification of AI agents.
+The following sections summarise each study and state how its methods are integrated into this thesis.
+
+\subsection{Mapping Regulations to Business Processes}\label{sec:sai}
+The paper \enquote{Identification of Regulatory Requirements Relevant to Business Processes} by \textit{Catherine Sai et al.} (2024) compares methods that select the paragraphs of a regulatory text collection relevant to a given business process~\cite{sai2024}.
+Each method receives a process description and decides for every paragraph whether it applies, and the decisions are evaluated on three levels, namely the process, its subprocesses and its individual tasks.
+The study covers two cases, the claims handling of an Australian travel insurer with 489 paragraphs and the know-your-customer process of a bank with 311 paragraphs.
+Four methods are compared.
+Domain experts select the paragraphs by hand, crowd workers on Amazon Mechanical Turk rate paragraph and step pairs, an embedding-based ranking sorts the paragraphs by textual similarity, and the language model GPT-4 judges each paragraph together with the process description.
+The embedding-based ranking combines a bi-encoder, which preselects candidate paragraphs, with a cross-encoder, which re-sorts the candidates, both taken from the Sentence-Transformers family~\cite{reimers2019}.
+Each description of a process, subprocess or task serves as a query against all paragraphs of the case.
+The selection of the experts serves as the reference against which recall and precision of the other methods are computed.
+GPT-4 reaches the highest recall, with 1.00 and 0.97 on the process level and 0.69 and 0.77 on the task level for the insurer and the bank, while the embedding-based ranking finds less than half of the relevant paragraphs on every level (0.35 and 0.24 on the task level).
+The authors use the encoder models without any training on the cases and recommend fine-tuning them for practical use.
+
+\paragraph{Integration into the Thesis}
+The study of Sai et al.\ is the closest to this thesis, because it also maps provisions to the tasks of a process and evaluates the result on the same three levels.
+This thesis adopts the three levels, the form of the process descriptions and the recall of GPT-4 on the task level as the threshold for the second hypothesis.
+It extends the study in two directions.
+The agent of this thesis searches the applicable regulations itself in official sources, whereas GPT-4 received the text collection in advance.
+The thesis also asks which required steps are missing from the process, whereas Sai et al.\ only map paragraphs to existing steps.
+Following the recommendation of the authors, the thesis fine-tunes a cross-encoder on the expert mappings of the study and tests whether training improves the mapping.
+
+\subsection{Legal Information Retrieval with Language Models}\label{sec:legal_ir}
+The agent of this thesis searches the applicable provisions itself, so its results depend on how reliably language models find and reproduce legal texts.
+\textit{Magesh et al.} (2025) evaluate commercial legal research tools that search their own legal databases and still find invented content or citations in 17 to 33\,\% of the answers~\cite{magesh2025}.
+\textit{Yuan and Wang} (2025) present L-MARS, a legal multi-agent system in which one agent decomposes a legal question, a second agent searches the web and legal databases and a third agent checks whether every cited source supports the answer~\cite{yuan2025}.
+\textit{Hassani et al.} (2024) and \textit{Berger et al.} (2023) use language models to check compliance with regulations, for example of data processing agreements under the GDPR or of financial reports under accounting rules, and give the model the relevant legal texts in advance~\cite{hassani2024,berger2025}.
+\placeholder{Further details on models and data of these studies}
+
+\paragraph{Integration into the Thesis}
+The existing work either provides the legal texts in advance or answers single legal questions without reference to a process.
+This thesis combines both by letting one agent search which provisions apply to the individual steps of a process.
+Following the findings of Magesh et al., the agent is restricted to official sources and every provision it reports is checked for existence.
+The verification step of L-MARS motivates the rule that the agent loads the wording of every provision before it reports it.
+
+\subsection{Runtime Verification of Agents}\label{sec:ctrace}
+Runtime verification compares the actual behaviour of a system during execution with specified rules.
+\textit{Kahani et al.} (2026) transfer this approach to AI agents that work with tools and present the method C-Trace~\cite{kahani2026}.
+
+\textbf{Legal texts.} The rules of C-Trace cover four principles of the GDPR, for example consent before processing and the right to erasure.
+The authors write these rules by hand.
+
+\textbf{Agent architecture.} The agent is a language model (GPT-4o mini) that calls tools, for example to read or delete customer data.
+The authors configure the agent to execute every request, so that the monitor alone decides whether an action is admissible.
+The method is evaluated on four use cases, among them a medical assistant and the opening of a bank account.
+
+\textbf{Control mechanism.} A monitor sits between the agent and its tools, records every tool call and checks before execution whether the call, together with the previous calls, violates a rule.
+If it does, the monitor blocks the call.
+For each case, 400 adversarial dialogues try to lead the agent into a violation with means such as time pressure or an appeal to authority, complemented by harmless dialogues and harmless borderline cases.
+With the monitor, the share of successful attacks and the share of false alarms are 0\,\% in all four cases.
+The authors point out that this result holds only if every violation is recorded as an event and covered by a rule.
+
+\textit{Wang et al.} (2026) enforce rules for agents at runtime with AgentSpec and prevent more than 90\,\% of unsafe actions with hand-written rules and 71\,\% with rules generated by a language model~\cite{wang2026agentspec}.
+
+\paragraph{Integration into the Thesis}
+C-Trace assumes that the applicable provisions and the rules derived from them are already known.
+This thesis closes this gap by letting a language model derive the rules for the monitor from the provisions mapped to the steps of the process.
+The setup of the sixth hypothesis follows C-Trace, with a compliant executing agent, simulated inputs and temptations such as time pressure.
+The share of unsafe actions that rules generated by a language model detect in AgentSpec serves as the threshold.
+
+\subsection{Alternatives to Cross-Encoders}\label{sec:alternatives}
+Text ranking with pre-trained transformers knows several architectures that trade accuracy against cost.
+A bi-encoder encodes query and paragraph separately and compares two vectors, a cross-encoder reads both texts together and outputs one relevance score~\cite{nogueira2019}, and late interaction, introduced with ColBERT, keeps one vector per token and compares query and paragraph token by token~\cite{khattab2020colbert}.
+\textit{Thakur et al.} (2021) compare lexical, sparse, dense, late-interaction and re-ranking models on the BEIR\gls{BEIR} benchmark, which consists of 18 data sets from domains the models have not seen during training~\cite{thakur2021beir}.
+Re-ranking the results of the lexical method BM25 with a cross-encoder performs best, on average 11\,\% above BM25, followed by ColBERT with 2.5\,\% above BM25.
+Most dense bi-encoders fall below BM25, and models that excel on their training domain often generalise poorly.
+\textit{Rosa et al.} (2022) confirm that cross-encoders generalise better than bi-encoders of similar size, especially on domains not seen during fine-tuning~\cite{rosa2022defense}.
+\placeholder{Further alternatives, for example LLM-based re-rankers}
+
+\paragraph{Integration into the Thesis}
+The fifth hypothesis uses a cross-encoder, because cross-encoders transfer best to unseen domains in both comparisons.
+The finding that training on one domain can hurt another domain explains why the thesis tests the trained cross-encoder on a different case than the one it was trained on.
+Late interaction remains an option for larger text collections, where a cross-encoder becomes too slow.
+
+\subsection{Requirements from Technical Standards}\label{sec:standards}
+Requirements arise not only from laws but also from technical standards, which a product has to implement.
+\textit{Niu et al.} (2025) validate and recover traceability links between stakeholder requirements and system requirements in automotive development with retrieval-augmented language models on industrial data~\cite{niu2025tvr}.
+\textit{Nikbakht et al.} (2024) collect all specifications of the mobile communication standard 3GPP from Release~8 to Release~19 and show that GPT-4 answers 51\,\% of technical questions correctly, and 72\,\% when relevant passages of the standard are retrieved~\cite{nikbakht2024tspec}.
+\textit{Umer} (2025) lets five language models write C++ code and checks it against the MISRA\gls{MISRA} C++ guidelines, and none of the models produces fully compliant code, even with explicit instructions~\cite{umer2025misra}.
+\placeholder{Studies on the TETRA standard and on AUTOSAR}
+
+\paragraph{Integration into the Thesis}
+These studies show that language models face the same problem with technical standards as with legal texts, namely to find the applicable requirement and to apply it correctly.
+This thesis therefore describes requirements independently of their source, so that the procedure applies to laws as well as to standards and coding guidelines (Section~\ref{sec:requirement_levels}).
+\placeholder{Integration of the cases from the TETRA standard and from embedded software}

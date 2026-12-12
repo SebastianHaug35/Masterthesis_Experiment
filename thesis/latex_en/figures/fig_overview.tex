@@ -1,0 +1,12 @@
+% Figure 1.1: requirements -> process rules -> enforcement at runtime
+\begin{tikzpicture}[fig, node distance=14mm]
+  \node[doc] (r1) {};
+  \node[doc, right=1.5mm of r1, yshift=-1.5mm] (r2) {};
+  \node[lbl, below=3mm of r1, xshift=2mm] {Requirements $\mathcal{R}$};
+  \node[obj, right=22mm of r2, yshift=1.5mm, minimum width=26mm] (p) {$P = (t_1,\dots,t_n)$\\[1pt] $\Phi$};
+  \node[lbl, below=1.5mm of p] {Process rules};
+  \node[obj, right=22mm of p, minimum width=26mm] (m) {$a_k \overset{?}{\models} \Phi$};
+  \node[lbl, below=1.5mm of m] {Runtime};
+  \draw[flow] (r2.east |- p) -- (p);
+  \draw[flow] (p) -- (m);
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% Figure 4.1: chain of hypotheses
+\begin{tikzpicture}[fig, node distance=7mm]
+  \node[obj, minimum width=30mm] (in) {$P$ \quad $\pi$};
+  \node[obj, below=of in, minimum width=30mm] (h1) {H1\\[-1pt]{\footnotesize regulations}};
+  \node[obj, below=of h1, minimum width=30mm] (h2) {H2\\[-1pt]{\footnotesize mapping}};
+  \node[obj, below=of h2, minimum width=30mm] (h3) {H3\\[-1pt]{\footnotesize missing steps}};
+  \node[obj, below=of h3, minimum width=30mm] (h6) {H6\\[-1pt]{\footnotesize runtime}};
+  \foreach \a/\b in {in/h1,h1/h2,h2/h3,h3/h6} \draw[flow] (\a) -- (\b);
+  \node[ghost, right=22mm of h1, minimum width=30mm] (h4) {H4\\[-1pt]{\footnotesize design}};
+  \node[ghost, right=22mm of h2, minimum width=30mm] (h5) {H5\\[-1pt]{\footnotesize cross-encoder}};
+  \draw[flow, draw=figgrey] (in.east) -| (h4.north);
+  \draw[<->, draw=figgrey, dashed] (h2) -- (h5);
+\end{tikzpicture}

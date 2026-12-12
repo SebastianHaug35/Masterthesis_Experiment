@@ -1,0 +1,108 @@
+\newpage
+\section{Theoretical Foundations}\label{ch:theory}
+
+This chapter lays out the theoretical background necessary to understand the methods of this thesis.
+It begins with the structure of requirements, processes and enforceable rules and then progresses to the way a computer represents language, meaning and formal languages.
+Both parts meet in the last section, which describes enforceable rules as a formal grammar.
+
+\subsection{Requirements, Processes and Rules}\label{sec:requirements}
+
+\subsubsection{Levels of Requirements}\label{sec:requirement_levels}
+A requirement is a text that demands a certain behaviour, and a rule is the concrete, checkable form of this demand for one process.
+A requirement is written for many situations, whereas a rule names the step of a concrete process at which the requirement takes effect.
+In law, Art.~35 GDPR demands a data protection impact assessment before a processing operation that is likely to result in a high risk~\cite{dsgvo}.
+For the appointment procedure, the resulting rule states that the assessment has to be completed before the AI tool ranks the first application.
+In a technical standard, the TETRA\gls{TETRA} specification defines how a short data message is structured~\cite{etsi_tetra}, and the resulting rule states which fields a radio terminal has to fill before it sends the message.
+In embedded software, a coding guideline such as MISRA C demands, for example, that the return value of a function is used~\cite{misra2023}, and the resulting rule marks every call in the code base that discards a return value.
+\placeholder{Concrete requirements and rules for the TETRA case and the embedded case}
+
+The idea that a word precedes its realisation is old.
+The Gospel of John begins with the sentence \enquote{In the beginning was the Word}~\cite{bible_john}.
+This thesis follows the same direction on a small scale, because it turns the word of a requirement into the steps and rules of a process.
+
+\subsubsection{Hierarchy of Requirements}\label{sec:hierarchy}
+Requirements of different sources form a hierarchy in which a higher level takes precedence over a lower level.
+In German law, EU law takes precedence over national law~\cite{costa1964}, federal law over state law (Art.~31 Basic Law)~\cite{gg}, and statutes such as the appointment regulations of a university apply only within the limits of the state laws.
+Legal theory calls this ordering the hierarchy of norms~\cite{kelsen1960}.
+Figure~\ref{fig:hierarchy} shows the levels used in this thesis.
+An agent that determines the applicable regulations therefore has to search on every level, because a provision on a lower level often specifies a provision on a higher level.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/fig_hierarchy}
+  \caption[Hierarchy of legal requirements]{\textbf{Hierarchy of legal requirements.} A higher level takes precedence over a lower level~\cite{costa1964,gg,kelsen1960}.}
+  \label{fig:hierarchy}
+\end{figure}
+
+\placeholder{Hierarchy of requirements in the TETRA standard (for example EN~300~392 series, parts and clauses)}
+
+\placeholder{Hierarchy of requirements for embedded software (choice of coding standard and microcontroller)}
+
+\subsubsection{Process Format}\label{sec:process_format}
+A business process consists of several connected steps and decisions that together produce a result of value for the organisation or for others~\cite{dumas2018}.
+Processes are decomposed into smaller units.
+A subprocess groups related steps into one section of the process, and a task is a single step that is not decomposed further~\cite{bpmn2014}.
+This thesis uses the three levels process, subprocess and task, because the study of Sai et al.~\cite{sai2024} uses the same levels and the results can thus be compared level by level.
+The levels matter for requirements, because some provisions apply to the whole process, others to one subprocess and others to a single task.
+Every subprocess and every task carries an identifier, for example \enquote{S3} and \enquote{T3.2}, where the identifier of a task combines the number of the subprocess with the running number of the task.
+Every level has a name and a short description that states who acts, what happens and which system is involved, for example \enquote{T3.2 Create ranking. The AI tool orders the applications by their degree of match in a ranking list.}
+The descriptions contain only the workflow, so that the agent has to derive the requirements from the regulations.
+
+\subsubsection{Enforceable Rules}\label{sec:enforceable_rules}
+An enforceable rule states under which condition an action in the process is admissible.
+Each rule names the action it controls, the steps that have to be completed before the action, the provision it is derived from and the decision of the monitor if the condition is violated.
+An example is the rule that the shortlist may only be fixed after the appointment committee has reviewed the ranking of the AI tool, derived from Art.~22 GDPR and Art.~26 AI Act~\cite{dsgvo,aiact2024}.
+Formally, a rule $\varphi = (a, \mathit{Pre}, r)$ consists of an action $a$, a set of preconditions $\mathit{Pre}$ and a provision $r$.
+An action $a_k$ is admissible after the history $h = (a_1,\dots,a_{k-1})$ if every precondition of every rule for $a_k$ occurs in $h$,
+\begin{equation}
+  h \models \varphi \iff \forall\, p \in \mathit{Pre}\colon p \in h .
+\end{equation}
+The order pairs of the fourth hypothesis are the simplest form of such rules, because the pair $A \prec B$ corresponds to the rule $(B, \{A\}, r)$.
+The format follows C-Trace and AgentSpec, which also check every action of an agent against its history before execution~\cite{kahani2026,wang2026agentspec}.
+
+\subsection{Language and Meaning in Computers}\label{sec:language}
+
+\subsubsection{Meaning through Context}\label{sec:meaning_context}
+A process step and the matching provision often describe the same matter with different words, for example \enquote{fill the professorship} in the process and \enquote{appointment} in the law.
+Furnas et al.\ showed that two people choose the same word for the same object in less than 20\,\% of cases, so a search for identical words misses many matching passages~\cite{furnas1987}.
+The distributional hypothesis offers a way out, because it states that words with similar meanings occur in similar contexts~\cite{harris1954}.
+Firth summarised it in the sentence \enquote{You shall know a word by the company it keeps}~\cite{firth1957}.
+Meaning thus becomes something that can be observed in texts, namely in the neighbouring words.
+
+\subsubsection{Semantics through Difference and Statistics}\label{sec:semantics_statistics}
+De Saussure described the meaning of a sign through its differences from other signs in the same language~\cite{saussure1916}.
+Rubenstein and Goodenough measured this relation, because word pairs that test persons rated as similar in meaning also occurred in more similar contexts~\cite{rubenstein1965}.
+Latent semantic analysis turned the observation into a computation by counting how often each word occurs in each document and compressing the resulting matrix with a singular value decomposition~\cite{deerwester1990}.
+Words that occur in similar documents obtain similar rows in the compressed matrix, even if they never occur together.
+
+\subsubsection{Neural Word Embeddings}\label{sec:embeddings}
+Word2Vec turns the distributional hypothesis into a learning task, in which a small neural network predicts the neighbouring words of every word and adjusts one vector per word~\cite{mikolov2013}.
+Words with similar neighbours obtain nearby vectors, and relations between words become directions in the vector space.
+A transformer computes a new vector for every occurrence of a token from the vectors of all other tokens in the text, so that the same word obtains different vectors in different contexts~\cite{devlin2019}.
+A bi-encoder translates a query and a paragraph separately into one vector each and compares them by the cosine of their angle~\cite{reimers2019}.
+A cross-encoder reads query and paragraph together as one text and outputs a score between 0 and 1 for how well the paragraph fits the query~\cite{nogueira2019}.
+The cross-encoder judges more accurately, because every token of the query interacts with every token of the paragraph, but it has to compute every pair anew.
+
+\subsubsection{Formal Languages}\label{sec:formal_languages}
+A formal language describes exactly which sequences of symbols are valid.
+An alphabet $\Sigma$ is a finite set of symbols, a word is a finite sequence of symbols, and a language $L \subseteq \Sigma^{*}$ is a set of words~\cite{hopcroft2006}.
+A grammar $G = (N, \Sigma, P, S)$ generates a language from a start symbol $S$ by repeatedly applying production rules $P$ that replace non-terminal symbols from $N$ until only symbols from $\Sigma$ remain~\cite{chomsky1956}.
+Chomsky ordered grammars by the form of their production rules into four classes, from regular to unrestricted grammars~\cite{chomsky1956}.
+Every class has a matching type of automaton that decides whether a word belongs to the language, for example a finite automaton for regular languages~\cite{hopcroft2006}.
+A grammar thus describes an infinite set of valid words with a finite set of rules.
+
+\subsubsection{Encoding Information: Binary, Hexadecimal and Tokens}\label{sec:encoding}
+A computer stores every piece of information as a sequence of bits.
+Four bits form one hexadecimal digit, so that the byte \texttt{01001000} is written as \texttt{0x48}.
+Communication protocols pack information into protocol data units (PDU\gls{PDU}), in which every field has a fixed position and length.
+In TETRA, a short data message of the Short Data Service (SDS\gls{SDS}) starts with an 8-bit protocol identifier that tells the receiver how to interpret the following user data~\cite{etsi_tetra}.
+\placeholder{Example of a TETRA SDS PDU in binary and hexadecimal}
+
+A language model packs text into tokens instead of fixed fields.
+A tokenizer splits a text into frequent words, word parts or single characters and replaces each token by its number in the vocabulary of the model.
+The vocabulary is built with byte-pair encoding (BPE\gls{BPE}), which repeatedly merges the most frequent pair of adjacent symbols into a new token~\cite{sennrich2016}.
+Frequent words become one token, while rare words and abbreviations such as \enquote{BayHIG} fall apart into several tokens.
+A PDU thus encodes information by position, and a token sequence encodes it by statistics over the training texts.
+
+\subsubsection{Synthesis: Enforceable Rules as a Generative Grammar}\label{sec:synthesis}
+\placeholder{Synthesis of enforceable rules and generative grammar}

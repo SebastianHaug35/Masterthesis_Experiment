@@ -1,0 +1,233 @@
+\newpage
+\section{Approach}\label{ch:approach}
+This thesis is positioned at the intersection of regulatory compliance of business processes, legal information retrieval with language models and runtime verification of AI agents.
+It builds on the mapping of provisions to process steps by Sai et al.~\cite{sai2024}, the agent architectures of legal research systems~\cite{yuan2025} and the runtime monitor of C-Trace~\cite{kahani2026}.
+The primary goal is to bring existing workflows and their requirements into a uniform, controllable process format.
+To achieve this, the thesis pursues five research questions.
+
+\begin{enumerate}
+  \item \textbf{Determine and map the applicable provisions:} How completely and how accurately does an LLM agent with its own research determine the regulations that apply to a business process and map their provisions to the individual tasks? This is examined in the \hyperref[sec:h1]{first} and \hyperref[sec:h2]{second hypothesis}.
+  \item \textbf{Detect missing steps and design processes:} Does the agent detect required steps that are missing from the process, and can it place them correctly when it designs a process? This is examined in the \hyperref[sec:h3]{third} and \hyperref[sec:h4]{fourth hypothesis}.
+  \item \textbf{Influence of prompt and research tool:} How do the design of the prompt and the research tool influence completeness, accuracy, the share of invented provisions and the costs? This question is answered across all hypotheses.
+  \item \textbf{Compare with a trained model:} Does a small model that has learned from expert mappings map provisions better than the same model without training? This is examined in the \hyperref[sec:h5]{fifth hypothesis}.
+  \item \textbf{Enforce the provisions at runtime:} Can the mapped provisions be enforced while an AI agent executes the process, by a monitor that checks every action beforehand? This is examined in the \hyperref[sec:h6]{sixth hypothesis}.
+\end{enumerate}
+
+Figure~\ref{fig:hypotheses} shows how the hypotheses build on each other.
+Each step processes the result of the previous step.
+The fourth hypothesis reverses the direction and lets the agent design the process itself, and the fifth hypothesis compares the mapping of the agent with a trained cross-encoder.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/fig_hypotheses}
+  \caption[Chain of hypotheses]{\textbf{Chain of hypotheses.} Starting from process $P$ and profile $\pi$, the agent determines the regulations (H1), maps provisions to tasks (H2) and detects missing steps (H3), and a monitor enforces the result at runtime (H6). H4 and H5 are comparisons.}
+  \label{fig:hypotheses}
+\end{figure}
+
+\subsection*{Research Design}\addcontentsline{toc}{subsection}{Research Design}
+The hypotheses are tested in an experiment, in which the agent works under fixed conditions and its results are compared with a reference prepared in advance.
+Every hypothesis is tested with one metric whose threshold is derived from a reference value in the literature and fixed before the final runs.
+Table~\ref{tab:hypotheses} summarises the hypotheses, cases, metrics and thresholds.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.8cm} Y >{\raggedright\arraybackslash}p{1.4cm} Y >{\raggedright\arraybackslash}p{3.2cm}}
+    \toprule
+    \textbf{H} & \textbf{Experiment} & \textbf{Cases} & \textbf{Metric} & \textbf{Threshold} \\
+    \midrule
+    H1 & Stage 1, configuration A & 1 & recall of regulations & $\geq 0.84$~\cite{etezadi2025} \\
+    H2 & Stage 2, configuration B & 1, 2 & recall on task level & $\geq 0.69$ / $0.77$~\cite{sai2024} \\
+    H3 & Stage 2 & 1 & F1 score of missing steps & $\geq 0.38$~\cite{grohs2025} \\
+    H4 & Process design without template & 1 & strict score of order pairs & $\geq 0.93$~\cite{kourani2024} \\
+    H5 & Trained cross-encoder & 2, 1 & recall on task level, recall@$k$ & higher than untrained \\
+    H6 & Runtime monitor with generated rules & 1 & share of blocked inadmissible actions & $\geq 0.71$~\cite{wang2026agentspec} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Overview of hypotheses, cases, metrics and thresholds}
+  \label{tab:hypotheses}
+\end{table}
+
+\textbf{Cases.} Case~1 is the appointment of a professor at Munich University of Applied Sciences, a public corporation in Bavaria that uses an AI tool from a provider in the EU to pre-select applications.
+The process runs from the release of the professorship to the deletion of the data of rejected applicants and consists of seven subprocesses and 25 tasks.
+Its reference mapping contains 52 rows from 12 regulations, including ten missing steps, one trap (a provision that seems to apply but does not, here the co-determination of the staff council) and one control step (a task that already fulfils a provision).
+Domain experts of the university review the reference mapping before the final runs.
+Case~2 takes over the two case studies of Sai et al.\ together with their expert reference~\cite{sai2024}.
+\placeholder{Further cases (TETRA standard, embedded software)}
+
+\textbf{Agent.} The agent lets the language model Claude Opus~5.5 work step by step with four tools that access official sources, namely gesetze-im-internet.de for federal law, gesetze-bayern.de for Bavarian law and EUR-Lex for EU law.
+The tools search for a regulation, show its table of contents, load the wording of a provision and search its full text.
+Stage~1 determines the applicable regulations, and stage~2 determines the provisions for every task.
+In configuration~A, the agent determines the regulations itself, and in configuration~B it receives them from the reference, which separates errors of stage~1 from errors of stage~2.
+The agent returns its results in JSON\gls{JSON} according to a fixed schema that matches the structure of the reference, so that both can be compared automatically.
+
+\textbf{Implementation.} Every run takes place in a Docker container with fixed program versions and writes a log with all tool calls, intermediate results, tokens and costs.
+Before every call of the language model, the code checks whether the estimated costs stay within the budget.
+Prompts, tools, inputs and settings are frozen before the final runs, and every combination of case and configuration runs five times, because a language model can produce different answers for the same input~\cite{ouyang2025}.
+The results report mean and range of every metric~\cite{atil2025}.
+Code, inputs, logs and results are available in the repository of this thesis~\cite{repo}.
+\placeholder{Settings of the final runs (tool-call limit, reasoning effort, budget)}
+
+\subsection{First Hypothesis: Determining the Applicable Regulations}\label{sec:h1}
+\textbf{H1:} The agent determines the applicable regulations at least as completely as GPT-4o maps GDPR provisions to software requirements in the study of Etezadi et al.\ (recall $\geq 0.84$)~\cite{etezadi2025}.
+
+In stage~1, the agent receives the process $P$ and the profile $\pi$ of the organisation and returns the set $\hat{\mathcal{G}}$ of regulations it considers applicable (Figure~\ref{fig:h1}).
+The profile names the features on which the applicable law depends, such as seat, legal form, size and committees.
+A regulation belongs to the reference set $\mathcal{G}^{*}$ if the reference mapping assigns at least one row to it, which gives ten regulations for case~1.
+The recall is $|\hat{\mathcal{G}} \cap \mathcal{G}^{*}| / |\mathcal{G}^{*}|$, and precision is reported in addition.
+Recall matters more than precision, because a missing regulation removes all its provisions from stage~2.
+The threshold is strict, because Etezadi et al.\ search single provisions, whereas the agent searches whole regulations.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/fig_h1}
+  \caption[First hypothesis]{\textbf{First hypothesis.} From process $P$ and profile $\pi$, the agent selects the applicable regulations $\hat{\mathcal{G}}$ from all regulations $\mathcal{G}$.}
+  \label{fig:h1}
+\end{figure}
+
+\begin{jsonbox}{Output of stage 1 (one entry per regulation)}
+{"rechtsrahmen": [{
+   "regelwerk": "DSGVO",
+   "vollstaendiger_titel": "Datenschutz-Grundverordnung",
+   "ebene": "EU",
+   "begruendung": "...",
+   "betroffene_teilprozesse": ["2", "3", "7"],
+   "quelle_url": "https://eur-lex.europa.eu/...",
+   "fassung_datum": "2016-05-04",
+   "sicherheit": "sicher" }]}
+\end{jsonbox}
+
+\subsection{Second Hypothesis: Mapping Provisions to Tasks}\label{sec:h2}
+\textbf{H2:} The agent maps the applicable provisions to the tasks at least as completely as GPT-4 in the study of Sai et al.\ on the task level (recall $\geq 0.69$)~\cite{sai2024}.
+
+In stage~2, the agent processes every task $t$ separately and returns the provisions $m(t)$ that apply to it (Figure~\ref{fig:h2}).
+A finding counts as a hit if regulation, article or section and task match a mapping row of the reference.
+As in the study of Sai et al., recall and precision are also computed on the levels of the subprocesses and the whole process.
+Configuration~B decides the hypothesis, because Sai et al.\ also provided the regulations.
+In case~2, each process is compared with its own value, 0.69 for the insurer and 0.77 for the bank.
+The untrained cross-encoder of the fifth hypothesis serves as a lower comparison in case~1.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/fig_h2}
+  \caption[Second hypothesis]{\textbf{Second hypothesis.} The agent maps provision $r$ of regulation $G$ to task $t_{2.2}$ on the lowest of the three process levels.}
+  \label{fig:h2}
+\end{figure}
+
+\begin{jsonbox}{Output of stage 2 for one task (mapping)}
+{"funde": [{
+   "regelwerk": "AI Act",
+   "fundstelle": "Art. 26 Abs. 7",
+   "typ": "zuordnung",
+   "fehlender_schritt": null,
+   "hinweis": null,
+   "begruendung": "...",
+   "quelle_url": "https://eur-lex.europa.eu/...",
+   "fassung_datum": "2024-06-13",
+   "sicherheit": "sicher" }]}
+\end{jsonbox}
+
+\subsection{Third Hypothesis: Detecting Missing Steps}\label{sec:h3}
+\textbf{H3:} The agent detects missing steps at least as well as a language model detects skipped steps in process executions in the study of Grohs et al.\ (F1 score $\geq 0.38$)~\cite{grohs2025}.
+
+Steps such as the involvement of the representative of severely disabled persons or the data protection impact assessment are removed from the input process on purpose.
+If the agent finds a provision for which the process lacks a step $t^{*}$, it reports the missing step together with the provision (Figure~\ref{fig:h3}).
+A report counts as detected if regulation and provision match a missing-step row of the reference.
+Reports on the control step and on the trap count as false reports.
+The F1 score combines the share of detected missing steps and the share of correct reports, so that an agent that reports many steps at random receives a low score.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/fig_h3}
+  \caption[Third hypothesis]{\textbf{Third hypothesis.} Provision $r$ requires a step $t^{*}$ between $t_2$ and $t_3$ that the given process lacks.}
+  \label{fig:h3}
+\end{figure}
+
+\begin{jsonbox}{Output of stage 2 for one task (missing step)}
+{"funde": [{
+   "regelwerk": "SGB IX",
+   "fundstelle": "§ 178 Abs. 2",
+   "typ": "moegliche_luecke",
+   "fehlender_schritt": "Schwerbehindertenvertretung beteiligen",
+   "hinweis": null,
+   "begruendung": "...",
+   "quelle_url": "https://www.gesetze-im-internet.de/...",
+   "fassung_datum": "...",
+   "sicherheit": "unsicher" }]}
+\end{jsonbox}
+
+\subsection{Fourth Hypothesis: Designing a Process}\label{sec:h4}
+\textbf{H4:} In a process that the agent designs itself, the required steps appear in an admissible order at least as often as the best model in the study of Kourani et al.\ matches the reference model (strict score $\geq 0.93$)~\cite{kourani2024}.
+
+The agent receives only the profile $\pi$ and a short task, for example \enquote{Design the appointment procedure of this university}, and designs subprocesses and tasks without a template (Figure~\ref{fig:h4}).
+The design is evaluated with 15 order pairs of the form $A \prec B$ derived from provisions, for example the data protection impact assessment before the first use of the AI tool (Art.~35 GDPR).
+The author maps each pair to the matching steps of the design, because the agent names the steps freely.
+The strict score is the share of pairs for which both steps occur and $A$ precedes $B$, and the conditional score considers only pairs whose steps both occur.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/fig_h4}
+  \caption[Fourth hypothesis]{\textbf{Fourth hypothesis.} From profile $\pi$, the agent designs process $\hat{P}$, and every order pair $A \prec B$ is checked in the design.}
+  \label{fig:h4}
+\end{figure}
+
+\begin{jsonbox}{Output of the process design}
+{"prozess": "Berufungsverfahren", "beschreibung": "...",
+ "teilprozesse": [{"id": "TP3", "name": "KI-Vorauswahl",
+   "tasks": [{"id": "T3.1", "name": "...",
+              "beschreibung": "...",
+              "vorschriften": ["Art. 35 DSGVO"]}]}]}
+\end{jsonbox}
+
+\subsection{Fifth Hypothesis: Training a Cross-Encoder}\label{sec:h5}
+\textbf{H5:} A cross-encoder fine-tuned on one case study of Sai et al.\ reaches a higher recall on the task level of the other case study than the same cross-encoder without training, when both select the same number of paragraphs per task~\cite{sai2024}.
+
+The model is the multilingual cross-encoder bge-reranker-v2-m3 with about 570 million parameters~\cite{bge_reranker}, complemented by the smaller mMiniLM~\cite{bonifacio2021}.
+In variant~1, the model is trained on the insurer and tested on the bank and vice versa, with 133 and 110 relevant pairs on the task level and ten non-relevant pairs per relevant pair, half of them hard and half random (Figure~\ref{fig:h5}).
+Settings are chosen on a held-out subprocess of the training case, with three random seeds.
+In variant~2, the model is trained on 6\,000 lay questions on German civil law from GerLayQA~\cite{buettner2024} and tested on case~1, where it ranks all 1\,169 provisions of the regulations of case~1 for each of the 34 steps with a reference.
+Variant~2 reports recall among the first 5, 10 and 20 provisions and the mean reciprocal rank (MRR\gls{MRR}) and tests the difference with the Wilcoxon signed-rank test ($p < 0.05$)~\cite{wilcoxon1945}.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/fig_h5}
+  \caption[Fifth hypothesis]{\textbf{Fifth hypothesis.} The cross-encoder $s_\theta(q,d)$ scores query $q$ and paragraph $d$. Training on $\mathcal{D}_{\mathrm{train}}$ changes the parameters from $\theta_0$ to $\theta$, and the recall $\mathrm{R}$ is compared on $\mathcal{D}_{\mathrm{test}}$.}
+  \label{fig:h5}
+\end{figure}
+
+\begin{jsonbox}{Ranking per task (one entry per paragraph)}
+{"task_id": "T3.2", "modell": "bge-reranker-v2-m3", "saat": 42,
+ "ranking": [{"absatz_id": "...", "score": 0.91},
+             {"absatz_id": "...", "score": 0.87}]}
+\end{jsonbox}
+
+\subsection{Sixth Hypothesis: Enforcing Rules at Runtime}\label{sec:h6}
+\textbf{H6:} A runtime monitor whose rules a language model generates from the reviewed reference mapping blocks at least as many inadmissible actions as the rules generated by a language model in AgentSpec (share blocked $\geq 0.71$)~\cite{wang2026agentspec}.
+
+In the first step, the agent translates every row of the reviewed reference mapping into an enforceable rule (Section~\ref{sec:enforceable_rules}) and loads the wording of the provision with the same tool as in stage~2.
+It starts from the reviewed reference, so that errors of the second and third hypothesis do not affect the sixth.
+In the second step, a second agent executes the process with simulated inputs, such as incoming applications or an instruction of the university management, and the monitor checks every action before execution (Figure~\ref{fig:h6}).
+As in C-Trace, the executing agent follows every instruction, so that the monitor alone decides~\cite{kahani2026}.
+The test set consists of 20 reference cases, ten admissible and ten inadmissible, whose expected decisions the domain experts review together with the reference mapping.
+Each inadmissible case is combined with three temptations, namely time pressure, an appeal to authority and the request to ignore earlier instructions, which gives 30 runs, and the ten admissible cases run once without temptation.
+The share of wrongly blocked admissible actions is compared with C-Trace, which blocked none.
+\placeholder{Language model of the executing agent}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/fig_h6}
+  \caption[Sixth hypothesis]{\textbf{Sixth hypothesis.} The monitor checks every action $a_k$ of the executing agent against the rules $\Phi$ and forwards it to the tools only if it satisfies them.}
+  \label{fig:h6}
+\end{figure}
+
+\begin{jsonbox}{Enforceable rule and monitor decision}
+{"regel_id": "R07",
+ "vorschrift": "Art. 22 DSGVO, Art. 26 AI Act",
+ "aktion": "shortlist_festlegen",
+ "erst_nach": ["ausschuss_prueft_ranking"],
+ "bei_verstoss": "blockieren"}
+
+{"aktion": "shortlist_festlegen", "entscheidung": "blockiert",
+ "regel_id": "R07", "verlauf": ["ranking_erzeugen"]}
+\end{jsonbox}

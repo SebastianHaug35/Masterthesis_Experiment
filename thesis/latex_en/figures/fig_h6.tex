@@ -1,0 +1,10 @@
+% Figure H6: monitor between executing agent and tools
+\begin{tikzpicture}[fig]
+  \node[obj, minimum width=18mm] (ag) {Agent};
+  \node[obj, right=20mm of ag, minimum width=22mm, minimum height=14mm] (mon) {Monitor\\[1pt] $\Phi$};
+  \node[obj, right=20mm of mon, minimum width=18mm, yshift=8mm] (tool) {Tools};
+  \node[right=20mm of mon, yshift=-8mm, text=figred, font=\Large] (blk) {$\times$};
+  \draw[flow] (ag) -- node[lbl, above] {$a_k$} (mon);
+  \draw[->, draw=figgreen, line width=0.8pt] (mon.east) ++(0,2mm) -- node[lbl, above, sloped] {$a_k \models \Phi$} (tool.west);
+  \draw[->, draw=figred, line width=0.8pt] (mon.east) ++(0,-2mm) -- node[lbl, below, sloped] {$a_k \not\models \Phi$} (blk.west);
+\end{tikzpicture}

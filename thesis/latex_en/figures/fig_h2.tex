@@ -1,0 +1,19 @@
+% Figure H2: process levels and a provision mapped to one task
+\begin{tikzpicture}[fig]
+  \node[obj, minimum width=20mm] (P) {$P$};
+  \node[obj, below left=8mm and 8mm of P, minimum width=14mm] (S1) {$S_1$};
+  \node[obj, below right=8mm and 8mm of P, minimum width=14mm] (S2) {$S_2$};
+  \node[task, below left=7mm and 1mm of S1] (t11) {$t_{1.1}$};
+  \node[task, below right=7mm and 1mm of S1] (t12) {$t_{1.2}$};
+  \node[task, below left=7mm and 1mm of S2] (t21) {$t_{2.1}$};
+  \node[task, below right=7mm and 1mm of S2, fill=white, draw=figgreen, line width=1pt] (t22) {$t_{2.2}$};
+  \foreach \a/\b in {P/S1,P/S2,S1/t11,S1/t12,S2/t21,S2/t22} \draw[link] (\a) -- (\b);
+  \node[lbl, left=6mm of P] {Process};
+  \node[lbl, left=4mm of S1] {Subprocess};
+  \node[lbl, left=3mm of t11] {Task};
+  \node[doc, right=22mm of S2, minimum height=26mm, minimum width=16mm] (G) {};
+  \node[lbl, above=1mm of G] {Regulation $G$};
+  \node[draw=figgreen, line width=1pt, fill=white, minimum width=12mm, minimum height=4mm, font=\footnotesize] (r) at ($(G.center)+(0,-8mm)$) {$r$};
+  \draw[hit, ->] (r.west) to[out=180, in=0] (t22.east);
+  \node[lbl] at ($(t22.east)!0.5!(r.west)+(3mm,-7mm)$) {$m(t_{2.2})$};
+\end{tikzpicture}
