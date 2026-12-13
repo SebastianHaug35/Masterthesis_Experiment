@@ -1,5 +1,8 @@
 # Phasen der Agent-Läufe (H1–H4)
 
+> Neu (13.12.2026): H3 für Fall 3/4, H4 (Ordnen) und H6 für Fall 1/3/4 laufen über `src.experiment`, siehe
+> **[EXPERIMENTE.md](EXPERIMENTE.md)**. Die H4-Zeilen unten beschreiben noch den früheren Prozessentwurf.
+
 | | Phase A | Phase B | Phase C |
 | --- | --- | --- | --- |
 | Zweck | Testdurchlauf mit günstigem Modell: Ablauf, Eingaben, Prompts, Kosten und Auswertung prüfen | ein einzelner Testlauf mit Opus 5.5: Anschluss an die Claude-API, Kosten je Lauf, Einstellungen (effort, Werkzeuglimit) prüfen | finale Läufe der Thesis, entscheiden die Hypothesen |

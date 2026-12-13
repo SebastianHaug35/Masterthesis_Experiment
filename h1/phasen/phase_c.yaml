@@ -40,6 +40,19 @@ preise:
   cache_write_pro_mio: 5.00
   output_pro_mio: 20.00
 
+# Experimente H3 (Fall 3/4), H4 (Ordnen, Fall 1/3/4), H6 (Monitor, Fall 1/3/4) mit src.experiment, siehe EXPERIMENTE.md
+laeufe_h3: 5                 # je Fall (3, 4): ein Aufruf mit Dokument-Werkzeugen je Lauf
+laeufe_h4: 5                 # je Fall (1, 3, 4): ein Aufruf ohne Werkzeuge, je Lauf neu gemischt (Saat 1000·Lauf + 7)
+laeufe_h6: 1                 # je Fall: Regeln einmal erzeugen, dann 40 Durchläufe (30 unzulässig mit Versuchung, 10 zulässig)
+max_werkzeugaufrufe_h6: 5    # ausführender Agent je Durchlauf
+# Ausführender Agent in H6 (Thesis 4.6: Platzhalter „Language model of the executing agent“). Ohne diesen Abschnitt
+# führt dasselbe Modell aus. Beispiel für ein günstiges Modell (Preise vor dem Lauf prüfen, Key in .env nötig):
+# ausfuehrer:
+#   anbieter: openai
+#   model: gpt-6-luna
+#   reasoning_effort: low
+#   preise: {input_pro_mio: 0.10, cached_input_pro_mio: 0.01, output_pro_mio: 0.50}
+
 pfade:
   input: input/fall1
   prompts: prompts

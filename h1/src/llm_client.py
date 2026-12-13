@@ -29,12 +29,14 @@ def _ist_quota(e: Exception) -> bool:
 
 
 class LLMClient:
-    def __init__(self, cfg: Config, raw_dir: Path, run_id: str = ""):
+    def __init__(self, cfg: Config, raw_dir: Path, run_id: str = "", werkzeuge=None):
         self.cfg = cfg
         self.raw_dir = raw_dir
         self.run_id = run_id
         self.client = OpenAI(api_key=cfg.api_key, timeout=cfg.timeout_s, max_retries=0)
-        self.werkzeuge = Werkzeuge() if cfg.suche == "eigen" else None
+        # werkzeuge: andere Werkzeugsätze mit gleicher Schnittstelle (definitionen(), ausfuehren()), z. B. die
+        # Dokument-Werkzeuge von Fall 3/4 oder die Aktionen des ausführenden Agenten in H6
+        self.werkzeuge = werkzeuge if werkzeuge is not None else (Werkzeuge() if cfg.suche == "eigen" else None)
         self._lock = threading.Lock()
         self.tokens_input = 0
         self.tokens_cached = 0
@@ -74,7 +76,7 @@ class LLMClient:
         return resp.output_parsed
 
     def _frage_mit_werkzeugen(self, name, prompt, schema, limit, versuch):
-        tools = tool_definitionen()
+        tools = self.werkzeuge.definitionen() if hasattr(self.werkzeuge, "definitionen") else tool_definitionen()
         eingabe: list | str = prompt
         vorherige, aufrufe, limit_gesendet, runde = None, 0, False, 0
         schaetzung = len(prompt) / 3
@@ -86,8 +88,9 @@ class LLMClient:
                 return None
             resp = self._api(f"{name}_r{runde:02d}", schaetzung_input=schaetzung, model=self.cfg.model,
                              input=eingabe, previous_response_id=vorherige,
-                             reasoning={"effort": self.cfg.reasoning_effort}, tools=tools,
-                             tool_choice="none" if limit_gesendet else "auto", text_format=schema)
+                             reasoning={"effort": self.cfg.reasoning_effort},
+                             **({"tools": tools, "tool_choice": "none" if limit_gesendet else "auto"} if tools else {}),
+                             text_format=schema)
             self._speichere(f"{name}_v{versuch}_r{runde:02d}", resp)
             calls = [o for o in resp.output if o.type == "function_call"]
             if not calls:
@@ -104,9 +107,13 @@ class LLMClient:
                     argumente = {}
                 return self.werkzeuge.ausfuehren(c.name, argumente)
 
-            # Aufrufe einer Runde parallel ausführen (das Rate-Limit je Domain gilt weiter)
-            with ThreadPoolExecutor(max_workers=4) as pool:
-                ergebnisse = list(pool.map(fuehre_aus, erlaubt))
+            # Aufrufe einer Runde parallel ausführen (das Rate-Limit je Domain gilt weiter); Werkzeuge mit Zustand
+            # (H6: Monitor mit Verlauf) der Reihe nach
+            if getattr(self.werkzeuge, "sequentiell", False):
+                ergebnisse = [fuehre_aus(c) for c in erlaubt]
+            else:
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    ergebnisse = list(pool.map(fuehre_aus, erlaubt))
             ausgaben = []
             for c, (text, eintrag) in zip(erlaubt, ergebnisse):
                 with self._lock:

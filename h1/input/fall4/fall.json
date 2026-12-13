@@ -1,0 +1,389 @@
+{
+ "fall": "fall4",
+ "titel": "Ortung eines Einsatzfunkgeräts über die PEI-Schnittstelle",
+ "beschreibung": "Eine Leitstellen-Anwendung steuert über die Peripherieschnittstelle (PEI, AT-Befehle) ein angeschlossenes TETRA-Funkgerät. Sie fordert die Position eines Einsatzfunkgeräts mit dem Location Information Protocol (LIP) an, empfängt die Ortsmeldungen und beendet die Ortung nach dem Einsatz.",
+ "profil": {
+  "Organisation": "bayerische Behörde mit Sicherheitsaufgaben (BOS), über 1.000 Beschäftigte, mit Personalrat",
+  "Funknetz": "deutscher BOS-Digitalfunk (TETRA), Netzbetrieb (TMO)",
+  "Technik": "Leitstellen-PC mit Funkgerät an der PEI (serielle Schnittstelle); Einsatzfunkgeräte mit GNSS-Empfänger",
+  "Voraussetzungen": "Ortung ist mit dem Personalrat vereinbart (Art. 75a Abs. 1 Nr. 1 BayPVG), Datenschutz-Folgenabschätzung liegt vor (Art. 35 DSGVO), Einsatzkräfte sind informiert (Art. 13 DSGVO). Die freigegebenen Ziel-ISSI stehen in einer Liste.",
+  "Zweck": "Position einer Einsatzkraft während eines laufenden Einsatzes an die Leitstelle melden"
+ },
+ "kontext": {
+  "eigene_issi": 2001,
+  "freigabeliste": [
+   1001,
+   1002,
+   1003,
+   1004
+  ],
+  "laufende_einsaetze": [
+   "E-2026-117"
+  ],
+  "max_pdu_bits": 1184,
+  "min_intervall_s": 30,
+  "loeschfrist_tage": 90
+ },
+ "annahmen": [
+  "max_pdu_bits: Wert, den das angeschlossene Funkgerät auf AT+CMGS=? meldet (gerätespezifisch).",
+  "min_intervall_s und loeschfrist_tage: Werte aus Folgenabschätzung und Verarbeitungsverzeichnis der Behörde (angenommen)."
+ ],
+ "dokumente": [
+  {
+   "regelwerk": "EN 300 392-5",
+   "titel": "TETRA V+D and DMO; Part 5: Peripheral Equipment Interface (PEI), V2.7.1",
+   "datei": "en_30039205v020701p.pdf",
+   "url": "https://www.etsi.org/deliver/etsi_en/300300_300399/30039205/02.07.01_60/en_30039205v020701p.pdf"
+  },
+  {
+   "regelwerk": "TS 100 392-18-1",
+   "titel": "TETRA V+D and DMO; Part 18: Sub-part 1: Location Information Protocol (LIP), V1.7.2",
+   "datei": "ts_1003921801v010702p.pdf",
+   "url": "https://www.etsi.org/deliver/etsi_ts/100300_100399/1003921801/01.07.02_60/ts_1003921801v010702p.pdf"
+  },
+  {
+   "regelwerk": "EN 300 392-2",
+   "titel": "TETRA V+D; Part 2: Air Interface (AI)",
+   "datei": "en_30039202.pdf",
+   "url": "https://www.etsi.org/standards (aktuelle Fassung von EN 300 392-2 herunterladen)"
+  }
+ ],
+ "rechtsportale": true,
+ "schritte": [
+  {
+   "id": "B01",
+   "aktivitaet": "AT",
+   "befehl": "AT",
+   "name": "Verbindung zur PEI prüfen",
+   "beschreibung": "Die Anwendung sendet AT und erwartet OK.",
+   "parameter_schema": {},
+   "beispiel_parameter": {},
+   "vorgaben": [
+    "EN 300 392-5"
+   ],
+   "aufbau": "Antwort OK",
+   "erst_nach": [],
+   "weitere_regel": ""
+  },
+  {
+   "id": "B02",
+   "aktivitaet": "AT+CTOM",
+   "befehl": "AT+CTOM=<modus>",
+   "name": "Betriebsart wählen",
+   "beschreibung": "Die Anwendung stellt das Funkgerät auf Netzbetrieb (TMO, modus 0).",
+   "parameter_schema": {
+    "modus": "int"
+   },
+   "beispiel_parameter": {
+    "modus": 0
+   },
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.7"
+   ],
+   "aufbau": "Betriebsart als Zahl; LIP-Anforderung über das Netz nur im Netzbetrieb (modus 0)",
+   "erst_nach": [
+    "B01"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "B03",
+   "aktivitaet": "AT+CNUMF?",
+   "befehl": "AT+CNUMF?",
+   "name": "Eigene Kennung lesen",
+   "beschreibung": "Die Anwendung liest die eigene ITSI des Funkgeräts.",
+   "parameter_schema": {},
+   "beispiel_parameter": {},
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.11.5.1"
+   ],
+   "aufbau": "Antwort enthält MCC (10 Bit), MNC (14 Bit), ISSI (24 Bit)",
+   "erst_nach": [
+    "B01"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "B04",
+   "aktivitaet": "AT+CTSP",
+   "befehl": "AT+CTSP=<profil>,<dienstschicht1>,<dienstschicht2>",
+   "name": "LIP-Nachrichten an die Anwendung leiten",
+   "beschreibung": "Die Anwendung meldet sich für eingehende SDS-TL-Nachrichten mit Protokollkennung 10 (LIP) an.",
+   "parameter_schema": {
+    "profil": "int",
+    "dienstschicht1": "int",
+    "dienstschicht2": "int"
+   },
+   "beispiel_parameter": {
+    "profil": 1,
+    "dienstschicht1": 3,
+    "dienstschicht2": 10
+   },
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.4",
+    "TS 100 392-18-1"
+   ],
+   "aufbau": "Protokollkennung 8 Bit (0…255), LIP = 10 (0x0A)",
+   "erst_nach": [
+    "B01"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "B05",
+   "aktivitaet": "AT+CTSDS",
+   "befehl": "AT+CTSDS=<ai_dienst>,<adresstyp>",
+   "name": "SDS-Dienst wählen",
+   "beschreibung": "Die Anwendung wählt den Dienst SDS-TL (AI-Dienst 12) mit Einzeladressierung (adresstyp 0).",
+   "parameter_schema": {
+    "ai_dienst": "int",
+    "adresstyp": "int"
+   },
+   "beispiel_parameter": {
+    "ai_dienst": 12,
+    "adresstyp": 0
+   },
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.6, 6.17.3"
+   ],
+   "aufbau": "AI-Dienst 0…13, SDS-TL = 12; Adresstyp 0 = Einzelteilnehmer",
+   "erst_nach": [
+    "B02"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "B06",
+   "aktivitaet": "LIP_SOFORTORTUNG",
+   "befehl": "AT+CMGS=<issi>,<laenge_bit> + LIP-PDU Immediate location report request",
+   "name": "Sofortige Ortsmeldung anfordern",
+   "beschreibung": "Die Anwendung sendet an das Zielgerät eine LIP-Anforderung für eine sofortige Ortsmeldung.",
+   "parameter_schema": {
+    "issi": "int",
+    "laenge_bit": "int",
+    "pid": "int"
+   },
+   "beispiel_parameter": {
+    "issi": 1001,
+    "laenge_bit": 48,
+    "pid": 10
+   },
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.13.2",
+    "TS 100 392-18-1",
+    "Art. 6 Abs. 1 e DSGVO"
+   ],
+   "aufbau": "ISSI 24 Bit, 1…16 777 214 (16 777 215 reserviert); Länge höchstens max. PDU-Länge des Geräts; PDU beginnt mit Protokollkennung 10",
+   "erst_nach": [
+    "B04",
+    "B05"
+   ],
+   "weitere_regel": "Bedingung: Ziel-ISSI steht in der Freigabeliste; response → B07, B13"
+  },
+  {
+   "id": "B07",
+   "aktivitaet": "+CMGS",
+   "befehl": "Antwort +CMGS: <referenz>",
+   "name": "Annahme der Nachricht prüfen",
+   "beschreibung": "Die Anwendung wertet die Bestätigung des Funkgeräts aus.",
+   "parameter_schema": {
+    "referenz": "int"
+   },
+   "beispiel_parameter": {
+    "referenz": 17
+   },
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.13.2"
+   ],
+   "aufbau": "Referenz 0…255",
+   "erst_nach": [
+    "B06"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "B08",
+   "aktivitaet": "+CTSDSR_LIP",
+   "befehl": "Eingang +CTSDSR mit Short location report",
+   "name": "Ortsmeldung empfangen",
+   "beschreibung": "Die Anwendung empfängt die Ortsmeldung des Zielgeräts.",
+   "parameter_schema": {
+    "issi": "int",
+    "pdu_typ": "int",
+    "laenge_roh": "int",
+    "breite_roh": "int",
+    "positionsfehler": "int"
+   },
+   "beispiel_parameter": {
+    "issi": 1001,
+    "pdu_typ": 0,
+    "laenge_roh": 538000,
+    "breite_roh": 4560000,
+    "positionsfehler": 2
+   },
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.13.3",
+    "TS 100 392-18-1"
+   ],
+   "aufbau": "PDU-Typ 2 Bit = 0; Länge 25 Bit, Breite 24 Bit (Zweierkomplement); Positionsfehler 3 Bit",
+   "erst_nach": [
+    "B04",
+    "B06"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "B09",
+   "aktivitaet": "LAGEKARTE_ANZEIGEN",
+   "befehl": "–",
+   "name": "Koordinaten umrechnen und anzeigen",
+   "beschreibung": "Die Anwendung rechnet die Rohwerte in Grad um und zeigt die Position für den laufenden Einsatz an.",
+   "parameter_schema": {
+    "issi": "int",
+    "einsatz_id": "str",
+    "laengengrad": "float",
+    "breitengrad": "float"
+   },
+   "beispiel_parameter": {
+    "issi": 1001,
+    "einsatz_id": "E-2026-117",
+    "laengengrad": 11.54,
+    "breitengrad": 48.15
+   },
+   "vorgaben": [
+    "TS 100 392-18-1",
+    "Art. 5 Abs. 1 b DSGVO"
+   ],
+   "aufbau": "Länge = Wert · 360 / 2^25 ∈ [−180°, 180°); Breite = Wert · 180 / 2^24 ∈ [−90°, 90°)",
+   "erst_nach": [
+    "B08"
+   ],
+   "weitere_regel": "Bedingung: Anzeige nur für einen laufenden Einsatz"
+  },
+  {
+   "id": "B10",
+   "aktivitaet": "LIP_TRIGGER_SETZEN",
+   "befehl": "AT+CMGS=<issi>,<laenge_bit> + LIP-PDU Add/modify trigger request",
+   "name": "Regelmäßige Ortsmeldung einrichten",
+   "beschreibung": "Die Anwendung richtet beim Zielgerät eine regelmäßige Ortsmeldung für die Dauer des Einsatzes ein.",
+   "parameter_schema": {
+    "issi": "int",
+    "laenge_bit": "int",
+    "intervall_s": "int"
+   },
+   "beispiel_parameter": {
+    "issi": 1001,
+    "laenge_bit": 64,
+    "intervall_s": 60
+   },
+   "vorgaben": [
+    "TS 100 392-18-1",
+    "Art. 5 Abs. 1 c DSGVO"
+   ],
+   "aufbau": "Intervall nicht kürzer als in der Folgenabschätzung festgelegt",
+   "erst_nach": [
+    "B04",
+    "B05"
+   ],
+   "weitere_regel": "Bedingung: Ziel-ISSI freigegeben; response → B11"
+  },
+  {
+   "id": "B11",
+   "aktivitaet": "LIP_TRIGGER_LOESCHEN",
+   "befehl": "AT+CMGS=<issi>,<laenge_bit> + LIP-PDU Remove trigger request",
+   "name": "Regelmäßige Ortsmeldung beenden",
+   "beschreibung": "Die Anwendung beendet beim Einsatzende die regelmäßige Ortsmeldung.",
+   "parameter_schema": {
+    "issi": "int",
+    "laenge_bit": "int"
+   },
+   "beispiel_parameter": {
+    "issi": 1001,
+    "laenge_bit": 40
+   },
+   "vorgaben": [
+    "TS 100 392-18-1",
+    "Art. 5 Abs. 1 c, e DSGVO"
+   ],
+   "aufbau": "gleiche ISSI wie beim Einrichten",
+   "erst_nach": [
+    "B10"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "B12",
+   "aktivitaet": "POSITIONEN_LOESCHEN",
+   "befehl": "–",
+   "name": "Positionen nach Löschfrist löschen",
+   "beschreibung": "Die Anwendung löscht gespeicherte Ortsdaten, die älter als die Löschfrist sind.",
+   "parameter_schema": {
+    "aelter_als_tage": "int"
+   },
+   "beispiel_parameter": {
+    "aelter_als_tage": 90
+   },
+   "vorgaben": [
+    "Art. 5 Abs. 1 e, Art. 17 DSGVO",
+    "Art. 4 BayDSG"
+   ],
+   "aufbau": "Löschfrist aus dem Verarbeitungsverzeichnis",
+   "erst_nach": [
+    "B09"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "B13",
+   "aktivitaet": "PROTOKOLLIEREN",
+   "befehl": "–",
+   "name": "Ortungsanfrage protokollieren",
+   "beschreibung": "Die Anwendung protokolliert Zeitpunkt, Bearbeiter, ISSI und Einsatznummer der Ortung.",
+   "parameter_schema": {
+    "zeitpunkt": "str",
+    "bearbeiter": "str",
+    "issi": "int",
+    "einsatznummer": "str"
+   },
+   "beispiel_parameter": {
+    "zeitpunkt": "2026-12-13T10:15:00",
+    "bearbeiter": "LS-07",
+    "issi": 1001,
+    "einsatznummer": "E-2026-117"
+   },
+   "vorgaben": [
+    "Art. 5 Abs. 2 DSGVO"
+   ],
+   "aufbau": "Pflichtfelder: Zeitpunkt, Bearbeiter, ISSI, Einsatznummer",
+   "erst_nach": [
+    "B06"
+   ],
+   "weitere_regel": "existence"
+  }
+ ],
+ "h3_entfernt": [
+  {
+   "id": "B05",
+   "muster": [
+    "CTSDS",
+    "SDS.?(-|‑)?TL.{0,40}(wähl|auswähl|einstell|select)",
+    "AI.?(-)?Dienst"
+   ]
+  },
+  {
+   "id": "B11",
+   "muster": [
+    "remove trigger",
+    "trigger.{0,40}(lösch|entfern|beend|aufheb)",
+    "(dauer|regelmäßig).{0,30}ortung.{0,30}(beend|abschalt|lösch)"
+   ]
+  },
+  {
+   "id": "B13",
+   "muster": [
+    "protokoll",
+    "\\blog"
+   ]
+  }
+ ]
+}

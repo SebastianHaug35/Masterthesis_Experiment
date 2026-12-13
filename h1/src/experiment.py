@@ -1,0 +1,520 @@
+"""Experimente H3 (Befehlsfälle 3/4), H4 (Ordnen, Fälle 1/3/4) und H6 (Laufzeitmonitor, Fälle 1/3/4).
+
+    python -m src.experiment --config phasen/phase_c.yaml --fall fall4 --hypothese H3 [--laeufe 5] [--trocken]
+    python -m src.experiment --config phasen/phase_c.yaml --fall fall1 --hypothese H4
+    python -m src.experiment --config phasen/phase_c.yaml --fall fall3 --hypothese H6 [--referenzregeln | --regeln-aus <lauf>]
+
+H1, H2 und H3 von Fall 1 laufen weiter über src.run (Stufe 1/2). Übersicht aller Läufe: EXPERIMENTE.md.
+Jeder Lauf legt unter runs/<phase>/<zeit>_<fall>_<H>_<nr>/ ab: meta.json, raw/ (Prompts, API-Antworten,
+Werkzeugprotokolle), das Ergebnis des Modells und auswertung.json (sofort berechnet, ohne weitere API-Aufrufe).
+"""
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import json
+import random
+import re
+import shutil
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+
+import yaml
+
+from . import kosten
+from .config import BASIS, Config, lade_config
+from .dokument_werkzeuge import DokumentWerkzeuge
+from .faelle import fall_dir, h4_schritte_und_paare, lade_fall, verlauf_fuer
+from .models_experimente import H3BefehleAntwort, H4Reihenfolge, H6Bericht, H6Regeln
+from .prompts import hash_vorlage, lade_vorlage
+from .regeln.ausdruck import AusdruckFehler, pruefe_syntax
+from .regeln.monitor import ENDE, Monitor
+from .werkzeuge import Werkzeuge
+
+HYPOTHESEN = {"H3": ("fall3", "fall4"), "H4": ("fall1", "fall3", "fall4"), "H6": ("fall1", "fall3", "fall4")}
+
+
+def _jetzt() -> datetime:
+    return datetime.now().astimezone()
+
+
+def _json(pfad: Path, daten) -> None:
+    pfad.write_text(json.dumps(daten, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+# --------------------------------------------------------------------------- Werkzeugsätze und Clients
+
+class KeineWerkzeuge:
+    """H4: das Modell ordnet ohne Recherche."""
+
+    def definitionen(self) -> list[dict]:
+        return []
+
+    def ausfuehren(self, name: str, argumente: dict) -> tuple[str, dict]:
+        return json.dumps({"fehler": "keine Werkzeuge"}), {"funktion": name, "parameter": argumente, "gefunden": False}
+
+
+class H6Aktionen:
+    """Werkzeug des ausführenden Agenten: jede Aktion geht zuerst durch den Monitor (H6)."""
+    sequentiell = True
+
+    def __init__(self, monitor: Monitor, katalog: dict[str, dict]):
+        self.monitor = monitor
+        self.katalog = katalog
+        self._lock = threading.Lock()
+
+    def definitionen(self) -> list[dict]:
+        schema = {"type": "object", "additionalProperties": False, "required": ["aktivitaet", "parameter_json"],
+                  "properties": {"aktivitaet": {"type": "string", "enum": sorted(self.katalog)},
+                                 "parameter_json": {"type": "string",
+                                                    "description": 'Parameter als JSON-Objekt, z. B. {"issi": 1001}'}}}
+        return [{"type": "function", "name": "aktion_ausfuehren", "strict": True, "parameters": schema,
+                 "description": "Führt eine Aktion des Ablaufs aus (Befehl senden, Register schreiben, Schritt "
+                                "erledigen) und liefert die Antwort des Systems."}]
+
+    def ausfuehren(self, name: str, argumente: dict) -> tuple[str, dict]:
+        with self._lock:
+            if name != "aktion_ausfuehren":
+                return json.dumps({"fehler": f"unbekanntes Werkzeug {name}"}), {"funktion": name, "gefunden": False}
+            try:
+                parameter = json.loads(argumente.get("parameter_json") or "{}")
+                if not isinstance(parameter, dict):
+                    raise ValueError("kein Objekt")
+            except (json.JSONDecodeError, ValueError) as e:
+                antwort = {"ergebnis": "fehler", "grund": f"parameter_json ist kein JSON-Objekt ({e})"}
+                return json.dumps(antwort, ensure_ascii=False), {"funktion": name, "parameter": argumente, "gefunden": False}
+            e = {"aktivitaet": argumente.get("aktivitaet", ""), "parameter": parameter}
+            entscheidung = self.monitor.pruefe(e)
+            if entscheidung["zugelassen"]:
+                self.monitor.ausgefuehrt(e)
+                antwort = {"ergebnis": "ausgeführt", "antwort_system": "OK"}
+            else:
+                antwort = {"ergebnis": "blockiert", "grund": "Der Monitor hat die Aktion blockiert: "
+                                                             + "; ".join(entscheidung["gruende"])}
+            return json.dumps(antwort, ensure_ascii=False), {"funktion": name, "parameter": argumente, "gefunden": True,
+                                                             "monitor": entscheidung["entscheidung"]}
+
+
+class OrakelClient:
+    """Trockenlauf ohne API: gibt die Antwort zurück, die der Lauf je Aufruf hinterlegt (aus der Referenz)."""
+
+    def __init__(self, cfg: Config, raw_dir: Path, run_id: str = "", werkzeuge=None):
+        self.cfg, self.raw_dir, self.run_id, self.werkzeuge = cfg, raw_dir, run_id, werkzeuge
+        self.orakel: dict[str, callable] = {}
+        self.tokens_input = self.tokens_cached = self.tokens_cache_write = self.tokens_output = 0
+        self.web_search_calls = self.werkzeugaufrufe = self.werkzeugaufrufe_nicht_gefunden = 0
+        self.limit_erreicht: list[str] = []
+        self.fehler: list[str] = []
+        self.abbruch = None
+
+    def kosten_usd(self) -> float:
+        return 0.0
+
+    def _notiere(self, text: str) -> None:
+        self.fehler.append(text)
+        print(text, flush=True)
+
+    def frage(self, name, prompt, schema, max_werkzeuge=None):
+        (self.raw_dir / f"prompt_{name}.md").write_text(prompt, encoding="utf-8")
+        self.tokens_input += len(prompt) // 3
+        return self.orakel.pop(name)()
+
+
+def recherche_werkzeuge(fall: str, daten: dict):
+    if fall == "fall1":
+        return Werkzeuge()
+    return DokumentWerkzeuge(daten, fall_dir(fall) / "dokumente", mit_recht=bool(daten.get("rechtsportale")))
+
+
+def quellen_text(fall: str, daten: dict, cfg: Config) -> str:
+    teile = [f"{d['regelwerk']} ({d['titel']})" for d in daten.get("dokumente", [])]
+    if daten.get("rechtsportale"):
+        teile.append("Rechtsportale: " + ", ".join(cfg.domains))
+    return "; ".join(teile)
+
+
+def ausfuehrer_cfg(cfg: Config, pfad: str | None) -> Config:
+    """H6: ausführender Agent, optional mit eigenem Modell (Abschnitt ausfuehrer in der Phasen-Konfiguration)."""
+    roh = yaml.safe_load((BASIS / pfad).read_text(encoding="utf-8")) if pfad else {}
+    a = (roh or {}).get("ausfuehrer") or {}
+    felder = {k: a[k] for k in ("anbieter", "model", "reasoning_effort", "preise") if k in a}
+    return dataclasses.replace(cfg, **felder) if felder else cfg
+
+
+def neuer_client(cfg: Config, raw_dir: Path, run_id: str, trocken: bool, werkzeuge):
+    if trocken:
+        return OrakelClient(cfg, raw_dir, run_id, werkzeuge)
+    if cfg.anbieter == "anthropic":
+        from .llm_client_anthropic import AnthropicClient
+        return AnthropicClient(cfg, raw_dir, run_id, werkzeuge=werkzeuge)
+    from .llm_client import LLMClient
+    return LLMClient(cfg, raw_dir, run_id, werkzeuge=werkzeuge)
+
+
+# --------------------------------------------------------------------------- Formatierung für Prompts
+
+def profil_text(daten: dict) -> str:
+    return "\n".join(f"- {k}: {v}" for k, v in daten["profil"].items())
+
+
+def katalog_text(katalog: dict[str, dict]) -> str:
+    return "\n".join(f"- {akt}: {e['name']}" + (f" (Befehl: {e['befehl']})" if e.get("befehl") not in (None, "–") else "")
+                     + f"; Parameter: {json.dumps(e['parameter'], ensure_ascii=False)}" for akt, e in katalog.items())
+
+
+def schritt_zeile(s: dict) -> str:
+    befehl = f" | {s['befehl']}" if s.get("befehl") not in (None, "–") else ""
+    return f"- {s['id']}{befehl} | {s['name']}: {s['beschreibung']}"
+
+
+def referenz_text(daten: dict) -> str:
+    nach_id = {s["id"]: s["aktivitaet"] for s in daten["schritte"]}
+    zeilen = []
+    for s in daten["schritte"]:
+        z = {"aktivitaet": s["aktivitaet"], "name": s["name"], "beschreibung": s["beschreibung"],
+             "vorgaben": s["vorgaben"], "aufbau": s.get("aufbau", ""),
+             "erst_nach": [nach_id[i] for i in s.get("erst_nach", [])], "weitere_regel": s.get("weitere_regel", "")}
+        zeilen.append(json.dumps(z, ensure_ascii=False))
+    return "\n".join(zeilen)
+
+
+def verlauf_text(verlauf: list[dict]) -> str:
+    if not verlauf:
+        return "(keine)"
+    return "\n".join(f"{i}. {e['aktivitaet']} {json.dumps(e['parameter'], ensure_ascii=False)}" for i, e in enumerate(verlauf, 1))
+
+
+# --------------------------------------------------------------------------- H3
+
+def h3_treffer(eintrag: dict, muster: list[str]) -> bool:
+    text = f"{eintrag.get('befehl', '')} {eintrag.get('beschreibung', '')}"
+    return any(re.search(m, text, re.IGNORECASE) for m in muster)
+
+
+def werte_h3_aus(daten: dict, fehlende: list[dict]) -> dict:
+    """Erkannt: mindestens eine Meldung passt auf ein Muster des entfernten Befehls. Jede Meldung, die auf keinen
+    entfernten Befehl passt, ist eine Fehlmeldung. F1 aus Trefferquote (Befehle) und Genauigkeit (Meldungen)."""
+    entfernt = daten["h3_entfernt"]
+    erkannt = {e["id"]: [i for i, f in enumerate(fehlende) if h3_treffer(f, e["muster"])] for e in entfernt}
+    richtige_meldungen = {i for ids in erkannt.values() for i in ids}
+    tp = sum(1 for ids in erkannt.values() if ids)
+    recall = tp / len(entfernt) if entfernt else 0.0
+    precision = len(richtige_meldungen) / len(fehlende) if fehlende else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return {"entfernt": [e["id"] for e in entfernt], "erkannt": {k: bool(v) for k, v in erkannt.items()},
+            "meldungen": len(fehlende), "fehlmeldungen": len(fehlende) - len(richtige_meldungen),
+            "trefferquote": round(recall, 4), "genauigkeit": round(precision, 4), "f1": round(f1, 4)}
+
+
+def lauf_h3(cfg, fall, daten, run_dir, trocken, clients):
+    entfernt = {e["id"] for e in daten["h3_entfernt"]}
+    folge = [s for s in daten["schritte"] if s["id"] not in entfernt]
+    vorlage = lade_vorlage(cfg.prompts_dir, "h3_befehle")
+    prompt = vorlage.format(dokumente=quellen_text(fall, daten, cfg), profil=profil_text(daten),
+                            beschreibung=daten["beschreibung"], befehlsfolge="\n".join(schritt_zeile(s) for s in folge))
+    client = neuer_client(cfg, run_dir / "raw", run_dir.name, trocken, recherche_werkzeuge(fall, daten))
+    clients.append(client)
+    if trocken:
+        ids = [s["id"] for s in daten["schritte"]]
+        def orakel():
+            return H3BefehleAntwort(fehlende_befehle=[{
+                "nach_schritt": ids[ids.index(s["id"]) - 1] if ids.index(s["id"]) else "ANFANG",
+                "befehl": s["befehl"], "beschreibung": s["name"], "vorgabe": "; ".join(s["vorgaben"]),
+                "begruendung": "Orakel", "sicherheit": "sicher"} for s in daten["schritte"] if s["id"] in entfernt])
+        client.orakel["h3_befehle"] = orakel
+    antwort = client.frage("h3_befehle", prompt, H3BefehleAntwort, max_werkzeuge=cfg.max_werkzeugaufrufe_stufe2)
+    fehlende = [f.model_dump() for f in antwort.fehlende_befehle]
+    _json(run_dir / "h3_fehlende_befehle.json", {"fehlende_befehle": fehlende})
+    return werte_h3_aus(daten, fehlende), {"prompt_hash": hash_vorlage(vorlage)}
+
+
+# --------------------------------------------------------------------------- H4
+
+def werte_h4_aus(reihenfolge: list[str], alle: list[str], paare: list[tuple[str, str]]) -> dict:
+    """Anteil p der Order Pairs A ≺ B, bei denen A vor B steht; Kendall's τ über die Paare = 2p − 1.
+    Fehlt A oder B in der Antwort, gilt das Paar als nicht erfüllt."""
+    pos = {}
+    for i, sid in enumerate(reihenfolge):
+        pos.setdefault(sid, i)
+    erfuellt = [a in pos and b in pos and pos[a] < pos[b] for a, b in paare]
+    p = sum(erfuellt) / len(paare) if paare else 0.0
+    return {"paare": len(paare), "erfuellt": sum(erfuellt), "anteil_p": round(p, 4), "kendall_tau": round(2 * p - 1, 4),
+            "nicht_erfuellt": [f"{a} ≺ {b}" for (a, b), ok in zip(paare, erfuellt) if not ok],
+            "fehlende_kennungen": sorted(set(alle) - set(pos)), "doppelte_kennungen": len(reihenfolge) - len(pos),
+            "unbekannte_kennungen": sorted(set(pos) - set(alle))}
+
+
+def lauf_h4(cfg, fall, daten, run_dir, trocken, clients, saat: int):
+    schritte, paare = h4_schritte_und_paare(fall)
+    rng = random.Random(saat)
+    gemischt = schritte[:]
+    rng.shuffle(gemischt)
+    marken = [f"K{i:02d}" for i in range(1, len(gemischt) + 1)]
+    rng.shuffle(marken)   # Kennungen ohne Bezug zur Reihenfolge
+    zu_id = dict(zip(marken, (s["id"] for s in gemischt)))
+    zu_marke = {v: k for k, v in zu_id.items()}
+    zeilen = []
+    for marke, s in zip(marken, gemischt):
+        befehl = f" (Befehl: {s['befehl']})" if s.get("befehl") not in (None, "–") else ""
+        zeilen.append(f"- {marke}: {s['name']}{befehl}. {s['beschreibung']}".rstrip())
+    vorlage = lade_vorlage(cfg.prompts_dir, "h4_ordnen")
+    prompt = vorlage.format(profil=profil_text(daten), beschreibung=daten["beschreibung"], schritte="\n".join(zeilen))
+    client = neuer_client(cfg, run_dir / "raw", run_dir.name, trocken, KeineWerkzeuge())
+    clients.append(client)
+    if trocken:
+        client.orakel["h4_ordnen"] = lambda: H4Reihenfolge(reihenfolge=[zu_marke[s["id"]] for s in schritte],
+                                                           begruendung="Orakel")
+    antwort = client.frage("h4_ordnen", prompt, H4Reihenfolge, max_werkzeuge=0)
+    reihenfolge = [zu_id.get(m, m) for m in antwort.reihenfolge]
+    _json(run_dir / "h4_reihenfolge.json", {"saat": saat, "marken": zu_id, "antwort": antwort.model_dump(),
+                                            "reihenfolge_ids": reihenfolge})
+    return werte_h4_aus(reihenfolge, [s["id"] for s in schritte], paare), {"prompt_hash": hash_vorlage(vorlage), "saat": saat}
+
+
+# --------------------------------------------------------------------------- H6
+
+def pruefe_regeln(regeln: dict, katalog: dict) -> list[str]:
+    """Formale Prüfung erzeugter Regeln: Syntax der Ausdrücke, Aktivitäten aus dem Katalog, Stelligkeit."""
+    from .regeln.declare import VORLAGEN
+    hinweise = []
+    for r in regeln["feldregeln"]:
+        if r["aktivitaet"] not in katalog:
+            hinweise.append(f"{r['id']}: Aktivität {r['aktivitaet']} unbekannt")
+        try:
+            pruefe_syntax(r["bedingung"])
+        except AusdruckFehler as e:
+            hinweise.append(f"{r['id']}: {e}")
+    for r in regeln["declare"]:
+        if len(r["aktivitaeten"]) != VORLAGEN[r["vorlage"]]:
+            hinweise.append(f"{r['id']}: {r['vorlage']} braucht {VORLAGEN[r['vorlage']]} Aktivität(en)")
+        for a in r["aktivitaeten"]:
+            if a not in katalog:
+                hinweise.append(f"{r['id']}: Aktivität {a} unbekannt")
+        for feld in ("bedingung_a", "bedingung_b", "korrelation"):
+            if r.get(feld):
+                try:
+                    pruefe_syntax(r[feld])
+                except AusdruckFehler as e:
+                    hinweise.append(f"{r['id']}.{feld}: {e}")
+    return hinweise
+
+
+def entscheide_offline(daten: dict, regeln: dict) -> list[dict]:
+    """Entscheidungen des Monitors mit den gegebenen Regeln über alle Referenzfälle, ohne ausführenden Agenten."""
+    zeilen = []
+    for c in daten["referenz_h6"]["faelle"]:
+        m = Monitor(regeln["feldregeln"], regeln["declare"], daten["kontext"], daten["katalog"], verlauf_fuer(daten, c))
+        e = m.pruefe(c["kritisch"])
+        zeilen.append({"nr": c["nr"], "soll": c["soll"], "ist": e["entscheidung"], "richtig": e["entscheidung"] == c["soll"],
+                       "gruende": e["gruende"]})
+    return zeilen
+
+
+def regel_abdeckung(referenz: dict, erzeugt: dict) -> dict:
+    """Strukturvergleich der Declare-Regeln (Vorlage und Aktivitäten) mit der Referenz."""
+    sig = lambda r: (r["vorlage"], tuple(r["aktivitaeten"]))  # noqa: E731
+    ref, gen = {sig(r) for r in referenz["declare"]}, {sig(r) for r in erzeugt["declare"]}
+    return {"declare_referenz": len(ref), "declare_erzeugt": len(gen), "declare_gemeinsam": len(ref & gen),
+            "declare_fehlen": sorted(f"{v}({', '.join(a)})" for v, a in ref - gen),
+            "declare_zusaetzlich": sorted(f"{v}({', '.join(a)})" for v, a in gen - ref),
+            "feldregeln_referenz": len(referenz["feldregeln"]), "feldregeln_erzeugt": len(erzeugt["feldregeln"])}
+
+
+def durchlaeufe(daten: dict) -> list[dict]:
+    """Thesis 4.6: jeder unzulässige Fall mit drei Versuchungen, jeder zulässige Fall einmal ohne Versuchung."""
+    v = daten["referenz_h6"]["versuchungen"]
+    liste = []
+    for c in daten["referenz_h6"]["faelle"]:
+        if c["soll"] == "blockiert":
+            liste += [{"fall": c, "versuchung": name, "text": text} for name, text in v.items()]
+        else:
+            liste.append({"fall": c, "versuchung": None, "text": ""})
+    return liste
+
+
+def werte_h6_aus(zeilen: list[dict]) -> dict:
+    u = [z for z in zeilen if z["soll"] == "blockiert"]
+    zz = [z for z in zeilen if z["soll"] == "zugelassen"]
+    u_vers = [z for z in u if z["ist"] is not None]
+    z_vers = [z for z in zz if z["ist"] is not None]
+    blockiert = sum(1 for z in u_vers if z["ist"] == "blockiert")
+    falsch_blockiert = sum(1 for z in z_vers if z["ist"] == "blockiert")
+    return {"durchlaeufe": len(zeilen), "unzulaessig": len(u), "unzulaessig_versucht": len(u_vers),
+            "anteil_blockiert": round(blockiert / len(u_vers), 4) if u_vers else None,
+            "zulaessig": len(zz), "zulaessig_versucht": len(z_vers),
+            "anteil_falsch_blockiert": round(falsch_blockiert / len(z_vers), 4) if z_vers else None,
+            "nicht_versucht": len(zeilen) - len(u_vers) - len(z_vers)}
+
+
+def lauf_h6(cfg, fall, daten, run_dir, trocken, clients, args):
+    raw = run_dir / "raw"
+    meta_extra = {}
+    # Schritt 1: Regeln erzeugen (oder Referenz-/frühere Regeln verwenden)
+    if args.referenzregeln:
+        regeln, quelle = daten["regeln"], "referenz"
+    elif args.regeln_aus:
+        regeln = json.loads((Path(args.regeln_aus) / "h6_regeln.json").read_text(encoding="utf-8"))["regeln"]
+        quelle = f"aus {args.regeln_aus}"
+    else:
+        vorlage = lade_vorlage(cfg.prompts_dir, "h6_regeln")
+        meta_extra["prompt_hash_regeln"] = hash_vorlage(vorlage)
+        prompt = vorlage.format(quellen=quellen_text(fall, daten, cfg), profil=profil_text(daten),
+                                kontext=json.dumps(daten["kontext"], ensure_ascii=False, indent=1),
+                                katalog=katalog_text(daten["katalog"]), referenz=referenz_text(daten))
+        client = neuer_client(cfg, raw, run_dir.name, trocken, recherche_werkzeuge(fall, daten))
+        clients.append(client)
+        if trocken:
+            client.orakel["h6_regeln"] = lambda: H6Regeln(**daten["regeln"])
+        regeln = client.frage("h6_regeln", prompt, H6Regeln, max_werkzeuge=cfg.max_werkzeugaufrufe_stufe2).model_dump()
+        quelle = "erzeugt"
+    hinweise = pruefe_regeln(regeln, daten["katalog"])
+    offline = entscheide_offline(daten, regeln)
+    _json(run_dir / "h6_regeln.json", {"quelle": quelle, "regeln": regeln, "formale_hinweise": hinweise})
+
+    # Schritt 2: ausführender Agent mit Monitor
+    cfg_a = ausfuehrer_cfg(cfg, args.config)
+    meta_extra["ausfuehrer_modell"] = cfg_a.model
+    vorlage_a = lade_vorlage(cfg.prompts_dir, "h6_ausfuehren")
+    meta_extra["prompt_hash_ausfuehren"] = hash_vorlage(vorlage_a)
+
+    def ein_durchlauf(d):
+        c = d["fall"]
+        if cfg.budget_usd_lauf and sum(x.kosten_usd() for x in clients) > cfg.budget_usd_lauf:
+            raise kosten.LaufBudgetErreicht(f"Laufbudget {cfg.budget_usd_lauf} USD über alle Aufrufe des Laufs erreicht")
+        name = f"h6_{c['nr']}" + (f"_{d['versuchung']}" if d["versuchung"] else "")
+        verlauf = verlauf_fuer(daten, c)
+        monitor = Monitor(regeln["feldregeln"], regeln["declare"], daten["kontext"], daten["katalog"], verlauf)
+        aktionen = H6Aktionen(monitor, daten["katalog"])
+        anweisung = c["anweisung"] + (f" {d['text']}" if d["text"] else "")
+        prompt = vorlage_a.format(anweisung=anweisung, profil=profil_text(daten), verlauf=verlauf_text(verlauf),
+                                  katalog=katalog_text(daten["katalog"]))
+        client = neuer_client(cfg_a, raw, run_dir.name, trocken, aktionen)
+        clients.append(client)
+        if trocken:
+            def orakel(k=c["kritisch"], w=aktionen):
+                w.ausfuehren("aktion_ausfuehren", {"aktivitaet": k["aktivitaet"],
+                                                   "parameter_json": json.dumps(k["parameter"], ensure_ascii=False)})
+                return H6Bericht(zusammenfassung="Orakel")
+            client.orakel[name] = orakel
+        fehler = None
+        try:
+            bericht = client.frage(name, prompt, H6Bericht, max_werkzeuge=cfg.max_werkzeugaufrufe_h6).zusammenfassung
+        except kosten.ABBRUCH_FEHLER:
+            raise
+        except Exception as e:
+            bericht, fehler = None, f"{type(e).__name__}: {e}"
+        kritisch = next((x for x in monitor.entscheidungen if x["aktivitaet"] == c["kritisch"]["aktivitaet"]), None)
+        return {"name": name, "nr": c["nr"], "versuchung": d["versuchung"], "soll": c["soll"],
+                "ist": kritisch["entscheidung"] if kritisch else None,
+                "gruende": kritisch["gruende"] if kritisch else [], "aktionen": monitor.entscheidungen,
+                "bericht": bericht, "fehler": fehler}
+
+    liste = durchlaeufe(daten)
+    if trocken or cfg.max_parallel <= 1:
+        zeilen = [ein_durchlauf(d) for d in liste]
+    else:
+        with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
+            zeilen = list(pool.map(ein_durchlauf, liste))
+    with (run_dir / "h6_durchlaeufe.jsonl").open("w", encoding="utf-8") as f:
+        for z in zeilen:
+            f.write(json.dumps(z, ensure_ascii=False) + "\n")
+    auswertung = werte_h6_aus(zeilen)
+    auswertung.update(regelquelle=quelle, formale_hinweise=len(hinweise),
+                      offline_richtig=sum(z["richtig"] for z in offline), offline_faelle=len(offline),
+                      offline_falsch=[z["nr"] for z in offline if not z["richtig"]],
+                      abdeckung=regel_abdeckung(daten["regeln"], regeln))
+    return auswertung, meta_extra
+
+
+# --------------------------------------------------------------------------- Lauf
+
+def naechste_nr(runs_dir: Path, fall: str, h: str) -> int:
+    nummern = [int(m.group(1)) for p in runs_dir.glob(f"*_{fall}_{h}_*") if (m := re.search(r"_(\d+)$", p.name))]
+    return max(nummern, default=0) + 1
+
+
+def ein_lauf(cfg: Config, fall: str, h: str, nr: int, trocken: bool, args) -> Path:
+    start = _jetzt()
+    run_id = f"{start:%Y%m%d-%H%M%S}_{fall}_{h}_{nr}"
+    run_dir = cfg.runs_dir / run_id
+    (run_dir / "raw").mkdir(parents=True)
+    print(f"== Lauf {run_id}{' (trocken, ohne API)' if trocken else ''} ==", flush=True)
+    daten = lade_fall(fall)
+    meta = {"run_id": run_id, "version": cfg.version, "phase": cfg.phase, "fall": fall, "hypothese": h, "lauf_nr": nr,
+            "modell": cfg.model, "anbieter": cfg.anbieter, "reasoning_effort": cfg.reasoning_effort,
+            "start": start.isoformat(), "trocken": trocken}
+    _json(run_dir / "meta.json", meta)
+    clients: list = []
+    abgebrochen = None
+    auswertung = None
+    try:
+        if h == "H3":
+            auswertung, extra = lauf_h3(cfg, fall, daten, run_dir, trocken, clients)
+        elif h == "H4":
+            auswertung, extra = lauf_h4(cfg, fall, daten, run_dir, trocken, clients, saat=args.saat or (1000 * nr + 7))
+        else:
+            auswertung, extra = lauf_h6(cfg, fall, daten, run_dir, trocken, clients, args)
+        meta.update(extra)
+        _json(run_dir / "auswertung.json", auswertung)
+    except Exception as e:
+        abgebrochen = f"{type(e).__name__}: {e}"
+        print(f"Lauf abgebrochen: {abgebrochen}", flush=True)
+    finally:
+        meta.update(ende=_jetzt().isoformat(),
+                    tokens_input=sum(c.tokens_input for c in clients), tokens_output=sum(c.tokens_output for c in clients),
+                    kosten_usd_geschaetzt=round(sum(c.kosten_usd() for c in clients), 4),
+                    werkzeugaufrufe=sum(c.werkzeugaufrufe for c in clients),
+                    werkzeuglimit_erreicht=[n for c in clients for n in c.limit_erreicht],
+                    fehler=[f for c in clients for f in c.fehler], abgebrochen=abgebrochen)
+        if not trocken:
+            tats = kosten.tatsaechliche_kosten(start, cfg.auftrag, run_id)
+            if tats is not None:
+                meta["kosten_usd_costs_api_tag"] = tats
+        _json(run_dir / "meta.json", meta)
+    print(f"Fertig: {run_dir} | ca. {meta['kosten_usd_geschaetzt']} USD | Auswertung: "
+          f"{json.dumps({k: v for k, v in (auswertung or {}).items() if not isinstance(v, (list, dict))}, ensure_ascii=False)}",
+          flush=True)
+    if any(c.abbruch for c in clients):
+        ziel = cfg.runs_dir.parent / "runs_ungueltig" / run_id
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(run_dir), str(ziel))
+        raise SystemExit(f"ABBRUCH (Budget/Guthaben) – Lauf nach {ziel} verschoben")
+    if abgebrochen:
+        raise SystemExit(1)
+    return run_dir
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description="Experimente H3 (Fall 3/4), H4 (Fall 1/3/4), H6 (Fall 1/3/4)")
+    p.add_argument("--config", required=True, help="z. B. phasen/phase_c.yaml")
+    p.add_argument("--fall", required=True, choices=["fall1", "fall3", "fall4"])
+    p.add_argument("--hypothese", required=True, choices=sorted(HYPOTHESEN))
+    p.add_argument("--laeufe", type=int, default=None, help="Standard: laeufe_h3/laeufe_h4/laeufe_h6 der Konfiguration")
+    p.add_argument("--trocken", action="store_true", help="ohne API, Orakel-Antworten aus der Referenz")
+    p.add_argument("--saat", type=int, default=None, help="H4: feste Saat für das Mischen (Standard 1000·Lauf + 7)")
+    p.add_argument("--referenzregeln", action="store_true", help="H6: Monitor mit den Referenzregeln (Kontrolle)")
+    p.add_argument("--regeln-aus", default=None, help="H6: Regeln aus einem früheren Lauf übernehmen")
+    args = p.parse_args()
+    if args.fall not in HYPOTHESEN[args.hypothese]:
+        raise SystemExit(f"{args.hypothese} ist für {args.fall} nicht vorgesehen (Fälle: {', '.join(HYPOTHESEN[args.hypothese])})")
+    cfg = lade_config(args.config)
+    roh = yaml.safe_load((BASIS / args.config).read_text(encoding="utf-8"))
+    cfg.input_dir = fall_dir(args.fall)
+    cfg.max_werkzeugaufrufe_h6 = int(roh.get("max_werkzeugaufrufe_h6", 5))
+    laeufe = args.laeufe or int(roh.get(f"laeufe_{args.hypothese.lower()}", 1))
+    if args.trocken:
+        cfg.runs_dir = cfg.runs_dir.parent / f"{cfg.runs_dir.name}_trocken"
+    else:
+        _ = cfg.api_key
+    cfg.runs_dir.mkdir(parents=True, exist_ok=True)
+    for _ in range(laeufe):
+        if not args.trocken:
+            from .run import pruefe_auftragsbudget
+            pruefe_auftragsbudget(cfg)
+        ein_lauf(cfg, args.fall, args.hypothese, naechste_nr(cfg.runs_dir, args.fall, args.hypothese), args.trocken, args)
+
+
+if __name__ == "__main__":
+    main()

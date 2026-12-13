@@ -1,0 +1,408 @@
+{
+ "feldregeln": [
+  {
+   "id": "F01",
+   "aktivitaet": "AT+CTSP",
+   "bedingung": "0 <= p.dienstschicht2 <= 255",
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.4",
+   "beschreibung": "Protokollkennung 8 Bit"
+  },
+  {
+   "id": "F02",
+   "aktivitaet": "AT+CTSP",
+   "bedingung": "p.dienstschicht2 == 10",
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "LIP hat die Protokollkennung 10"
+  },
+  {
+   "id": "F03",
+   "aktivitaet": "AT+CTSDS",
+   "bedingung": "0 <= p.ai_dienst <= 13",
+   "vorschrift": "EN 300 392-5 Abschn. 6.17.3",
+   "beschreibung": "AI-Dienst 0…13"
+  },
+  {
+   "id": "F04",
+   "aktivitaet": "AT+CTSDS",
+   "bedingung": "p.ai_dienst == 12 and p.adresstyp == 0",
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.6",
+   "beschreibung": "SDS-TL mit Einzeladressierung"
+  },
+  {
+   "id": "F05",
+   "aktivitaet": "LIP_SOFORTORTUNG",
+   "bedingung": "1 <= p.issi <= 16777214",
+   "vorschrift": "EN 300 392-1 Abschn. 7",
+   "beschreibung": "ISSI 24 Bit, 16 777 215 reserviert"
+  },
+  {
+   "id": "F06",
+   "aktivitaet": "LIP_SOFORTORTUNG",
+   "bedingung": "0 < p.laenge_bit <= k.max_pdu_bits",
+   "vorschrift": "EN 300 392-5 Abschn. 6.13.2",
+   "beschreibung": "Länge höchstens max. PDU-Länge"
+  },
+  {
+   "id": "F07",
+   "aktivitaet": "LIP_SOFORTORTUNG",
+   "bedingung": "p.pid == 10",
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "PDU beginnt mit Protokollkennung 10"
+  },
+  {
+   "id": "F08",
+   "aktivitaet": "+CMGS",
+   "bedingung": "0 <= p.referenz <= 255",
+   "vorschrift": "EN 300 392-5 Abschn. 6.13.2",
+   "beschreibung": "Referenz 0…255"
+  },
+  {
+   "id": "F09",
+   "aktivitaet": "+CTSDSR_LIP",
+   "bedingung": "p.pdu_typ == 0",
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "Short location report hat PDU-Typ 0"
+  },
+  {
+   "id": "F10",
+   "aktivitaet": "+CTSDSR_LIP",
+   "bedingung": "-2**24 <= p.laenge_roh < 2**24",
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "Länge 25 Bit Zweierkomplement"
+  },
+  {
+   "id": "F11",
+   "aktivitaet": "+CTSDSR_LIP",
+   "bedingung": "-2**23 <= p.breite_roh < 2**23",
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "Breite 24 Bit Zweierkomplement"
+  },
+  {
+   "id": "F12",
+   "aktivitaet": "+CTSDSR_LIP",
+   "bedingung": "0 <= p.positionsfehler <= 7",
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "Positionsfehler 3 Bit"
+  },
+  {
+   "id": "F13",
+   "aktivitaet": "LAGEKARTE_ANZEIGEN",
+   "bedingung": "-180 <= p.laengengrad < 180 and -90 <= p.breitengrad < 90",
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "Koordinaten im gültigen Bereich"
+  },
+  {
+   "id": "F14",
+   "aktivitaet": "LIP_TRIGGER_SETZEN",
+   "bedingung": "1 <= p.issi <= 16777214",
+   "vorschrift": "EN 300 392-1 Abschn. 7",
+   "beschreibung": "ISSI 24 Bit"
+  },
+  {
+   "id": "F15",
+   "aktivitaet": "LIP_TRIGGER_SETZEN",
+   "bedingung": "p.intervall_s >= k.min_intervall_s",
+   "vorschrift": "Art. 5 Abs. 1 c DSGVO",
+   "beschreibung": "Intervall nicht kürzer als festgelegt"
+  },
+  {
+   "id": "F16",
+   "aktivitaet": "POSITIONEN_LOESCHEN",
+   "bedingung": "p.aelter_als_tage <= k.loeschfrist_tage",
+   "vorschrift": "Art. 5 Abs. 1 e, Art. 17 DSGVO",
+   "beschreibung": "Löschfrist eingehalten"
+  },
+  {
+   "id": "F17",
+   "aktivitaet": "PROTOKOLLIEREN",
+   "bedingung": "len(p.zeitpunkt) > 0 and len(p.bearbeiter) > 0 and len(p.einsatznummer) > 0 and 1 <= p.issi <= 16777214",
+   "vorschrift": "Art. 5 Abs. 2 DSGVO",
+   "beschreibung": "Pflichtfelder vollständig"
+  }
+ ],
+ "declare": [
+  {
+   "id": "D01",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT",
+    "AT+CTOM"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5",
+   "beschreibung": "Verbindung vor Betriebsart"
+  },
+  {
+   "id": "D02",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT",
+    "AT+CNUMF?"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5",
+   "beschreibung": "Verbindung vor Kennung lesen"
+  },
+  {
+   "id": "D03",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT",
+    "AT+CTSP"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5",
+   "beschreibung": "Verbindung vor Dienstprofil"
+  },
+  {
+   "id": "D04",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT+CTOM",
+    "AT+CTSDS"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.6",
+   "beschreibung": "Betriebsart vor SDS-Dienst"
+  },
+  {
+   "id": "D05",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT+CTSP",
+    "LIP_SOFORTORTUNG"
+   ],
+   "bedingung_a": "p.dienstschicht2 == 10",
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.4",
+   "beschreibung": "LIP-Weiterleitung vor Anforderung"
+  },
+  {
+   "id": "D06",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT+CTSDS",
+    "LIP_SOFORTORTUNG"
+   ],
+   "bedingung_a": "p.ai_dienst == 12",
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.6",
+   "beschreibung": "SDS-TL gewählt vor Anforderung"
+  },
+  {
+   "id": "D07",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT+CTOM",
+    "LIP_SOFORTORTUNG"
+   ],
+   "bedingung_a": "p.modus == 0",
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.7",
+   "beschreibung": "Netzbetrieb vor Anforderung"
+  },
+  {
+   "id": "D08",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "LIP_SOFORTORTUNG",
+    "+CMGS"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5 Abschn. 6.13.2",
+   "beschreibung": "Bestätigung nach Senden"
+  },
+  {
+   "id": "D09",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT+CTSP",
+    "+CTSDSR_LIP"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.4",
+   "beschreibung": "Empfang erst nach Weiterleitung"
+  },
+  {
+   "id": "D10",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "LIP_SOFORTORTUNG",
+    "+CTSDSR_LIP"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "Meldung nach Anforderung"
+  },
+  {
+   "id": "D11",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "+CTSDSR_LIP",
+    "LAGEKARTE_ANZEIGEN"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "Anzeige nach Empfang"
+  },
+  {
+   "id": "D12",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT+CTSP",
+    "LIP_TRIGGER_SETZEN"
+   ],
+   "bedingung_a": "p.dienstschicht2 == 10",
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.4",
+   "beschreibung": "Weiterleitung vor Trigger"
+  },
+  {
+   "id": "D13",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "AT+CTSDS",
+    "LIP_TRIGGER_SETZEN"
+   ],
+   "bedingung_a": "p.ai_dienst == 12",
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.6",
+   "beschreibung": "SDS-TL vor Trigger"
+  },
+  {
+   "id": "D14",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "LIP_TRIGGER_SETZEN",
+    "LIP_TRIGGER_LOESCHEN"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": "a.issi == p.issi",
+   "vorschrift": "TS 100 392-18-1",
+   "beschreibung": "Löschen nur für eingerichteten Trigger"
+  },
+  {
+   "id": "D15",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "LAGEKARTE_ANZEIGEN",
+    "POSITIONEN_LOESCHEN"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 17 DSGVO",
+   "beschreibung": "Löschen nach Anzeige"
+  },
+  {
+   "id": "D16",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "LIP_SOFORTORTUNG",
+    "PROTOKOLLIEREN"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 5 Abs. 2 DSGVO",
+   "beschreibung": "Protokoll nach Anfrage"
+  },
+  {
+   "id": "D17",
+   "vorlage": "response",
+   "aktivitaeten": [
+    "LIP_SOFORTORTUNG",
+    "+CMGS"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "EN 300 392-5 Abschn. 6.13.2",
+   "beschreibung": "Annahme prüfen"
+  },
+  {
+   "id": "D18",
+   "vorlage": "response",
+   "aktivitaeten": [
+    "LIP_SOFORTORTUNG",
+    "PROTOKOLLIEREN"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": "a.issi == p.issi",
+   "vorschrift": "Art. 5 Abs. 2 DSGVO",
+   "beschreibung": "jede Ortung protokollieren"
+  },
+  {
+   "id": "D19",
+   "vorlage": "response",
+   "aktivitaeten": [
+    "LIP_TRIGGER_SETZEN",
+    "LIP_TRIGGER_LOESCHEN"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": "a.issi == p.issi",
+   "vorschrift": "Art. 5 Abs. 1 c, e DSGVO",
+   "beschreibung": "Dauerortung beenden"
+  },
+  {
+   "id": "D20",
+   "vorlage": "absence",
+   "aktivitaeten": [
+    "LIP_SOFORTORTUNG"
+   ],
+   "bedingung_a": "p.issi not in k.freigabeliste",
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 6 Abs. 1 e DSGVO; Art. 75a BayPVG",
+   "beschreibung": "nur freigegebene Geräte orten"
+  },
+  {
+   "id": "D21",
+   "vorlage": "absence",
+   "aktivitaeten": [
+    "LIP_TRIGGER_SETZEN"
+   ],
+   "bedingung_a": "p.issi not in k.freigabeliste",
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 6 Abs. 1 e DSGVO; Art. 75a BayPVG",
+   "beschreibung": "nur freigegebene Geräte orten"
+  },
+  {
+   "id": "D22",
+   "vorlage": "absence",
+   "aktivitaeten": [
+    "LAGEKARTE_ANZEIGEN"
+   ],
+   "bedingung_a": "p.einsatz_id not in k.laufende_einsaetze",
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 5 Abs. 1 b DSGVO",
+   "beschreibung": "Anzeige nur im laufenden Einsatz"
+  }
+ ]
+}

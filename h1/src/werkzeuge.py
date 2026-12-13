@@ -641,6 +641,9 @@ class Werkzeuge:
         return {"regelwerk": dok.regelwerk, "begriff": begriff, "treffer": treffer,
                 **({} if treffer else {"fehler": "nicht gefunden"})}
 
+    def definitionen(self) -> list[dict]:
+        return tool_definitionen()
+
     # Dispatcher ------------------------------------------------------------------
     def ausfuehren(self, name: str, argumente: dict) -> tuple[str, dict]:
         """Führt ein Werkzeug aus -> (JSON-Text für das Modell, Protokolleintrag)."""

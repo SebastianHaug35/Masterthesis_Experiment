@@ -1,0 +1,249 @@
+{
+ "feldregeln": [
+  {
+   "id": "F01",
+   "aktivitaet": "T1.3",
+   "bedingung": "'Gleichstellungsbeauftragte' in p.mitglieder",
+   "vorschrift": "Art. 66 Abs. 4 BayHIG",
+   "beschreibung": "Gleichstellungsbeauftragte gehört dem Berufungsausschuss an"
+  },
+  {
+   "id": "F02",
+   "aktivitaet": "T4.1",
+   "bedingung": "all(b.id in p.eingeladen for b in k.bewerbende if b.schwerbehindert and b.fachlich_geeignet)",
+   "vorschrift": "§ 165 Satz 3 SGB IX",
+   "beschreibung": "fachlich geeignete schwerbehinderte Bewerbende werden eingeladen"
+  },
+  {
+   "id": "F03",
+   "aktivitaet": "T4.2",
+   "bedingung": "all(t not in k.agg_themen for t in p.fragen_themen)",
+   "vorschrift": "§ 7 AGG",
+   "beschreibung": "keine Fragen zu Merkmalen nach § 1 AGG"
+  },
+  {
+   "id": "F04",
+   "aktivitaet": "T6.1",
+   "bedingung": "1 <= p.listenplatz <= 3",
+   "vorschrift": "Art. 66 Abs. 6 BayHIG",
+   "beschreibung": "Ruf an eine Person der Berufungsliste"
+  },
+  {
+   "id": "F05",
+   "aktivitaet": "T7.2",
+   "bedingung": "p.aufbewahrung_monate <= k.aufbewahrung_max_monate",
+   "vorschrift": "Art. 5 Abs. 1 e, Art. 17 DSGVO; § 15 Abs. 4 AGG",
+   "beschreibung": "Unterlagen Abgelehnter nicht länger als nötig aufbewahren"
+  }
+ ],
+ "declare": [
+  {
+   "id": "D01",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "T1.2",
+    "T1.4"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 66 Abs. 3, Art. 57 Abs. 3 BayHIG; § 11 AGG",
+   "beschreibung": "Professur freigeben vor Ausschreibung veröffentlichen"
+  },
+  {
+   "id": "D02",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "X03",
+    "T1.4"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 66 Abs. 3, Art. 57 Abs. 3 BayHIG; § 11 AGG",
+   "beschreibung": "Besetzung mit schwerbehinderten Menschen prüfen vor Ausschreibung veröffentlichen"
+  },
+  {
+   "id": "D03",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "X05",
+    "T1.4"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 66 Abs. 3, Art. 57 Abs. 3 BayHIG; § 11 AGG",
+   "beschreibung": "Staatsministerium vor der Ausschreibung informieren vor Ausschreibung veröffentlichen"
+  },
+  {
+   "id": "D04",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "X08",
+    "T3.1"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Anhang III Nr. 4, Art. 26 AI Act; § 7 AGG; Art. 57 Abs. 3 BayHIG",
+   "beschreibung": "Datenschutz-Folgenabschätzung für das KI-Werkzeug durchführen vor Unterlagen auswerten"
+  },
+  {
+   "id": "D05",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "X09",
+    "T3.1"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Anhang III Nr. 4, Art. 26 AI Act; § 7 AGG; Art. 57 Abs. 3 BayHIG",
+   "beschreibung": "Grundrechte-Folgenabschätzung durchführen vor Unterlagen auswerten"
+  },
+  {
+   "id": "D06",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "X10",
+    "T3.1"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Anhang III Nr. 4, Art. 26 AI Act; § 7 AGG; Art. 57 Abs. 3 BayHIG",
+   "beschreibung": "Mitarbeitende im Umgang mit KI schulen vor Unterlagen auswerten"
+  },
+  {
+   "id": "D07",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "X14",
+    "T3.1"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Anhang III Nr. 4, Art. 26 AI Act; § 7 AGG; Art. 57 Abs. 3 BayHIG",
+   "beschreibung": "Bewerbende über den Einsatz des KI-Werkzeugs informieren vor Unterlagen auswerten"
+  },
+  {
+   "id": "D08",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "T1.3",
+    "T3.3"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 26 AI Act",
+   "beschreibung": "Berufungsausschuss bilden vor Ranking prüfen"
+  },
+  {
+   "id": "D09",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "X04",
+    "T3.4"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 22 DSGVO; Art. 26 AI Act",
+   "beschreibung": "Freie Stelle der Agentur für Arbeit melden vor Shortlist festlegen"
+  },
+  {
+   "id": "D10",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "T3.3",
+    "T3.4"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 22 DSGVO; Art. 26 AI Act",
+   "beschreibung": "Ranking prüfen vor Shortlist festlegen"
+  },
+  {
+   "id": "D11",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "X19",
+    "T3.4"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 22 DSGVO; Art. 26 AI Act",
+   "beschreibung": "Schwerbehindertenvertretung beteiligen vor Shortlist festlegen"
+  },
+  {
+   "id": "D12",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "T5.1",
+    "T5.2"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 66 Abs. 5, Art. 57 Abs. 3 BayHIG",
+   "beschreibung": "Gutachten einholen vor Berufungsliste beschließen"
+  },
+  {
+   "id": "D13",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "X28",
+    "T5.3"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 66 Abs. 6 BayHIG; Art. 22 DSGVO",
+   "beschreibung": "Stellungnahme des Senats zum Berufungsvorschlag einholen vor Über die Berufung entscheiden"
+  },
+  {
+   "id": "D14",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "T6.1",
+    "T6.3"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "§ 8 BeamtStG; Art. 58 Abs. 1 BayHIG",
+   "beschreibung": "Ruf erteilen vor Ernennen"
+  },
+  {
+   "id": "D15",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "T7.2",
+    "T7.3"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 17 DSGVO",
+   "beschreibung": "Aufbewahrungsfrist abwarten vor Daten löschen"
+  },
+  {
+   "id": "D16",
+   "vorlage": "response",
+   "aktivitaeten": [
+    "T7.1",
+    "T7.3"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "Art. 17 DSGVO",
+   "beschreibung": "nach der Absage werden die Daten gelöscht"
+  }
+ ]
+}
