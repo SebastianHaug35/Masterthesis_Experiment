@@ -1,0 +1,5 @@
+% Synthesis figure, case 1: provisions -> process in the uniform process format
+\langfigure{\begin{tikzpicture}[fig, baseline]
+  \node[task] (a) {$t_1$}; \node[task, right=3mm of a] (b) {$t_2$}; \node[task, right=3mm of b] (c) {$t_3$};
+  \draw[flow] (a) -- (b); \draw[flow] (b) -- (c);
+\end{tikzpicture}}{G_{P}}

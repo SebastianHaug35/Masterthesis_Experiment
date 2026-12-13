@@ -105,4 +105,37 @@ Frequent words become one token, while rare words and abbreviations such as \enq
 A PDU thus encodes information by position, and a token sequence encodes it by statistics over the training texts.
 
 \subsubsection{Synthesis: Enforceable Rules as a Generative Grammar}\label{sec:synthesis}
-\placeholder{Synthesis of enforceable rules and generative grammar}
+Requirements are written in natural language, in German for laws and in English for ETSI standards and coding guidelines.
+Natural language is ambiguous, and whether a text satisfies a requirement can thus hardly be checked formally.
+The product that implements a requirement, however, is a text in a target language, and the structure of this target language can be described as a formal language (Section~\ref{sec:formal_languages}).
+In the legal case, the target language is the uniform process format of this thesis with identifiers, tasks and a fixed schema (Section~\ref{sec:process_format}).
+In the TETRA standard, the target language consists of the bit sequences of the protocol data units, whose fields the standard specifies (Section~\ref{sec:encoding}).
+For a microcontroller, the target language is the programming language C, whose grammar the C standard defines~\cite{isoc2018}.
+The grammar $G$ of the target language determines which texts are valid, for example syntactically correct C code.
+The enforceable rules $\Phi$ derived from the requirements narrow the valid texts down to the admissible ones, for example code that enables the peripheral clock before it accesses a pin register, or a process in which the committee reviews the ranking before the shortlist is fixed.
+The admissible texts thus form a sublanguage $L(G,\Phi) \subseteq L(G) \subseteq \Sigma^{*}$.
+Figures~\ref{fig:lang_law} to~\ref{fig:lang_c} show this relation for the three examples.
+The task of the AI is a translation $f$ from the requirements $\mathcal{R}$ in natural language into a word of the target language.
+Control consists of checking whether this word belongs to $L(G)$ and to $L(G,\Phi)$.
+Generative AI thus becomes controllable when its output is written in a formally described language that a program can check, which is the aim of bringing workflows and requirements into a uniform, controllable process format.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.85\textwidth}{!}{\input{figures/fig_lang_law}}
+  \caption[Target language of the legal case]{\textbf{Target language of the legal case.} The requirements $\mathcal{R}$ are translated into a process $t_1,t_2,t_3$ in the uniform process format. The grammar $G_P$ of the format defines the valid processes, and the rules $\Phi$ define the admissible ones.}
+  \label{fig:lang_law}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.85\textwidth}{!}{\input{figures/fig_lang_tetra}}
+  \caption[Target language of the TETRA standard]{\textbf{Target language of the TETRA standard.} The standard is implemented as a protocol data unit, a sequence of fields with fixed positions. The field structure $G_{\mathrm{PDU}}$ defines the valid bit sequences, and the rules $\Phi$ define the admissible ones.}
+  \label{fig:lang_tetra}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.85\textwidth}{!}{\input{figures/fig_lang_c}}
+  \caption[Target language of embedded software]{\textbf{Target language of embedded software.} The reference manual and the coding guideline are implemented as C code. The grammar $G_{\mathrm{C}}$ of the C language defines the valid programs, and the rules $\Phi$ define the admissible ones.}
+  \label{fig:lang_c}
+\end{figure}

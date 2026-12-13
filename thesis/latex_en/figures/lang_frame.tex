@@ -1,0 +1,15 @@
+% Common frame for the synthesis figures: requirement text -> word in nested languages
+% Usage: \langfigure{<content of the target word>}{<label of the grammar>}
+\newcommand{\langfigure}[2]{%
+\begin{tikzpicture}[fig]
+  \node[doc, minimum height=16mm, minimum width=12mm] (r) {};
+  \node[lbl, below=1.5mm of r] {$\mathcal{R}$};
+  \node[draw=figgrey, rounded corners=4pt, minimum width=78mm, minimum height=40mm, right=22mm of r] (sig) {};
+  \node[lbl, anchor=north west] at ($(sig.north west)+(1mm,-1mm)$) {$\Sigma^{*}$};
+  \node[draw=figblue, rounded corners=4pt, minimum width=62mm, minimum height=30mm] (lg) at ($(sig.center)+(4mm,-2mm)$) {};
+  \node[lbl, anchor=north west] at ($(lg.north west)+(1mm,-1mm)$) {$L(#2)$};
+  \node[draw=figgreen, line width=1pt, rounded corners=4pt, minimum width=46mm, minimum height=19mm] (lp) at ($(lg.center)+(4mm,-2.5mm)$) {};
+  \node[lbl, anchor=north west] at ($(lp.north west)+(1mm,-0.5mm)$) {$L(#2,\Phi)$};
+  \node (w) at ($(lp.center)+(3mm,-1.5mm)$) {#1};
+  \draw[flow] (r.east) -- node[lbl, above] {$f$} (sig.west |- r.east);
+\end{tikzpicture}}
