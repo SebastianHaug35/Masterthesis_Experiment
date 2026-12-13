@@ -14,7 +14,6 @@ In law, Art.~35 GDPR demands a data protection impact assessment before a proces
 For the appointment procedure, the resulting rule states that the assessment has to be completed before the AI tool ranks the first application.
 In a technical standard, the TETRA\gls{TETRA} specification defines how a short data message is structured~\cite{etsi_tetra}, and the resulting rule states which fields a radio terminal has to fill before it sends the message.
 In embedded software, a coding guideline such as MISRA C demands, for example, that the return value of a function is used~\cite{misra2023}, and the resulting rule marks every call in the code base that discards a return value.
-\placeholder{Concrete requirements and rules for the TETRA case and the embedded case}
 
 The idea that a word precedes its realisation is old.
 The Gospel of John begins with the sentence \enquote{In the beginning was the Word}~\cite{bible_john}.
@@ -34,9 +33,10 @@ An agent that determines the applicable regulations therefore has to search on e
   \label{fig:hierarchy}
 \end{figure}
 
-\placeholder{Hierarchy of requirements in the TETRA standard (for example EN~300~392 series, parts and clauses)}
-
-\placeholder{Hierarchy of requirements for embedded software (choice of coding standard and microcontroller)}
+Technical standards form similar hierarchies.
+The TETRA standard is published by ETSI as a series of European Standards, in which part~2 specifies the air interface and thus the short data messages~\cite{etsi_tetra}, while operators of TETRA networks add their own technical guidelines below the standard.
+\placeholder{Example of an operator guideline below the TETRA standard}
+In embedded software for vehicles, the functional safety standard ISO~26262 demands the use of coding guidelines and names MISRA~C as an example~\cite{iso26262}, and a project may document justified deviations from single guidelines below this level~\cite{misra2023}.
 
 \subsubsection{Process Format}\label{sec:process_format}
 A business process consists of several connected steps and decisions that together produce a result of value for the organisation or for others~\cite{dumas2018}.
