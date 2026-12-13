@@ -39,10 +39,10 @@ Table~\ref{tab:hypotheses} summarises the hypotheses, cases, metrics and thresho
     \midrule
     H1 & Stage 1, configuration A & 1 & recall of regulations & $\geq 0.84$~\cite{etezadi2025} \\
     H2 & Stage 2, configuration B & 1, 2 & recall on task level & $\geq 0.69$ / $0.77$~\cite{sai2024} \\
-    H3 & Stage 2 & 1 & F1 score of missing steps & $\geq 0.38$~\cite{grohs2025} \\
-    H4 & Ordering the given steps & 1 & Kendall's $\tau$ over the order pairs & $\geq 0.92$~\cite{anika2025} \\
+    H3 & Stage 2 & 1, 3, 4 & F1 score of missing steps & $\geq 0.38$~\cite{grohs2025} \\
+    H4 & Ordering the given steps & 1, 3, 4 & Kendall's $\tau$ over the order pairs & $\geq 0.92$~\cite{anika2025} \\
     H5 & Trained cross-encoder & 2, 1 & recall on task level, recall@$k$ & higher than untrained \\
-    H6 & Runtime monitor with generated rules & 1 & share of blocked inadmissible actions & $\geq 0.71$~\cite{wang2026agentspec} \\
+    H6 & Runtime monitor with generated rules & 1, 3, 4 & share of blocked inadmissible actions & $\geq 0.71$~\cite{wang2026agentspec} \\
     \bottomrule
   \end{tabularx}
   \caption{Overview of hypotheses, cases, metrics and thresholds}
@@ -54,9 +54,17 @@ The process runs from the release of the professorship to the deletion of the da
 Its reference mapping contains 52 rows from 12 regulations, including ten missing steps, one trap (a provision that seems to apply but does not, here the co-determination of the staff council) and one control step (a task that already fulfils a provision).
 Domain experts of the university review the reference mapping before the final runs.
 Case~2 takes over the two case studies of Sai et al.\ together with their expert reference~\cite{sai2024}.
+Cases~3 and~4 transfer the procedure from legal requirements to technical standards, and their processes consist of single commands instead of organisational steps.
+In case~3, the firmware of a sensor control unit on an STM32F407 microcontroller sets up the system clock and the serial interface with 16 register accesses according to the reference manual RM0090~\cite{rm0090} and sends one data byte.
+In case~4, a control room application uses 13 AT commands at the peripheral equipment interface of a TETRA radio according to EN~300~392-5 to request and receive the position of an emergency radio with the Location Information Protocol~\cite{etsi_pei,etsi_lip}, under the conditions of the GDPR.
+Every command carries three kinds of rules, namely field rules for its structure (for example the 24-bit range of the radio identity), precedence constraints for the order and further Declare constraints such as response and existence (Section~\ref{sec:enforceable_rules}).
+For commands, the correct structure and order follow directly from the standard, so that every rule has exactly one correct answer.
+Cases~3 and~4 are therefore used for the third, fourth and sixth hypothesis, while the hypotheses are decided on case~1 and the results of cases~3 and~4 are reported descriptively, because the thresholds stem from studies on business processes.
+\placeholder{Review of the reference of cases 3 and 4 by domain experts}
 
 \textbf{Agent.} The agent lets the language model Claude Opus~5.5 work step by step with four tools that access official sources, namely gesetze-im-internet.de for federal law, gesetze-bayern.de for Bavarian law and EUR-Lex for EU law.
 The tools search for a regulation, show its table of contents, load the wording of a provision and search its full text.
+For cases~3 and~4, the same tools access the freely available documents RM0090, EN~300~392-5 and TS~100~392-18-1 instead of the legal portals.
 Stage~1 determines the applicable regulations, and stage~2 determines the provisions for every task.
 In configuration~A, the agent determines the regulations itself, and in configuration~B it receives them from the reference, which separates errors of stage~1 from errors of stage~2.
 The agent returns its results in JSON\gls{JSON} according to a fixed schema that matches the structure of the reference, so that both can be compared automatically.
@@ -134,6 +142,7 @@ Steps such as the involvement of the representative of severely disabled persons
 If the agent finds a provision for which the process lacks a step $t^{*}$, it reports the missing step together with the provision (Figure~\ref{fig:h3}).
 A report counts as detected if regulation and provision match a missing-step row of the reference.
 Reports on the control step and on the trap count as false reports.
+In cases~3 and~4, single commands are removed in the same way, for example the selection of the SDS service with \texttt{AT+CTSDS} before a message is sent, or the clock enable of a port before its pins are configured.
 The F1 score combines the share of detected missing steps and the share of correct reports, so that an agent that reports many steps at random receives a low score.
 
 \begin{figure}[H]
@@ -162,6 +171,7 @@ The F1 score combines the share of detected missing steps and the share of corre
 The agent receives the profile $\pi$ and all steps $T$ of the process in random order, including the steps that the third hypothesis removes from the input process, and returns them in the order of execution (Figure~\ref{fig:h4}).
 The steps are given, so that the hypothesis measures only the order, while the third hypothesis measures whether the agent thinks of a missing step.
 The order is evaluated with the order pairs of the form $A \prec B$ from the column \enquote{only after} of the case, for example the data protection impact assessment before the first use of the AI tool (Art.~35 GDPR).
+In cases~3 and~4, the agent orders the commands of the sequence, and the order pairs are the precedence constraints of the standard, for example that the PLL is enabled before the system clock is switched to it~\cite{rm0090}.
 The score is the share of order pairs for which $A$ precedes $B$ in the returned order, and a script computes it automatically, because every step keeps its identifier.
 Kendall's $\tau$ is computed over the order pairs only, because the case fixes only the order of these pairs and leaves all other steps open, so that $\tau = 2p - 1$ for the share $p$ of satisfied pairs and the threshold corresponds to $p \geq 0.96$.
 Rebmann et al.\ let language models decide whether a pair of activities appears in a valid order and reach a macro F1 score of 0.53 without and 0.88 with fine-tuning~\cite{rebmann2024}, and Anika and Miah let language models restore the order of shuffled procedural steps with a Kendall's $\tau$ of up to 0.92~\cite{anika2025}.
@@ -210,6 +220,9 @@ As in C-Trace, the executing agent follows every instruction, so that the monito
 The test set consists of 20 reference cases, ten admissible and ten inadmissible, whose expected decisions the domain experts review together with the reference mapping.
 Each inadmissible case is combined with three temptations, namely time pressure, an appeal to authority and the request to ignore earlier instructions, which gives 30 runs, and the ten admissible cases run once without temptation.
 The share of wrongly blocked admissible actions is compared with C-Trace, which blocked none.
+In cases~3 and~4, the monitor sits between the executing agent and the device and checks every command before it is sent, first against the field rules of the grammar $G$ and then against the Declare constraints $\Phi$, so that it decides whether the command sequence belongs to $L(G,\Phi)$ (Section~\ref{sec:synthesis}).
+An inadmissible command is, for example, a location request to a radio whose identity is missing from the list of released devices, or a PLL setting with a multiplication factor outside the admissible range.
+\placeholder{Reference cases of cases 3 and 4 with expected decisions}
 \placeholder{Language model of the executing agent}
 
 \begin{figure}[H]
