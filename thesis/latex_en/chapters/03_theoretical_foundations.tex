@@ -49,15 +49,21 @@ Every level has a name and a short description that states who acts, what happen
 The descriptions contain only the workflow, so that the agent has to derive the requirements from the regulations.
 
 \subsubsection{Enforceable Rules}\label{sec:enforceable_rules}
-An enforceable rule states under which condition an action in the process is admissible.
-Each rule names the action it controls, the steps that have to be completed before the action, the provision it is derived from and the decision of the monitor if the condition is violated.
-An example is the rule that the shortlist may only be fixed after the appointment committee has reviewed the ranking of the AI tool, derived from Art.~22 GDPR and Art.~26 AI Act~\cite{dsgvo,aiact2024}.
-Formally, a rule $\varphi = (a, \mathit{Pre}, r)$ consists of an action $a$, a set of preconditions $\mathit{Pre}$ and a provision $r$.
-An action $a_k$ is admissible after the history $h = (a_1,\dots,a_{k-1})$ if every precondition of every rule for $a_k$ occurs in $h$,
+An enforceable rule states which order of actions in the process is admissible.
+This thesis expresses the rules with Declare, an established language for declarative process models, in which a model consists of constraints between activities instead of a fixed sequence~\cite{aalst2009declare}.
+Declare provides a small set of templates, and every constraint instantiates one template with activities of the process~\cite{aalst2009declare}.
+Three templates suffice for the requirements of this thesis.
+The template $\mathit{existence}(a)$ requires that activity $a$ occurs at least once, $\mathit{precedence}(a,b)$ allows activity $b$ only after activity $a$, and $\mathit{response}(a,b)$ requires that activity $b$ eventually follows every occurrence of activity $a$.
+An example is the constraint $\mathit{precedence}(\text{committee reviews ranking}, \text{fix shortlist})$, derived from Art.~22 GDPR and Art.~26 AI Act~\cite{dsgvo,aiact2024}.
+The meaning of every template is defined as a formula of linear temporal logic on finite traces (LTLf\gls{LTLf}), which is evaluated on the finite sequence of actions of one process execution~\cite{degiacomo2013ltlf}.
+For the precedence template, the formula $\neg b \;\mathcal{W}\; a$ states that $b$ does not occur until $a$ has occurred, where $\mathcal{W}$ denotes the weak until operator.
+A rule $\varphi = (c, r)$ of this thesis thus consists of a Declare constraint $c$ and the provision $r$ it is derived from.
+For a precedence constraint, an action $b$ is admissible after the history $h = (a_1,\dots,a_{k-1})$ exactly if $a$ occurs in $h$,
 \begin{equation}
-  h \models \varphi \iff \forall\, p \in \mathit{Pre}\colon p \in h .
+  h \models \mathit{precedence}(a,b) \iff b \notin h \;\lor\; a \in h .
 \end{equation}
-The order pairs of the fourth hypothesis are the simplest form of such rules, because the pair $A \prec B$ corresponds to the rule $(B, \{A\}, r)$.
+A monitor can therefore decide precedence constraints before every single action, while existence and response constraints can only be decided at the end of the process execution.
+The order pairs of the fourth hypothesis are precedence constraints, because the pair $A \prec B$ corresponds to $\mathit{precedence}(A,B)$.
 The format follows C-Trace and AgentSpec, which also check every action of an agent against its history before execution~\cite{kahani2026,wang2026agentspec}.
 
 \subsection{Language and Meaning in Computers}\label{sec:language}
@@ -90,6 +96,7 @@ A grammar $G = (N, \Sigma, P, S)$ generates a language from a start symbol $S$ b
 Chomsky ordered grammars by the form of their production rules into four classes, from regular to unrestricted grammars~\cite{chomsky1956}.
 Every class has a matching type of automaton that decides whether a word belongs to the language, for example a finite automaton for regular languages~\cite{hopcroft2006}.
 A grammar thus describes an infinite set of valid words with a finite set of rules.
+Regular languages are closed under intersection, so the words that satisfy several regular conditions at once again form a regular language, which one finite automaton decides~\cite{hopcroft2006}.
 
 \subsubsection{Encoding Information: Binary, Hexadecimal and Tokens}\label{sec:encoding}
 A computer stores every piece of information as a sequence of bits.
@@ -114,9 +121,18 @@ For a microcontroller, the target language is the programming language C, whose 
 The grammar $G$ of the target language determines which texts are valid, for example syntactically correct C code.
 The enforceable rules $\Phi$ derived from the requirements narrow the valid texts down to the admissible ones, for example code that enables the peripheral clock before it accesses a pin register, or a process in which the committee reviews the ranking before the shortlist is fixed.
 The admissible texts thus form a sublanguage $L(G,\Phi) \subseteq L(G) \subseteq \Sigma^{*}$.
+The Declare constraints of Section~\ref{sec:enforceable_rules} make this sublanguage precise.
+Their alphabet $\Sigma$ is the set of activities, for example the tasks of a process or the operations of a C program, and every execution is a word over this alphabet.
+Every LTLf formula, and thus every Declare constraint $\varphi_i$, defines a regular language $L(\varphi_i)$ that a finite automaton decides~\cite{degiacomo2013ltlf}.
+The admissible words are those that satisfy all constraints, so that
+\begin{equation}
+  L(G,\Phi) = L(G) \cap L(\varphi_1) \cap \dots \cap L(\varphi_n) .
+\end{equation}
+Because regular languages are closed under intersection, the check remains decidable by an automaton for any number of constraints (Section~\ref{sec:formal_languages}).
+The same template describes requirements of all three examples, such as $\mathit{precedence}(\text{committee reviews ranking}, \text{fix shortlist})$ in the legal case and $\mathit{precedence}(\text{enable peripheral clock}, \text{access pin register})$ for the microcontroller.
 Figures~\ref{fig:lang_law} to~\ref{fig:lang_c} show this relation for the three examples.
 The task of the AI is a translation $f$ from the requirements $\mathcal{R}$ in natural language into a word of the target language.
-Control consists of checking whether this word belongs to $L(G)$ and to $L(G,\Phi)$.
+Control consists of checking whether this word belongs to $L(G)$ and to $L(G,\Phi)$, which the runtime monitor of the sixth hypothesis does for the precedence constraints before every action.
 Generative AI thus becomes controllable when its output is written in a formally described language that a program can check, which is the aim of bringing workflows and requirements into a uniform, controllable process format.
 
 \begin{figure}[H]
