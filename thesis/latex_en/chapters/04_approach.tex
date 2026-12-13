@@ -7,7 +7,7 @@ To achieve this, the thesis pursues five research questions.
 
 \begin{enumerate}
   \item \textbf{Determine and map the applicable provisions:} How completely and how accurately does an LLM agent with its own research determine the regulations that apply to a business process and map their provisions to the individual tasks? This is examined in the \hyperref[sec:h1]{first} and \hyperref[sec:h2]{second hypothesis}.
-  \item \textbf{Detect missing steps and design processes:} Does the agent detect required steps that are missing from the process, and can it place them correctly when it designs a process? This is examined in the \hyperref[sec:h3]{third} and \hyperref[sec:h4]{fourth hypothesis}.
+  \item \textbf{Detect missing steps and order processes:} Does the agent detect required steps that are missing from the process, and can it bring the steps of a process into an admissible order? This is examined in the \hyperref[sec:h3]{third} and \hyperref[sec:h4]{fourth hypothesis}.
   \item \textbf{Influence of prompt and research tool:} How do the design of the prompt and the research tool influence completeness, accuracy, the share of invented provisions and the costs? This question is answered across all hypotheses.
   \item \textbf{Compare with a trained model:} Does a small model that has learned from expert mappings map provisions better than the same model without training? This is examined in the \hyperref[sec:h5]{fifth hypothesis}.
   \item \textbf{Enforce the provisions at runtime:} Can the mapped provisions be enforced while an AI agent executes the process, by a monitor that checks every action beforehand? This is examined in the \hyperref[sec:h6]{sixth hypothesis}.
@@ -15,7 +15,7 @@ To achieve this, the thesis pursues five research questions.
 
 Figure~\ref{fig:hypotheses} shows how the hypotheses build on each other.
 Each step processes the result of the previous step.
-The fourth hypothesis reverses the direction and lets the agent design the process itself, and the fifth hypothesis compares the mapping of the agent with a trained cross-encoder.
+The fourth hypothesis lets the agent bring the steps of the process into an order, and the fifth hypothesis compares the mapping of the agent with a trained cross-encoder.
 
 \begin{figure}[H]
   \centering
@@ -40,7 +40,7 @@ Table~\ref{tab:hypotheses} summarises the hypotheses, cases, metrics and thresho
     H1 & Stage 1, configuration A & 1 & recall of regulations & $\geq 0.84$~\cite{etezadi2025} \\
     H2 & Stage 2, configuration B & 1, 2 & recall on task level & $\geq 0.69$ / $0.77$~\cite{sai2024} \\
     H3 & Stage 2 & 1 & F1 score of missing steps & $\geq 0.38$~\cite{grohs2025} \\
-    H4 & Process design without template & 1 & strict score of order pairs & $\geq 0.93$~\cite{kourani2024} \\
+    H4 & Ordering the given steps & 1 & share of satisfied order pairs & \placeholder{threshold} \\
     H5 & Trained cross-encoder & 2, 1 & recall on task level, recall@$k$ & higher than untrained \\
     H6 & Runtime monitor with generated rules & 1 & share of blocked inadmissible actions & $\geq 0.71$~\cite{wang2026agentspec} \\
     \bottomrule
@@ -156,27 +156,25 @@ The F1 score combines the share of detected missing steps and the share of corre
    "sicherheit": "unsicher" }]}
 \end{jsonbox}
 
-\subsection{Fourth Hypothesis: Designing a Process}\label{sec:h4}
-\textbf{H4:} In a process that the agent designs itself, the required steps appear in an admissible order at least as often as the best model in the study of Kourani et al.\ matches the reference model (strict score $\geq 0.93$)~\cite{kourani2024}.
+\subsection{Fourth Hypothesis: Ordering the Process Steps}\label{sec:h4}
+\textbf{H4:} The agent brings the steps of a process into an order in which the required steps appear at an admissible position at least as often as \placeholder{reference value and threshold}.
 
-The agent receives only the profile $\pi$ and a short task, for example \enquote{Design the appointment procedure of this university}, and designs subprocesses and tasks without a template (Figure~\ref{fig:h4}).
-The design is evaluated with 15 order pairs of the form $A \prec B$ derived from provisions, for example the data protection impact assessment before the first use of the AI tool (Art.~35 GDPR).
-The author maps each pair to the matching steps of the design, because the agent names the steps freely.
-The strict score is the share of pairs for which both steps occur and $A$ precedes $B$, and the conditional score considers only pairs whose steps both occur.
+The agent receives the profile $\pi$ and all steps $T$ of the process in random order, including the steps that the third hypothesis removes from the input process, and returns them in the order of execution (Figure~\ref{fig:h4}).
+The steps are given, so that the hypothesis measures only the order, while the third hypothesis measures whether the agent thinks of a missing step.
+The order is evaluated with the order pairs of the form $A \prec B$ from the column \enquote{only after} of the case, for example the data protection impact assessment before the first use of the AI tool (Art.~35 GDPR).
+The score is the share of order pairs for which $A$ precedes $B$ in the returned order, and a script computes it automatically, because every step keeps its identifier.
+Rebmann et al.\ let language models decide whether a pair of activities appears in a valid order and reach a macro F1 score of 0.53 without and 0.88 with fine-tuning~\cite{rebmann2024}, and Anika and Miah let language models restore the order of shuffled procedural steps with a Kendall's $\tau$ of up to 0.92~\cite{anika2025}.
 
 \begin{figure}[H]
   \centering
   \input{figures/fig_h4}
-  \caption[Fourth hypothesis]{\textbf{Fourth hypothesis.} From profile $\pi$, the agent designs process $\hat{P}$, and every order pair $A \prec B$ is checked in the design.}
+  \caption[Fourth hypothesis]{\textbf{Fourth hypothesis.} From the steps $T$ in random order, the agent produces the ordered process $\hat{P}$, and every order pair $A \prec B$ is checked in the result.}
   \label{fig:h4}
 \end{figure}
 
-\begin{jsonbox}{Output of the process design}
-{"prozess": "Berufungsverfahren", "beschreibung": "...",
- "teilprozesse": [{"id": "TP3", "name": "KI-Vorauswahl",
-   "tasks": [{"id": "T3.1", "name": "...",
-              "beschreibung": "...",
-              "vorschriften": ["Art. 35 DSGVO"]}]}]}
+\begin{jsonbox}{Output of the ordering (identifiers in the order of execution)}
+{"reihenfolge": ["T1.1", "T1.2", "T3.0", "T1.3", "..."],
+ "begruendung": "..."}
 \end{jsonbox}
 
 \subsection{Fifth Hypothesis: Training a Cross-Encoder}\label{sec:h5}
