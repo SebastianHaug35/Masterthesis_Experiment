@@ -35,7 +35,7 @@ Hypothese H4 besagt, dass in einem Prozess, den der Agent selbst erzeugt, die re
 Die dritte Forschungsfrage (FF3) lautet: Wie beeinflussen die Gestaltung des Prompts und das Recherchewerkzeug die Vollständigkeit, die Genauigkeit, den Anteil erfundener Normen und die Kosten?
 
 % Am 01.12.2026 auf den schlanken Kern umgestellt (Laufzeitteil H5-H8 in den Ausblick, neue H5 trainiertes Modell), Freigabe offen
-\subsubsection{Vergleich mit einem trainierten Modell}\label{sec:ff4}
+\subsubsection{Vergleich mit neuronalen Retrieval-Verfahren}\label{sec:ff4}
 Die vierte Forschungsfrage (FF4) lautet: Wie schneidet der Agent bei der Zuordnung von Vorschriften zu Tasks im Vergleich zu untrainierten neuronalen Retrieval-Verfahren ab, und verbessert das Fine-Tuning eines Cross-Encoders die Zuordnung auf einem unbekannten Fall?
 Als Retrieval-Baselines dienen ein Bi-Encoder, der Prozessaufgabe und Rechtsabsatz unabhängig voneinander als Vektoren kodiert, und ein Cross-Encoder, der beide Texte gemeinsam bewertet. Hypothese H5 prüft gezielt den zusätzlichen Nutzen des Trainings: Ein Cross-Encoder, der auf einer Fallstudie von Sai et al.~\cite{sai2024} feinjustiert wurde, soll in der jeweils anderen Fallstudie auf Ebene der Tasks eine höhere \fb{trefferquote} erreichen als derselbe Cross-Encoder ohne Training, wenn beide je Task gleich viele Absätze auswählen.
 Zur Einordnung wird außerdem ein zweites Modell auf Fall~1 mit deutschen Rechtsfragen aus dem Datensatz GerLayQA trainiert. Der Vergleich von Agent, untrainiertem Bi-Encoder und untrainiertem Cross-Encoder ist eine ergänzende Auswertung zu H2 und keine zusätzliche Hypothese.
