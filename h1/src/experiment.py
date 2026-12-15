@@ -233,14 +233,14 @@ def lauf_h3(cfg, fall, daten, run_dir, trocken, clients):
 # --------------------------------------------------------------------------- H4
 
 def werte_h4_aus(reihenfolge: list[str], alle: list[str], paare: list[tuple[str, str]]) -> dict:
-    """Anteil p der Order Pairs A ≺ B, bei denen A vor B steht; Kendall's τ über die Paare = 2p − 1.
+    """Anteil der spezifizierten Präzedenzpaare A ≺ B, bei denen A vor B steht (precedence-pair satisfaction rate; keine Kendall-Tau-Korrelation).
     Fehlt A oder B in der Antwort, gilt das Paar als nicht erfüllt."""
     pos = {}
     for i, sid in enumerate(reihenfolge):
         pos.setdefault(sid, i)
     erfuellt = [a in pos and b in pos and pos[a] < pos[b] for a, b in paare]
     p = sum(erfuellt) / len(paare) if paare else 0.0
-    return {"paare": len(paare), "erfuellt": sum(erfuellt), "anteil_p": round(p, 4), "kendall_tau": round(2 * p - 1, 4),
+    return {"paare": len(paare), "erfuellt": sum(erfuellt), "anteil_p": round(p, 4), "precedence_pair_satisfaction_rate": round(p, 4),
             "nicht_erfuellt": [f"{a} ≺ {b}" for (a, b), ok in zip(paare, erfuellt) if not ok],
             "fehlende_kennungen": sorted(set(alle) - set(pos)), "doppelte_kennungen": len(reihenfolge) - len(pos),
             "unbekannte_kennungen": sorted(set(pos) - set(alle))}
