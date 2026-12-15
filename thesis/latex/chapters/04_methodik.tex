@@ -31,8 +31,15 @@ Tabelle~\ref{tab:hypothesen_ueberblick} zeigt, welche Hypothese mit welchem Vers
   \caption{Überblick über Hypothesen, Versuche und Kennzahlen}
   \label{tab:hypothesen_ueberblick}
 \end{table}
-% Satz am 30.11.2026 vorgeschlagen (Embedding-Vergleich), am 08.12.2026 an H5 angepasst, Freigabe offen
-Zur Einordnung von H2 werden in Fall~1 der untrainierte und der trainierte Cross-Encoder aus H5 mit dem Agenten verglichen (Abschnitt~\ref{sec:h5}).
+% Ergänzung zur systematischen Einordnung der Retrieval-Verfahren
+Zur Einordnung von H2 werden der Agent und neuronale Retrieval-Verfahren ergänzend verglichen. H5 bleibt davon getrennt und prüft ausschließlich den zusätzlichen Effekt des Fine-Tunings.
+
+\subsection{Vergleich mit neuronalen Retrieval-Verfahren}\label{sec:retrieval_vergleich}
+Der Vergleich betrachtet drei Verfahren: einen Bi-Encoder ohne Training, einen Cross-Encoder ohne Training und den LLM-Agenten. Der Bi-Encoder kodiert Task und Absatz unabhängig voneinander und ordnet die Absätze nach Kosinus-Ähnlichkeit. Der Cross-Encoder bewertet Task und Absatz gemeinsam. Da ein Cross-Encoder bei großen Textsammlungen nicht jeden Absatz effizient bewerten muss, kann eine Bi-Encoder-Vorauswahl vorgeschaltet sein. Ein solches Verfahren wird dann ausdrücklich als zweistufige Bi-Encoder-Cross-Encoder-Pipeline und nicht als reiner Cross-Encoder ausgewiesen.
+
+Für einen fairen Vergleich erhalten alle Verfahren dieselben Task-Beschreibungen, dieselbe Absatzsammlung und dieselbe Referenzzuordnung. Primär werden die jeweils zehn höchstplatzierten Absätze je Task ausgewertet ($k=10$). Berichtet werden Precision@10, Recall@10 und F1@10 auf Task-Ebene, jeweils als Makro-Mittel über Tasks mit mindestens einem relevanten Absatz sowie ergänzend gepoolt. Die Auswahl der zehn Absätze erfolgt anhand der jeweiligen systemspezifischen Rangfolge; eine Schwelle wird nicht anhand der Testreferenz optimiert. Wo ein Verfahren keine eigenständige Rangfolge liefert oder nur eine Kandidatenmenge bewertet, wird diese Einschränkung ausgewiesen.
+
+Die Auswertung erfolgt für Fall~1 und Fall~2, soweit für das jeweilige Verfahren dieselbe Eingabe- und Referenzgrundlage vorliegt. Für Fall~2 wird zusätzlich die ursprüngliche Ausgabemenge aus Sai et al.\ als gesonderte Literaturvergleichsbedingung berichtet, damit der standardisierte Vergleich mit $k=10$ nicht mit der Reproduktion der Studienbedingungen vermischt wird. Die Analyse ist deskriptiv und ergänzt H2; sie begründet keine weitere Annahmeschwelle.
 
 \subsection{Auswahl der Anwendungsfälle}
 % Satz 1 und Tabelle 4.1 abgesegnet am 28.10.2026
