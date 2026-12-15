@@ -1,9 +1,24 @@
 \section{Diskussion}
-\offen{Übertragbarkeit: Fall~2 mit anderer Rechtsordnung (Australien, keine übergeordnete Ebene wie die EU)}
-\offen{Grenze: Das Organisationsprofil enthält nur Angaben, die für den Prozess wichtig sind. Ob der Agent mit einem größeren Profil voller unwichtiger Angaben genauso genau bleibt, wurde nicht geprüft (möglicher Zusatzversuch zu FF3)}
-\offen{Grenze: Die Fachleute prüfen nacheinander, daher lässt sich keine Übereinstimmung zwischen unabhängigen Prüfungen (z.\,B. Cohens Kappa) angeben}
-\offen{Grenze: Die Hypothesen werden an einem einzigen selbst entworfenen Fall entschieden; ob die Ergebnisse auf andere Branchen und auf technische Normen übertragbar sind, zeigt die Arbeit nicht}
-\offen{Was der Agent gegenüber dem untrainierten Cross-Encoder (Fall~1) und dem Embedding-Verfahren von Sai et al.\ (Fall~2) gewinnt und zu welchen Kosten (Rechenzeit, API-Kosten)}
-\offen{Trainiertes Modell (H5) gegen Agent: was das Training mit wenigen Beispielen bringt, Übertragbarkeit auf deutsches Recht (Fall~1), Kosten eines lokalen Modells}
+
+\subsection{Einordnung des Vergleichs mit Retrieval-Baselines}
+\offen{Ergebnisse des Vergleichs von Agent, Bi-Encoder und untrainiertem Cross-Encoder in Fall~1 und Fall~2 einordnen; Unterschiede bei Precision@10, Recall@10 und F1@10 erklären}
+Der Vergleich dient dazu, den Beitrag des Agenten gegenüber etablierten neuronalen Retrieval-Verfahren einzuordnen. Er ist nicht als Beleg dafür zu verstehen, dass ein Agent grundsätzlich einem einzelnen Encoder überlegen ist: Der Agent verbindet Recherche, Auswahl und rechtliche Zuordnung, während die Baselines primär Textähnlichkeit beziehungsweise die Relevanz eines Task-Absatz-Paars bewerten. Die Aussagekraft hängt deshalb davon ab, dass Eingaben, Dokumentenbestand, Referenz und Ausgabemenge übereinstimmen. Verbleibende Unterschiede, insbesondere eine vorgeschaltete Kandidatenauswahl, sind bei der Interpretation zu berücksichtigen.
+
+\subsection{Grenzen der Generalisierung beim Fine-Tuning}
+Die Ergebnisse zu H5 zeigen, dass das Fine-Tuning in den untersuchten Varianten keine Verbesserung auf den jeweils fremden Anwendungsfall belegt. In Variante~1 liegt die Trefferquote des trainierten Cross-Encoders in allen sechs Läufen unter der des untrainierten Modells, obwohl das Modell innerhalb der Trainingsfallstudie auf zurückgehaltenen Daten lernt. In Variante~2 steigt der MRR auf den Validierungsfragen von GerLayQA von 0,55 auf 0,95 bis 0,96, während sich die Kennzahlen auf Fall~1 verschlechtern; der Wilcoxon-Test weist dort keine Verbesserung nach. H5 wird daher verworfen.
+
+Dieses Muster ist mit einer begrenzten Übertragbarkeit zwischen den Datendomänen vereinbar. Als mögliche Erklärungen kommen Unterschiede zwischen allgemeinen juristischen Fragen und der Zuordnung von Rechtsnormen zu Prozessaufgaben, Unterschiede der Rechtsordnung und Fachsprache sowie die begrenzte Menge an Trainingsbeispielen in Betracht. Die Experimente isolieren diese Ursachen jedoch nicht. Insbesondere lässt sich aus den Ergebnissen allein nicht ableiten, dass eine bestimmte Ursache – etwa Overfitting oder Domänenverschiebung – den Leistungsabfall verursacht hat. Die Schlussfolgerung beschränkt sich daher auf die beobachtete fehlende Generalisierung in den untersuchten Konfigurationen.
+
+\subsection{Validität und Übertragbarkeit}
+\offen{Fall~2 mit anderer Rechtsordnung (Australien, keine übergeordnete Ebene wie die EU): Ergebnisse und Grenzen der Übertragbarkeit einordnen}
+\offen{Das Organisationsprofil enthält nur Angaben, die für den Prozess wichtig sind. Ob der Agent mit einem größeren Profil voller unwichtiger Angaben genauso genau bleibt, wurde nicht geprüft}
+\offen{Die Fachleute prüfen nacheinander, daher lässt sich keine Übereinstimmung zwischen unabhängigen Prüfungen (z.\,B. Cohens Kappa) angeben}
+\offen{Die Hypothesen werden an einem einzigen selbst entworfenen Fall entschieden; ob die Ergebnisse auf andere Branchen und auf technische Normen übertragbar sind, zeigt die Arbeit nicht}
+
+\subsection{Kosten und praktische Einordnung}
+\offen{Was der Agent gegenüber dem untrainierten Cross-Encoder und dem Bi-Encoder gewinnt und zu welchen Kosten (Rechenzeit, API-Kosten)}
+\offen{Trainiertes Modell (H5) gegen Agent: Übertragbarkeit auf deutsches Recht und Kosten eines lokalen Modells}
+
 % 11.12.2026 H6 (Laufzeit) zurückgeholt (Entscheidung Sebastian), Freigabe offen
+\subsection{Laufzeitmonitor}
 \offen{Laufzeitmonitor (H6): Was die Regeln aus der geprüften Referenz leisten, welche Verstöße keine Regel abdeckt, Vergleich mit AgentSpec und C-Trace}
