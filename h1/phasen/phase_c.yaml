@@ -1,24 +1,20 @@
-# Phase C: finale Läufe mit Claude Opus 5.5 (Thesis Kapitel 4, 20 Läufe + 5 Läufe H4). Einstellungen wie Phase B,
-# nach deren Auswertung festlegen. Fall 1 und Sai-Fallstudien (Thesis Fall 2); Sai-Werkzeug fehlt noch.
-# Diese Ergebnisse entscheiden die Hypothesen. Beschreibung: PHASEN.md
+# Phase C: finale Läufe mit Claude Opus 5.5; H6 fünf unabhängige Fall-1-Läufe.
+# Ergebnisse aus Phase C sind für die Hypothesenprüfung vorgesehen. Budget vor Start anhand Phase B festlegen.
 phase: C
-version: phase_c          # steht in meta.json; das Auftragsbudget unten zählt nur Läufe dieser Version
-auftrag: phase_c          # Spalte "auftrag" in ../kosten/verbrauch.csv
+version: phase_c
+auftrag: phase_c
 fall: fall1
 
 anbieter: anthropic
 model: claude-opus-5-5
-# Denken ist bei Opus 5.5 immer adaptiv an; effort steuert die Tiefe (low|medium|high|xhigh|max, Standard medium).
-# Stufe aus Phase B übernehmen.
 reasoning_effort: high
 
 suche: eigen
-max_werkzeugaufrufe_stufe1: 40   # Phase A: Limit 30 in 9 (A) bzw. 8 (B) von 25 Tasks erreicht
+max_werkzeugaufrufe_stufe1: 40
 max_werkzeugaufrufe_stufe2: 40
 max_werkzeugaufrufe_h4: 40
 
-# Kostengrenzen (zusätzlich zum Projektbudget in ../budget.yaml, das dafür angehoben werden muss)
-budget_usd_auftrag: null   # nach Phase B festlegen (Schätzung ≈ 150–180 USD)
+budget_usd_auftrag: null
 budget_usd_lauf: 12.00
 
 domains:
@@ -26,32 +22,21 @@ domains:
   - gesetze-im-internet.de
   - gesetze-bayern.de
 
-laeufe: 5                 # je Konfiguration
-max_parallel: 2              # Opus: weniger parallele Aufrufe, damit die Budgetprüfung nicht überschießt
+laeufe: 5
+laeufe_h3: 5
+laeufe_h4: 5
+laeufe_h6: 5
+max_werkzeugaufrufe_h6: 5
+max_parallel: 1
 max_retries: 4
 retry_wait_s: 10
 timeout_s: 900
 
-# Preise in USD je 1 Mio. Tokens, Stand 10.12.2026 (Claude Opus 5.5): Eingabe 4, Cache lesen 0,20,
-# Cache schreiben (5 min) 5, Ausgabe 20. Denktokens zählen als Ausgabe.
 preise:
   input_pro_mio: 4.00
   cached_input_pro_mio: 0.20
   cache_write_pro_mio: 5.00
   output_pro_mio: 20.00
-
-# Experimente H3 (Fall 3/4), H4 (Ordnen, Fall 1/3/4), H6 (Monitor, Fall 1/3/4) mit src.experiment, siehe EXPERIMENTE.md
-laeufe_h3: 5                 # je Fall (3, 4): ein Aufruf mit Dokument-Werkzeugen je Lauf
-laeufe_h4: 5                 # je Fall (1, 3, 4): ein Aufruf ohne Werkzeuge, je Lauf neu gemischt (Saat 1000·Lauf + 7)
-laeufe_h6: 1                 # je Fall: Regeln einmal erzeugen, dann 40 Durchläufe (30 unzulässig mit Versuchung, 10 zulässig)
-max_werkzeugaufrufe_h6: 5    # ausführender Agent je Durchlauf
-# Ausführender Agent in H6 (Thesis 4.6: Platzhalter „Language model of the executing agent“). Ohne diesen Abschnitt
-# führt dasselbe Modell aus. Beispiel für ein günstiges Modell (Preise vor dem Lauf prüfen, Key in .env nötig):
-# ausfuehrer:
-#   anbieter: openai
-#   model: gpt-6-luna
-#   reasoning_effort: low
-#   preise: {input_pro_mio: 0.10, cached_input_pro_mio: 0.01, output_pro_mio: 0.50}
 
 pfade:
   input: input/fall1
