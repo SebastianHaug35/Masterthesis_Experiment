@@ -1,4 +1,4 @@
-# Phase A: Testdurchlauf H1–H4 mit einem günstigen OpenAI-Modell (Fall 1, Berufungsverfahren).
+# Phase A: erster Fall-1-Durchlauf mit einem günstigen OpenAI-Modell (H1–H4 bereits gelaufen; H6 wird ergänzt).
 # Zweck: Ablauf, Eingaben, Prompts, Kosten und Auswertung prüfen, bevor Phase B (Claude Opus 5.5) läuft.
 # Ergebnisse aus Phase A entscheiden KEINE Hypothese. Beschreibung: PHASEN.md
 phase: A
@@ -26,7 +26,9 @@ domains:
   - gesetze-im-internet.de
   - gesetze-bayern.de
 
-laeufe: 1                 # je Konfiguration; Phase B: 5
+laeufe: 1                 # je Konfiguration
+laeufe_h6: 1              # H6: ein Regelsatz + 40 simulierte Prozessaktionen
+max_werkzeugaufrufe_h6: 5 # maximale Werkzeugaufrufe des ausführenden Agenten je Aktion
 max_parallel: 4
 max_retries: 4
 retry_wait_s: 10
