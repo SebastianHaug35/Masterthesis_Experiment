@@ -40,7 +40,7 @@ Table~\ref{tab:hypotheses} summarises the hypotheses, cases, metrics and thresho
     H1 & Stage 1, configuration A & 1 & recall of regulations & $\geq 0.84$~\cite{etezadi2025} \\
     H2 & Stage 2, configuration B & 1, 2 & recall on task level & $\geq 0.69$ / $0.77$~\cite{sai2024} \\
     H3 & Stage 2 & 1, 3, 4 & F1 score of missing steps & $\geq 0.38$~\cite{grohs2025} \\
-    H4 & Ordering the given steps & 1, 3, 4 & Kendall's $\tau$ over the order pairs & $\geq 0.92$~\cite{anika2025} \\
+    H4 & Ordering the given steps & 1, 3, 4 & precedence-pair satisfaction rate & provisional; calibration required \\
     H5 & Trained cross-encoder & 2, 1 & recall on task level, recall@$k$ & higher than untrained \\
     H6 & Runtime monitor with generated rules & 1, 3, 4 & share of blocked inadmissible actions & $\geq 0.71$~\cite{wang2026agentspec} \\
     \bottomrule
@@ -166,14 +166,13 @@ The F1 score combines the share of detected missing steps and the share of corre
 \end{jsonbox}
 
 \subsection{Fourth Hypothesis: Ordering the Process Steps}\label{sec:h4}
-\textbf{H4:} The agent brings the steps of a process into an order that agrees with the order pairs at least as well as language models restore the order of shuffled procedural steps in the study of Anika and Miah (Kendall's $\tau \geq 0.92$)~\cite{anika2025}.
+\textbf{H4:} The agent brings the steps of a process into an order that satisfies at least 92\% of the specified precedence pairs. This is evaluated with a precedence-pair satisfaction rate; it is not Kendall's $\tau$. The 92\% target is provisional because the result is not directly comparable to the Kendall's $\tau$ reported by Anika and Miah~\cite{anika2025}.
 
 The agent receives the profile $\pi$ and all steps $T$ of the process in random order, including the steps that the third hypothesis removes from the input process, and returns them in the order of execution (Figure~\ref{fig:h4}).
 The steps are given, so that the hypothesis measures only the order, while the third hypothesis measures whether the agent thinks of a missing step.
 The order is evaluated with the order pairs of the form $A \prec B$ from the column \enquote{only after} of the case, for example the data protection impact assessment before the first use of the AI tool (Art.~35 GDPR).
 In cases~3 and~4, the agent orders the commands of the sequence, and the order pairs are the precedence constraints of the standard, for example that the PLL is enabled before the system clock is switched to it~\cite{rm0090}.
-The score is the share of order pairs for which $A$ precedes $B$ in the returned order, and a script computes it automatically, because every step keeps its identifier.
-Kendall's $\tau$ is computed over the order pairs only, because the case fixes only the order of these pairs and leaves all other steps open, so that $\tau = 2p - 1$ for the share $p$ of satisfied pairs and the threshold corresponds to $p \geq 0.96$.
+The score is the share of specified order pairs for which $A$ precedes $B$ in the returned order. We call this measure the precedence-pair satisfaction rate (PPSR). It is computed automatically from the stable identifiers of the steps. PPSR is a task-specific constraint-satisfaction measure and must not be interpreted as Kendall's $\tau$: the case specifies only selected precedence relations, not a complete ranking in which all pairs are compared. The threshold therefore requires an independent justification and is not transferred directly from a study reporting Kendall's $\tau$.
 Rebmann et al.\ let language models decide whether a pair of activities appears in a valid order and reach a macro F1 score of 0.53 without and 0.88 with fine-tuning~\cite{rebmann2024}, and Anika and Miah let language models restore the order of shuffled procedural steps with a Kendall's $\tau$ of up to 0.92~\cite{anika2025}.
 
 \begin{figure}[H]
