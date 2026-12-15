@@ -1,6 +1,12 @@
 \section{Ergebnisse}
 \offen{Ergebnisse der finalen Läufe}
-\offen{Untrainierter Cross-Encoder (Fall~1) und Embedding-Verfahren von Sai et al.\ (Fall~2) im Vergleich zum Agenten (Trefferquote je Ebene)}
+
+\subsection{Vergleich der Retrieval-Verfahren mit dem Agenten}\label{sec:erg_retrieval}
+Die ergänzende Vergleichsanalyse stellt den Agenten einem untrainierten Bi-Encoder und einem untrainierten Cross-Encoder gegenüber. Die Kennzahlen werden bei gleicher Ausgabemenge ($k=10$) und auf derselben Referenzzuordnung berechnet. Eine Bi-Encoder-Vorauswahl mit anschließendem Cross-Encoder-Reranking wird als zweistufige Pipeline getrennt ausgewiesen.
+\offen{Fall~1: Bi-Encoder, untrainierter Cross-Encoder und Agent; Precision@10, Recall@10 und F1@10 auf Task-Ebene, Makro- und gepoolte Werte}
+\offen{Fall~2: Bi-Encoder, untrainierter Cross-Encoder und Agent; Precision@10, Recall@10 und F1@10 auf Task-Ebene; zusätzlicher Vergleich unter der Ausgabemenge von Sai et al.}
+\offen{Abweichungen von den Vergleichsbedingungen, insbesondere Kandidatenvorauswahl, fehlende Rangfolgen oder unterschiedliche Absatzsammlungen, transparent dokumentieren}
+
 \subsection{H5: Trainierter Cross-Encoder}\label{sec:erg_h5}
 % am 08.12.2026 vorgeschlagen, Freigabe offen
 Tabelle~\ref{tab:erg_h5_sai} zeigt Variante~1.
@@ -35,7 +41,7 @@ Die trainierten Modelle liegen damit etwa auf der Höhe des untrainierten Bi-Enc
     \toprule
     \textbf{Modell} & \textbf{MRR GerLayQA} & \textbf{R@5} & \textbf{R@10} & \textbf{R@20} & \textbf{MRR Fall~1} \\
     \midrule
-    untrainiert & 0,55 & 0,60 & 0,63 & 0,67 & 0,64 \\
+    untrainierter Cross-Encoder & 0,55 & 0,60 & 0,63 & 0,67 & 0,64 \\
     trainiert, Saat 42 & 0,95 & 0,25 & 0,35 & 0,38 & 0,21 \\
     trainiert, Saat 1 & 0,96 & 0,16 & 0,28 & 0,35 & 0,13 \\
     trainiert, Saat 2 & 0,96 & 0,29 & 0,38 & 0,41 & 0,32 \\
