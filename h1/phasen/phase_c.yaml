@@ -14,7 +14,7 @@ max_werkzeugaufrufe_stufe1: 40
 max_werkzeugaufrufe_stufe2: 40
 max_werkzeugaufrufe_h4: 40
 
-budget_usd_auftrag: null
+budget_usd_auftrag: 0.01 # Sicherheits-Lock; nach Phase B anhand Ist-Kosten und Freigabe ersetzen
 budget_usd_lauf: 12.00
 
 domains:
