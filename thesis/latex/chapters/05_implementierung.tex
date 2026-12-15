@@ -2,7 +2,7 @@
 \subsection{Neuronale Retrieval-Baselines}\label{sec:impl_retrieval}
 Die Arbeit verwendet Bi-Encoder und Cross-Encoder als untrainierte Vergleichsverfahren und als Grundlage für die Trainingsversuche zu H5. Ein Bi-Encoder kodiert eine Task-Beschreibung und einen Rechtsabsatz getrennt und berechnet ihre Ähnlichkeit im Vektorraum. Er kann deshalb alle Absätze zunächst effizient sortieren. Ein Cross-Encoder verarbeitet Task und Absatz gemeinsam und gibt einen Relevanzwert für das Paar aus; er wird typischerweise zum genaueren Bewerten einer begrenzten Kandidatenmenge eingesetzt.
 
-Das Skript \texttt{h1/src/h5/basislinie.py} bildet das Verfahren von Sai et al.\ nach. Es berechnet zunächst Bi-Encoder-Ähnlichkeiten, bildet daraus Kandidatenmengen und bewertet Kandidaten anschließend mit Cross-Encodern. Zusätzlich wird die reine Bi-Encoder-Rangfolge ohne Cross-Encoder-Neusortierung ausgewertet. Das Skript variiert mehrere Bi-Encoder, Cross-Encoder, Kandidatenzahlen und Abschneideregeln. Bei \texttt{bge-reranker-v2-m3} wird die Cross-Encoder-Bewertung aus Rechenzeitgründen auf eine vorab gebildete Kandidatenvereinigung begrenzt. Ergebnisse dieses Modells sind deshalb als rerankende Pipeline mit Kandidatenvorauswahl zu kennzeichnen und nicht als Bewertung sämtlicher Absätze durch einen isolierten Cross-Encoder.
+Das Skript \texttt{h1/src/h5/basislinie.py} bildet das Verfahren von Sai et al.\ nach. Es berechnet zunächst Bi-Encoder-Ähnlichkeiten, bildet daraus Kandidatenmengen und bewertet Kandidaten anschließend mit Cross-Encodern. Zusätzlich wird die reine Bi-Encoder-Rangfolge ohne Cross-Encoder-Neusortierung ausgewertet. Das Skript variiert mehrere Bi-Encoder, Cross-Encoder, Kandidatenzahlen und Abschneideregeln. Bei \texttt{bge-reranker-v2-m3} wird die Cross-Encoder-Bewertung aus Rechenzeitgründen auf eine vorab gebildete Kandidatenvereinigung begrenzt. Ergebnisse dieses Modells sind deshalb als rerankende Pipeline mit Kandidatenvorauswahl zu kennzeichnen und nicht als Bewertung sämtlicher Absätze durch einen isolierten Cross-Encoder. Die implementierten Bi-Encoder sind \texttt{all-MiniLM-L6-v2}, \texttt{all-mpnet-base-v2}, \texttt{multi-qa-mpnet-base-cos-v1} und \texttt{paraphrase-multilingual-mpnet-base-v2}. Als Cross-Encoder sind \texttt{ms-marco-MiniLM-L-6-v2}, \texttt{mmarco-mMiniLMv2-L12-H384-v1} und \texttt{bge-reranker-v2-m3} vorgesehen. Welche Modellkonfiguration in den Ergebnisvergleich eingeht, muss anhand der tatsächlich erfolgreich berechneten Läufe dokumentiert werden.
 
 Die Baselines sind von den trainierten Modellen zu unterscheiden: Die untrainierten Modelle werden ohne Anpassung an die Referenzzuordnungen eingesetzt. Das Fine-Tuning der Cross-Encoder wird separat in H5 untersucht. Die in der Vergleichsanalyse verwendete Ausgabemenge wird in Abschnitt~\ref{sec:retrieval_vergleich} festgelegt.
 
@@ -31,7 +31,7 @@ Jede Variante läuft mit drei Saaten (42, 1 und 2).
     bge-reranker-v2-m3 & Cross-Encoder & 570~Mio. & trainiert in Variante~1 und~2 auf der Grafikkarte \\
     \bottomrule
   \end{tabularx}
-  \caption{Modelle für Retrieval-Baselines und H5}
+  \caption{Ausgewählte Modelle für H5}
   \label{tab:h5_modelle}
 \end{table}
 
