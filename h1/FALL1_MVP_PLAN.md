@@ -15,7 +15,7 @@ Fall 1 ist das Berufungsverfahren. Für den ersten vollständigen Durchlauf werd
 | **H3 – Fehlende Prozessschritte** | Phase A, GPT-6 Luna, n=1: F1 A **0,50**, F1 B **0,75**; A: Recall 0,45 / Precision 0,56; B: Recall 0,73 / Precision 0,78. | Die neun Referenzlücken und die Modellmeldungen abgleichen; Fehlmeldungen (insbesondere Falle/Kontrollschritt) prüfen; Konfiguration A als End-to-End-Wert und B als isolierte Stufe-2-Kontrolle klar trennen. | Vorhanden – Referenzabgleich |
 | **H4 – Reihenfolge** | Phase A, GPT-6 Luna, n=1: **10/15** Präzedenzpaare erfüllt (PPSR 0,667); bedingt 1,00 bei 10 Paaren mit beiden Schritten. Phase B enthält zusätzlich einen Claude-Lauf mit 14/15 (0,933). | H4-Zuordnung der 15 Paare und die ausgegebene Reihenfolge manuell kontrollieren. Für den GPT-MVP PPSR verwenden; fehlende Schritte und Duplikate separat berichten. Keine Kendall-τ-Aussage. Den Schwellenwert erst nach methodischer Begründung festlegen. | Vorhanden – manuelle Prüfung nötig |
 | **H5 – Fine-Tuning / Transfer** | Fall-1-Test mit drei Trainings-Seeds vorhanden: untrainiertes MRR **0,644**, trainierte Modelle **0,132–0,317**; Training verbessert GerLayQA-Validierung, verschlechtert aber den Transfer auf Fall 1. | Vorhandene Auswertung und Rohdaten/Checkpoints auf Reproduzierbarkeit prüfen; den negativen Transferbefund als vorläufiges Ergebnis übernehmen. Stichprobendifferenz klären: Ergebnisdatei nennt 34 Testschritte, die Thesis beschreibt an anderer Stelle 35 Schritte bzw. 34 mit Vorschriften. | Ergebnis vorhanden – Konsistenzprüfung |
-| **H6 – Runtime Verification** | Implementierung, Fall-1-Eingaben und 40 Testaktionen (unzulässig/zulässig) sind im Code vorhanden. In den eingecheckten Phase-A-/B-Ergebnisübersichten ist noch kein Live-Lauf H6 für Fall 1 dokumentiert. | **Ein Live-Lauf mit GPT-6 Luna**: Regeln generieren lassen, anschließend die 40 vorgesehenen Aktionen durch den Monitor prüfen lassen. Auswertung der blockierten unzulässigen Aktionen und der fälschlich blockierten zulässigen Aktionen; erzeugte Regeln manuell gegen Referenz prüfen. | **Fehlt – einziger klarer Live-Experiment-Block** |
+| **H6 – Runtime Verification** | Implementierung, Fall-1-Eingaben und 40 Testaktionen (unzulässig/zulässig) sind im Code vorhanden. Noch kein dokumentierter Live-Lauf für Fall 1. | Phase A: ein GPT-6-Luna-Pilotlauf; Phase B: ein Claude-Opus-5.5-Vergleichslauf; Phase C: fünf unabhängige vollständige Läufe. Je Lauf werden Regeln erzeugt und die 40 Szenarien ausgeführt. Vor Phase C Kosten aus B auswerten und Budget freigeben. | **Vorbereitet – Live-Lauf noch nicht gestartet** |
 
 ## Konkrete Reihenfolge
 
@@ -51,3 +51,8 @@ ColBERT ist fachlich passend als Late-Interaction-Retrievalansatz für feingranu
 - H4 ist eine Präzedenzpaar-Erfüllungsrate, keine Kendall-τ-Korrelation.
 - H6 muss sowohl Sensitivität gegenüber unzulässigen Aktionen als auch Fehlblockierung zulässiger Aktionen berichten.
 - Ungeprüfte Expertenreferenzen, fehlende Rohdaten und nicht reproduzierbare Ergebnisse ausdrücklich als Limitation kennzeichnen.
+
+
+### H6-Phasen
+
+Die Konfigurationen und der Ablauf sind in [PHASEN.md](PHASEN.md) dokumentiert. Phase A und B sind Pilot-/Vergleichsläufe und entscheiden keine Hypothese. Phase C sieht fünf unabhängige vollständige H6-Läufe vor. Ein H6-Lauf umfasst einen Regelerzeugungsdurchgang plus 40 simulierte Aktionsszenarien; die 40 Szenarien sind keine 40 unabhängigen Wiederholungen. Phase C bleibt budgetseitig gesperrt, bis die tatsächlichen Kosten aus Phase B bekannt sind.
