@@ -29,7 +29,7 @@ domains:
 laeufe: 1                 # je Konfiguration
 laeufe_h6: 1              # H6: ein Regelsatz + 40 simulierte Prozessaktionen
 max_werkzeugaufrufe_h6: 5 # maximale Werkzeugaufrufe des ausführenden Agenten je Aktion
-max_parallel: 4
+max_parallel: 1 # H6: sequenziell, damit Laufbudgetprüfung bei 40 Szenarien deterministisch bleibt
 max_retries: 4
 retry_wait_s: 10
 timeout_s: 900
