@@ -1,0 +1,11 @@
+% Figure H5: cross-encoder trained on one domain, tested on another
+\begin{tikzpicture}[fig]
+  \node[obj, minimum width=22mm] (src) {$\mathcal{D}_{\mathrm{train}}$};
+  \node[lbl, below=1.5mm of src] {Training domain};
+  \node[obj, right=18mm of src, minimum width=26mm, minimum height=14mm] (ce) {$s_\theta(q,d)$};
+  \node[lbl, below=1.5mm of ce] {Cross-encoder};
+  \node[obj, right=18mm of ce, minimum width=22mm] (tgt) {$\mathcal{D}_{\mathrm{test}}$};
+  \node[lbl, below=1.5mm of tgt] {Test domain};
+  \draw[flow] (src) -- node[lbl, above] {$\theta_0 \rightarrow \theta$} (ce);
+  \draw[flow] (ce) -- node[lbl, above] {$\mathrm{R}_\theta \overset{?}{>} \mathrm{R}_{\theta_0}$} (tgt);
+\end{tikzpicture}

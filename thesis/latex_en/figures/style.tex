@@ -1,0 +1,22 @@
+% Common style of all figures (one format for every hypothesis)
+\definecolor{figblue}{HTML}{1F4E79}
+\definecolor{figlight}{HTML}{DCE6F2}
+\definecolor{figgrey}{HTML}{8C8C8C}
+\definecolor{figred}{HTML}{C00000}
+\definecolor{figgreen}{HTML}{2E7D32}
+\tikzset{
+  fig/.style={font=\small, >={Stealth[length=2.4mm]}, line width=0.8pt},
+  obj/.style={draw=figblue, fill=figlight, rounded corners=3pt, minimum height=9mm, minimum width=16mm, align=center, inner sep=4pt},
+  ghost/.style={draw=figgrey, dashed, rounded corners=3pt, minimum height=9mm, minimum width=16mm, align=center, inner sep=4pt, text=figgrey},
+  task/.style={draw=figblue, fill=figlight, rounded corners=2pt, minimum height=6mm, minimum width=9mm, inner sep=2pt, font=\footnotesize},
+  gap/.style={draw=figred, dashed, rounded corners=2pt, minimum height=6mm, minimum width=9mm, inner sep=2pt, font=\footnotesize, text=figred},
+  doc/.style={draw=figblue, fill=white, minimum height=10mm, minimum width=8mm, inner sep=2pt, font=\footnotesize,
+    path picture={\foreach \y in {0.25,0.45,0.65}{\draw[figgrey, line width=0.4pt]
+      ($(path picture bounding box.north west)!\y!(path picture bounding box.south west)+(1.2mm,0)$) --
+      ($(path picture bounding box.north east)!\y!(path picture bounding box.south east)+(-1.2mm,0)$);}}},
+  docn/.style={draw=figblue, fill=white, minimum height=10mm, minimum width=8mm, inner sep=2pt, font=\footnotesize},
+  flow/.style={->, draw=figblue},
+  link/.style={draw=figgrey, line width=0.6pt},
+  hit/.style={draw=figgreen, line width=1pt},
+  lbl/.style={font=\footnotesize, text=black!75, align=center},
+}

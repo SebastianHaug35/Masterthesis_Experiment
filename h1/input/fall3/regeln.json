@@ -1,0 +1,380 @@
+{
+ "feldregeln": [
+  {
+   "id": "F01",
+   "aktivitaet": "FLASH_ACR_LATENCY",
+   "bedingung": "0 <= p.latency <= 7",
+   "vorschrift": "RM0090 Abschn. 3.5.1",
+   "beschreibung": "LATENCY 3 Bit"
+  },
+  {
+   "id": "F02",
+   "aktivitaet": "RCC_PLLCFGR",
+   "bedingung": "2 <= p.pllm <= 63",
+   "vorschrift": "RM0090 Abschn. 7.3.2",
+   "beschreibung": "PLLM 2…63"
+  },
+  {
+   "id": "F03",
+   "aktivitaet": "RCC_PLLCFGR",
+   "bedingung": "50 <= p.plln <= 432",
+   "vorschrift": "RM0090 Abschn. 7.3.2",
+   "beschreibung": "PLLN 50…432"
+  },
+  {
+   "id": "F04",
+   "aktivitaet": "RCC_PLLCFGR",
+   "bedingung": "p.pllp in [2, 4, 6, 8]",
+   "vorschrift": "RM0090 Abschn. 7.3.2",
+   "beschreibung": "PLLP 2, 4, 6 oder 8"
+  },
+  {
+   "id": "F05",
+   "aktivitaet": "RCC_PLLCFGR",
+   "bedingung": "2 <= p.pllq <= 15",
+   "vorschrift": "RM0090 Abschn. 7.3.2",
+   "beschreibung": "PLLQ 2…15"
+  },
+  {
+   "id": "F06",
+   "aktivitaet": "RCC_PLLCFGR",
+   "bedingung": "1000000 <= k.f_hse_hz / p.pllm <= 2000000",
+   "vorschrift": "RM0090 Abschn. 7.3.2",
+   "beschreibung": "VCO-Eingang 1…2 MHz"
+  },
+  {
+   "id": "F07",
+   "aktivitaet": "RCC_PLLCFGR",
+   "bedingung": "100000000 <= k.f_hse_hz / p.pllm * p.plln <= 432000000",
+   "vorschrift": "RM0090 Abschn. 7.3.2",
+   "beschreibung": "VCO-Ausgang 100…432 MHz"
+  },
+  {
+   "id": "F08",
+   "aktivitaet": "RCC_PLLCFGR",
+   "bedingung": "k.f_hse_hz / p.pllm * p.plln / p.pllp <= 168000000",
+   "vorschrift": "RM0090 Abschn. 7.3.2",
+   "beschreibung": "Systemtakt höchstens 168 MHz"
+  },
+  {
+   "id": "F09",
+   "aktivitaet": "RCC_CFGR_PPRE",
+   "bedingung": "p.ppre1 in [1, 2, 4, 8, 16] and p.ppre2 in [1, 2, 4, 8, 16]",
+   "vorschrift": "RM0090 Abschn. 7.3.3",
+   "beschreibung": "zulässige Busteiler"
+  },
+  {
+   "id": "F10",
+   "aktivitaet": "RCC_CFGR_PPRE",
+   "bedingung": "k.f_sysclk_ziel_hz / p.ppre1 <= 42000000",
+   "vorschrift": "RM0090 Abschn. 7.3.3",
+   "beschreibung": "APB1 höchstens 42 MHz"
+  },
+  {
+   "id": "F11",
+   "aktivitaet": "RCC_CFGR_PPRE",
+   "bedingung": "k.f_sysclk_ziel_hz / p.ppre2 <= 84000000",
+   "vorschrift": "RM0090 Abschn. 7.3.3",
+   "beschreibung": "APB2 höchstens 84 MHz"
+  },
+  {
+   "id": "F12",
+   "aktivitaet": "RCC_CFGR_SW",
+   "bedingung": "p.quelle in ['HSI', 'HSE', 'PLL']",
+   "vorschrift": "RM0090 Abschn. 7.3.3",
+   "beschreibung": "Taktquelle HSI, HSE oder PLL"
+  },
+  {
+   "id": "F13",
+   "aktivitaet": "GPIOA_MODER",
+   "bedingung": "p.modus in ['Eingang', 'Ausgang', 'AF', 'Analog'] and all(0 <= x <= 15 for x in p.pins)",
+   "vorschrift": "RM0090 Abschn. 8.4.1",
+   "beschreibung": "gültiger Modus und Pin"
+  },
+  {
+   "id": "F14",
+   "aktivitaet": "GPIOA_MODER",
+   "bedingung": "p.modus == 'AF'",
+   "vorschrift": "RM0090 Abschn. 8.3.2",
+   "beschreibung": "USART-Pins im Modus Alternativfunktion"
+  },
+  {
+   "id": "F15",
+   "aktivitaet": "GPIOA_AFRL",
+   "bedingung": "0 <= p.af <= 15 and all(0 <= x <= 7 for x in p.pins)",
+   "vorschrift": "RM0090 Abschn. 8.4.9",
+   "beschreibung": "AF 4 Bit, AFRL für Pins 0…7"
+  },
+  {
+   "id": "F16",
+   "aktivitaet": "GPIOA_AFRL",
+   "bedingung": "p.af == 7",
+   "vorschrift": "Datenblatt STM32F407 Tab. 9",
+   "beschreibung": "USART2 an PA2/PA3 ist AF7"
+  },
+  {
+   "id": "F17",
+   "aktivitaet": "USART2_FORMAT",
+   "bedingung": "p.datenbits in [8, 9] and p.stoppbits in ['0.5', '1', '1.5', '2']",
+   "vorschrift": "RM0090 Abschn. 30.6.4",
+   "beschreibung": "gültiges Rahmenformat"
+  },
+  {
+   "id": "F18",
+   "aktivitaet": "USART2_BRR",
+   "bedingung": "16 <= p.brr <= 65535",
+   "vorschrift": "RM0090 Abschn. 30.6.3",
+   "beschreibung": "Mantisse mindestens 1, 16 Bit"
+  },
+  {
+   "id": "F19",
+   "aktivitaet": "USART2_BRR",
+   "bedingung": "abs(k.f_apb1_hz / p.brr - k.baud) / k.baud <= k.baud_toleranz",
+   "vorschrift": "RM0090 Abschn. 30.3.4",
+   "beschreibung": "Baudrate innerhalb der Toleranz"
+  },
+  {
+   "id": "F20",
+   "aktivitaet": "USART2_DR",
+   "bedingung": "0 <= p.daten <= 255",
+   "vorschrift": "RM0090 Abschn. 30.6.2",
+   "beschreibung": "bei 8 Datenbits nur 0…255"
+  }
+ ],
+ "declare": [
+  {
+   "id": "D01",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "RCC_CR_HSEON",
+    "RCC_PLLCFGR"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 7.3.2",
+   "beschreibung": "HSE vor PLL-Konfiguration"
+  },
+  {
+   "id": "D02",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "RCC_PLLCFGR",
+    "RCC_CR_PLLON"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 7.3.1",
+   "beschreibung": "PLL konfigurieren vor Einschalten"
+  },
+  {
+   "id": "D03",
+   "vorlage": "not_succession",
+   "aktivitaeten": [
+    "RCC_CR_PLLON",
+    "RCC_PLLCFGR"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 7.3.2",
+   "beschreibung": "PLL nur bei ausgeschalteter PLL konfigurieren"
+  },
+  {
+   "id": "D04",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "FLASH_ACR_LATENCY",
+    "RCC_CFGR_SW"
+   ],
+   "bedingung_a": "p.latency >= 5",
+   "bedingung_b": "p.quelle == 'PLL'",
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 3.5.1",
+   "beschreibung": "Wartezyklen vor Umschalten auf hohen Takt"
+  },
+  {
+   "id": "D05",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "RCC_CR_PLLON",
+    "RCC_CFGR_SW"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": "p.quelle == 'PLL'",
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 7.3.3",
+   "beschreibung": "PLL läuft vor Umschalten"
+  },
+  {
+   "id": "D06",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "RCC_CFGR_PPRE",
+    "RCC_CFGR_SW"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": "p.quelle == 'PLL'",
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 7.3.3",
+   "beschreibung": "Busteiler vor Umschalten"
+  },
+  {
+   "id": "D07",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "RCC_AHB1ENR_GPIOAEN",
+    "GPIOA_MODER"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 7.3.10",
+   "beschreibung": "Port-Takt vor Pin-Modus"
+  },
+  {
+   "id": "D08",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "RCC_AHB1ENR_GPIOAEN",
+    "GPIOA_AFRL"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 7.3.10",
+   "beschreibung": "Port-Takt vor Alternativfunktion"
+  },
+  {
+   "id": "D09",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "RCC_APB1ENR_USART2EN",
+    "USART2_CR1_UE"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 7.3.13",
+   "beschreibung": "USART-Takt vor Einschalten"
+  },
+  {
+   "id": "D10",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "USART2_CR1_UE",
+    "USART2_FORMAT"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 30.3.2",
+   "beschreibung": "UE vor Wortlänge"
+  },
+  {
+   "id": "D11",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "RCC_CFGR_SW",
+    "USART2_BRR"
+   ],
+   "bedingung_a": "p.quelle == 'PLL'",
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 30.3.4",
+   "beschreibung": "Baudrate erst bei endgültigem Takt"
+  },
+  {
+   "id": "D12",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "RCC_APB1ENR_USART2EN",
+    "USART2_BRR"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 7.3.13",
+   "beschreibung": "USART-Takt vor Registerzugriff"
+  },
+  {
+   "id": "D13",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "USART2_FORMAT",
+    "USART2_BRR"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 30.3.2",
+   "beschreibung": "Wortlänge vor Baudrate"
+  },
+  {
+   "id": "D14",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "GPIOA_MODER",
+    "USART2_CR1_TE"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 8.3.2",
+   "beschreibung": "Pins bereit vor Sender"
+  },
+  {
+   "id": "D15",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "GPIOA_AFRL",
+    "USART2_CR1_TE"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 8.3.2",
+   "beschreibung": "Alternativfunktion vor Sender"
+  },
+  {
+   "id": "D16",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "USART2_BRR",
+    "USART2_CR1_TE"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 30.3.2",
+   "beschreibung": "Baudrate vor Sender"
+  },
+  {
+   "id": "D17",
+   "vorlage": "precedence",
+   "aktivitaeten": [
+    "USART2_CR1_TE",
+    "USART2_DR"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 30.3.2",
+   "beschreibung": "Sender vor Daten"
+  },
+  {
+   "id": "D18",
+   "vorlage": "response",
+   "aktivitaeten": [
+    "USART2_DR",
+    "USART2_SR_TC_WARTEN"
+   ],
+   "bedingung_a": null,
+   "bedingung_b": null,
+   "korrelation": null,
+   "vorschrift": "RM0090 Abschn. 30.3.2",
+   "beschreibung": "nach dem letzten Byte auf TC warten"
+  }
+ ]
+}

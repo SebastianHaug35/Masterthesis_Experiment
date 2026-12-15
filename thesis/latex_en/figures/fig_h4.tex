@@ -1,0 +1,19 @@
+% Figure H4: given steps in random order -> ordered process, checked against order pairs
+\begin{tikzpicture}[fig]
+  \node[task, draw=figgreen, line width=1pt, fill=white] (sB) at (0,0) {$B$};
+  \node[task] (s3) at (1.3,0.55) {$t_3$};
+  \node[task, draw=figgreen, line width=1pt, fill=white] (sA) at (0.6,-0.75) {$A$};
+  \node[task] (s1) at (1.9,-0.45) {$t_1$};
+  \node[task] (s5) at (-0.6,-0.9) {$t_5$};
+  \node[draw=figgrey, dashed, rounded corners=3pt, fit=(sB)(s3)(sA)(s1)(s5), inner sep=2.5mm] (set) {};
+  \node[lbl, below=1.5mm of set] {Steps $T$};
+  \node[task, right=24mm of set] (a) {$t_1$};
+  \node[task, right=6mm of a, draw=figgreen, line width=1pt, fill=white] (A) {$A$};
+  \node[task, right=6mm of A] (b) {$t_3$};
+  \node[task, right=6mm of b, draw=figgreen, line width=1pt, fill=white] (B) {$B$};
+  \node[task, right=6mm of B] (c) {$t_5$};
+  \foreach \x/\y in {a/A,A/b,b/B,B/c} \draw[flow] (\x) -- (\y);
+  \draw[flow] (set.east) -- node[lbl, above] {$f_4$} (a.west);
+  \draw[hit, ->] (A.north) to[out=50, in=130] node[lbl, above] {$A \prec B$} (B.north);
+  \node[lbl, below=2mm of b] {Ordered process $\hat{P}$};
+\end{tikzpicture}

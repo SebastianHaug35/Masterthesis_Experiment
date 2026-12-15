@@ -7,11 +7,13 @@ on:
     branches: [main]
     paths:
       - "thesis/latex/**"
+      - "thesis/latex_en/**"
       - "h1/input/**"
       - ".github/workflows/thesis-pdf.yml"
   pull_request:
     paths:
       - "thesis/latex/**"
+      - "thesis/latex_en/**"
       - "h1/input/**"
       - ".github/workflows/thesis-pdf.yml"
   workflow_dispatch:
@@ -35,7 +37,7 @@ jobs:
             $APT update -qq && $APT install -y --no-install-recommends \
               latexmk texlive-xetex texlive-latex-recommended texlive-latex-extra \
               texlive-lang-german texlive-science texlive-pictures \
-              texlive-fonts-recommended lmodern fontconfig ttf-mscorefonts-installer && break
+              texlive-fonts-recommended texlive-bibtex-extra biber lmodern fontconfig ttf-mscorefonts-installer && break
             [ "$versuch" = 3 ] && exit 1
             echo "Versuch $versuch fehlgeschlagen, neuer Versuch in 30 s"; sleep 30
           done
@@ -45,6 +47,21 @@ jobs:
       - name: thesis.pdf bauen
         working-directory: thesis/latex
         run: latexmk -interaction=nonstopmode -halt-on-error thesis.tex
+
+      - name: thesis.pdf (englische Neufassung) bauen
+        if: always()
+        working-directory: thesis/latex_en
+        run: latexmk -interaction=nonstopmode -halt-on-error thesis.tex
+
+      - name: thesis_en.pdf hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: thesis-en-pdf
+          path: |
+            thesis/latex_en/dist/thesis.pdf
+            thesis/latex_en/dist/thesis.log
+          if-no-files-found: warn
 
       - name: thesis.pdf hochladen
         if: always()

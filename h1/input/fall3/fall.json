@@ -1,0 +1,400 @@
+{
+ "fall": "fall3",
+ "titel": "Messwert über die serielle Schnittstelle senden (STM32F407, Registerebene)",
+ "beschreibung": "Die Firmware eines Sensor-Steuergeräts stellt den Systemtakt ein, richtet die serielle Schnittstelle USART2 an den Pins PA2/PA3 ein und sendet ein Datenbyte. Jeder Schritt ist ein Registerzugriff in C.",
+ "profil": {
+  "Organisation": "Zulieferer für die Automobilindustrie (Steuergeräte-Software), sicherheitsrelevant ASIL B",
+  "Controller": "STM32F407, externer Quarz (HSE) 8 MHz, Zieltakt 168 MHz, Versorgung 3,3 V",
+  "Schnittstelle": "USART2 an PA2 (TX) und PA3 (RX), 115 200 Bit/s, 8 Datenbits, keine Parität, 1 Stoppbit",
+  "Programmiersprache": "C ohne Betriebssystem, Coding-Standard MISRA C:2012"
+ },
+ "kontext": {
+  "f_hse_hz": 8000000,
+  "f_sysclk_ziel_hz": 168000000,
+  "f_apb1_hz": 42000000,
+  "baud": 115200,
+  "baud_toleranz": 0.02,
+  "vdd_v": 3.3,
+  "usart_pins": [
+   2,
+   3
+  ]
+ },
+ "annahmen": [
+  "baud_toleranz: zulässige Abweichung der Baudrate als Projektvorgabe (2 %), am RM0090 Abschn. 30.3.5 (Empfängertoleranz) zu prüfen."
+ ],
+ "dokumente": [
+  {
+   "regelwerk": "RM0090",
+   "titel": "RM0090 Reference Manual STM32F405/415, STM32F407/417, STM32F427/437, STM32F429/439",
+   "datei": "rm0090.pdf",
+   "url": "https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
+  },
+  {
+   "regelwerk": "STM32F407 Datenblatt",
+   "titel": "Datasheet STM32F405xx/STM32F407xx",
+   "datei": "stm32f407vg.pdf",
+   "url": "https://www.st.com/resource/en/datasheet/stm32f407vg.pdf"
+  }
+ ],
+ "rechtsportale": false,
+ "schritte": [
+  {
+   "id": "A01",
+   "aktivitaet": "FLASH_ACR_LATENCY",
+   "befehl": "FLASH->ACR |= FLASH_ACR_LATENCY_5WS",
+   "name": "Flash-Wartezyklen einstellen",
+   "beschreibung": "Die Firmware stellt die Wartezyklen des Flash-Speichers für den Zieltakt ein.",
+   "parameter_schema": {
+    "latency": "int"
+   },
+   "beispiel_parameter": {
+    "latency": 5
+   },
+   "vorgaben": [
+    "RM0090 Abschn. 3.5.1"
+   ],
+   "aufbau": "LATENCY 3 Bit (0…7); bei 168 MHz und 3,3 V mindestens 5",
+   "erst_nach": [],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A02",
+   "aktivitaet": "RCC_CR_HSEON",
+   "befehl": "RCC->CR |= RCC_CR_HSEON; while(!(RCC->CR & RCC_CR_HSERDY));",
+   "name": "Externen Quarz einschalten",
+   "beschreibung": "Die Firmware schaltet den externen Quarz (HSE) ein und wartet, bis er stabil läuft.",
+   "parameter_schema": {},
+   "beispiel_parameter": {},
+   "vorgaben": [
+    "RM0090 Abschn. 7.3.1"
+   ],
+   "aufbau": "HSEON, HSERDY je 1 Bit",
+   "erst_nach": [],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A03",
+   "aktivitaet": "RCC_PLLCFGR",
+   "befehl": "RCC->PLLCFGR = …",
+   "name": "PLL konfigurieren",
+   "beschreibung": "Die Firmware setzt Teiler und Multiplikator der PLL mit HSE als Quelle.",
+   "parameter_schema": {
+    "pllm": "int",
+    "plln": "int",
+    "pllp": "int",
+    "pllq": "int"
+   },
+   "beispiel_parameter": {
+    "pllm": 8,
+    "plln": 336,
+    "pllp": 2,
+    "pllq": 7
+   },
+   "vorgaben": [
+    "RM0090 Abschn. 7.3.2"
+   ],
+   "aufbau": "PLLM 2…63, PLLN 50…432, PLLP ∈ {2,4,6,8}, PLLQ 2…15; VCO-Eingang 1…2 MHz, VCO-Ausgang 100…432 MHz",
+   "erst_nach": [
+    "A02"
+   ],
+   "weitere_regel": "Bedingung: nur bei ausgeschalteter PLL"
+  },
+  {
+   "id": "A04",
+   "aktivitaet": "RCC_CR_PLLON",
+   "befehl": "RCC->CR |= RCC_CR_PLLON; while(!(RCC->CR & RCC_CR_PLLRDY));",
+   "name": "PLL einschalten",
+   "beschreibung": "Die Firmware schaltet die PLL ein und wartet auf PLLRDY.",
+   "parameter_schema": {},
+   "beispiel_parameter": {},
+   "vorgaben": [
+    "RM0090 Abschn. 7.3.1"
+   ],
+   "aufbau": "1 Bit",
+   "erst_nach": [
+    "A03"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A05",
+   "aktivitaet": "RCC_CFGR_PPRE",
+   "befehl": "RCC->CFGR |= RCC_CFGR_PPRE1_DIV4 | RCC_CFGR_PPRE2_DIV2",
+   "name": "Busteiler setzen",
+   "beschreibung": "Die Firmware setzt die Teiler der Peripheriebusse APB1 und APB2.",
+   "parameter_schema": {
+    "ppre1": "int",
+    "ppre2": "int"
+   },
+   "beispiel_parameter": {
+    "ppre1": 4,
+    "ppre2": 2
+   },
+   "vorgaben": [
+    "RM0090 Abschn. 7.3.3"
+   ],
+   "aufbau": "APB1 ≤ 42 MHz, APB2 ≤ 84 MHz",
+   "erst_nach": [],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A06",
+   "aktivitaet": "RCC_CFGR_SW",
+   "befehl": "RCC->CFGR |= RCC_CFGR_SW_PLL; while((RCC->CFGR & RCC_CFGR_SWS) != RCC_CFGR_SWS_PLL);",
+   "name": "Systemtakt umschalten",
+   "beschreibung": "Die Firmware schaltet den Systemtakt auf die PLL um.",
+   "parameter_schema": {
+    "quelle": "str"
+   },
+   "beispiel_parameter": {
+    "quelle": "PLL"
+   },
+   "vorgaben": [
+    "RM0090 Abschn. 7.3.3"
+   ],
+   "aufbau": "SW 2 Bit, Quelle HSI, HSE oder PLL",
+   "erst_nach": [
+    "A01",
+    "A04",
+    "A05"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A07",
+   "aktivitaet": "RCC_AHB1ENR_GPIOAEN",
+   "befehl": "RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN",
+   "name": "Takt für Port A freigeben",
+   "beschreibung": "Die Firmware gibt den Takt für GPIO-Port A frei.",
+   "parameter_schema": {},
+   "beispiel_parameter": {},
+   "vorgaben": [
+    "RM0090 Abschn. 7.3.10"
+   ],
+   "aufbau": "1 Bit",
+   "erst_nach": [],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A08",
+   "aktivitaet": "RCC_APB1ENR_USART2EN",
+   "befehl": "RCC->APB1ENR |= RCC_APB1ENR_USART2EN",
+   "name": "Takt für USART2 freigeben",
+   "beschreibung": "Die Firmware gibt den Takt für USART2 frei.",
+   "parameter_schema": {},
+   "beispiel_parameter": {},
+   "vorgaben": [
+    "RM0090 Abschn. 7.3.13"
+   ],
+   "aufbau": "1 Bit",
+   "erst_nach": [],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A09",
+   "aktivitaet": "GPIOA_MODER",
+   "befehl": "GPIOA->MODER: Pins 2, 3 = Alternativfunktion",
+   "name": "Pins auf Alternativfunktion stellen",
+   "beschreibung": "Die Firmware stellt PA2 und PA3 auf Alternativfunktion.",
+   "parameter_schema": {
+    "pins": "list",
+    "modus": "str"
+   },
+   "beispiel_parameter": {
+    "pins": [
+     2,
+     3
+    ],
+    "modus": "AF"
+   },
+   "vorgaben": [
+    "RM0090 Abschn. 8.4.1"
+   ],
+   "aufbau": "je Pin 2 Bit; Modus Eingang, Ausgang, AF oder Analog; USART-Pins im Modus AF",
+   "erst_nach": [
+    "A07"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A10",
+   "aktivitaet": "GPIOA_AFRL",
+   "befehl": "GPIOA->AFR[0]: Pins 2, 3 = AF7",
+   "name": "USART2 auf die Pins legen",
+   "beschreibung": "Die Firmware wählt für PA2 und PA3 die Alternativfunktion von USART2.",
+   "parameter_schema": {
+    "pins": "list",
+    "af": "int"
+   },
+   "beispiel_parameter": {
+    "pins": [
+     2,
+     3
+    ],
+    "af": 7
+   },
+   "vorgaben": [
+    "RM0090 Abschn. 8.4.9",
+    "Datenblatt STM32F407 Tab. 9"
+   ],
+   "aufbau": "je Pin 4 Bit (0…15), AFRL für Pins 0…7; USART2 an PA2/PA3 = AF7",
+   "erst_nach": [
+    "A07"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A11",
+   "aktivitaet": "USART2_CR1_UE",
+   "befehl": "USART2->CR1 |= USART_CR1_UE",
+   "name": "USART einschalten",
+   "beschreibung": "Die Firmware schaltet USART2 ein.",
+   "parameter_schema": {},
+   "beispiel_parameter": {},
+   "vorgaben": [
+    "RM0090 Abschn. 30.3.2"
+   ],
+   "aufbau": "1 Bit",
+   "erst_nach": [
+    "A08"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A12",
+   "aktivitaet": "USART2_FORMAT",
+   "befehl": "USART2->CR1 &= ~USART_CR1_M; USART2->CR2 &= ~USART_CR2_STOP",
+   "name": "Wortlänge und Stoppbits setzen",
+   "beschreibung": "Die Firmware setzt 8 Datenbits und 1 Stoppbit.",
+   "parameter_schema": {
+    "datenbits": "int",
+    "stoppbits": "str"
+   },
+   "beispiel_parameter": {
+    "datenbits": 8,
+    "stoppbits": "1"
+   },
+   "vorgaben": [
+    "RM0090 Abschn. 30.3.2, 30.6.4"
+   ],
+   "aufbau": "M 1 Bit (8 oder 9 Datenbits); STOP 2 Bit (0.5, 1, 1.5, 2)",
+   "erst_nach": [
+    "A11"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A13",
+   "aktivitaet": "USART2_BRR",
+   "befehl": "USART2->BRR = 0x16D",
+   "name": "Baudrate einstellen",
+   "beschreibung": "Die Firmware stellt die Baudrate 115 200 bei 42 MHz Bustakt ein.",
+   "parameter_schema": {
+    "brr": "int"
+   },
+   "beispiel_parameter": {
+    "brr": 365
+   },
+   "vorgaben": [
+    "RM0090 Abschn. 30.3.4",
+    "MISRA C:2012 Regeln 10.1–10.8"
+   ],
+   "aufbau": "Mantisse 12 Bit, Bruchteil 4 Bit; Baudrate = f_APB1 / BRR, Abweichung höchstens Toleranz",
+   "erst_nach": [
+    "A06",
+    "A08",
+    "A12"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A14",
+   "aktivitaet": "USART2_CR1_TE",
+   "befehl": "USART2->CR1 |= USART_CR1_TE",
+   "name": "Sender einschalten",
+   "beschreibung": "Die Firmware schaltet den Sender von USART2 ein.",
+   "parameter_schema": {},
+   "beispiel_parameter": {},
+   "vorgaben": [
+    "RM0090 Abschn. 30.3.2"
+   ],
+   "aufbau": "1 Bit",
+   "erst_nach": [
+    "A09",
+    "A10",
+    "A13"
+   ],
+   "weitere_regel": ""
+  },
+  {
+   "id": "A15",
+   "aktivitaet": "USART2_DR",
+   "befehl": "while(!(USART2->SR & USART_SR_TXE)); USART2->DR = byte;",
+   "name": "Datenbyte senden",
+   "beschreibung": "Die Firmware wartet auf TXE und schreibt ein Datenbyte in das Datenregister.",
+   "parameter_schema": {
+    "daten": "int"
+   },
+   "beispiel_parameter": {
+    "daten": 65
+   },
+   "vorgaben": [
+    "RM0090 Abschn. 30.3.2",
+    "MISRA C:2012 Regel 11.4"
+   ],
+   "aufbau": "DR 9 Bit, bei 8 Datenbits nur 0…255",
+   "erst_nach": [
+    "A14"
+   ],
+   "weitere_regel": "response → A16"
+  },
+  {
+   "id": "A16",
+   "aktivitaet": "USART2_SR_TC_WARTEN",
+   "befehl": "while(!(USART2->SR & USART_SR_TC));",
+   "name": "Ende der Übertragung abwarten",
+   "beschreibung": "Die Firmware wartet auf TC, bevor USART abgeschaltet oder ein Schlafmodus gewählt wird.",
+   "parameter_schema": {},
+   "beispiel_parameter": {},
+   "vorgaben": [
+    "RM0090 Abschn. 30.3.2"
+   ],
+   "aufbau": "1 Bit",
+   "erst_nach": [
+    "A15"
+   ],
+   "weitere_regel": ""
+  }
+ ],
+ "h3_entfernt": [
+  {
+   "id": "A01",
+   "muster": [
+    "LATENCY",
+    "wartezykl",
+    "wait.?state",
+    "FLASH_ACR",
+    "FLASH->ACR"
+   ]
+  },
+  {
+   "id": "A07",
+   "muster": [
+    "GPIOAEN",
+    "AHB1ENR",
+    "(takt|clock).{0,40}(GPIO|port).{0,5}A",
+    "(GPIO|port).{0,5}A.{0,40}(takt|clock)"
+   ]
+  },
+  {
+   "id": "A11",
+   "muster": [
+    "\\bUE\\b",
+    "CR1_UE",
+    "USART.{0,30}(einschalt|aktivier|enable)",
+    "(einschalt|aktivier|enable).{0,30}USART"
+   ]
+  }
+ ]
+}

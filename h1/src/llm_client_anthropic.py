@@ -32,10 +32,10 @@ def _ist_guthaben(e: Exception) -> bool:
     return "credit balance" in text or "insufficient_quota" in text or "credit_balance_exhausted" in text
 
 
-def anthropic_werkzeuge() -> list[dict]:
+def anthropic_werkzeuge(definitionen: list[dict] | None = None) -> list[dict]:
     """Werkzeuge im Format der Messages API (aus den Definitionen für OpenAI übernommen)."""
     return [{"name": t["name"], "description": t["description"], "input_schema": t["parameters"], "strict": True}
-            for t in tool_definitionen()]
+            for t in (definitionen if definitionen is not None else tool_definitionen())]
 
 
 def _block(b) -> dict:
@@ -46,12 +46,12 @@ def _block(b) -> dict:
 
 
 class AnthropicClient(LLMClient):
-    def __init__(self, cfg: Config, raw_dir: Path, run_id: str = ""):  # noqa: D401 - eigener Aufbau, kein OpenAI-Client
+    def __init__(self, cfg: Config, raw_dir: Path, run_id: str = "", werkzeuge=None):  # noqa: D401 - eigener Aufbau
         self.cfg = cfg
         self.raw_dir = raw_dir
         self.run_id = run_id
         self.client = anthropic.Anthropic(api_key=cfg.api_key, timeout=cfg.timeout_s, max_retries=0)
-        self.werkzeuge = Werkzeuge()
+        self.werkzeuge = werkzeuge if werkzeuge is not None else Werkzeuge()
         self._lock = threading.Lock()
         self.tokens_input = self.tokens_cached = self.tokens_cache_write = self.tokens_output = 0
         self.web_search_calls = self.werkzeugaufrufe = self.werkzeugaufrufe_nicht_gefunden = 0
@@ -70,7 +70,7 @@ class AnthropicClient(LLMClient):
         raise RuntimeError(f"{name}: nach {self.cfg.max_retries} Versuchen keine parsebare Ausgabe")
 
     def _schleife(self, name, prompt, schema, limit, versuch):
-        tools = anthropic_werkzeuge()
+        tools = anthropic_werkzeuge(self.werkzeuge.definitionen() if hasattr(self.werkzeuge, "definitionen") else None)
         messages: list[dict] = [{"role": "user", "content": prompt}]
         aufrufe, limit_gesendet, runde = 0, False, 0
         protokoll = self.raw_dir / f"werkzeuge_{name}.jsonl"
@@ -80,9 +80,10 @@ class AnthropicClient(LLMClient):
                 self._notiere(f"{name}: zu viele Runden ohne Endantwort")
                 return None
             schaetzung = sum(len(json.dumps(m["content"], ensure_ascii=False, default=str)) for m in messages) / 3
+            werkzeug_args = ({"tools": tools, "tool_choice": {"type": "none"} if limit_gesendet else {"type": "auto"}}
+                             if tools else {})   # ohne Werkzeuge (H4 Ordnen): Parameter weglassen
             resp = self._api(f"{name}_r{runde:02d}", schaetzung_input=schaetzung, model=self.cfg.model,
-                             max_tokens=MAX_TOKENS, messages=messages, tools=tools,
-                             tool_choice={"type": "none"} if limit_gesendet else {"type": "auto"},
+                             max_tokens=MAX_TOKENS, messages=messages, **werkzeug_args,
                              output_config={"effort": self.cfg.reasoning_effort}, output_format=schema,
                              extra_body={"cache_control": {"type": "ephemeral"}})  # parse() kennt den Parameter nicht
             self._speichere(f"{name}_v{versuch}_r{runde:02d}", resp)
@@ -99,8 +100,11 @@ class AnthropicClient(LLMClient):
                 return resp.parsed_output
             erlaubt = calls[:max(0, limit - aufrufe)]
             aufrufe += len(erlaubt)
-            with ThreadPoolExecutor(max_workers=4) as pool:
-                ergebnisse = list(pool.map(lambda c: self.werkzeuge.ausfuehren(c.name, dict(c.input or {})), erlaubt))
+            if getattr(self.werkzeuge, "sequentiell", False):   # H6: Monitor mit Verlauf, der Reihe nach
+                ergebnisse = [self.werkzeuge.ausfuehren(c.name, dict(c.input or {})) for c in erlaubt]
+            else:
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    ergebnisse = list(pool.map(lambda c: self.werkzeuge.ausfuehren(c.name, dict(c.input or {})), erlaubt))
             ausgaben = []
             for c, (text, eintrag) in zip(erlaubt, ergebnisse):
                 with self._lock:
