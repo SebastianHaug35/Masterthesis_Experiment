@@ -4,6 +4,7 @@
 % Am 01.12.2026 ergänzt (Teile, die beim Zuschnitt auf den Kern in den Ausblick gewandert sind)
 \offen{Ausblick: Laufzeitmonitor aus H6 erweitern. Regeln aus den ungeprüften Ergebnissen des Agenten erzeugen und den Abstand zu H6 messen (Wert der fachlichen Prüfung), dazu ein kleines, mit LoRA feinjustiertes lokales Modell als Monitor}
 \offen{Ausblick: Vergleich mit weiteren Sprachmodellen, etwa einem offenen Modell wie DeepSeek}
+\offen{Ausblick: Late-Interaction-Retrieval wie ColBERT untersuchen. Anders als ein Bi-Encoder, der einen einzelnen Vektor je Text vergleicht, bewahrt ColBERT tokenbezogene Repräsentationen und gleicht Anfrage- und Dokumenttoken nachgelagert ab. Das könnte bei juristischen Texten helfen, wenn eine Prozessaufgabe nur mit einzelnen Tatbestandsmerkmalen oder Passagen einer Norm übereinstimmt. Ein Vergleich mit Bi-Encoder und Cross-Encoder sollte dieselben Dokumente, Referenzzuordnungen und Ausgabemengen verwenden~\cite{khattab2020colbert}.
 \offen{Ausblick: Weitere Fälle aus anderen Branchen mit fachlich geprüfter Referenz, etwa eine Brandmeldeanlage mit technischen Normen oder eine Basisstation im Behördenfunk mit Verwaltungsvorschriften (Entwürfe im Repository unter thesis/latex/archiv)}
 % 11.12.2026 gekürzt (Entscheidung Sebastian), Freigabe offen
 \offen{Ausblick: Schutz des Agenten vor Prompt Injection (Anweisungen, die in gelesenen Texten versteckt sind), sobald er zur Laufzeit eingesetzt wird}
