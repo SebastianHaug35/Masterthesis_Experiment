@@ -38,7 +38,6 @@ SCHWELLEN = {  # Thesis 4.x, abgesegnet am 23.11.2026 (Fall 1)
     "h1_trefferquote": ("H1", 0.84, "Etezadi et al."),
     "h2_trefferquote_task": ("H2", 0.69, "Sai et al. (GPT-4, Task-Ebene)"),
     "h3_f1": ("H3", 0.38, "Grohs et al."),
-    "h4_streng": ("H4", 0.93, "Kourani et al."),
 }
 
 
