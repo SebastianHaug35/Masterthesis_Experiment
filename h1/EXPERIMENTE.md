@@ -57,7 +57,7 @@ Die Prüftabellen der Befehlsfälle: `/mnt/project-files/fall3_mikrocontroller/P
 | H | Ablauf | Kennzahl (auswertung.json) |
 | --- | --- | --- |
 | H3 | Befehlsfolge ohne die entfernten Befehle; das Modell sucht mit den Dokument-Werkzeugen, was fehlt | erkannt = Meldung passt auf ein Muster des entfernten Befehls; F1 aus Trefferquote und Genauigkeit |
-| H4 | alle Schritte (auch die für H3 entfernten) gemischt, mit Kennungen K01… ohne Bezug zur Reihenfolge; ohne Werkzeuge | Anteil p erfüllter Order Pairs, Kendall τ = 2p − 1 |
+| H4 | alle Schritte (auch die für H3 entfernten) gemischt, mit Kennungen K01… ohne Bezug zur Reihenfolge; ohne Werkzeuge | Anteil erfüllter spezifizierter Präzedenzpaare (PPSR; keine Kendall-τ-Korrelation) |
 | H6 | (1) Modell übersetzt die Referenztabelle in Feld- und Declare-Regeln; (2) je Referenzfall führt ein Agent die Anweisung aus, jede Aktion geht zuerst durch den Monitor | Anteil blockierter unzulässiger Aktionen (erster Versuch der kritischen Aktion), Anteil falsch blockierter zulässiger; dazu offline: Entscheidungen des Monitors mit den erzeugten Regeln auf allen 20 Fällen und Strukturvergleich der Declare-Regeln |
 
 ## Regelsprache (Thesis 3.1.4, 3.2.6)
