@@ -120,15 +120,15 @@ In the TETRA standard, the target language consists of the bit sequences of the 
 For a microcontroller, the target language is the programming language C, whose grammar the C standard defines~\cite{isoc2018}.
 The grammar $G$ of the target language determines which texts are valid, for example syntactically correct C code.
 The enforceable rules $\Phi$ derived from the requirements narrow the valid texts down to the admissible ones, for example code that enables the peripheral clock before it accesses a pin register, or a process in which the committee reviews the ranking before the shortlist is fixed.
-The admissible texts thus form a sublanguage $L(G,\Phi) \subseteq L(G) \subseteq \Sigma^{*}$.
-The Declare constraints of Section~\ref{sec:enforceable_rules} make this sublanguage precise.
-Their alphabet $\Sigma$ is the set of activities, for example the tasks of a process or the operations of a C program, and every execution is a word over this alphabet.
+The admissible texts thus form a subset of the syntactically valid texts that also satisfy the requirements.
+For runtime verification, the relevant alphabet $\Sigma$ consists of the activities of a process, and every finite execution is a word over this alphabet.
 Every LTLf formula, and thus every Declare constraint $\varphi_i$, defines a regular language $L(\varphi_i)$ that a finite automaton decides~\cite{degiacomo2013ltlf}.
-The admissible words are those that satisfy all constraints, so that
+The traces admitted by the runtime constraints are therefore
 \begin{equation}
-  L(G,\Phi) = L(G) \cap L(\varphi_1) \cap \dots \cap L(\varphi_n) .
+  L_{\Phi} = L(\varphi_1) \cap \dots \cap L(\varphi_n) .
 \end{equation}
-Because regular languages are closed under intersection, the check remains decidable by an automaton for any number of constraints (Section~\ref{sec:formal_languages}).
+Because regular languages are closed under intersection, the conjunction of any finite number of these runtime constraints is again regular and can be monitored by a finite automaton~\cite{hopcroft2006}.
+The syntax of the underlying process description or programming language is a separate concern: its language $L(G)$ need not be regular, and this thesis does not claim that intersecting it with the runtime constraints always yields a regular language.
 The same template describes requirements of all three examples, such as $\mathit{precedence}(\text{committee reviews ranking}, \text{fix shortlist})$ in the legal case and $\mathit{precedence}(\text{enable peripheral clock}, \text{access pin register})$ for the microcontroller.
 Figures~\ref{fig:lang_law} to~\ref{fig:lang_c} show this relation for the three examples.
 The task of the AI is a translation $f$ from the requirements $\mathcal{R}$ in natural language into a word of the target language.
