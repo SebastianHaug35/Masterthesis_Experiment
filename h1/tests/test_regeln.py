@@ -116,7 +116,7 @@ def test_h4_paare(fall, paare):
 
 def test_werte_h4_aus():
     w = werte_h4_aus(["B", "A", "C"], ["A", "B", "C"], [("A", "B"), ("A", "C")])
-    assert w["anteil_p"] == 0.5 and w["kendall_tau"] == 0.0
+    assert w["anteil_p"] == 0.5 and w["precedence_pair_satisfaction_rate"] == 0.5
     w = werte_h4_aus(["A", "C"], ["A", "B", "C"], [("A", "B")])
     assert w["anteil_p"] == 0.0 and w["fehlende_kennungen"] == ["B"]
 
