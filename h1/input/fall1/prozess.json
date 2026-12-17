@@ -1,6 +1,6 @@
 {
   "prozess": "Berufungsverfahren an einer Hochschule (Besetzung einer W2-Professur)",
-  "beschreibung": "Die Hochschule München besetzt eine Professur in einer Fakultät. Die Hochschulleitung gibt die Professur frei, ein Berufungsausschuss wählt mithilfe eines KI-Tools, von Vorgesprächen, Probevorträgen und Gutachten aus und stellt einen Berufungsvorschlag auf. Die Präsidentin oder der Präsident entscheidet, erteilt den Ruf und lässt die ausgewählte Person nach der Berufungsverhandlung ernennen. Die übrigen Bewerbenden erhalten eine Absage, und ihre Daten werden nach einer festgelegten Frist gelöscht.",
+  "beschreibung": "Die Hochschule München besetzt eine Professur in einer Fakultät. Die Hochschulleitung gibt die Professur frei, ein Berufungsausschuss wählt mithilfe eines KI-Tools, von Probevorträgen und Gutachten aus und stellt einen Berufungsvorschlag auf. Die Präsidentin oder der Präsident entscheidet, erteilt den Ruf und lässt die ausgewählte Person nach der Berufungsverhandlung ernennen. Die übrigen Bewerbenden erhalten eine Absage, und ihre Daten werden nach einer festgelegten Frist gelöscht.",
   "teilprozesse": [
     {
       "id": "TP1",
@@ -19,7 +19,7 @@
         {
           "id": "T1.3",
           "name": "Berufungsausschuss bilden",
-          "beschreibung": "Der Fakultätsrat setzt einen Ausschuss aus Professorinnen und Professoren, je einer Vertretung der Mitarbeitenden und der Studierenden, der Gleichstellungsbeauftragten und einem auswärtigen Mitglied ein."
+          "beschreibung": "Der Fakultätsrat setzt im Einvernehmen mit der Hochschulleitung einen Ausschuss ein, in dem die Professorinnen und Professoren die Mehrheit der Stimmen haben. Ihm gehören je eine Vertretung der Mitarbeitenden und der Studierenden, die Frauenbeauftragte der Fakultät, ein auswärtiges Mitglied und mindestens eine Professorin an, die nicht zugleich Frauenbeauftragte ist."
         },
         {
           "id": "T1.4",
@@ -71,36 +71,26 @@
         {
           "id": "T3.4",
           "name": "Shortlist festlegen",
-          "beschreibung": "Der Ausschuss wählt die Bewerbenden für die Vorgespräche aus."
+          "beschreibung": "Der Ausschuss wählt die Bewerbenden für die Probevorträge aus."
         }
       ]
     },
     {
       "id": "TP4",
-      "name": "Vorgespräche und Probevorträge",
+      "name": "Probevorträge",
       "tasks": [
         {
           "id": "T4.1",
-          "name": "Zu Vorgesprächen einladen",
-          "beschreibung": "Die Personalabteilung lädt die Bewerbenden der Shortlist per E-Mail zu einem persönlichen Vorgespräch ein."
+          "name": "Zum Probevortrag einladen",
+          "beschreibung": "Die Personalabteilung lädt die Bewerbenden der Shortlist per E-Mail zu Probevortrag und Gespräch ein."
         },
         {
           "id": "T4.2",
-          "name": "Vorgespräche führen",
-          "beschreibung": "Mindestens zwei Mitglieder des Ausschusses führen mit jeder eingeladenen Person ein Gespräch von 30 bis 60 Minuten."
-        },
-        {
-          "id": "T4.3",
-          "name": "Zum Probevortrag einladen",
-          "beschreibung": "Die Personalabteilung lädt die nach den Vorgesprächen ausgewählten Bewerbenden per E-Mail zu Probevortrag und Gespräch ein."
-        },
-        {
-          "id": "T4.4",
           "name": "Probevortrag und Gespräch durchführen",
           "beschreibung": "Die Kandidierenden halten eine Lehrprobe vor Ausschuss und Studierenden und führen anschließend ein Gespräch mit dem Ausschuss."
         },
         {
-          "id": "T4.5",
+          "id": "T4.3",
           "name": "Ergebnisse dokumentieren",
           "beschreibung": "Der Ausschuss hält Verlauf und Bewertung jedes Vortrags und Gesprächs schriftlich fest."
         }

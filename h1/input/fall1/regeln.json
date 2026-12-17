@@ -3,9 +3,9 @@
   {
    "id": "F01",
    "aktivitaet": "T1.3",
-   "bedingung": "'Gleichstellungsbeauftragte' in p.mitglieder",
-   "vorschrift": "Art. 66 Abs. 4 BayHIG",
-   "beschreibung": "Gleichstellungsbeauftragte gehört dem Berufungsausschuss an"
+   "bedingung": "all(m in p.mitglieder for m in ('Frauenbeauftragte', 'Mitarbeitendenvertretung', 'Studierendenvertretung', 'auswärtiger Professor'))",
+   "vorschrift": "Art. 66 Abs. 4 Satz 1, Art. 22 Abs. 3 Satz 4 BayHIG",
+   "beschreibung": "Frauenbeauftragte, je eine Vertretung der Mitarbeitenden und der Studierenden und ein auswärtiges Mitglied gehören dem Berufungsausschuss an"
   },
   {
    "id": "F02",
@@ -197,7 +197,7 @@
    "id": "D13",
    "vorlage": "precedence",
    "aktivitaeten": [
-    "X28",
+    "X26",
     "T5.3"
    ],
    "bedingung_a": null,

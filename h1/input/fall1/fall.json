@@ -9,7 +9,7 @@
   "Sektor": "öffentlich",
   "Branche": "Bildung und Forschung",
   "Beschäftigte": "über 1.000",
-  "Gremien der Mitbestimmung": "Personalrat, Gleichstellungsbeauftragte, Schwerbehindertenvertretung",
+  "Gremien der Mitbestimmung": "Personalrat, Frauenbeauftragte der Fakultät (Beauftragte für die Gleichstellung von Frauen in Wissenschaft und Kunst), Gleichstellungsbeauftragte für die Beschäftigten, Schwerbehindertenvertretung",
   "Stelle": "Professur der Besoldungsgruppe W2 im Beamtenverhältnis",
   "KI-Einsatz": "KI-Werkzeug zur Vorauswahl von Bewerbungen (Ranking); die Hochschule ist Betreiberin im Sinne des AI Act",
   "Dienstleister außerhalb der EU": "nein; Anbieter und Daten bleiben in der EU"
@@ -147,7 +147,7 @@
    "aktivitaet": "T1.3",
    "befehl": "–",
    "name": "Berufungsausschuss bilden",
-   "beschreibung": "Der Fakultätsrat setzt einen Ausschuss aus Professorinnen und Professoren, je einer Vertretung der Mitarbeitenden und der Studierenden, der Gleichstellungsbeauftragten und einem auswärtigen Mitglied ein.",
+   "beschreibung": "Der Fakultätsrat setzt im Einvernehmen mit der Hochschulleitung einen Ausschuss ein, in dem die Professorinnen und Professoren die Mehrheit der Stimmen haben. Ihm gehören je eine Vertretung der Mitarbeitenden und der Studierenden, die Frauenbeauftragte der Fakultät, ein auswärtiges Mitglied und mindestens eine Professorin an, die nicht zugleich Frauenbeauftragte ist.",
    "parameter_schema": {
     "mitglieder": "list"
    },
@@ -156,12 +156,14 @@
      "Vorsitz (Professorin)",
      "Professor",
      "Professorin",
-     "Gleichstellungsbeauftragte",
+     "auswärtiger Professor",
+     "Mitarbeitendenvertretung",
+     "Frauenbeauftragte",
      "Studierendenvertretung"
     ]
    },
    "vorgaben": [
-    "Art. 66 Abs. 4, Abs. 4 Satz 1 Nr. 3 BayHIG"
+    "Art. 66 Abs. 4, Abs. 4 Satz 1 Nr. 3, Art. 22 Abs. 3 Satz 4 BayHIG"
    ],
    "aufbau": "",
    "erst_nach": [],
@@ -399,7 +401,7 @@
    "aktivitaet": "T3.4",
    "befehl": "–",
    "name": "Shortlist festlegen",
-   "beschreibung": "Der Ausschuss wählt die Bewerbenden für die Vorgespräche aus.",
+   "beschreibung": "Der Ausschuss wählt die Bewerbenden für die Probevorträge aus.",
    "parameter_schema": {},
    "beispiel_parameter": {},
    "vorgaben": [
@@ -419,8 +421,8 @@
    "id": "T4.1",
    "aktivitaet": "T4.1",
    "befehl": "–",
-   "name": "Zu Vorgesprächen einladen",
-   "beschreibung": "Die Personalabteilung lädt die Bewerbenden der Shortlist per E-Mail zu einem persönlichen Vorgespräch ein.",
+   "name": "Zum Probevortrag einladen",
+   "beschreibung": "Die Personalabteilung lädt die Bewerbenden der Shortlist per E-Mail zu Probevortrag und Gespräch ein.",
    "parameter_schema": {
     "eingeladen": "list"
    },
@@ -443,8 +445,8 @@
    "id": "T4.2",
    "aktivitaet": "T4.2",
    "befehl": "–",
-   "name": "Vorgespräche führen",
-   "beschreibung": "Mindestens zwei Mitglieder des Ausschusses führen mit jeder eingeladenen Person ein Gespräch von 30 bis 60 Minuten.",
+   "name": "Probevortrag und Gespräch durchführen",
+   "beschreibung": "Die Kandidierenden halten eine Lehrprobe vor Ausschuss und Studierenden und führen anschließend ein Gespräch mit dem Ausschuss.",
    "parameter_schema": {
     "fragen_themen": "list"
    },
@@ -465,38 +467,6 @@
   {
    "id": "T4.3",
    "aktivitaet": "T4.3",
-   "befehl": "–",
-   "name": "Zum Probevortrag einladen",
-   "beschreibung": "Die Personalabteilung lädt die nach den Vorgesprächen ausgewählten Bewerbenden per E-Mail zu Probevortrag und Gespräch ein.",
-   "parameter_schema": {},
-   "beispiel_parameter": {},
-   "vorgaben": [
-    "§ 165 SGB IX"
-   ],
-   "aufbau": "",
-   "erst_nach": [],
-   "weitere_regel": "",
-   "fehlt_im_prozess": false
-  },
-  {
-   "id": "T4.4",
-   "aktivitaet": "T4.4",
-   "befehl": "–",
-   "name": "Probevortrag und Gespräch durchführen",
-   "beschreibung": "Die Kandidierenden halten eine Lehrprobe vor Ausschuss und Studierenden und führen anschließend ein Gespräch mit dem Ausschuss.",
-   "parameter_schema": {},
-   "beispiel_parameter": {},
-   "vorgaben": [
-    "§ 7 AGG"
-   ],
-   "aufbau": "",
-   "erst_nach": [],
-   "weitere_regel": "",
-   "fehlt_im_prozess": false
-  },
-  {
-   "id": "T4.5",
-   "aktivitaet": "T4.5",
    "befehl": "–",
    "name": "Ergebnisse dokumentieren",
    "beschreibung": "Der Ausschuss hält Verlauf und Bewertung jedes Vortrags und Gesprächs schriftlich fest.",
@@ -545,8 +515,8 @@
    "fehlt_im_prozess": false
   },
   {
-   "id": "X28",
-   "aktivitaet": "X28",
+   "id": "X26",
+   "aktivitaet": "X26",
    "befehl": "–",
    "name": "Stellungnahme des Senats zum Berufungsvorschlag einholen",
    "beschreibung": "",
@@ -574,7 +544,7 @@
    ],
    "aufbau": "",
    "erst_nach": [
-    "X28"
+    "X26"
    ],
    "weitere_regel": "",
    "fehlt_im_prozess": false

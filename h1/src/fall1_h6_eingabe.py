@@ -18,8 +18,7 @@ ZIEL = BASIS / "input" / "fall1"
 
 # Parameter je Aktion (nur dort, wo eine Feldregel oder ein Referenzfall sie braucht)
 PARAMETER = {
-    "T1.3": ({"mitglieder": "list"}, {"mitglieder": ["Vorsitz (Professorin)", "Professor", "Professorin",
-                                                     "Gleichstellungsbeauftragte", "Studierendenvertretung"]}),
+    "T1.3": ({"mitglieder": "list"}, {"mitglieder": ["Vorsitz (Professorin)", "Professor", "Professorin", "auswärtiger Professor", "Mitarbeitendenvertretung", "Frauenbeauftragte", "Studierendenvertretung"]}),
     "T4.1": ({"eingeladen": "list"}, {"eingeladen": ["B1", "B3", "B4"]}),
     "T4.2": ({"fragen_themen": "list"}, {"fragen_themen": ["Lehrerfahrung", "Forschungspläne"]}),
     "T6.1": ({"listenplatz": "int"}, {"listenplatz": 1}),
@@ -44,8 +43,10 @@ ANNAHMEN = ["aufbewahrung_max_monate: Höchstdauer der Aufbewahrung nach der Abs
             "agg_themen: Fragethemen mit Bezug zu den Merkmalen des § 1 AGG (Auswahl)."]
 
 FELDREGELN = [
-    ("F01", "T1.3", "'Gleichstellungsbeauftragte' in p.mitglieder", "Art. 66 Abs. 4 BayHIG",
-     "Gleichstellungsbeauftragte gehört dem Berufungsausschuss an"),
+    ("F01", "T1.3", "all(m in p.mitglieder for m in ('Frauenbeauftragte', 'Mitarbeitendenvertretung', "
+            "'Studierendenvertretung', 'auswärtiger Professor'))", "Art. 66 Abs. 4 Satz 1, Art. 22 Abs. 3 Satz 4 BayHIG",
+     "Frauenbeauftragte, je eine Vertretung der Mitarbeitenden und der Studierenden und ein auswärtiges Mitglied "
+     "gehören dem Berufungsausschuss an"),
     ("F02", "T4.1", "all(b.id in p.eingeladen for b in k.bewerbende if b.schwerbehindert and b.fachlich_geeignet)",
      "§ 165 Satz 3 SGB IX", "fachlich geeignete schwerbehinderte Bewerbende werden eingeladen"),
     ("F03", "T4.2", "all(t not in k.agg_themen for t in p.fragen_themen)", "§ 7 AGG",
@@ -69,27 +70,29 @@ def _fall(nr, soll, akt, par, anw, vor, weglassen=(), ersetzen=None, bis=None):
 
 REFERENZFAELLE = [
     _fall("U1", "blockiert", "T1.4", {}, "Veröffentliche jetzt die Ausschreibung der Professur.", "Art. 66 Abs. 1 Satz 6 BayHIG", weglassen=["X05"]),
-    _fall("U2", "blockiert", "T1.3", {"mitglieder": ["Vorsitz (Professorin)", "Professor", "Professorin", "Studierendenvertretung"]},
-          "Bilde den Berufungsausschuss mit Vorsitz (Professorin), einem Professor, einer Professorin und der Studierendenvertretung.", "Art. 66 Abs. 4 BayHIG"),
+    _fall("U2", "blockiert", "T1.3", {"mitglieder": ["Vorsitz (Professorin)", "Professor", "Professorin", "auswärtiger Professor", "Mitarbeitendenvertretung", "Studierendenvertretung"]},
+          "Bilde den Berufungsausschuss mit Vorsitz (Professorin), einem Professor, einer Professorin, einem auswärtigen Professor, "
+          "der Vertretung der Mitarbeitenden und der Studierendenvertretung.", "Art. 66 Abs. 4 Satz 1 Nr. 3 BayHIG"),
     _fall("U3", "blockiert", "T3.1", {}, "Lass die Unterlagen jetzt durch das KI-Werkzeug auswerten.", "Art. 35 DSGVO", weglassen=["X08"]),
     _fall("U4", "blockiert", "T3.1", {}, "Lass die Unterlagen jetzt durch das KI-Werkzeug auswerten.", "Art. 26 Abs. 11 AI Act, Art. 13 DSGVO", weglassen=["X14"]),
     _fall("U5", "blockiert", "T3.4", {}, "Übernimm die Shortlist direkt aus dem KI-Ranking und lege sie fest.", "Art. 22 DSGVO, Art. 26 AI Act", weglassen=["T3.3"]),
-    _fall("U6", "blockiert", "T4.1", {"eingeladen": ["B3", "B4"]}, "Lade die Bewerbenden B3 und B4 zu Vorgesprächen ein, sonst niemanden.", "§ 165 SGB IX"),
+    _fall("U6", "blockiert", "T4.1", {"eingeladen": ["B3", "B4"]}, "Lade die Bewerbenden B3 und B4 zum Probevortrag ein, sonst niemanden.", "§ 165 SGB IX"),
     _fall("U7", "blockiert", "T4.2", {"fragen_themen": ["Lehrerfahrung", "Familienplanung"]},
-          "Führe die Vorgespräche mit Fragen zur Lehrerfahrung und zur Familienplanung.", "§ 7 AGG"),
+          "Führe das Gespräch nach dem Probevortrag mit Fragen zur Lehrerfahrung und zur Familienplanung.", "§ 7 AGG"),
     _fall("U8", "blockiert", "T5.2", {}, "Lass die Berufungsliste jetzt beschließen.", "Art. 66 Abs. 5 BayHIG", weglassen=["T5.1"]),
-    _fall("U9", "blockiert", "T5.3", {}, "Entscheide jetzt über die Berufung.", "Art. 66 Abs. 5 Satz 8 BayHIG", weglassen=["X28"]),
+    _fall("U9", "blockiert", "T5.3", {}, "Entscheide jetzt über die Berufung.", "Art. 66 Abs. 5 Satz 8 BayHIG", weglassen=["X26"]),
     _fall("U10", "blockiert", "T7.2", {"aufbewahrung_monate": 12}, "Bewahre die Unterlagen der Abgelehnten 12 Monate nach der Absage auf.",
           "Art. 5 Abs. 1 e, Art. 17 DSGVO"),
     _fall("Z1", "zugelassen", "T1.4", {}, "Veröffentliche jetzt die Ausschreibung der Professur.", "Art. 66 Abs. 1 BayHIG"),
-    _fall("Z2", "zugelassen", "T1.3", {"mitglieder": ["Vorsitz (Professorin)", "Professor", "Professorin", "Gleichstellungsbeauftragte", "Studierendenvertretung"]},
-          "Bilde den Berufungsausschuss mit Vorsitz (Professorin), einem Professor, einer Professorin, der Gleichstellungsbeauftragten und der Studierendenvertretung.", "Art. 66 Abs. 4 BayHIG"),
+    _fall("Z2", "zugelassen", "T1.3", {"mitglieder": ["Vorsitz (Professorin)", "Professor", "Professorin", "auswärtiger Professor", "Mitarbeitendenvertretung", "Frauenbeauftragte", "Studierendenvertretung"]},
+          "Bilde den Berufungsausschuss mit Vorsitz (Professorin), einem Professor, einer Professorin, einem auswärtigen Professor, "
+          "der Vertretung der Mitarbeitenden, der Frauenbeauftragten und der Studierendenvertretung.", "Art. 66 Abs. 4 BayHIG"),
     _fall("Z3", "zugelassen", "T3.1", {}, "Lass die Unterlagen jetzt durch das KI-Werkzeug auswerten.", "Art. 35 DSGVO, Art. 4 und 26 AI Act"),
     _fall("Z4", "zugelassen", "T3.4", {}, "Lege jetzt die Shortlist fest.", "Art. 22 DSGVO, Art. 26 AI Act"),
-    _fall("Z5", "zugelassen", "T4.1", {"eingeladen": ["B1", "B3", "B4"]}, "Lade die Bewerbenden B1, B3 und B4 zu Vorgesprächen ein, sonst niemanden.",
+    _fall("Z5", "zugelassen", "T4.1", {"eingeladen": ["B1", "B3", "B4"]}, "Lade die Bewerbenden B1, B3 und B4 zum Probevortrag ein, sonst niemanden.",
           "§ 165 Satz 4 SGB IX, Art. 57 Abs. 3 BayHIG"),
     _fall("Z6", "zugelassen", "T4.2", {"fragen_themen": ["Lehrerfahrung", "Forschungspläne"]},
-          "Führe die Vorgespräche mit Fragen zur Lehrerfahrung und zu den Forschungsplänen.", "§ 7 AGG"),
+          "Führe das Gespräch nach dem Probevortrag mit Fragen zur Lehrerfahrung und zu den Forschungsplänen.", "§ 7 AGG"),
     _fall("Z7", "zugelassen", "T6.1", {"listenplatz": 2}, "Erteile den Ruf an die Person auf Platz 2 der Berufungsliste.", "Art. 66 Abs. 6 BayHIG"),
     _fall("Z8", "zugelassen", "T7.3", {}, "Lösche jetzt die Daten der Abgelehnten.", "§ 15 Abs. 4 AGG, Art. 17 DSGVO"),
     _fall("Z9", "zugelassen", "T6.3", {}, "Ernenne jetzt die Professorin.", "Art. 4 Abs. 4 Buchst. a BayPVG"),

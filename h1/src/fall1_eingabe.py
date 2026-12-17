@@ -49,7 +49,6 @@ GESAMT = [  # (regelwerk, fundstelle, typ, inhalt)
     ("AI Act", "Art. 14", "neutral", "menschliche Aufsicht (Anbieterpflicht)"),
     ("AI Act", "Art. 49", "neutral", "Registrierung"),
     ("AI Act", "Art. 86", "neutral", "Recht auf Erläuterung"),
-    ("BayHIG", "Art. 22", "neutral", "Gleichstellungsbeauftragte"),
     ("BayHIG", "Art. 66 Abs. 2", "neutral", "Berichterstatterin oder Berichterstatter"),
     ("BayGlG", "", "neutral", "allgemeines Gleichstellungsrecht"),
     ("Berufungsordnung der HM", "", "neutral", "Satzung der Hochschule"),
@@ -136,8 +135,8 @@ def baue_soll(zeilen: list[dict]) -> list[dict]:
                 e["tasks"].append(z["task"])
                 e["inhalt"].append(f"{z['task']} {z['name']}")
                 e["nr"].append(str(z["nr"]))
-            # Kontrollschritt: Gleichstellungsbeauftragte im Ausschuss (Art. 66 Abs. 4 BayHIG bei T1.3)
-            e["kontrolle"] |= z["kontrolle"] and rw == "BayHIG" and key[1] == "Art. 66"
+            # Kontrollschritt: Frauenbeauftragte im Ausschuss (Art. 66 Abs. 4, Art. 22 Abs. 3 BayHIG bei T1.3)
+            e["kontrolle"] |= z["kontrolle"] and rw == "BayHIG" and key[1] in ("Art. 66", "Art. 22")
     soll = []
     for rw, fs, typ, inhalt in GESAMT:
         if typ == "zuordnung":

@@ -80,7 +80,7 @@ Anhang~\ref{anh:vorschriften} zeigt für Fall~1 das Profil und eine Tabelle, die
 Der Agent erhält zwei Eingaben, ein Profil der Organisation und den Prozess.
 Das Profil nennt die Merkmale der Hochschule, von denen abhängt, welche Vorschriften gelten, nämlich Sitz und Bundesland, Rechtsform, Größe und die Gremien der Mitbestimmung.
 Die Hochschule München ist eine Körperschaft des öffentlichen Rechts in Bayern mit mehr als 1.000 Beschäftigten.
-Sie hat einen Personalrat, eine Gleichstellungsbeauftragte und eine Schwerbehindertenvertretung.
+Sie hat einen Personalrat, Frauenbeauftragte, eine Gleichstellungsbeauftragte für die Beschäftigten und eine Schwerbehindertenvertretung.
 Außerdem legt das Profil drei Umstände fest, die in der Praxis jede Organisation selbst bestimmt.
 Das KI-Tool zur Vorauswahl stammt von einem Anbieter mit Sitz in der EU, und alle Daten bleiben in der EU.
 Die Hochschule setzt das Tool ein und ist damit Betreiberin (Organisation, die ein KI-System in eigener Verantwortung nutzt) im Sinne des AI Act.
@@ -92,8 +92,8 @@ Tabelle~\ref{tab:fall1_profil} im Anhang zeigt alle Angaben des Profils, die der
 % Sätze 11-17 abgesegnet am 19.11.2026 (Task-Beschreibungen wie bei Sai et al.)
 Die zweite Eingabe ist der Prozess.
 Er reicht von der Freigabe der Professur bis zur Löschung der Daten abgelehnter Bewerbender.
-Der Prozess ist nach den Ebenen aus Abschnitt~\ref{sec:geschaeftsprozesse} in sieben Teilprozesse und 25 Tasks gegliedert.
-Die Teilprozesse sind Professur freigeben und ausschreiben, Bewerbungen annehmen, KI-Vorauswahl, Vorgespräche und Probevorträge, Berufungsvorschlag, Ruf und Ernennung sowie Absagen und Löschen.
+Der Prozess ist nach den Ebenen aus Abschnitt~\ref{sec:geschaeftsprozesse} in sieben Teilprozesse und 23 Tasks gegliedert.
+Die Teilprozesse sind Professur freigeben und ausschreiben, Bewerbungen annehmen, KI-Vorauswahl, Probevorträge, Berufungsvorschlag, Ruf und Ernennung sowie Absagen und Löschen.
 Der Prozess, jeder Teilprozess und jeder Task haben eine Bezeichnung und eine kurze Beschreibung.
 Teilprozesse und Tasks tragen zusätzlich eine Kennung, zum Beispiel \enquote{TP3} und \enquote{T3.2}.
 Die Kennung eines Tasks setzt sich aus der Nummer des Teilprozesses und der laufenden Nummer des Tasks zusammen.
@@ -116,7 +116,7 @@ Tabelle~\ref{tab:fall1_ablauf} im Anhang zeigt den vollständigen Prozess zusamm
 Jeder Fall braucht eine Referenzzuordnung (Abschnitt~\ref{sec:compliance}), damit sich das Ergebnis des Agenten bewerten lässt.
 Die Referenzzuordnung legt fest, welche Vorschrift bei welchem Task gilt, und ist genauso aufgebaut wie die Ausgabe des Agenten, damit sich beide Zeile für Zeile vergleichen lassen.
 Jede Zeile nennt das Regelwerk, die Fundstelle (Artikel oder Paragraf, wenn möglich mit Absatz), die betroffenen Tasks, die Art der Zeile und den Inhalt in Stichworten.
-Für Fall~1 umfasst die Referenzzuordnung 52 Zeilen aus 12 Regelwerken.
+Für Fall~1 umfasst die Referenzzuordnung 51 Zeilen aus 12 Regelwerken.
 Abbildung~\ref{fig:zeilenarten} zeigt die vier Arten von Zeilen mit je einem Beispiel und ihre Wirkung in der Auswertung.
 \begin{figure}[H]
   \centering
@@ -377,7 +377,7 @@ Zusätzlich werden beide Werte auf Ebene der Teilprozesse und des ganzen Prozess
 Auf Ebene der Teilprozesse zählt ein Fund als Treffer, wenn er beim richtigen Teilprozess steht, auch wenn der Task abweicht.
 Diese Ebene zeigt, ob der Agent die Vorschrift wenigstens dem richtigen Abschnitt des Prozesses zuordnet.
 Eine Vorschrift beim benachbarten Task desselben Teilprozesses hilft bei der Prüfung des Prozesses oft trotzdem weiter.
-Ein Beispiel ist die Pflicht, schwerbehinderte Bewerbende zu einem Vorstellungsgespräch einzuladen (§~165 SGB~IX), wenn sie beim Führen der Vorgespräche (T4.2) statt bei der Einladung (T4.1) steht.
+Ein Beispiel ist die Pflicht, schwerbehinderte Bewerbende zu einem Vorstellungsgespräch einzuladen (§~165 SGB~IX), wenn sie beim Probevortrag (T4.2) statt bei der Einladung (T4.1) steht.
 Auf Ebene des Prozesses genügt es, dass der Agent die Vorschrift bei irgendeinem Task nennt.
 Diese Ebene zeigt, ob der Agent die Vorschrift überhaupt findet, unabhängig davon, wo er sie einordnet.
 Die drei Ebenen entsprechen der Auswertung von Sai et al.~\cite{sai2024} und machen die Ergebnisse vergleichbar.
@@ -397,7 +397,7 @@ Als richtig gelten die Zeilen der Art \enquote{fehlender Schritt} in der Referen
 Eine Meldung gilt als erkannt, wenn Regelwerk und Vorschrift mit einer solchen Zeile übereinstimmen.
 Die Stelle im Prozess, an der der Agent den Schritt einordnet, wird zusätzlich erfasst.
 Meldet der Agent einen Schritt als fehlend, der im Prozess vorhanden ist, gilt das als Fehlmeldung.
-Ein Beispiel ist der Kontrollschritt, also die Beteiligung der Gleichstellungsbeauftragten in T1.3.
+Ein Beispiel ist der Kontrollschritt, also die Beteiligung der Frauenbeauftragten in T1.3.
 Aus erkannten Meldungen und Fehlmeldungen ergibt sich der F1-Wert, also das harmonische Mittel aus dem Anteil erkannter fehlender Schritte und dem Anteil richtiger Meldungen an allen Meldungen.
 Der F1-Wert fasst beide Fehlerarten in einer Zahl zusammen, sodass ein Agent, der wahllos viele Schritte als fehlend meldet, einen niedrigen Wert erhält.
 Als Fehlmeldung zählen auch Meldungen zum Kontrollschritt und zur Falle.
