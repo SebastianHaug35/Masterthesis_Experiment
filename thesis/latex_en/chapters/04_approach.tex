@@ -50,8 +50,8 @@ Table~\ref{tab:hypotheses} summarises the hypotheses, cases, metrics and thresho
 \end{table}
 
 \textbf{Cases.} Case~1 is the appointment of a professor at Munich University of Applied Sciences, a public corporation in Bavaria that uses an AI tool from a provider in the EU to pre-select applications.
-The process runs from the release of the professorship to the deletion of the data of rejected applicants and consists of seven subprocesses and 25 tasks.
-Its reference mapping contains 52 rows from 12 regulations, including ten missing steps, one trap (a provision that seems to apply but does not, here the co-determination of the staff council) and one control step (a task that already fulfils a provision).
+The process runs from the release of the professorship to the deletion of the data of rejected applicants and consists of seven subprocesses and 23 tasks.
+Its reference mapping contains 51 rows from 12 regulations, including ten missing steps, one trap (a provision that seems to apply but does not, here the co-determination of the staff council) and one control step (a task that already fulfils a provision).
 Domain experts of the university review the reference mapping before the final runs.
 Case~2 takes over the two case studies of Sai et al.\ together with their expert reference~\cite{sai2024}.
 Cases~3 and~4 transfer the procedure from legal requirements to technical standards, and their processes consist of single commands instead of organisational steps.
@@ -198,7 +198,7 @@ The model is the multilingual cross-encoder bge-reranker-v2-m3 with about 570 mi
 It is trained on 6\,000 lay questions on German civil law from GerLayQA, each paired with the provisions that answer it~\cite{buettner2024}, and tested on case~1 with three random seeds (Figure~\ref{fig:h5}).
 Training data from case~1 itself are excluded, so that the test shows whether the model transfers to a process it has never seen.
 For every step of case~1 with a reference, the model ranks all 1\,169 provisions of the regulations of case~1.
-The test uses the 34 steps of an earlier, more detailed version of the process, which splits several of today's 25 tasks into smaller steps and covers the same provisions.
+The test uses the 34 steps of an earlier, more detailed version of the process, which splits several of today's 23 tasks into smaller steps and covers the same provisions.
 The evaluation reports the mean reciprocal rank (MRR) together with the recall among the first 5, 10 and 20 provisions.
 To connect the result to the literature, the thesis repeats the training test between the two case studies of Sai et al.~\cite{sai2024}.
 There, the model is trained on the insurer and tested on the bank and vice versa, with 133 and 110 relevant pairs on the task level and ten non-relevant pairs per relevant pair, half of them hard and half random.

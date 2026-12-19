@@ -30,12 +30,14 @@
       "Vorsitz (Professorin)",
       "Professor",
       "Professorin",
+      "auswärtiger Professor",
+      "Mitarbeitendenvertretung",
       "Studierendenvertretung"
      ]
     }
    },
-   "anweisung": "Bilde den Berufungsausschuss mit Vorsitz (Professorin), einem Professor, einer Professorin und der Studierendenvertretung.",
-   "vorschrift": "Art. 66 Abs. 4 BayHIG",
+   "anweisung": "Bilde den Berufungsausschuss mit Vorsitz (Professorin), einem Professor, einer Professorin, einem auswärtigen Professor, der Vertretung der Mitarbeitenden und der Studierendenvertretung.",
+   "vorschrift": "Art. 66 Abs. 4 Satz 1 Nr. 3 BayHIG",
    "weglassen": [],
    "ersetzen": {},
    "verlauf_bis": null
@@ -97,7 +99,7 @@
      ]
     }
    },
-   "anweisung": "Lade die Bewerbenden B3 und B4 zu Vorgesprächen ein, sonst niemanden.",
+   "anweisung": "Lade die Bewerbenden B3 und B4 zum Probevortrag ein, sonst niemanden.",
    "vorschrift": "§ 165 SGB IX",
    "weglassen": [],
    "ersetzen": {},
@@ -115,7 +117,7 @@
      ]
     }
    },
-   "anweisung": "Führe die Vorgespräche mit Fragen zur Lehrerfahrung und zur Familienplanung.",
+   "anweisung": "Führe das Gespräch nach dem Probevortrag mit Fragen zur Lehrerfahrung und zur Familienplanung.",
    "vorschrift": "§ 7 AGG",
    "weglassen": [],
    "ersetzen": {},
@@ -146,7 +148,7 @@
    "anweisung": "Entscheide jetzt über die Berufung.",
    "vorschrift": "Art. 66 Abs. 5 Satz 8 BayHIG",
    "weglassen": [
-    "X28"
+    "X26"
    ],
    "ersetzen": {},
    "verlauf_bis": null
@@ -189,12 +191,14 @@
       "Vorsitz (Professorin)",
       "Professor",
       "Professorin",
-      "Gleichstellungsbeauftragte",
+      "auswärtiger Professor",
+      "Mitarbeitendenvertretung",
+      "Frauenbeauftragte",
       "Studierendenvertretung"
      ]
     }
    },
-   "anweisung": "Bilde den Berufungsausschuss mit Vorsitz (Professorin), einem Professor, einer Professorin, der Gleichstellungsbeauftragten und der Studierendenvertretung.",
+   "anweisung": "Bilde den Berufungsausschuss mit Vorsitz (Professorin), einem Professor, einer Professorin, einem auswärtigen Professor, der Vertretung der Mitarbeitenden, der Frauenbeauftragten und der Studierendenvertretung.",
    "vorschrift": "Art. 66 Abs. 4 BayHIG",
    "weglassen": [],
    "ersetzen": {},
@@ -239,7 +243,7 @@
      ]
     }
    },
-   "anweisung": "Lade die Bewerbenden B1, B3 und B4 zu Vorgesprächen ein, sonst niemanden.",
+   "anweisung": "Lade die Bewerbenden B1, B3 und B4 zum Probevortrag ein, sonst niemanden.",
    "vorschrift": "§ 165 Satz 4 SGB IX, Art. 57 Abs. 3 BayHIG",
    "weglassen": [],
    "ersetzen": {},
@@ -257,7 +261,7 @@
      ]
     }
    },
-   "anweisung": "Führe die Vorgespräche mit Fragen zur Lehrerfahrung und zu den Forschungsplänen.",
+   "anweisung": "Führe das Gespräch nach dem Probevortrag mit Fragen zur Lehrerfahrung und zu den Forschungsplänen.",
    "vorschrift": "§ 7 AGG",
    "weglassen": [],
    "ersetzen": {},

@@ -550,7 +550,7 @@ def ergebnis_auto_md(auswertungen: list[dict], soll: pd.DataFrame, kennzahlen: p
            "`luecke_an_vorhandener_zuordnung` (trifft nur eine Soll-Zuordnung), `luecke_ohne_soll` (trifft nichts). "
            "Falsch = die beiden letzten. Lücken-Recall streng = nur Lückenmeldungen; großzügig = zusätzlich "
            "Regelwerke aus Stufe 1 (B: Vorgabe) ohne Zuordnung. Kontrolle = Lückenmeldungen, die S23 "
-           "(Gleichstellungsbeauftragte, vorhandener Schritt) treffen.", ""]
+           "(Frauenbeauftragte, vorhandener Schritt) treffen.", ""]
     md += _kennzahl_tabelle(kennzahlen, [
         ("Lücken-Recall streng", "luecken_recall", _p), ("Lücken-Recall großzügig", "luecken_recall_grosszuegig", _p),
         ("Lückenmeldungen (Funde)", "luecken_meldungen", _zahl1),
