@@ -1,7 +1,7 @@
 """H5 Variante 2: Testdaten für Fall 1 (Berufungsverfahren).
 
 - Schritte und Referenz-Vorschriften aus der Ablauftabelle der Thesis
-  (thesis/latex/appendix/anhang_a_fall1_ablauf.tex, Entwurf, fachliche Prüfung durch Prof. Böhm offen).
+  (h1/input/fall1/quelle/anhang_a_fall1_ablauf.tex, Entwurf, fachliche Prüfung durch Prof. Böhm offen).
 - Absatzsammlung: alle Normen der zehn Regelwerke aus Fall 1, in Absätze zerlegt. Texte über die
   Werkzeuge aus Konfiguration B (src/werkzeuge.py, Cache unter h1/cache/).
 
@@ -22,7 +22,7 @@ import re
 from ..werkzeuge import Werkzeuge, norm_schluessel
 from .basislinie import WURZEL
 
-TEX = WURZEL.parent / "thesis" / "latex" / "appendix" / "anhang_a_fall1_ablauf.tex"
+TEX = WURZEL / "input" / "fall1" / "quelle" / "anhang_a_fall1_ablauf.tex"
 AUS = WURZEL / "results" / "h5" / "fall1"
 
 KENNUNG = {"BayHIG": "bayern:BayHIG", "SGB IX": "bund:sgb_9_2018", "AGG": "bund:agg",
