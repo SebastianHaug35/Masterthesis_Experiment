@@ -262,3 +262,514 @@
 38.16.3|Die Firmware lässt den Debugger auch im Stop- und Standby-Modus arbeiten.
 38.16.4|Die Firmware hält den Watchdog an, wenn der Kern im Debug angehalten ist.
 38.17.7|Die Firmware gibt Trace-Daten asynchron über den SWO-Pin aus.
+2.1.5|DMA-Zugriff auf Peripherie. Die Firmware lässt einen DMA-Controller über den Peripheriebus auf die Register zugreifen.
+2.1.11|APB-Bridge berücksichtigen. Die Firmware beachtet, dass Schreibzugriffe über die AHB/APB-Brücke verzögert wirken.
+2.3.1|SRAM nutzen. Die Firmware legt Variablen im eingebetteten SRAM ab.
+4.4.2|Zwischenwert ablegen. Die Firmware speichert ein Byte im unabhängigen Datenregister der CRC-Einheit.
+5.1.1|ADC-Versorgung. Die Firmware beachtet die getrennte Versorgung und Referenzspannung des A/D-Wandlers.
+5.1.4|Over-Drive einschalten. Die Firmware schaltet den Over-Drive-Modus des Spannungsreglers für 180 MHz ein.
+5.2.1|Power-on-Reset. Die Firmware beachtet den Reset beim Einschalten und bei Unterspannung.
+5.3.5|Stop-Modus mit Under-Drive. Die Firmware nutzt im Stop-Modus den Under-Drive-Betrieb des Reglers.
+5.3.7|Aufwecken über RTC. Die Firmware weckt das Gerät mit Alarm oder Zeitstempel der RTC aus dem Low-Power-Modus.
+9.2.5|EXTI-Leitungen 8 bis 11. Die Firmware ordnet die externen Interruptleitungen 8 bis 11 einem Port zu.
+9.2.6|EXTI-Leitungen 12 bis 15. Die Firmware ordnet die externen Interruptleitungen 12 bis 15 einem Port zu.
+10.3.1|DMA verwenden. Die Firmware entlastet die CPU, indem der DMA-Controller Daten zwischen Peripherie und Speicher kopiert.
+10.3.5|DMA-Stream wählen. Die Firmware nutzt einen der acht Streams eines DMA-Controllers.
+10.3.16|DMA-Konfiguration prüfen. Die Firmware wählt eine zulässige Kombination aus Richtung, Modus und Flusssteuerung.
+10.5.2|Flags der Streams 4 bis 7. Die Firmware liest die Interrupt-Flags der DMA-Streams 4 bis 7.
+10.5.4|Flags löschen. Die Firmware löscht die Interrupt-Flags der DMA-Streams 4 bis 7.
+10.5.9|Zweiter Puffer. Die Firmware trägt die Adresse des zweiten Speicherpuffers für den Doppelpuffer-Modus ein.
+11.3.1|DMA2D verwenden. Die Firmware lässt Grafikdaten vom Chrom-ART-Beschleuniger kopieren und mischen.
+11.3.4|Pixelformat wandeln. Die Firmware lässt den DMA2D das Pixelformat des Vordergrunds umwandeln.
+11.3.5|Farbtabelle laden. Die Firmware lädt eine Farbtabelle (CLUT) in den DMA2D.
+11.3.6|Ebenen mischen. Die Firmware mischt Vorder- und Hintergrund mit dem Blender des DMA2D.
+11.3.10|DMA2D-Übertragung. Die Firmware führt eine Grafikübertragung mit dem DMA2D aus.
+11.3.13|Zeilenwatermark. Die Firmware lässt den DMA2D nach einer bestimmten Zeile einen Interrupt auslösen.
+11.3.14|DMA2D-Fehler. Die Firmware behandelt einen Übertragungsfehler des DMA2D.
+11.5.2|DMA2D-Status. Die Firmware prüft das Transfer-Complete-Flag des DMA2D.
+11.5.3|DMA2D-Flags löschen. Die Firmware löscht die Interrupt-Flags des DMA2D.
+11.5.4|Quelladresse Vordergrund. Die Firmware trägt die Speicheradresse des Vordergrundbilds für den DMA2D ein.
+11.5.5|Zeilenversatz Vordergrund. Die Firmware setzt den Zeilenversatz des Vordergrunds im DMA2D.
+11.5.6|Quelladresse Hintergrund. Die Firmware trägt die Speicheradresse des Hintergrundbilds für den DMA2D ein.
+11.5.8|Format Vordergrund. Die Firmware stellt Farbmodus und Alpha des Vordergrunds im DMA2D ein.
+11.5.9|Farbe Vordergrund. Die Firmware setzt die feste Vordergrundfarbe des DMA2D.
+11.5.12|CLUT-Adresse. Die Firmware trägt die Adresse der Farbtabelle des Vordergrunds ein.
+11.5.15|Füllfarbe. Die Firmware setzt die Ausgabefarbe für das Füllen mit dem DMA2D.
+11.5.16|Zieladresse. Die Firmware trägt die Zieladresse der DMA2D-Ausgabe ein.
+11.5.17|Zeilenversatz Ausgabe. Die Firmware setzt den Zeilenversatz der DMA2D-Ausgabe.
+11.5.20|AHB-Timer. Die Firmware begrenzt mit dem Master-Timer die Buslast des DMA2D.
+12.2.3|Wake-up-Ereignis. Die Firmware weckt den Kern mit einem Ereignis über eine EXTI-Leitung.
+13.3.10|Diskontinuierlicher Modus. Die Firmware wandelt die Kanäle des ADC in kleinen Gruppen je Auslöser.
+13.8.2|Wandlung ohne DMA. Die Firmware liest jedes ADC-Ergebnis nach EOC selbst aus.
+13.9.1|Injiziert simultan. Die Firmware wandelt injizierte Kanäle auf zwei ADCs gleichzeitig.
+13.9.2|Regulär simultan. Die Firmware wandelt reguläre Kanäle auf zwei ADCs gleichzeitig.
+13.9.3|Interleaved-Modus. Die Firmware wandelt einen Kanal abwechselnd mit mehreren ADCs für höhere Abtastrate.
+13.9.4|Wechselnder Trigger. Die Firmware lässt mehrere ADCs abwechselnd auf den Trigger reagieren.
+13.13.6|Offset injizierter Kanal. Die Firmware setzt einen Offset, der vom injizierten ADC-Ergebnis abgezogen wird.
+13.13.8|Untere Watchdog-Schwelle. Die Firmware setzt die untere Schwelle des Analog-Watchdogs.
+13.13.10|Sequenz Kanäle 7 bis 12. Die Firmware legt die mittleren Plätze der regulären ADC-Sequenz fest.
+13.13.12|Injizierte Sequenz. Die Firmware legt Länge und Kanäle der injizierten ADC-Sequenz fest.
+13.13.13|Injiziertes Ergebnis. Die Firmware liest das Ergebnis eines injizierten Kanals.
+13.13.15|Gemeinsamer ADC-Status. Die Firmware liest die Status-Flags aller drei ADCs auf einmal.
+13.13.17|Dual-Ergebnis. Die Firmware liest im Dual-Modus beide ADC-Ergebnisse aus einem Register.
+14.3.4|DAC-Wandlung. Die Firmware lädt den Datenwert, der beim nächsten Trigger ausgegeben wird.
+14.3.7|DAC per DMA. Die Firmware speist den DAC per DMA mit Werten.
+14.5.4|DAC linksbündig. Die Firmware gibt einen 12-Bit-Wert linksbündig an DAC-Kanal 1 aus.
+14.5.5|DAC 8 Bit. Die Firmware gibt einen 8-Bit-Wert an DAC-Kanal 1 aus.
+14.5.6|DAC-Kanal 2. Die Firmware gibt einen 12-Bit-Wert an DAC-Kanal 2 aus.
+14.5.9|Dual-DAC. Die Firmware gibt mit einem Schreibzugriff Werte an beide DAC-Kanäle aus.
+14.5.14|DAC-Status. Die Firmware prüft den DMA-Underrun des DAC.
+15.5.2|Kamera-Signale. Die Firmware verbindet Pixeltakt, HSYNC und VSYNC der Kamera mit der DCMI.
+15.5.3|Synchronisation. Die Firmware wählt Hardware- oder eingebettete Synchronisation für die Kamera.
+15.5.6|JPEG-Aufnahme. Die Firmware nimmt JPEG-Daten von der Kamera auf.
+15.6.3|RGB-Format. Die Firmware empfängt RGB565-Bilddaten über die DCMI.
+15.8.2|DCMI-Status. Die Firmware prüft, ob der FIFO der Kamera-Schnittstelle Daten enthält.
+15.8.6|DCMI-Flags löschen. Die Firmware löscht das Frame-Ende-Flag der Kamera-Schnittstelle.
+15.8.7|Synchroncodes. Die Firmware setzt die eingebetteten Synchroncodes der Kamera.
+15.8.9|Ausschnitt Start. Die Firmware setzt die Startposition des Bildausschnitts.
+15.8.10|Ausschnitt Größe. Die Firmware setzt die Größe des Bildausschnitts.
+16.3.3|LCD-Pins. Die Firmware legt die RGB- und Synchronsignale des LCD auf die Pins.
+16.7.2|Back Porch. Die Firmware setzt die akkumulierte Back Porch des Displays.
+16.7.3|Aktive Breite. Die Firmware setzt die akkumulierte aktive Breite und Höhe des Displays.
+16.7.4|Gesamtbreite. Die Firmware setzt die Gesamtbreite und -höhe des Displaytimings.
+16.7.8|LTDC-Interrupts. Die Firmware gibt den Zeilen-Interrupt des LCD-Controllers frei.
+16.7.10|LTDC-Flags löschen. Die Firmware löscht die Interrupt-Flags des LCD-Controllers.
+16.7.11|Zeilen-Interrupt. Die Firmware setzt die Zeile, bei der der LCD-Controller einen Interrupt auslöst.
+16.7.15|Fenster horizontal. Die Firmware setzt die horizontale Position eines Ebenenfensters.
+16.7.16|Fenster vertikal. Die Firmware setzt die vertikale Position eines Ebenenfensters.
+16.7.17|Color Keying. Die Firmware setzt die Schlüsselfarbe einer LCD-Ebene.
+16.7.19|Konstantes Alpha. Die Firmware setzt die Transparenz einer LCD-Ebene.
+16.7.21|Mischfaktoren. Die Firmware setzt die Mischfaktoren einer LCD-Ebene.
+16.7.23|Zeilenlänge Bildspeicher. Die Firmware setzt Pitch und Zeilenlänge des Bildspeichers.
+16.7.24|Zeilenzahl Bildspeicher. Die Firmware setzt die Zeilenzahl des Bildspeichers einer Ebene.
+16.7.25|CLUT schreiben. Die Firmware schreibt Einträge in die Farbtabelle einer LCD-Ebene.
+17.3.5|Capture/Compare-Kanal. Die Firmware nutzt einen Kanal des Timers zum Erfassen oder Vergleichen.
+17.3.13|OCREF löschen. Die Firmware setzt das Ausgangssignal bei einem externen Ereignis zurück.
+17.3.17|XOR-Eingang. Die Firmware verknüpft drei Timereingänge per XOR.
+17.3.19|Externer Trigger. Die Firmware startet oder setzt den Timer über einen externen Trigger zurück.
+17.4.2|TIM1 Steuerregister 2. Die Firmware wählt das Master-Ausgangssignal und den Leerlaufzustand der Ausgänge von TIM1.
+17.4.8|Kanäle 3 und 4. Die Firmware stellt die Kanäle 3 und 4 von TIM1 auf PWM-Modus.
+17.4.15|Vergleichswert Kanal 2. Die Firmware setzt das Tastverhältnis von Kanal 2 des Advanced-Timers.
+17.4.20|DMA-Burst-Adresse. Die Firmware greift per DMA auf mehrere Timer-Register in Folge zu.
+18.3.1|Zeitbasis. Die Firmware stellt die Zeitbasis eines Allzweck-Timers aus Vorteiler und Auto-Reload ein.
+18.3.2|Zählmodi. Die Firmware lässt einen Allzweck-Timer mittenzentriert zählen.
+18.3.3|Taktquelle. Die Firmware taktet einen Allzweck-Timer über einen externen Pin.
+18.3.5|Input Capture. Die Firmware erfasst mit TIM2 den Zeitpunkt einer Flanke.
+18.3.6|PWM-Eingang. Die Firmware misst Frequenz und Tastverhältnis mit TIM3.
+18.3.8|Output Compare. Die Firmware schaltet mit TIM4 einen Ausgang zu einem Vergleichszeitpunkt.
+18.3.9|PWM erzeugen. Die Firmware erzeugt mit TIM3 ein PWM-Signal für eine LED.
+18.3.10|Einzelpuls. Die Firmware erzeugt mit TIM2 einen einzelnen Puls nach einem Trigger.
+18.3.14|Trigger-Synchronisation. Die Firmware startet einen Allzweck-Timer über einen externen Trigger.
+18.3.16|Debug-Modus. Die Firmware hält einen Allzweck-Timer im Debug an.
+18.4.3|Slave-Modus. Die Firmware stellt einen Allzweck-Timer in den Reset- oder Gated-Modus.
+18.4.6|Update erzeugen. Die Firmware löst ein Update-Ereignis eines Allzweck-Timers aus.
+18.4.8|Kanäle 3 und 4. Die Firmware stellt die Kanäle 3 und 4 eines Allzweck-Timers ein.
+18.4.10|Zählerstand. Die Firmware liest den Zählerstand eines Allzweck-Timers.
+18.4.13|Vergleichswert. Die Firmware setzt den Vergleichswert von Kanal 1 eines Allzweck-Timers.
+18.4.17|DMA-Burst. Die Firmware stellt Basisadresse und Länge des DMA-Bursts eines Allzweck-Timers ein.
+19.3.1|Zeitbasis TIM9. Die Firmware stellt die Zeitbasis von TIM9 ein.
+19.3.5|Input Capture TIM9. Die Firmware erfasst mit TIM9 eine Flanke.
+19.3.9|PWM mit TIM10. Die Firmware erzeugt mit TIM10 ein PWM-Signal.
+19.3.10|Einzelpuls TIM9. Die Firmware erzeugt mit TIM9 einen einzelnen Puls.
+19.4.2|Slave-Modus TIM9. Die Firmware stellt TIM9 als Slave eines anderen Timers ein.
+19.4.3|Interrupt TIM9. Die Firmware gibt den Update-Interrupt von TIM9 frei.
+19.4.4|Status TIM9. Die Firmware prüft und löscht die Flags von TIM9.
+19.4.9|Vorteiler TIM9. Die Firmware setzt den Vorteiler von TIM9.
+19.4.10|Periode TIM9. Die Firmware setzt den Auto-Reload-Wert von TIM9.
+19.4.11|Vergleich TIM9. Die Firmware setzt den Vergleichswert von Kanal 1 von TIM9.
+19.5.2|Interrupt TIM10. Die Firmware gibt den Interrupt von TIM10 frei.
+19.5.5|Kanalmodus TIM10. Die Firmware stellt Kanal 1 von TIM10 auf PWM oder Capture.
+19.5.8|Vorteiler TIM10. Die Firmware setzt den Vorteiler von TIM10.
+19.5.9|Periode TIM10. Die Firmware setzt die Periode von TIM10.
+20.3.2|Zählmodus TIM6. Die Firmware lässt den Basis-Timer von 0 bis zum Auto-Reload zählen.
+20.4.4|Status TIM6. Die Firmware prüft und löscht das Update-Flag von TIM6.
+20.4.5|Update TIM6. Die Firmware erzeugt per Software ein Update von TIM6.
+20.4.6|Zähler TIM6. Die Firmware liest den Zähler von TIM6.
+21.3.3|Watchdog im Debug. Die Firmware lässt den unabhängigen Watchdog beim Debuggen stoppen.
+23.3.1|DES verschlüsseln. Die Firmware verschlüsselt Daten mit TDES.
+23.3.2|AES-Kern. Die Firmware nutzt AES mit 128-Bit-Schlüssel im ECB- oder CBC-Modus.
+23.3.3|Datentyp Krypto. Die Firmware wählt die Bytevertauschung der Eingabedaten im Krypto-Prozessor.
+23.3.4|Initialisierungsvektor. Die Firmware setzt den Initialisierungsvektor des Krypto-Prozessors.
+23.3.7|Kontext sichern. Die Firmware sichert den Zustand des Krypto-Prozessors, um eine andere Verschlüsselung einzuschieben.
+23.6.6|Krypto per DMA. Die Firmware gibt die DMA-Anforderungen für Ein- und Ausgabe des Krypto-Prozessors frei.
+23.6.7|Krypto-Interrupts. Die Firmware gibt die Interrupts des Krypto-Prozessors frei.
+24.3.2|RNG-Fehler. Die Firmware erkennt einen Takt- oder Seed-Fehler des Zufallszahlengenerators.
+25.3.4|Padding. Die Firmware gibt die Anzahl gültiger Bits im letzten Wort für den Hash an.
+25.3.5|Hash berechnen. Die Firmware berechnet einen MD5- oder SHA-1-Hash.
+25.3.6|HMAC berechnen. Die Firmware berechnet einen HMAC mit Schlüssel.
+25.3.8|Hash-Interrupt. Die Firmware lässt sich vom Hash-Prozessor per Interrupt über das Ende informieren.
+25.4.6|Hash-Interrupts. Die Firmware gibt die Interrupts des Hash-Prozessors frei.
+25.4.7|Hash-Status. Die Firmware prüft, ob der Hash-Prozessor beschäftigt ist.
+26.3.2|Kalender. Die Firmware führt Uhrzeit und Datum in der RTC im BCD-Format.
+26.3.7|RTC zurücksetzen. Die Firmware setzt die RTC über den Reset des Backup-Bereichs zurück.
+26.3.8|RTC synchronisieren. Die Firmware gleicht die RTC mit einer genauen Zeitquelle ab.
+26.3.9|Referenztakt. Die Firmware erkennt einen 50-Hz-Referenztakt für die RTC.
+26.3.10|Grobkalibrierung. Die Firmware kalibriert die RTC grob digital.
+26.3.14|Kalibriertakt ausgeben. Die Firmware gibt den 512-Hz-Kalibriertakt der RTC am Pin aus.
+26.3.15|Alarmausgang. Die Firmware gibt den Alarm der RTC am Pin RTC_ALARM aus.
+26.6.9|Alarm B. Die Firmware setzt Uhrzeit und Maske für Alarm B der RTC.
+26.6.11|Subsekunden. Die Firmware liest die Subsekunden der RTC.
+26.6.12|Zeitverschiebung. Die Firmware verschiebt die RTC um Bruchteile einer Sekunde.
+26.6.13|Zeitstempel lesen. Die Firmware liest die Uhrzeit des letzten Zeitstempels.
+26.6.16|Feinkalibrierung. Die Firmware setzt den Kalibrierwert der RTC.
+26.6.17|Tamper konfigurieren. Die Firmware stellt den Tamper-Eingang und die alternativen RTC-Funktionen der Pins ein.
+26.6.18|Alarm-Subsekunden. Die Firmware setzt die Subsekunden-Maske für Alarm A.
+27.3.2|I2C-Target. Die Firmware betreibt die I2C-Schnittstelle als adressiertes Target und quittiert die Adresse.
+27.3.6|SCL dehnen. Die Firmware lässt die I2C-Schnittstelle den Takt strecken.
+27.3.7|SMBus. Die Firmware betreibt die I2C-Schnittstelle im SMBus-Modus.
+27.3.9|PEC. Die Firmware schaltet die Paketfehlerprüfung der I2C-Schnittstelle ein.
+27.6.4|Zweite Adresse. Die Firmware setzt eine zweite eigene Adresse der I2C-Schnittstelle.
+27.6.7|I2C-Status 2. Die Firmware liest das zweite Statusregister, um das ADDR-Flag zu löschen.
+27.6.10|I2C-Filter. Die Firmware stellt den digitalen Rauschfilter der I2C-Schnittstelle ein.
+28.3.1|SPI-Grundlagen. Die Firmware tauscht über MOSI, MISO, SCK und NSS Daten mit einem Baustein aus.
+28.4.2|I2S Vollduplex. Die Firmware sendet und empfängt Audio gleichzeitig über I2S.
+28.4.3|Audioprotokoll. Die Firmware wählt Philips-, MSB- oder LSB-Standard für I2S.
+28.4.6|I2S-Slave. Die Firmware betreibt die I2S-Schnittstelle als Slave.
+28.4.7|I2S-Status. Die Firmware prüft die Statusflags der I2S-Schnittstelle.
+28.4.8|I2S-Fehler. Die Firmware erkennt Unter- und Überlauf der I2S-Schnittstelle.
+28.4.10|I2S per DMA. Die Firmware überträgt Audiodaten per DMA über I2S.
+28.5.6|Empfangs-CRC. Die Firmware liest die berechnete CRC der empfangenen SPI-Daten.
+28.5.7|Sende-CRC. Die Firmware liest die berechnete CRC der gesendeten SPI-Daten.
+29.7.1|SAI-Rahmenlänge. Die Firmware legt die Länge des Audiorahmens der SAI fest.
+29.7.2|FS-Polarität. Die Firmware wählt die Polarität der Rahmensynchronisation der SAI.
+29.7.4|FS-Versatz. Die Firmware verschiebt die Rahmensynchronisation um ein Bit.
+29.12.1|Stummschaltung. Die Firmware schaltet den SAI-Ausgang stumm.
+29.12.2|Mono. Die Firmware betreibt die SAI im Mono-Modus.
+29.12.3|Companding. Die Firmware schaltet µ-Law-Companding der SAI ein.
+29.13.1|SAI-Überlauf. Die Firmware erkennt einen FIFO-Über- oder Unterlauf der SAI.
+29.13.5|SAI-Taktfehler. Die Firmware erkennt eine falsche Taktkonfiguration der SAI im Master-Modus.
+29.17.2|SAI-Konfiguration 2. Die Firmware setzt die FIFO-Schwelle und das Companding der SAI.
+29.17.4|SAI-Slots. Die Firmware legt Anzahl, Größe und aktive Slots der SAI fest.
+29.17.5|SAI-Interrupts. Die Firmware gibt die Interrupts eines SAI-Blocks frei.
+29.17.6|SAI-Status. Die Firmware prüft den FIFO-Füllstand der SAI.
+29.17.7|SAI-Flags löschen. Die Firmware löscht die Fehlerflags eines SAI-Blocks.
+31.4.2|Karten-Reset. Die Firmware setzt die SD-Karte mit CMD0 zurück.
+31.4.3|Spannung prüfen. Die Firmware prüft mit CMD8 und ACMD41 den Spannungsbereich der SD-Karte.
+31.4.8|SD löschen. Die Firmware löscht einen Bereich von Blöcken auf der SD-Karte.
+31.4.10|Schreibschutz SD. Die Firmware setzt den Schreibschutz der SD-Karte.
+31.4.11|Kartenstatus. Die Firmware liest den Status der SD-Karte.
+31.4.14|SD-Befehle. Die Firmware sendet einen Befehl mit Antwort an die Karte.
+31.5.1|R1-Antwort. Die Firmware wertet die normale Antwort R1 der SD-Karte aus.
+31.5.3|CID lesen. Die Firmware liest das CID-Register der Karte über die Antwort R2.
+31.5.4|OCR lesen. Die Firmware liest das OCR-Register der Karte über die Antwort R3.
+31.6.3|SDIO Suspend. Die Firmware unterbricht eine SDIO-Übertragung und setzt sie fort.
+31.9.5|Antwortbefehl. Die Firmware liest den Befehlsindex der letzten Antwort.
+31.9.6|Antwort lesen. Die Firmware liest die Antwortwörter der SD-Karte.
+31.9.7|Daten-Timeout. Die Firmware setzt den Timeout für SDIO-Datenübertragungen.
+31.9.10|Datenzähler. Die Firmware liest die verbleibende Datenmenge der SDIO-Übertragung.
+31.9.13|SDIO-Interrupts. Die Firmware gibt die Interrupts der SDIO-Schnittstelle frei.
+31.9.15|SDIO-FIFO. Die Firmware liest Daten aus dem FIFO der SDIO-Schnittstelle.
+32.3.4|Akzeptanzfilter. Die Firmware lässt nur bestimmte CAN-Identifier in den Empfangs-FIFO.
+32.4.3|CAN schlafen. Die Firmware versetzt den CAN-Controller in den Schlafmodus.
+32.5.1|Silent-Modus. Die Firmware lässt den CAN-Controller nur mithören.
+32.7.2|Zeitgesteuert. Die Firmware schaltet die zeitgesteuerte Kommunikation von CAN ein.
+32.7.5|Nachricht speichern. Die Firmware liest Identifier, Länge und Daten einer CAN-Nachricht aus der Mailbox.
+32.9.2|CAN-Steuerung. Die Firmware stellt im Master-Control-Register des CAN den Initialisierungsmodus ein.
+32.9.3|Mailbox füllen. Die Firmware schreibt Identifier und Daten in eine Sendemailbox und fordert das Senden an.
+32.9.4|CAN-Filter. Die Firmware stellt Filterbank, Maske und Zuordnung zum FIFO ein.
+33.4.2|MII. Die Firmware verbindet das Ethernet-PHY über MII.
+33.4.4|MII oder RMII. Die Firmware wählt zwischen MII und RMII für die Ethernet-Schnittstelle.
+33.5.3|Rahmenempfang. Die Firmware empfängt Ethernet-Rahmen über die MAC.
+33.5.4|MAC-Interrupts. Die Firmware gibt Interrupts der Ethernet-MAC frei.
+33.5.8|Wake-on-LAN. Die Firmware weckt das Gerät per Magic Packet auf.
+33.5.9|PTP. Die Firmware synchronisiert die Uhrzeit per IEEE 1588 über Ethernet.
+33.6.4|Puffergröße. Die Firmware legt die Größe der Ethernet-DMA-Puffer fest.
+33.6.9|Ethernet-DMA-Interrupts. Die Firmware gibt Sende- und Empfangsinterrupts des Ethernet-DMA frei.
+33.8.1|MAC-Register. Die Firmware stellt Geschwindigkeit und Duplex in der MAC-Konfiguration ein.
+33.8.3|Zeitstempelregister. Die Firmware stellt die PTP-Zeitstempel der Ethernet-MAC ein.
+33.8.4|Ethernet-DMA-Register. Die Firmware setzt die Deskriptoradressen und startet den Ethernet-DMA.
+34.3.1|USB-Pins. Die Firmware legt DP, DM und VBUS des USB-OTG-FS auf die Pins.
+34.4.1|ID-Pin. Die Firmware erkennt über den ID-Pin, ob Host oder Device.
+34.5.2|Device-Zustände. Die Firmware verfolgt die Zustände des USB-Device.
+34.5.3|Endpunkte. Die Firmware konfiguriert die Endpunkte des USB-Device.
+34.6.3|Host-Kanäle. Die Firmware konfiguriert einen Kanal des USB-Hosts.
+34.11.1|Rx-FIFO Device. Die Firmware legt die Größe des Empfangs-FIFO des USB-Device fest.
+34.12.2|Tx-FIFO Host. Die Firmware legt die Sende-FIFOs des USB-Hosts fest.
+34.16.2|Globale USB-Register. Die Firmware stellt in den globalen Registern des OTG_FS den Modus ein.
+34.16.4|Device-Register. Die Firmware setzt die Geräteadresse und Endpunkte im OTG_FS.
+34.16.5|USB-Takt sperren. Die Firmware stoppt den PHY-Takt des OTG_FS zum Stromsparen.
+34.17.5|Device-Programmiermodell. Die Firmware bedient Endpunkt-Interrupts des USB-Device.
+35.3.1|USB-HS-Pins. Die Firmware legt die ULPI-Signale des USB-OTG-HS auf die Pins.
+35.13.3|HS-Device. Die Firmware initialisiert den USB-OTG-HS als Device.
+35.13.2|HS-Host. Die Firmware initialisiert den USB-OTG-HS als Host.
+36.4.1|NOR-Adressbereich. Die Firmware greift über die FSMC-Bank auf ein externes NOR-Flash zu.
+36.5.1|FSMC-Signale. Die Firmware legt Adress- und Datenleitungen des FSMC auf die Pins.
+36.5.4|Asynchroner Zugriff. Die Firmware stellt den asynchronen Modus für ein SRAM am FSMC ein.
+36.6.6|ECC NAND. Die Firmware berechnet den Fehlerkorrekturcode beim NAND-Zugriff.
+36.6.8|NAND-Register. Die Firmware stellt Wartezeiten und Busbreite für NAND am FSMC ein.
+37.4.3|SDRAM-Adressbereich. Die Firmware greift über die FMC-Bank auf ein externes SDRAM zu.
+37.5.6|NOR am FMC. Die Firmware stellt die Zeiten für NOR/PSRAM am FMC ein.
+37.6.8|NAND am FMC. Die Firmware stellt den NAND-Controller des FMC ein.
+37.7.2|SDRAM-Signale. Die Firmware legt die SDRAM-Signale des FMC auf die Pins.
+38.4.1|SWJ-Pins. Die Firmware lässt die Pins für SWD und JTAG reserviert.
+38.4.3|JTAG-Pull-ups. Die Firmware beachtet die internen Pull-ups an den JTAG-Pins.
+38.8.2|SWD-Sequenz. Der Debugger liest über das Serial-Wire-Protokoll ein Register.
+38.16.1|Debug im Low-Power. Die Firmware hält den Debugger im Sleep-Modus verbunden.
+38.16.2|Debug-Freeze. Die Firmware hält Timer, Watchdog, CAN und I2C beim Debug an.
+38.16.5|APB2-Freeze. Die Firmware hält die Timer an APB2 beim Debug an.
+38.17.2|Trace-Pins. Die Firmware legt die Trace-Signale auf die Pins.
+38.17.9|TPIU-Register. Die Firmware stellt Protokoll und Takt des Trace-Ports ein.
+2.3.3|Bit atomar setzen
+4.4.1|CRC berechnen
+4.4.3|CRC zurücksetzen
+5.1.2|Backup-Bereich versorgen
+5.1.3|Spannungsregler skalieren
+5.2.2|Brownout-Schwelle setzen
+5.2.3|Spannungsdetektor einschalten
+5.3.2|Peripherietakt abschalten
+5.3.3|Sleep-Modus aufrufen
+5.3.4|Stop-Modus aufrufen
+5.3.6|Standby-Modus aufrufen
+5.4.1|Backup-Schreibschutz aufheben
+5.4.2|Wake-up-Pin freigeben
+9.2.1|Speicher-Remap einstellen
+9.2.2|RMII auswählen
+9.2.3|EXTI0 auf Port legen
+9.2.4|EXTI4 bis 7 zuordnen
+9.2.7|Kompensationszelle einschalten
+10.3.3|DMA-Kanal wählen
+10.3.4|DMA-Priorität setzen
+10.3.6|DMA-Richtung einstellen
+10.3.7|Adressinkrement einschalten
+10.3.8|DMA-Ringpuffer einschalten
+10.3.9|DMA-Doppelpuffer nutzen
+10.3.10|DMA-Datenbreite einstellen
+10.3.11|DMA-Burst einstellen
+10.3.12|DMA-FIFO einschalten
+10.3.13|DMA-Ende erkennen
+10.3.14|DMA-Stream anhalten
+10.3.15|Peripherie als Flusssteuerung
+10.3.17|DMA-Stream konfigurieren und starten
+10.3.18|DMA-Fehler behandeln
+10.5.1|DMA-Flags lesen
+10.5.3|DMA-Flags löschen
+10.5.5|DMA-Stream einschalten
+10.5.6|DMA-Datenanzahl setzen
+10.5.7|DMA-Peripherieadresse setzen
+10.5.8|DMA-Speicheradresse setzen
+10.5.10|DMA-FIFO-Schwelle setzen
+11.3.11|DMA2D konfigurieren
+11.3.12|DMA2D starten
+11.5.1|DMA2D-Modus wählen
+11.5.14|DMA2D-Ausgabeformat setzen
+11.5.18|DMA2D-Zeilenzahl setzen
+12.1.1|Interrupt im NVIC freigeben
+12.2.4|Externen Interrupt konfigurieren
+12.2.5|Pin der EXTI-Leitung zuordnen
+12.3.1|EXTI-Maske aufheben
+12.3.2|EXTI-Ereignis freigeben
+12.3.3|Steigende Flanke wählen
+12.3.4|Fallende Flanke wählen
+12.3.5|Software-Interrupt auslösen
+12.3.6|EXTI-Pending-Bit löschen
+13.3.1|ADC einschalten
+13.3.2|ADC-Takt einstellen
+13.3.3|ADC-Kanal wählen
+13.3.4|ADC-Einzelwandlung starten
+13.3.5|ADC fortlaufend wandeln
+13.3.7|Analog-Watchdog einschalten
+13.3.8|ADC-Scan-Modus einschalten
+13.3.9|Injizierten Kanal wandeln
+13.8.1|ADC per DMA auslesen
+13.13.1|ADC-Wandlungsende abwarten
+13.13.2|ADC-Auflösung einstellen
+13.13.3|ADC-Wandlung starten
+13.13.4|Abtastzeit Kanäle 10 bis 18 setzen
+13.13.5|Abtastzeit Kanäle 0 bis 9 setzen
+13.13.7|Obere Watchdog-Schwelle setzen
+13.13.9|ADC-Sequenzlänge setzen
+13.13.11|ADC-Sequenz festlegen
+13.13.14|ADC-Ergebnis lesen
+13.13.16|ADC-Vorteiler und Temperatursensor einstellen
+14.3.1|DAC-Kanal einschalten
+14.3.3|DAC-Wert schreiben
+14.3.6|DAC-Trigger wählen
+14.3.8|DAC-Rauschen erzeugen
+14.3.9|DAC-Dreieck erzeugen
+14.5.1|DAC einschalten
+14.5.2|DAC per Software auslösen
+14.5.3|DAC-Wert ausgeben
+14.5.12|DAC-Ausgabewert lesen
+15.5.4|Aufnahmemodus wählen
+15.5.5|Bildausschnitt einstellen
+15.8.1|Kamera-Schnittstelle einschalten
+15.8.4|DCMI-Interrupts freigeben
+15.8.11|Kameradaten lesen
+16.3.2|LCD-Pixeltakt einstellen
+16.4.1|Displaytiming einstellen
+16.4.2|LCD-Ebene konfigurieren
+16.7.1|Synchronbreite setzen
+16.7.5|LCD-Controller einschalten
+16.7.6|LCD-Schattenregister laden
+16.7.7|Hintergrundfarbe setzen
+16.7.14|LCD-Ebene einschalten
+16.7.18|Pixelformat der Ebene setzen
+16.7.22|Bildspeicheradresse setzen
+17.3.1|Timer-Periode einstellen
+17.3.2|Timer aufwärts zählen
+17.3.3|Wiederholzähler nutzen
+17.3.4|Timer-Taktquelle wählen
+17.3.6|Flankenzeit erfassen
+17.3.7|PWM-Eingang messen
+17.3.8|Ausgang erzwingen
+17.3.9|Ausgang bei Vergleich umschalten
+17.3.10|PWM erzeugen
+17.3.11|Komplementäre PWM mit Totzeit
+17.3.12|Break-Eingang nutzen
+17.3.15|Einzelpuls erzeugen
+17.3.16|Encoder auslesen
+17.3.18|Hall-Sensoren auswerten
+17.3.20|Timer synchronisieren
+17.3.21|Timer im Debug anhalten
+17.4.1|TIM1 einschalten
+17.4.3|TIM1-Slave-Modus einstellen
+17.4.4|TIM1-Interrupt freigeben
+17.4.5|TIM1-Flag löschen
+17.4.6|Update-Ereignis erzeugen
+17.4.7|PWM-Modus für Kanal 1 setzen
+17.4.9|Timer-Ausgang freigeben
+17.4.10|TIM1-Zähler lesen
+17.4.11|TIM1-Vorteiler setzen
+17.4.12|TIM1-Periode setzen
+17.4.13|TIM1-Wiederholzähler setzen
+17.4.14|Tastverhältnis setzen
+17.4.18|Hauptausgang freigeben und Totzeit setzen
+17.4.19|Timer-DMA-Burst einstellen
+18.3.12|Inkrementalgeber auslesen
+18.3.15|Timer kaskadieren
+18.4.1|Allzweck-Timer einschalten
+18.4.2|TRGO wählen
+18.4.4|Timer-Update-Interrupt freigeben
+18.4.5|Capture-Flag prüfen
+18.4.7|Input Capture einstellen
+18.4.9|Capture-Eingang freigeben
+18.4.11|Timer-Vorteiler setzen
+18.4.12|Timer-Periode setzen
+18.4.19|TIM2-Option setzen
+18.4.20|TIM5-Eingang auf LSI legen
+19.4.1|TIM9 einschalten
+19.4.6|TIM9-PWM einstellen
+19.5.1|TIM10 einschalten
+19.5.11|TIM11-Eingang wählen
+20.3.1|Basis-Timer als Zeitbasis
+20.4.1|TIM6 einschalten
+20.4.2|TIM6 als DAC-Trigger
+20.4.3|TIM6-Interrupt freigeben
+20.4.7|TIM6-Vorteiler setzen
+20.4.8|TIM6-Periode setzen
+21.3.2|Watchdog-Schreibschutz aufheben
+21.4.1|Watchdog starten und nachladen
+21.4.2|Watchdog-Vorteiler setzen
+21.4.3|Watchdog-Nachladewert setzen
+21.4.4|Watchdog-Aktualisierung abwarten
+22.6.1|Fenster-Watchdog einschalten
+22.6.2|Watchdog-Fenster setzen
+22.6.3|Early-Wakeup-Flag löschen
+23.3.6|Mit AES verschlüsseln
+23.6.1|Krypto-Prozessor einschalten
+23.6.3|Krypto-Bereitschaft abwarten
+23.6.4|Klartext schreiben
+23.6.5|Chiffrat lesen
+23.6.10|Schlüssel laden
+23.6.11|IV laden
+24.3.1|Zufallszahlen erzeugen
+24.4.1|RNG einschalten
+24.4.2|RNG-Bereitschaft prüfen
+24.4.3|Zufallszahl lesen
+25.3.3|Hash berechnen
+25.4.1|Hash-Prozessor initialisieren
+25.4.3|Nachricht schreiben
+25.4.4|Digest-Berechnung starten
+25.4.5|Digest lesen
+26.3.1|RTC-Vorteiler einstellen
+26.3.3|RTC-Alarm einstellen
+26.3.4|RTC-Wake-up nutzen
+26.3.5|RTC initialisieren
+26.3.6|Datum und Uhrzeit lesen
+26.3.11|RTC fein kalibrieren
+26.3.12|Zeitstempel speichern
+26.3.13|Tamper erkennen
+26.6.1|Uhrzeit setzen
+26.6.2|Datum setzen
+26.6.3|Alarm A freigeben
+26.6.4|RTC-Initialisierungsmodus
+26.6.5|RTC-Vorteiler setzen
+26.6.6|Wake-up-Timer setzen
+26.6.8|Alarm A setzen
+26.6.10|RTC-Schreibschutz aufheben
+26.6.20|Backup-Register beschreiben
+27.3.1|I2C-Modus wählen
+27.3.3|I2C-Start senden
+27.3.4|Arbitrierungsverlust behandeln
+27.3.5|I2C-Filter einschalten
+27.3.8|I2C per DMA
+27.6.1|I2C einschalten
+27.6.2|I2C-Peripheriefrequenz setzen
+27.6.3|I2C-Adresse setzen
+27.6.5|I2C-Byte senden
+27.6.6|I2C-Sendebereitschaft abwarten
+27.6.8|I2C-Takt einstellen
+27.6.9|I2C-Anstiegszeit setzen
+28.3.2|SPI als Slave
+28.3.3|SPI als Master
+28.3.4|SPI Halbduplex
+28.3.5|SPI senden und empfangen
+28.3.6|SPI-CRC einschalten
+28.3.7|SPI-Busy prüfen
+28.3.8|SPI abschalten
+28.3.9|SPI per DMA
+28.3.10|SPI-Überlauf erkennen
+28.3.11|SPI-Interrupt freigeben
+28.4.4|I2S-Takt einstellen
+28.4.5|I2S als Master-Sender
+28.5.1|SPI einschalten
+28.5.2|SPI-DMA freigeben
+28.5.3|SPI-Sendebereitschaft abwarten
+28.5.4|SPI-Daten schreiben
+28.5.5|SPI-CRC-Polynom setzen
+28.5.8|I2S-Modus wählen
+28.5.9|I2S-Vorteiler setzen
+29.17.1|SAI einschalten
+29.17.3|SAI-Rahmen einstellen
+29.17.8|SAI-Daten schreiben
+31.3.1|SD-Karte betreiben
+31.4.4|SD-Karte identifizieren
+31.4.5|SD-Block schreiben
+31.4.6|SD-Block lesen
+31.4.9|SD-Busbreite umschalten
+31.9.1|SD-Versorgung einschalten
+31.9.2|SDIO-Takt einstellen
+31.9.3|SD-Befehlsargument setzen
+31.9.4|SD-Befehl senden
+31.9.8|SDIO-Datenlänge setzen
+31.9.9|SDIO-Übertragung starten
+31.9.11|SDIO-Status prüfen
+31.9.12|SDIO-Flags löschen
+32.4.1|CAN initialisieren
+32.4.2|CAN starten
+32.5.2|CAN-Loopback testen
+32.7.1|CAN-Nachricht senden
+32.7.3|CAN-Nachricht empfangen
+32.7.4|CAN-Filter einstellen
+32.7.6|CAN-Fehler auswerten
+32.7.7|CAN-Bitzeit einstellen
+33.4.1|PHY-Register lesen
+33.4.3|RMII verbinden
+33.5.2|Ethernet-Rahmen senden
+33.5.5|MAC-Adressfilter einstellen
+33.6.1|Ethernet-DMA initialisieren
+33.6.7|Ethernet-Sende-DMA einstellen
+33.6.8|Ethernet-Empfangs-DMA einstellen
+34.17.1|USB-Kern initialisieren
+34.17.3|USB-Device initialisieren
+34.17.2|USB-Host initialisieren
+35.13.1|USB-HS-Kern initialisieren
+36.5.6|NOR-Timing einstellen
+36.6.4|NAND-Seite lesen
+37.7.3|SDRAM initialisieren
+37.7.5|SDRAM-Timing einstellen
+38.4.4|JTAG-Pins freigeben
+38.6.1|Geräte-ID lesen
+38.16.3|Debug im Stop-Modus
+38.16.4|Watchdog im Debug anhalten
+38.17.7|SWO-Trace ausgeben

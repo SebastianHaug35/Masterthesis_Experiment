@@ -15,3 +15,7 @@ Einordnung: Über alle Abschnitte rückt das Training die richtige Stelle bei 10
 (RCC/GPIO, z. B. A08 Rang 152 → 12, A09 866 → 86, A10 26 → 2), bei den USART-Schritten, die schon vorn standen, leicht zurück.
 Median des besten Rangs etwa 96 → 66. Signifikant ist das mit 16 Schritten nicht. Nächste Schritte: mehr Anweisungen je
 Abschnitt, bge-reranker auf Kaggle.
+
+## Runde 2 (vorbereitet)
+- 775 Anweisungen zu 511 Abschnitten (`src/h5/stm32/trainingsanweisungen.txt`), Skript `src/h5/stm32/training_stm32.py`,
+  Kaggle-Notebook `colab/h5_stm32_kaggle.ipynb` (bge-reranker-v2-m3, drei Saaten, Rangfolge über alle Abschnitte).
