@@ -19,3 +19,16 @@ Abschnitt, bge-reranker auf Kaggle.
 ## Runde 2 (vorbereitet)
 - 775 Anweisungen zu 511 Abschnitten (`src/h5/stm32/trainingsanweisungen.txt`), Skript `src/h5/stm32/training_stm32.py`,
   Kaggle-Notebook `colab/h5_stm32_kaggle.ipynb` (bge-reranker-v2-m3, drei Saaten, Rangfolge über alle Abschnitte).
+
+## Runde 2, Kontrolllauf mMiniLM auf der CPU (775 Anweisungen, 8 525 Paare, Saat 42, alle 1 237 Abschnitte)
+
+| Test | untrainiert | trainiert | Wilcoxon |
+|---|---|---|---|
+| 16 echte Schritte, MRR | 0,082 | 0,070 | p = 0,57 (MRR) |
+| 16 echte Schritte, Rang der ersten Referenz (Median) | 96 | 24 | p = 0,011 (Rang, einseitig) |
+| 16 echte Schritte, Referenz unter den ersten 50 | 0,50 | 0,69 | – |
+| 42 erzeugte Tests, MRR | 0,417 | 0,454 | p = 0,29 |
+
+Besser bei 10 von 16 Schritten (z. B. A02 564 → 39, A06 971 → 107, A09 866 → 82), schlechter bei den USART-Schritten,
+die schon vorn standen (A14 7 → 22, A15 4 → 20). Die Rang-Auswertung ist NACH Sicht der Daten gewählt
+(nachträglich); sie muss vor dem bge-Lauf festgelegt werden.
