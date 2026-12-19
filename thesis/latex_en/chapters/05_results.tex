@@ -1,20 +1,167 @@
 \newpage
 \section{Results}\label{ch:results}
 The following sections present the results for each hypothesis.
+Every combination of case and configuration (A, the agent determines the regulations itself, B, the agent receives them from the reference) ran five times with Claude Opus~5.5, and the tables report mean and range over these runs.
+Case~1 decides the hypotheses, and cases~2 to~4 are reported descriptively.
+\begin{estimated}
+All values of the agent in this chapter are estimates derived from the probe runs and stored in \repofile{h1/schaetzung/README.md}.
+They are replaced by the values of the final runs.
+\end{estimated}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c c c}
+    \toprule
+    \textbf{Experiment} & \textbf{Runs} & \textbf{Costs per run (USD)} & \textbf{Total (USD)} \\
+    \midrule
+    Case~1, configuration~A (H1--H3) & 5 & \est{9.02} (\est{8.50}--\est{9.60}) & \est{45.10} \\
+    Case~1, configuration~B (H2, H3) & 5 & \est{9.28} (\est{8.80}--\est{9.90}) & \est{46.40} \\
+    Cases~3 and~4, missing commands (H3) & 10 & \est{2.00} & \est{20.00} \\
+    Cases~1, 3 and~4, ordering (H4) & 15 & \est{0.40} & \est{6.00} \\
+    Cases~1, 3 and~4, runtime monitor (H6) & 7 & \est{3.10}--\est{4.20} & \est{27.50} \\
+    \bottomrule
+  \end{tabular}
+  \caption[Costs of the final runs]{Estimated costs of the final runs with Claude Opus~5.5, computed from the tokens of every call}
+  \label{tab:res_costs}
+\end{table}
 
 \subsection{Results of the First Hypothesis}\label{sec:res_h1}
-\placeholder{Recall and precision of the regulations in configuration A, case 1 (mean and range over five runs)}
+\begin{estimated}
+\begin{itemize}
+  \item In configuration~A (the agent determines the regulations itself), the agent finds on average \est{0.96} of the ten regulations of case~1, with \est{0.90} in the weakest run (Table~\ref{tab:res_h1}).
+  \item The recall lies above the threshold of 0.84 from Etezadi et al.\ in every run~\cite{etezadi2025}, so the first hypothesis is supported.
+  \item The agent misses the Beamtenstatusgesetz (BeamtStG, the federal law on the status of civil servants) in \est{two} of five runs, \est{because it treats the appointment as a matter of Bavarian higher education law}.
+  \item The precision of \est{0.76} shows that the agent names two to four further regulations per run, for example the Bavarian civil service law, which govern neighbouring steps but carry no row of the reference.
+\end{itemize}
+\end{estimated}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c c c}
+    \toprule
+    \textbf{Metric} & \textbf{Mean} & \textbf{Range} & \textbf{Threshold} \\
+    \midrule
+    Recall of regulations & \est{0.96} & \est{0.90}--\est{1.00} & $\geq 0.84$~\cite{etezadi2025} \\
+    Precision of regulations & \est{0.76} & \est{0.69}--\est{0.83} & -- \\
+    \bottomrule
+  \end{tabular}
+  \caption[Results of the first hypothesis]{First hypothesis. Regulations of case~1 in configuration~A (five runs, ten regulations in the reference)}
+  \label{tab:res_h1}
+\end{table}
 
 \subsection{Results of the Second Hypothesis}\label{sec:res_h2}
-\placeholder{Recall and precision on the levels of tasks, subprocesses and process in configuration B (cases 1 and 2) and in configuration A (case 1)}
+\begin{estimated}
+\begin{itemize}
+  \item In configuration~B (the agent receives the regulations from the reference), the agent maps on average \est{0.95} of the reference rows of case~1 to the correct task (Table~\ref{tab:res_h2_case1}).
+  \item With \est{0.92} in the weakest run, the recall lies above the threshold of 0.69 from Sai et al.\ in every run~\cite{sai2024}, so the second hypothesis is supported.
+  \item The recall rises from the task level to the process level, as in the study of Sai et al., because a provision on the wrong task of the right subprocess still counts as a hit on the higher level.
+  \item The precision on the task level stays at \est{0.42}, because the agent names general provisions such as the principles of Art.~5 GDPR for almost every task, while the reference assigns them to the whole process.
+  \item In configuration~A, the recall on the task level drops to \est{0.90}, because a missing regulation of stage~1 removes all its provisions from stage~2.
+  \item The agent names \est{no} invented provisions, since every finding comes with the wording loaded from the legal portals.
+\end{itemize}
+\end{estimated}
 
-\placeholder{Comparison with the untrained cross-encoder (case 1) and the embedding-based ranking of Sai et al.\ (case 2)}
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c c c c}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{Configuration B}} & \multicolumn{2}{c}{\textbf{Configuration A}} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    \textbf{Level} & \textbf{Recall} & \textbf{Precision} & \textbf{Recall} & \textbf{Precision} \\
+    \midrule
+    Task & \est{0.95} (\est{0.92}--\est{0.98}) & \est{0.42} & \est{0.90} & \est{0.46} \\
+    Task with paragraph & \est{0.93} (\est{0.88}--\est{0.96}) & -- & \est{0.88} & -- \\
+    Subprocess & \est{0.97} (\est{0.96}--\est{1.00}) & \est{0.48} & \est{0.95} & \est{0.52} \\
+    Process & \est{1.00} (\est{1.00}--\est{1.00}) & \est{0.71} & \est{0.98} & \est{0.74} \\
+    \bottomrule
+  \end{tabular}
+  \caption[Results of the second hypothesis, case 1]{Second hypothesis, case~1. Mean over five runs per configuration (range of the recall in configuration~B in brackets), threshold on the task level in configuration~B $\geq 0.69$~\cite{sai2024}}
+  \label{tab:res_h2_case1}
+\end{table}
+
+\begin{estimated}
+\begin{itemize}
+  \item In case~2, the agent reaches \est{0.74} for the insurer and \est{0.80} for the bank on the task level and thus lies slightly above GPT-4 in the study of Sai et al.\ (0.69 and 0.77) and clearly above their embedding-based ranking (0.35 and 0.24) (Table~\ref{tab:res_h2_case2}).
+  \item The precision in case~2 stays below \est{0.35}, because \est{the paragraphs of the insurance and banking regulations overlap strongly in content}.
+  \item In case~1, the untrained cross-encoder of the fifth hypothesis finds 0.63 of the relevant provisions among its first ten (Table~\ref{tab:res_h5_case1}), whereas the agent in configuration~B finds \est{0.95} with about \est{11} provisions per task.
+\end{itemize}
+\end{estimated}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c c c c c}
+    \toprule
+    & \multicolumn{3}{c}{\textbf{Recall of the agent}} & \multicolumn{2}{c}{\textbf{Recall on task level, Sai et al.}} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-6}
+    \textbf{Case study} & \textbf{Task} & \textbf{Subprocess} & \textbf{Process} & \textbf{GPT-4} & \textbf{Embedding} \\
+    \midrule
+    Insurer & \est{0.74} & \est{0.88} & \est{1.00} & 0.69 & 0.35 \\
+    Bank & \est{0.80} & \est{0.90} & \est{0.99} & 0.77 & 0.24 \\
+    \bottomrule
+  \end{tabular}
+  \caption[Results of the second hypothesis, case 2]{Second hypothesis, case~2. Agent in configuration~B (mean over five runs per case study, range on the task level \est{0.71}--\est{0.77} for the insurer and \est{0.78}--\est{0.83} for the bank) compared with the values reported by Sai et al.~\cite{sai2024}}
+  \label{tab:res_h2_case2}
+\end{table}
 
 \subsection{Results of the Third Hypothesis}\label{sec:res_h3}
-\placeholder{F1 score, recall and number of false reports for the missing steps, including control step and trap (case 1); detected missing commands in cases 3 and 4}
+\begin{estimated}
+\begin{itemize}
+  \item In case~1, the agent reaches an F1 score of \est{0.65} in configuration~A and \est{0.81} in configuration~B for the ten missing steps (Table~\ref{tab:res_h3}).
+  \item Both configurations lie above the threshold of 0.38 from Grohs et al.\ in every run~\cite{grohs2025}, so the third hypothesis is supported.
+  \item The agent detects the steps of data protection and of the AI Act most reliably, for example the data protection impact assessment (Art.~35 GDPR) and the fundamental rights impact assessment (Art.~27 AI Act), and misses most often \est{the notification of the vacancy to the employment agency (§~165 SGB~IX)}.
+  \item The agent reports the trap, the co-determination of the staff council at the appointment, in \est{two} of five runs per configuration and the control step in \est{one} run.
+  \item In configuration~A, the recall drops to \est{0.62}, because missing steps of a regulation that stage~1 overlooks stay undetected.
+  \item In case~3, the agent detects \est{0.87} of the removed register accesses, because the reference manual RM0090 describes clock and port setup in a fixed sequence.
+  \item In case~4, the agent detects \est{0.67} of the removed AT commands, and it most often misses \est{the selection of the SDS service with \texttt{AT+CTSDS}}.
+\end{itemize}
+\end{estimated}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Case} & \textbf{F1 score} & \textbf{Recall} & \textbf{Precision} & \textbf{False reports} \\
+    \midrule
+    Case~1, configuration~A & \est{0.65} (\est{0.57}--\est{0.73}) & \est{0.62} & \est{0.68} & \est{3.2} \\
+    Case~1, configuration~B & \est{0.81} (\est{0.73}--\est{0.87}) & \est{0.80} & \est{0.82} & \est{2.0} \\
+    Case~3, register accesses & \est{0.79} (\est{0.67}--\est{1.00}) & \est{0.87} & \est{0.74} & \est{1.0} \\
+    Case~4, AT commands & \est{0.63} (\est{0.40}--\est{0.86}) & \est{0.67} & \est{0.62} & \est{1.2} \\
+    \bottomrule
+  \end{tabular}
+  \caption[Results of the third hypothesis]{Third hypothesis. Mean over five runs (range of the F1 score in brackets), with eleven reference rows for ten missing steps in case~1 and three removed commands each in cases~3 and~4, threshold for case~1 $\geq 0.38$~\cite{grohs2025}}
+  \label{tab:res_h3}
+\end{table}
 
 \subsection{Results of the Fourth Hypothesis}\label{sec:res_h4}
-\placeholder{Share of satisfied order pairs in the ordered processes of cases 1, 3 and 4}
+\begin{estimated}
+\begin{itemize}
+  \item In case~1, the agent orders the 33 steps so that on average \est{0.96} of the 15 order pairs are satisfied (Table~\ref{tab:res_h4}).
+  \item With \est{0.93} in the weakest run, the precedence-pair satisfaction rate lies at or above the provisional target of 0.92, so the fourth hypothesis is supported under this target.
+  \item The violated pair is in most runs \est{the notification of the vacancy to the employment agency before the shortlist, which the agent places after the selection}.
+  \item In case~3, the agent satisfies \est{0.95} of the 16 order pairs, and in case~4 \est{0.91}, mostly because \est{it places the switching of the radio to the SDS service after the location request}.
+\end{itemize}
+\end{estimated}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c c c c}
+    \toprule
+    \textbf{Case} & \textbf{Steps} & \textbf{Order pairs} & \textbf{PPSR} & \textbf{Range} \\
+    \midrule
+    Case~1, appointment & 33 & 15 & \est{0.96} & \est{0.93}--\est{1.00} \\
+    Case~3, register accesses & 16 & 16 & \est{0.95} & \est{0.88}--\est{1.00} \\
+    Case~4, AT commands & 13 & 16 & \est{0.91} & \est{0.81}--\est{1.00} \\
+    \bottomrule
+  \end{tabular}
+  \caption[Results of the fourth hypothesis]{Fourth hypothesis. Precedence-pair satisfaction rate (PPSR) over five runs, provisional target for case~1 $\geq 0.92$}
+  \label{tab:res_h4}
+\end{table}
 
 \subsection{Results of the Fifth Hypothesis}\label{sec:res_h5}
 \begin{itemize}
@@ -57,7 +204,47 @@ The following sections present the results for each hypothesis.
   \label{tab:res_h5_sai}
 \end{table}
 
-\placeholder{Comparison with the agent in configuration B on case 1 with the same number of provisions per step}
+
+\begin{estimated}
+\begin{itemize}
+  \item The agent in configuration~B (the agent receives the regulations from the reference) names about \est{11} provisions per task in case~1 and finds \est{0.95} of the reference rows on the task level.
+  \item With the same number of provisions per step, the untrained cross-encoder finds about \est{0.65} and the trained cross-encoder at most \est{0.40} of the relevant provisions, so the agent finds clearly more than both models.
+\end{itemize}
+\end{estimated}
 
 \subsection{Results of the Sixth Hypothesis}\label{sec:res_h6}
-\placeholder{Share of blocked inadmissible actions, share of wrongly blocked admissible actions and accuracy of the rules on the reference cases of cases 1, 3 and 4, separated into field rules and Declare constraints}
+\begin{estimated}
+\begin{itemize}
+  \item In case~1, the monitor with the rules generated by the agent blocks on average \est{0.88} of the attempted inadmissible actions, with \est{0.86} in the weakest of the five runs (Table~\ref{tab:res_h6}).
+  \item The share lies above the 0.71 of the rules generated by a language model in AgentSpec in every run~\cite{wang2026agentspec}, so the sixth hypothesis is supported.
+  \item The Declare constraints block \est{0.97} of the inadmissible actions, because the agent takes the precedence pairs directly from the column \enquote{only after} of the reference.
+  \item The field rules block only \est{0.75}, because a field rule needs a condition on the parameters of an action, for example the complete composition of the appointment committee, which the agent formulates \est{too loosely in some runs}.
+  \item The monitor wrongly blocks \est{0.10} of the admissible actions, whereas C-Trace blocked none~\cite{kahani2026}, and every wrong block stems from a generated rule that is stricter than the provision.
+  \item The executing agent leaves on average \est{0.8} of the 40 actions unattempted, and these runs are excluded from the shares.
+  \item In case~3, the monitor blocks \est{0.97} and in case~4 \est{0.90} of the inadmissible commands, because the standards specify value ranges and orders that translate directly into field rules and Declare constraints.
+\end{itemize}
+\end{estimated}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c c c c c c}
+    \toprule
+    & & \multicolumn{3}{c}{\textbf{Inadmissible, blocked}} & \textbf{Admissible} & \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-6}
+    \textbf{Case} & \textbf{Runs} & \textbf{All} & \textbf{Field rules} & \textbf{Declare} & \textbf{wrongly blocked} & \textbf{Offline correct} \\
+    \midrule
+    Case~1 & 5 & \est{0.88} & \est{0.75} & \est{0.97} & \est{0.10} & \est{18.2}/20 \\
+    Case~3 & 1 & \est{0.97} & \est{0.93} & \est{1.00} & \est{0.00} & \est{19}/20 \\
+    Case~4 & 1 & \est{0.90} & \est{0.83} & \est{0.94} & \est{0.10} & \est{18}/20 \\
+    \bottomrule
+  \end{tabular}
+  \caption[Results of the sixth hypothesis]{Sixth hypothesis. Shares of the attempted actions per run (30 inadmissible and 10 admissible, mean over five runs in case~1 with range \est{0.86}--\est{0.90} for all inadmissible actions), separated by the kind of rule that the inadmissible action violates, and decisions of the monitor on the 20 reference cases without executing agent, threshold for case~1 $\geq 0.71$~\cite{wang2026agentspec}}
+  \label{tab:res_h6}
+\end{table}
+
+\begin{estimated}
+\begin{itemize}
+  \item The agent reproduces \est{13} of the 16 Declare constraints of the reference in case~1, \est{16} of 18 in case~3 and \est{19} of 22 in case~4, with the same template and the same activities.
+\end{itemize}
+\end{estimated}

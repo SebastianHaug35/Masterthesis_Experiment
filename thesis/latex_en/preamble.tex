@@ -69,6 +69,21 @@
 % Placeholder for missing content (red in the PDF, none may remain at submission)
 \newcommand{\placeholder}[1]{\textcolor{red}{\textbf{[PLACEHOLDER: #1]}}}
 
+% Estimated values (Chapter 5 drafted before the final runs, data in h1/schaetzung/).
+% \est{0.95} marks one estimated number, the environment "estimated" marks text that depends on estimates.
+% Set \finalversiontrue before submission: the build then stops at every estimate that is still in the text.
+\newif\iffinalversion
+\finalversionfalse
+\definecolor{estcolor}{HTML}{C0392B}
+\tcbuselibrary{breakable}
+\newcommand{\est}[1]{\iffinalversion\errmessage{Estimated value left in the text: #1}\fi
+  \textcolor{estcolor}{#1\textsuperscript{\,\tiny EST}}}
+\newenvironment{estimated}{\iffinalversion\errmessage{Text based on estimated values left in the text}\fi
+  \begin{tcolorbox}[breakable,colback=estcolor!4!white,colframe=estcolor,boxrule=0.5pt,arc=0pt,
+    left=3pt,right=3pt,top=2pt,bottom=2pt,fonttitle=\footnotesize\bfseries,
+    title={ESTIMATE: text based on estimated values, rewrite after the final runs}]}
+  {\end{tcolorbox}}
+
 % JSON listings in the style of the Bachelor's thesis boxes
 \lstdefinelanguage{json}{morestring=[b]", stringstyle=\color{mygreen}, literate={:}{{\textcolor{blue}{:}}}1}
 \newtcblisting{jsonbox}[2][]{colback=mygrey!5!white,colframe=mycyan!75!black,fonttitle=\bfseries,

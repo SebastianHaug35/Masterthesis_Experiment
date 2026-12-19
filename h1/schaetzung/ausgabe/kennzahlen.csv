@@ -1,0 +1,11 @@
+run_id;konfig;modell;reasoning_effort;kosten_usd;werkzeugaufrufe;tasks_fehlgeschlagen;werkzeuglimit_erreicht;h1_trefferquote;h1_genauigkeit;h1_uebersehen;h2_trefferquote_task;h2_trefferquote_task_abs;h2_trefferquote_tp;h2_trefferquote_prozess;h2_genauigkeit_task;h2_genauigkeit_tp;h2_genauigkeit_prozess;h2_funde;h3_trefferquote;h3_genauigkeit;h3_f1;h3_meldungen;h3_richtig;h3_fehlmeldungen;h3_fehl_kontrollschritt;h3_fehl_falle;n_erfunden;n_falle_zuordnung
+SCHAETZUNG_A_1;A;SCHAETZUNG claude-opus-5-5;high;8.7;610;0;2;1.0;0.7692;;0.9;0.88;0.96;1.0;0.46;0.52;0.74;231;0.5455;0.6667;0.6;9;6;3;0;1;0;0
+SCHAETZUNG_A_2;A;SCHAETZUNG claude-opus-5-5;high;9.4;627;0;3;0.9;0.6923;BeamtStG;0.86;0.84;0.92;0.95;0.43;0.49;0.71;244;0.6364;0.6364;0.6364;11;7;4;1;1;0;0
+SCHAETZUNG_A_3;A;SCHAETZUNG claude-opus-5-5;high;8.9;644;0;1;1.0;0.7692;;0.92;0.9;0.96;1.0;0.47;0.53;0.75;226;0.6364;0.7778;0.7;9;7;2;0;0;0;0
+SCHAETZUNG_A_4;A;SCHAETZUNG claude-opus-5-5;high;9.6;661;0;2;0.9;0.75;BeamtStG;0.88;0.86;0.96;0.95;0.44;0.5;0.72;238;0.5455;0.6;0.5714;10;6;4;0;0;0;0
+SCHAETZUNG_A_5;A;SCHAETZUNG claude-opus-5-5;high;8.5;678;0;2;1.0;0.8333;;0.94;0.92;0.96;1.0;0.49;0.55;0.77;219;0.7273;0.7273;0.7273;11;8;3;0;0;0;0
+SCHAETZUNG_B_1;B;SCHAETZUNG claude-opus-5-5;high;9.2;610;0;2;;;;0.94;0.92;0.96;1.0;0.41;0.47;0.7;262;0.7273;0.8;0.7619;10;8;2;0;1;0;0
+SCHAETZUNG_B_2;B;SCHAETZUNG claude-opus-5-5;high;8.8;627;0;3;;;;0.96;0.94;0.96;1.0;0.44;0.5;0.73;248;0.8182;0.8182;0.8182;11;9;2;0;0;0;0
+SCHAETZUNG_B_3;B;SCHAETZUNG claude-opus-5-5;high;9.9;644;0;1;;;;0.92;0.88;0.96;1.0;0.38;0.45;0.68;281;0.8182;0.9;0.8571;10;9;1;0;0;0;0
+SCHAETZUNG_B_4;B;SCHAETZUNG claude-opus-5-5;high;9.1;661;0;2;;;;0.98;0.96;1.0;1.0;0.46;0.52;0.75;239;0.7273;0.7273;0.7273;11;8;3;0;1;0;0
+SCHAETZUNG_B_5;B;SCHAETZUNG claude-opus-5-5;high;9.4;678;0;2;;;;0.96;0.94;0.96;1.0;0.42;0.48;0.71;255;0.9091;0.8333;0.8696;12;10;2;0;0;0;0

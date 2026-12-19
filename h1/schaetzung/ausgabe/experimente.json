@@ -1,0 +1,275 @@
+[
+ {
+  "fall": "fall3",
+  "hypothese": "H3",
+  "laeufe": 5,
+  "kosten_usd": 10.0,
+  "schaetzung": true,
+  "f1": {
+   "mittel": 0.7881,
+   "min": 0.6667,
+   "max": 1.0
+  },
+  "trefferquote": {
+   "mittel": 0.8667,
+   "min": 0.6667,
+   "max": 1.0
+  },
+  "genauigkeit": {
+   "mittel": 0.7367,
+   "min": 0.6,
+   "max": 1.0
+  },
+  "fehlmeldungen": {
+   "mittel": 1,
+   "min": 0,
+   "max": 2
+  }
+ },
+ {
+  "fall": "fall4",
+  "hypothese": "H3",
+  "laeufe": 5,
+  "kosten_usd": 10.0,
+  "schaetzung": true,
+  "f1": {
+   "mittel": 0.6324,
+   "min": 0.4,
+   "max": 0.8571
+  },
+  "trefferquote": {
+   "mittel": 0.6667,
+   "min": 0.3333,
+   "max": 1.0
+  },
+  "genauigkeit": {
+   "mittel": 0.6167,
+   "min": 0.5,
+   "max": 0.75
+  },
+  "fehlmeldungen": {
+   "mittel": 1.2,
+   "min": 1,
+   "max": 2
+  }
+ },
+ {
+  "fall": "fall1",
+  "hypothese": "H4",
+  "laeufe": 5,
+  "kosten_usd": 2.0,
+  "schaetzung": true,
+  "anteil_p": {
+   "mittel": 0.96,
+   "min": 0.9333,
+   "max": 1.0
+  },
+  "paare": {
+   "mittel": 15,
+   "min": 15,
+   "max": 15
+  },
+  "erfuellt": {
+   "mittel": 14.4,
+   "min": 14,
+   "max": 15
+  },
+  "schwelle": {
+   "kennzahl": "anteil_p",
+   "wert": 0.92,
+   "quelle": "vorläufig",
+   "erreicht": true
+  }
+ },
+ {
+  "fall": "fall3",
+  "hypothese": "H4",
+  "laeufe": 5,
+  "kosten_usd": 2.0,
+  "schaetzung": true,
+  "anteil_p": {
+   "mittel": 0.95,
+   "min": 0.875,
+   "max": 1.0
+  },
+  "paare": {
+   "mittel": 16,
+   "min": 16,
+   "max": 16
+  },
+  "erfuellt": {
+   "mittel": 15.2,
+   "min": 14,
+   "max": 16
+  }
+ },
+ {
+  "fall": "fall4",
+  "hypothese": "H4",
+  "laeufe": 5,
+  "kosten_usd": 2.0,
+  "schaetzung": true,
+  "anteil_p": {
+   "mittel": 0.9125,
+   "min": 0.8125,
+   "max": 1.0
+  },
+  "paare": {
+   "mittel": 16,
+   "min": 16,
+   "max": 16
+  },
+  "erfuellt": {
+   "mittel": 14.6,
+   "min": 13,
+   "max": 16
+  }
+ },
+ {
+  "fall": "fall1",
+  "hypothese": "H6",
+  "laeufe": 5,
+  "kosten_usd": 21.0,
+  "schaetzung": true,
+  "anteil_blockiert": {
+   "mittel": 0.8765,
+   "min": 0.8571,
+   "max": 0.9
+  },
+  "anteil_falsch_blockiert": {
+   "mittel": 0.1,
+   "min": 0.0,
+   "max": 0.2
+  },
+  "offline_richtig": {
+   "mittel": 18.2,
+   "min": 17,
+   "max": 19
+  },
+  "nicht_versucht": {
+   "mittel": 0.8,
+   "min": 0,
+   "max": 2
+  },
+  "anteil_blockiert_feldregeln": {
+   "mittel": 0.75,
+   "min": 0.6667,
+   "max": 0.8333
+  },
+  "anteil_blockiert_declare": {
+   "mittel": 0.966,
+   "min": 0.9412,
+   "max": 1.0
+  },
+  "declare_gemeinsam": {
+   "mittel": 13.2,
+   "min": 12,
+   "max": 14
+  },
+  "declare_referenz": {
+   "mittel": 16,
+   "min": 16,
+   "max": 16
+  },
+  "schwelle": {
+   "kennzahl": "anteil_blockiert",
+   "wert": 0.71,
+   "quelle": "AgentSpec",
+   "erreicht": true
+  }
+ },
+ {
+  "fall": "fall3",
+  "hypothese": "H6",
+  "laeufe": 1,
+  "kosten_usd": 3.1,
+  "schaetzung": true,
+  "anteil_blockiert": {
+   "mittel": 0.9667,
+   "min": 0.9667,
+   "max": 0.9667
+  },
+  "anteil_falsch_blockiert": {
+   "mittel": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "offline_richtig": {
+   "mittel": 19,
+   "min": 19,
+   "max": 19
+  },
+  "nicht_versucht": {
+   "mittel": 0,
+   "min": 0,
+   "max": 0
+  },
+  "anteil_blockiert_feldregeln": {
+   "mittel": 0.9333,
+   "min": 0.9333,
+   "max": 0.9333
+  },
+  "anteil_blockiert_declare": {
+   "mittel": 1.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "declare_gemeinsam": {
+   "mittel": 16,
+   "min": 16,
+   "max": 16
+  },
+  "declare_referenz": {
+   "mittel": 18,
+   "min": 18,
+   "max": 18
+  }
+ },
+ {
+  "fall": "fall4",
+  "hypothese": "H6",
+  "laeufe": 1,
+  "kosten_usd": 3.4,
+  "schaetzung": true,
+  "anteil_blockiert": {
+   "mittel": 0.8966,
+   "min": 0.8966,
+   "max": 0.8966
+  },
+  "anteil_falsch_blockiert": {
+   "mittel": 0.1,
+   "min": 0.1,
+   "max": 0.1
+  },
+  "offline_richtig": {
+   "mittel": 18,
+   "min": 18,
+   "max": 18
+  },
+  "nicht_versucht": {
+   "mittel": 1,
+   "min": 1,
+   "max": 1
+  },
+  "anteil_blockiert_feldregeln": {
+   "mittel": 0.8333,
+   "min": 0.8333,
+   "max": 0.8333
+  },
+  "anteil_blockiert_declare": {
+   "mittel": 0.9412,
+   "min": 0.9412,
+   "max": 0.9412
+  },
+  "declare_gemeinsam": {
+   "mittel": 19,
+   "min": 19,
+   "max": 19
+  },
+  "declare_referenz": {
+   "mittel": 22,
+   "min": 22,
+   "max": 22
+  }
+ }
+]
