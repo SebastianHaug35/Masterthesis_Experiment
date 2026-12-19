@@ -1,7 +1,7 @@
 """Erzeugt die Eingaben für Fall 1 (Berufungsverfahren) aus der Thesis, damit Thesis und Experiment dieselbe Quelle haben.
 
-Quelle: thesis/latex/appendix/anhang_a_fall1_berufung.tex (Profil, Kurzbeschreibung) und
-        thesis/latex/appendix/anhang_a_fall1_ablauf.tex (Ablauf, Vorschriften, "Erst nach").
+Quelle: h1/input/fall1/quelle/anhang_a_fall1_berufung.tex (Profil, Kurzbeschreibung) und
+        h1/input/fall1/quelle/anhang_a_fall1_ablauf.tex (Ablauf, Vorschriften, "Erst nach").
 Ziel:   input/fall1/
 - firmenprofil.json      Profil (Tabelle tab:fall1_profil)
 - prozess.json           25 Tasks mit Name und Beschreibung, ohne die als "fehlt" markierten Schritte
@@ -25,7 +25,7 @@ from pathlib import Path
 from .normierung import norm_fundstelle
 
 BASIS = Path(__file__).resolve().parent.parent
-THESIS = BASIS.parent / "thesis" / "latex" / "appendix"
+THESIS = BASIS / "input" / "fall1" / "quelle"
 TEX_ABLAUF = THESIS / "anhang_a_fall1_ablauf.tex"
 TEX_PROFIL = THESIS / "anhang_a_fall1_berufung.tex"
 AUS = BASIS / "input" / "fall1"

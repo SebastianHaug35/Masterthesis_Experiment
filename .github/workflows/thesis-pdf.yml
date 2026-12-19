@@ -1,18 +1,16 @@
 name: thesis.pdf bauen
 
-# Baut die Masterarbeit (thesis/latex) bei jeder Änderung und legt thesis.pdf
+# Baut die Masterarbeit (thesis/latex_en) bei jeder Änderung und legt thesis.pdf
 # als Artefakt im Actions-Tab ab (Lauf öffnen -> Artifacts -> thesis-pdf).
 on:
   push:
     branches: [main]
     paths:
-      - "thesis/latex/**"
       - "thesis/latex_en/**"
       - "h1/input/**"
       - ".github/workflows/thesis-pdf.yml"
   pull_request:
     paths:
-      - "thesis/latex/**"
       - "thesis/latex_en/**"
       - "h1/input/**"
       - ".github/workflows/thesis-pdf.yml"
@@ -45,11 +43,6 @@ jobs:
           fc-list | grep -i "Times New Roman" || { echo "Times New Roman fehlt"; exit 1; }
 
       - name: thesis.pdf bauen
-        working-directory: thesis/latex
-        run: latexmk -interaction=nonstopmode -halt-on-error thesis.tex
-
-      - name: thesis.pdf (englische Neufassung) bauen
-        if: always()
         working-directory: thesis/latex_en
         run: latexmk -interaction=nonstopmode -halt-on-error thesis.tex
 
@@ -63,23 +56,13 @@ jobs:
             thesis/latex_en/dist/thesis.log
           if-no-files-found: warn
 
-      - name: thesis.pdf hochladen
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: thesis-pdf
-          path: |
-            thesis/latex/dist/thesis.pdf
-            thesis/latex/dist/thesis.log
-          if-no-files-found: warn
-
       # Neueste PDF von main zusätzlich auf den Branch thesis-pdf legen (ein Commit, wird jedes Mal
       # ersetzt). Fester Link: https://github.com/SebastianHaug35/Masterthesis_Experiment/blob/thesis-pdf/thesis.pdf
       # Nur Stand main, damit PR-Entwürfe die veröffentlichte Fassung nicht überschreiben.
       - name: thesis.pdf auf Branch thesis-pdf ablegen
         if: success() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
-          mkdir -p /tmp/pdf && cp thesis/latex/dist/thesis.pdf /tmp/pdf/
+          mkdir -p /tmp/pdf && cp thesis/latex_en/dist/thesis.pdf /tmp/pdf/
           cd /tmp/pdf
           git init -q -b thesis-pdf
           git config user.name "github-actions[bot]"
