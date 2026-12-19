@@ -41,7 +41,7 @@ Table~\ref{tab:hypotheses} summarises the hypotheses, cases, metrics and thresho
     H2 & Stage 2, configuration B & 1, 2 & recall on task level & $\geq 0.69$ / $0.77$~\cite{sai2024} \\
     H3 & Stage 2 & 1, 3, 4 & F1 score of missing steps & $\geq 0.38$~\cite{grohs2025} \\
     H4 & Ordering the given steps & 1, 3, 4 & precedence-pair satisfaction rate & provisional; calibration required \\
-    H5 & Trained cross-encoder & 2, 1 & recall on task level, recall@$k$ & higher than untrained \\
+    H5 & Trained cross-encoder & 1 (2) & MRR, recall@$k$ & higher than untrained ($p<0.05$) \\
     H6 & Runtime monitor with generated rules & 1, 3, 4 & share of blocked inadmissible actions & $\geq 0.71$~\cite{wang2026agentspec} \\
     \bottomrule
   \end{tabularx}
@@ -188,18 +188,26 @@ Rebmann et al.\ let language models decide whether a pair of activities appears 
 \end{jsonbox}
 
 \subsection{Fifth Hypothesis: Training a Cross-Encoder}\label{sec:h5}
-\textbf{H5:} A cross-encoder fine-tuned on one case study of Sai et al.\ reaches a higher recall on the task level of the other case study than the same cross-encoder without training, when both select the same number of paragraphs per task~\cite{sai2024}.
+Stage~2 needs one agent run with many tool calls for every task.
+A small cross-encoder that runs inside the organisation could preselect the provisions for every task of the process format, so that the agent only checks a short list of candidates.
+The fifth hypothesis tests whether training makes such a cross-encoder better suited for this preselection.
 
-The model is the multilingual cross-encoder bge-reranker-v2-m3 with about 570 million parameters~\cite{bge_reranker}, complemented by the smaller mMiniLM~\cite{bonifacio2021}.
-In variant~1, the model is trained on the insurer and tested on the bank and vice versa, with 133 and 110 relevant pairs on the task level and ten non-relevant pairs per relevant pair, half of them hard and half random (Figure~\ref{fig:h5}).
-Settings are chosen on a held-out subprocess of the training case, with three random seeds.
-In variant~2, the model is trained on 6\,000 lay questions on German civil law from GerLayQA~\cite{buettner2024} and tested on case~1, where it ranks all 1\,169 provisions of the regulations of case~1 for each of the 34 steps with a reference.
-Variant~2 reports recall among the first 5, 10 and 20 provisions and the mean reciprocal rank (MRR\gls{MRR}) and tests the difference with the Wilcoxon signed-rank test ($p < 0.05$)~\cite{wilcoxon1945}.
+\textbf{H5:} A cross-encoder fine-tuned on publicly available pairs of legal questions and provisions ranks the provisions of the applicable regulations for the tasks of case~1 better than the same cross-encoder without training (higher MRR\gls{MRR}, Wilcoxon signed-rank test $p < 0.05$)~\cite{wilcoxon1945}.
+
+The model is the multilingual cross-encoder bge-reranker-v2-m3 with about 570 million parameters~\cite{bge_reranker}.
+It is trained on 6\,000 lay questions on German civil law from GerLayQA, each paired with the provisions that answer it~\cite{buettner2024}, and tested on case~1 with three random seeds (Figure~\ref{fig:h5}).
+Training data from case~1 itself are excluded, so that the test shows whether the model transfers to a process it has never seen.
+For every step of case~1 with a reference, the model ranks all 1\,169 provisions of the regulations of case~1.
+The test uses the 34 steps of an earlier, more detailed version of the process, which splits several of today's 23 tasks into smaller steps and covers the same provisions.
+The evaluation reports the mean reciprocal rank (MRR) together with the recall among the first 5, 10 and 20 provisions.
+To connect the result to the literature, the thesis repeats the training test between the two case studies of Sai et al.~\cite{sai2024}.
+There, the model is trained on the insurer and tested on the bank and vice versa, with 133 and 110 relevant pairs on the task level and ten non-relevant pairs per relevant pair, half of them hard and half random.
+Settings are chosen on a held-out subprocess of the training case, and the smaller cross-encoder mMiniLM serves as a second model~\cite{bonifacio2021}.
 
 \begin{figure}[H]
   \centering
   \input{figures/fig_h5}
-  \caption[Fifth hypothesis]{\textbf{Fifth hypothesis.} The cross-encoder $s_\theta(q,d)$ scores query $q$ and paragraph $d$. Training on $\mathcal{D}_{\mathrm{train}}$ changes the parameters from $\theta_0$ to $\theta$, and the recall $\mathrm{R}$ is compared on $\mathcal{D}_{\mathrm{test}}$.}
+  \caption[Fifth hypothesis]{\textbf{Fifth hypothesis.} The cross-encoder $s_\theta(q,d)$ scores query $q$ and paragraph $d$. Training on $\mathcal{D}_{\mathrm{train}}$ (GerLayQA) changes the parameters from $\theta_0$ to $\theta$, and the ranking quality $\mathrm{R}$ is compared on $\mathcal{D}_{\mathrm{test}}$ (case~1).}
   \label{fig:h5}
 \end{figure}
 
