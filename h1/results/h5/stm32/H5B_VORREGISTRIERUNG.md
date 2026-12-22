@@ -1,6 +1,6 @@
-# H5b – Vorab-Festlegung (Stand 22.12.2026, Entwurf zur Freigabe durch Sebastian)
+# H5b – Vorab-Festlegung (von Sebastian freigegeben am 22.12.2026, 19:46 Uhr, eingefroren)
 
-Gilt erst nach Sebastians Freigabe. Danach werden Hypothese, Testschritte und Auswertung nicht mehr geändert; der Kaggle-Lauf findet genau einmal statt, und sein Ergebnis zählt in jedem Fall.
+Freigegeben. Ab jetzt werden Hypothese, Testschritte und Auswertung nicht mehr geändert; der Kaggle-Lauf findet genau einmal statt, und sein Ergebnis zählt in jedem Fall.
 
 ## Aufteilung von H5
 
@@ -26,7 +26,7 @@ EN: A cross-encoder fine-tuned on generated instructions for the sections of a t
 - Herkunft: Registerzugriffe aus Beispielcode von ST (STM32CubeF4, LL- und HAL-Beispiele), die in den gesperrten Kapiteln beschrieben sind und keinem der 16 Schritte aus Fall 3 entsprechen. Kapitel 6 (RCC der F42x/43x) liefert keine eigenen Schritte, weil sich Fall 3 auf den STM32F407 bezieht (Kapitel 7).
 - Anzahl: 32 sind doppelt so viele wie im Vortest und decken alle vier Bereiche ab (Flash 8, RCC 10, GPIO 6, USART 8).
 - Formuliert hat sie Claude (wie die Trainingsanweisungen). Die Zuordnung zu den Abschnitten sollte eine Fachperson prüfen.
-- SHA-256 der Datei zum Zeitpunkt dieses Entwurfs: `488ad6e26373a18277506f5fee310338b7de4b1130281947a1187754689e5da5` (wird bei Änderungen vor der Freigabe aktualisiert; jeder Lauf schreibt die Prüfsumme in seine Ausgabe).
+- SHA-256 der Datei zum Zeitpunkt dieses Entwurfs: `488ad6e26373a18277506f5fee310338b7de4b1130281947a1187754689e5da5` (eingefroren; jeder Lauf schreibt die Prüfsumme in seine Ausgabe).
 
 | Nr | Schritt | RM0090-Abschnitte | Quelle (STM32CubeF4/Projects/…) |
 |---|---|---|---|
