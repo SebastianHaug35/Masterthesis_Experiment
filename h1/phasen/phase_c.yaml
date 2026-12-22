@@ -23,10 +23,14 @@ domains:
   - gesetze-bayern.de
 
 laeufe: 5
+laeufe_h1: 5          # Fall 3/4 (src.experiment); Fall 1 über src.run
+laeufe_h2: 5          # Fall 2 (Sai) und Fall 3/4 (src.experiment); Fall 1 über src.run
 laeufe_h3: 5
 laeufe_h4: 5
 laeufe_h6: 5
 max_werkzeugaufrufe_h6: 5
+max_werkzeugaufrufe_h2_befehle: 60   # H2 Fall 3/4: ein Aufruf für die ganze Befehlsfolge
+sai_verfahren: je_absatz   # H2 Fall 2: je_absatz (wie GPT-4 bei Sai et al.) oder je_task (wie Stufe 2)
 max_parallel: 1
 max_retries: 4
 retry_wait_s: 10

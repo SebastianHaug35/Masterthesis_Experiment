@@ -37,8 +37,8 @@ Table~\ref{tab:hypotheses} summarises the hypotheses, cases, metrics and thresho
     \toprule
     \textbf{H} & \textbf{Experiment} & \textbf{Cases} & \textbf{Metric} & \textbf{Threshold} \\
     \midrule
-    H1 & Stage 1, configuration A & 1 & recall of regulations & $\geq 0.84$~\cite{etezadi2025} \\
-    H2 & Stage 2, configuration B & 1, 2 & recall on task level & $\geq 0.69$ / $0.77$~\cite{sai2024} \\
+    H1 & Stage 1, configuration A & 1, 3, 4 & recall of regulations & $\geq 0.84$~\cite{etezadi2025} \\
+    H2 & Stage 2, configuration B & 1, 2, 3, 4 & recall on task level & $\geq 0.69$ / $0.77$~\cite{sai2024} \\
     H3 & Stage 2 & 1, 3, 4 & F1 score of missing steps & $\geq 0.38$~\cite{grohs2025} \\
     H4 & Ordering the given steps & 1, 3, 4 & precedence-pair satisfaction rate & provisional; calibration required \\
     H5 & Trained cross-encoder & 1 (2) & MRR, recall@$k$ & higher than untrained ($p<0.05$) \\
@@ -59,7 +59,7 @@ In case~3, the firmware of a sensor control unit on an STM32F407 microcontroller
 In case~4, a control room application uses 13 AT commands at the peripheral equipment interface of a TETRA radio according to EN~300~392-5 to request and receive the position of an emergency radio with the Location Information Protocol~\cite{etsi_pei,etsi_lip}, under the conditions of the GDPR.
 Every command carries three kinds of rules, namely field rules for its structure (for example the 24-bit range of the radio identity), precedence constraints for the order and further Declare constraints such as response and existence (Section~\ref{sec:enforceable_rules}).
 For commands, the correct structure and order follow directly from the standard, so that every rule has exactly one correct answer.
-Cases~3 and~4 are therefore used for the third, fourth and sixth hypothesis, while the hypotheses are decided on case~1 and the results of cases~3 and~4 are reported descriptively, because the thresholds stem from studies on business processes.
+Cases~3 and~4 are therefore used for all hypotheses except the fifth, while the hypotheses are decided on case~1 and the results of cases~3 and~4 are reported descriptively, because the thresholds stem from studies on business processes.
 \placeholder{Review of the reference of cases 3 and 4 by domain experts}
 
 \textbf{Agent.} The agent lets the language model Claude Opus~5.5 work step by step with four tools that access official sources, namely gesetze-im-internet.de for federal law, gesetze-bayern.de for Bavarian law and EUR-Lex for EU law.
@@ -85,6 +85,7 @@ A regulation belongs to the reference set $\mathcal{G}^{*}$ if the reference map
 The recall is $|\hat{\mathcal{G}} \cap \mathcal{G}^{*}| / |\mathcal{G}^{*}|$, and precision is reported in addition.
 Recall matters more than precision, because a missing regulation removes all its provisions from stage~2.
 The threshold is strict, because Etezadi et al.\ search single provisions, whereas the agent searches whole regulations.
+In cases~3 and~4, the agent names the documents that govern the commands, for example RM0090 and MISRA~C:2012 for the register accesses or EN~300~392-5 and the GDPR for the radio, and the reference set consists of the documents named in the column of requirements of the case.
 
 \begin{figure}[H]
   \centering
@@ -114,6 +115,8 @@ As in the study of Sai et al., recall and precision are also computed on the lev
 Configuration~B decides the hypothesis, because Sai et al.\ also provided the regulations.
 In case~2, each process is compared with its own value, 0.69 for the insurer and 0.77 for the bank.
 The untrained cross-encoder of the fifth hypothesis serves as a lower comparison in case~1.
+In case~2, the agent follows the protocol of Sai et al.\ and receives one paragraph at a time together with the whole process description, so that its recall is measured under the same conditions as that of GPT-4~\cite{sai2024}.
+In cases~3 and~4, the agent receives the documents and assigns sections such as RM0090 Section~7.3.2 to every command, and a more detailed section such as 6.14.6.2 counts as a hit for the reference section 6.14.6.
 
 \begin{figure}[H]
   \centering

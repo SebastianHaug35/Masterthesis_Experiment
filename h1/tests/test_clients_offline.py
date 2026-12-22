@@ -63,3 +63,19 @@ def test_ohne_werkzeuge_keine_tools_im_aufruf(client_mit):
     c, anfragen = client_mit([_antwort([ende], "end_turn")], KeineWerkzeuge())
     assert c.frage("h4_ordnen", "Prompt", H4Reihenfolge, max_werkzeuge=0).reihenfolge == ["K01"]
     assert "tools" not in anfragen[0] and "tool_choice" not in anfragen[0]
+
+
+def test_vorspann_als_eigener_cacheblock(client_mit, tmp_path):
+    """H2 Fall 2: gemeinsamer Vorspann (Prozessbeschreibung) als erster Block mit Cache-Haltepunkt, einmal abgelegt."""
+    from src.models_experimente import H2SaiAbsatz
+    ende = {"type": "text", "text": json.dumps({"prozess_relevant": True, "tasks": [{"task_id": "1.1", "art": "compliance"}],
+                                                "begruendung": "x"})}
+    c, anfragen = client_mit([_antwort([ende], "end_turn")] * 2, KeineWerkzeuge())
+    for nr in (1, 2):
+        a = c.frage(f"h2_uc1_A{nr}", ["VORSPANN", f"Absatz {nr}"], H2SaiAbsatz, max_werkzeuge=0)
+        assert a.tasks[0].task_id == "1.1"
+    inhalt = anfragen[0]["messages"][0]["content"]
+    assert inhalt[0] == {"type": "text", "text": "VORSPANN", "cache_control": {"type": "ephemeral"}}
+    assert inhalt[1]["text"] == "Absatz 1" and "cache_control" not in inhalt[1]
+    assert len(list(tmp_path.glob("vorspann_*.md"))) == 1
+    assert (tmp_path / "prompt_h2_uc1_A2.md").read_text(encoding="utf-8").endswith("Absatz 2")

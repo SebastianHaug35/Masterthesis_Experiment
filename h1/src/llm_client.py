@@ -16,6 +16,7 @@ from pydantic import BaseModel
 
 from . import kosten
 from .config import Config
+from .prompts import schreibe_prompt
 from .werkzeuge import Werkzeuge, tool_definitionen
 
 LIMIT_NACHRICHT = ("Das Limit für Werkzeugaufrufe ist erreicht. Antworte jetzt ohne weitere Werkzeuge "
@@ -50,9 +51,9 @@ class LLMClient:
         self.abbruch: Exception | None = None
 
     # ------------------------------------------------------------------ öffentlich
-    def frage(self, name: str, prompt: str, schema: type[BaseModel], max_werkzeuge: int | None = None) -> BaseModel:
+    def frage(self, name: str, prompt: str | list[str], schema: type[BaseModel], max_werkzeuge: int | None = None) -> BaseModel:
         """Ein Aufruf (bei suche: eigen inkl. Werkzeug-Schleife); liefert das geparste Objekt."""
-        (self.raw_dir / f"prompt_{name}.md").write_text(prompt, encoding="utf-8")
+        prompt = schreibe_prompt(self.raw_dir, name, prompt)   # Liste: Vorspann + Rest; OpenAI cacht den Präfix selbst
         letzter_fehler = None
         for versuch in range(1, self.cfg.max_retries + 1):
             if self.cfg.suche == "eigen":

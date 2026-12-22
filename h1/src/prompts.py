@@ -12,6 +12,21 @@ def hash_vorlage(vorlage: str) -> str:
     return hashlib.sha256(vorlage.encode("utf-8")).hexdigest()
 
 
+def schreibe_prompt(raw_dir: Path, name: str, prompt: str | list[str]) -> str:
+    """Legt raw/prompt_<name>.md ab und gibt den ganzen Prompttext zurück. Bei einer Liste (gemeinsamer Vorspann für
+    viele Aufrufe, z. B. Sai-Prozessbeschreibung) steht der Vorspann einmal in raw/vorspann_<hash>.md und die
+    Promptdatei verweist darauf; so wiederholt sich der Vorspann nicht hundertfach im Repository."""
+    if isinstance(prompt, str):
+        (raw_dir / f"prompt_{name}.md").write_text(prompt, encoding="utf-8")
+        return prompt
+    vorspann, rest = prompt[0], "\n\n".join(prompt[1:])
+    datei = raw_dir / f"vorspann_{hash_vorlage(vorspann)[:12]}.md"
+    if not datei.exists():
+        datei.write_text(vorspann, encoding="utf-8")
+    (raw_dir / f"prompt_{name}.md").write_text(f"[Vorspann: {datei.name}]\n\n{rest}", encoding="utf-8")
+    return "\n\n".join(prompt)
+
+
 def _mit_beschreibung(text: str, element: dict) -> str:
     return f"{text}. {element['beschreibung']}" if element.get("beschreibung") else text
 

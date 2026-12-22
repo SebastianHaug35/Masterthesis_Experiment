@@ -50,3 +50,52 @@ class H6Regeln(BaseModel):
 
 class H6Bericht(BaseModel):
     zusammenfassung: str = Field(description="ein bis zwei Sätze: was ausgeführt wurde und was die Antwort war")
+
+
+# --------------------------------------------------------------------------- H1/H2 Befehlsfälle 3/4
+
+class DokumentEintrag(BaseModel):
+    regelwerk: str = Field(description='Kurzform des Dokuments bzw. Regelwerks, z. B. "RM0090", "EN 300 392-5", "DSGVO"')
+    titel: str
+    begruendung: str
+    betroffene_schritte: list[str] = Field(description='Kennungen der Schritte, z. B. ["A03", "A04"]')
+    sicherheit: Sicherheit
+
+
+class H1Dokumente(BaseModel):
+    dokumente: list[DokumentEintrag]
+
+
+class BefehlFund(BaseModel):
+    schritt: str = Field(description='Kennung des Schritts, z. B. "B05"')
+    regelwerk: str = Field(description='Kurzform des Dokuments bzw. Regelwerks, z. B. "EN 300 392-5"')
+    fundstelle: str = Field(description='Abschnitt, Tabelle, Regel oder Artikel, z. B. "Abschn. 6.14.6", "Art. 5"')
+    begruendung: str
+    sicherheit: Sicherheit
+
+
+class H2BefehleAntwort(BaseModel):
+    funde: list[BefehlFund]
+
+
+# --------------------------------------------------------------------------- H2 Fall 2 (Sai et al.)
+
+class SaiTaskRelevanz(BaseModel):
+    task_id: str = Field(description='Task identifier, e.g. "3.1"')
+    art: Literal["compliance", "informative"]
+
+
+class H2SaiAbsatz(BaseModel):
+    prozess_relevant: bool = Field(description="whether the passage is relevant for the described process")
+    tasks: list[SaiTaskRelevanz] = Field(description="tasks the passage is relevant for; empty if not relevant")
+    begruendung: str = Field(description="one or two sentences")
+
+
+class SaiAbsatzRelevanz(BaseModel):
+    absatz_id: str = Field(description='Passage identifier, e.g. "uc1-A013"')
+    art: Literal["compliance", "informative"]
+
+
+class H2SaiTask(BaseModel):
+    absaetze: list[SaiAbsatzRelevanz] = Field(description="all passages relevant for the task; empty if none")
+    begruendung: str = Field(description="one or two sentences")
