@@ -3,11 +3,13 @@
 Testkapitel 3 (Flash), 6 und 7 (RCC), 8 (GPIO), 30 (USART) sind für das Training gesperrt.
 Test 1: die 16 Schritte aus input/fall3/fall.json (Name + Beschreibung), Referenz = vorgaben.
 Test 2: erzeugte Anweisungen aus den Testkapiteln (testanweisungen_erzeugt.txt).
+Test 3 (h5b): neue Schritte aus ST-Beispielcode für den H5b-Bestätigungstest (testschritte_h5b.json, DECISIONS 126).
 Rangfolge über alle Abschnitte (--pool 0) oder über eine Bi-Encoder-Vorauswahl.
 
 Beispiel: python -m src.h5.stm32.training_stm32 --pdf rm0090.pdf --modell BAAI/bge-reranker-v2-m3 --saat 42
 """
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -57,6 +59,7 @@ def main():
     ap.add_argument('--batch', type=int, default=16)
     ap.add_argument('--max_len', type=int, default=384)
     ap.add_argument('--pool', type=int, default=0, help='0 = Rangfolge über alle Abschnitte')
+    ap.add_argument('--tests', default='', help='Kommaliste der Testmengen (echt, erzeugt, h5b); leer = alle')
     ap.add_argument('--aus', default=str(H1 / 'results' / 'h5' / 'stm32' / 'laeufe'))
     a = ap.parse_args()
 
@@ -77,6 +80,14 @@ def main():
         'erzeugt': [(f'S{i:02d}', q.strip(), [n for n in r.split(',') if n])
                     for i, (r, q) in enumerate(zeilen(HIER / 'testanweisungen_erzeugt.txt'))],
     }
+    # H5b-Bestätigungstest (DECISIONS 126): neue Schritte, vor dem Lauf eingefroren, Prüfsumme kommt in die Ausgabe
+    h5b = HIER / 'testschritte_h5b.json'
+    if h5b.exists():
+        roh = h5b.read_bytes()
+        tests['h5b'] = [(s['id'], f"{s['name']}. {s['beschreibung']}", referenzen(s['vorgaben']))
+                        for s in json.loads(roh.decode('utf-8'))['schritte']]
+    if a.tests:
+        tests = {k: v for k, v in tests.items() if k in a.tests.split(',')}
     bi = SentenceTransformer(BI, device=geraet)
     D_alle = bi.encode(docs, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
 
@@ -98,6 +109,8 @@ def main():
 
     t0 = time.time()
     kopf = {'modell': a.modell, 'saat': a.saat, 'pool': a.pool, 'max_len': a.max_len}
+    if h5b.exists():
+        kopf['sha256_testschritte_h5b'] = hashlib.sha256(roh).hexdigest()
     if a.nur_untrainiert:
         m = CrossEncoder(a.modell, device=geraet, max_length=a.max_len)
         e = auswerten(m, 'untrainiert')
