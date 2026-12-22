@@ -32,3 +32,19 @@ Abschnitt, bge-reranker auf Kaggle.
 Besser bei 10 von 16 Schritten (z. B. A02 564 → 39, A06 971 → 107, A09 866 → 82), schlechter bei den USART-Schritten,
 die schon vorn standen (A14 7 → 22, A15 4 → 20). Die Rang-Auswertung ist NACH Sicht der Daten gewählt
 (nachträglich); sie muss vor dem bge-Lauf festgelegt werden.
+
+## Runde 2, bge-reranker-v2-m3 auf Kaggle (21./22.12.2026, eine T4, 8 525 Paare, 2 Epochen, alle 1 237 Abschnitte)
+
+Entscheidende Kennzahl (DECISIONS 119, vor diesem Lauf festgelegt): Rang der ersten Referenz je Schritt, einseitiger Wilcoxon.
+
+| Saat | echte Schritte: Median-Rang | besser / schlechter | p (Rang) | MRR | R@10 | erzeugte Tests: p (Rang) | MRR |
+|---|---|---|---|---|---|---|---|
+| untrainiert | 16 | – | – | 0,277 | 0,38 | – | 0,547 |
+| 42 | 10 | 9 / 4 | 0,017 | 0,272 | 0,53 | 0,22 | 0,543 |
+| 1 | 7,5 | 8 / 3 | 0,016 | 0,289 | 0,53 | 0,15 | 0,616 |
+| 2 | 6,5 | 10 / 3 | 0,004 | 0,254 | 0,66 | 0,028 | 0,625 |
+
+Ergebnis: In allen drei Saaten rückt die richtige Stelle signifikant nach vorn (p < 0,05), der Anteil der Schritte mit
+Referenz unter den ersten 10 steigt von 0,38 auf 0,53–0,66. Der MRR ändert sich kaum, weil Schritte, die untrainiert
+schon auf Rang 1–5 standen, teils etwas zurückfallen (z. B. A12 3 → 28, A13 2 → 14 in Saat 42), während weit hinten
+stehende stark aufholen (A05 238 → 29, A07 25 → 4, A10 57 → 16).
