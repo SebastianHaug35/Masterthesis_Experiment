@@ -41,3 +41,16 @@ docker compose run --rm ma-h1 python -m src.experiment --config phasen/phase_c.y
 ```
 
 Vor jedem kostenpflichtigen Lauf müssen API-Key, Projektbudget und phasenspezifisches Budget geprüft werden. Phase C ist mit einem vorläufigen Sicherheits-Lock von `budget_usd_auftrag: 0.01` praktisch gesperrt. Diesen Wert erst nach Prüfung der tatsächlichen Kosten aus Phase B und expliziter Budgetfreigabe anpassen. Phase B/C verwenden derzeit Claude Opus 5.5 auch als ausführenden Agenten; ein separates günstigeres Ausführermodell kann später als kontrollierte Designentscheidung ergänzt werden, darf aber nicht stillschweigend zwischen Phasen wechseln.
+
+## Probelauf 22.12.2026 (ca. 30 USD)
+
+Sebastian hat am 22.12.2026 einen Probelauf mit etwa 30 USD freigegeben: je ein echter Lauf für jeden neuen
+Versuchsaufbau (H1/H2 für Fall 2–4, H6 Fall 1), danach der Rest von Phase B (Fall 1, Konfig. A und B), soweit das
+Budget reicht. Konfiguration `phasen/probelauf.yaml` (Auftrag `probelauf`, 30 USD, höchstens 10 USD je Lauf),
+Ablauf `probelauf.sh`. H2 Fall 2 läuft im Probelauf nur für die Bank (`--fallstudie uc2`, 308 Absätze), um die
+Kosten des Verfahrens `je_absatz` zu messen. Ausführender Agent in H6 bleibt Claude Opus 5.5, solange kein anderes
+Modell beschlossen ist. Vorher muss `budget.yaml` auf mindestens 36 USD stehen (5,16 USD sind seit dem Stichtag
+verbraucht); diese Datei ändert nur der Autor bzw. der Planungs-Assistent. Die Ergebnisse entscheiden keine Hypothese.
+
+**Zeitplan (Sebastian, 23.12.2026):** Probelauf bis 07.01.2027 auf Sebastians PC. Phase C (finale Läufe H1–H4 und H6)
+startet erst nach Zustimmung von Prof. Böhm (Termin geplant 20.01.2027); davor wird Fall 1 nur bei Bedarf angepasst.

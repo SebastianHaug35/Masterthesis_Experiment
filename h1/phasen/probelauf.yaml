@@ -1,0 +1,51 @@
+# Probelauf 22.12.2026 (Sebastian: „Erst Probelauf, ca. 30 USD“): je ein Lauf für jeden neuen Versuchsaufbau
+# (H1/H2 Fall 2–4, H6 Fall 1) und, soweit das Budget reicht, der Rest von Phase B (Fall 1, Konfig. A und B).
+# Zweck: echte Kosten je Aufbau messen, bevor das Budget für Phase C festgelegt wird. Entscheidet KEINE Hypothese.
+# Reihenfolge und Befehle: probelauf.sh. Voraussetzung: budget.yaml budget_usd ≥ 36 (bisher 5,16 USD verbraucht).
+phase: probelauf
+version: probelauf
+auftrag: probelauf
+fall: fall1
+
+anbieter: anthropic
+model: claude-opus-5-5
+reasoning_effort: high
+
+suche: eigen
+max_werkzeugaufrufe_stufe1: 40
+max_werkzeugaufrufe_stufe2: 40
+max_werkzeugaufrufe_h4: 40
+
+budget_usd_auftrag: 30.00
+budget_usd_lauf: 10.00
+
+domains:
+  - eur-lex.europa.eu
+  - gesetze-im-internet.de
+  - gesetze-bayern.de
+
+laeufe: 1
+laeufe_h1: 1          # Fall 3/4 (src.experiment); Fall 1 über src.run
+laeufe_h2: 1          # Fall 2 (Sai) und Fall 3/4 (src.experiment); Fall 1 über src.run
+laeufe_h3: 1
+laeufe_h4: 1
+laeufe_h6: 1
+max_werkzeugaufrufe_h6: 5
+max_werkzeugaufrufe_h2_befehle: 60   # H2 Fall 3/4: ein Aufruf für die ganze Befehlsfolge
+sai_verfahren: je_absatz   # H2 Fall 2: je_absatz (wie GPT-4 bei Sai et al.) oder je_task (wie Stufe 2)
+max_parallel: 1
+max_retries: 4
+retry_wait_s: 10
+timeout_s: 900
+
+preise:
+  input_pro_mio: 4.00
+  cached_input_pro_mio: 0.20
+  cache_write_pro_mio: 5.00
+  output_pro_mio: 20.00
+
+pfade:
+  input: input/fall1
+  prompts: prompts
+  runs: runs/probelauf
+  results: results/probelauf

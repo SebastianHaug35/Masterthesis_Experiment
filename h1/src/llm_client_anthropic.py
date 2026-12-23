@@ -22,6 +22,7 @@ from pydantic import BaseModel
 from . import kosten
 from .config import Config
 from .llm_client import GESCHAETZTE_OUTPUT_TOKENS, LIMIT_NACHRICHT, LLMClient  # noqa: F401
+from .prompts import schreibe_prompt
 from .werkzeuge import Werkzeuge, tool_definitionen
 
 MAX_TOKENS = 16000   # ohne Streaming: höher verlangt das SDK Streaming (Laufzeit > 10 min)
@@ -36,6 +37,16 @@ def anthropic_werkzeuge(definitionen: list[dict] | None = None) -> list[dict]:
     """Werkzeuge im Format der Messages API (aus den Definitionen für OpenAI übernommen)."""
     return [{"name": t["name"], "description": t["description"], "input_schema": t["parameters"], "strict": True}
             for t in (definitionen if definitionen is not None else tool_definitionen())]
+
+
+def inhalt_bloecke(prompt: str | list[str]) -> str | list[dict]:
+    """Liste -> Textblöcke; der erste (gemeinsamer Vorspann, z. B. Sai-Prozessbeschreibung oder Korpus) bekommt einen
+    eigenen Cache-Haltepunkt, damit spätere Aufrufe mit anderem Rest den Vorspann aus dem Cache lesen."""
+    if isinstance(prompt, str):
+        return prompt
+    bloecke = [{"type": "text", "text": t} for t in prompt]
+    bloecke[0]["cache_control"] = {"type": "ephemeral"}
+    return bloecke
 
 
 def _block(b) -> dict:
@@ -61,8 +72,9 @@ class AnthropicClient(LLMClient):
         if cfg.suche != "eigen":
             raise SystemExit("Mit anbieter: anthropic ist nur suche: eigen umgesetzt.")
 
-    def frage(self, name: str, prompt: str, schema: type[BaseModel], max_werkzeuge: int | None = None) -> BaseModel:
-        (self.raw_dir / f"prompt_{name}.md").write_text(prompt, encoding="utf-8")
+    def frage(self, name: str, prompt: str | list[str], schema: type[BaseModel], max_werkzeuge: int | None = None) -> BaseModel:
+        """prompt als Liste: gleicher Vorspann (erstes Element) für viele Aufrufe, eigener Cache-Haltepunkt dahinter."""
+        schreibe_prompt(self.raw_dir, name, prompt)
         for versuch in range(1, self.cfg.max_retries + 1):
             ergebnis = self._schleife(name, prompt, schema, max_werkzeuge or 15, versuch)
             if ergebnis is not None:
@@ -71,7 +83,7 @@ class AnthropicClient(LLMClient):
 
     def _schleife(self, name, prompt, schema, limit, versuch):
         tools = anthropic_werkzeuge(self.werkzeuge.definitionen() if hasattr(self.werkzeuge, "definitionen") else None)
-        messages: list[dict] = [{"role": "user", "content": prompt}]
+        messages: list[dict] = [{"role": "user", "content": inhalt_bloecke(prompt)}]
         aufrufe, limit_gesendet, runde = 0, False, 0
         protokoll = self.raw_dir / f"werkzeuge_{name}.jsonl"
         while True:

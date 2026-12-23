@@ -1,5 +1,8 @@
-"""Experimente H3 (Befehlsfälle 3/4), H4 (Ordnen, Fälle 1/3/4) und H6 (Laufzeitmonitor, Fälle 1/3/4).
+"""Experimente H1/H2 (Befehlsfälle 3/4), H2 (Fall 2, Sai et al.), H3 (Befehlsfälle 3/4), H4 (Ordnen, Fälle 1/3/4)
+und H6 (Laufzeitmonitor, Fälle 1/3/4).
 
+    python -m src.experiment --config phasen/phase_c.yaml --fall fall3 --hypothese H1 [--laeufe 5] [--trocken]
+    python -m src.experiment --config phasen/phase_c.yaml --fall fall2 --hypothese H2 [--fallstudie uc1|uc2]
     python -m src.experiment --config phasen/phase_c.yaml --fall fall4 --hypothese H3 [--laeufe 5] [--trocken]
     python -m src.experiment --config phasen/phase_c.yaml --fall fall1 --hypothese H4
     python -m src.experiment --config phasen/phase_c.yaml --fall fall3 --hypothese H6 [--referenzregeln | --regeln-aus <lauf>]
@@ -27,13 +30,17 @@ from . import kosten
 from .config import BASIS, Config, lade_config
 from .dokument_werkzeuge import DokumentWerkzeuge
 from .faelle import fall_dir, h4_schritte_und_paare, lade_fall, verlauf_fuer
-from .models_experimente import H3BefehleAntwort, H4Reihenfolge, H6Bericht, H6Regeln
-from .prompts import hash_vorlage, lade_vorlage
+from . import befehle_referenz, sai_fall
+from .models_experimente import (H1Dokumente, H2BefehleAntwort, H2SaiAbsatz, H2SaiTask, H3BefehleAntwort,
+                                 H4Reihenfolge, H6Bericht, H6Regeln)
+from .prompts import hash_vorlage, lade_vorlage, schreibe_prompt
 from .regeln.ausdruck import AusdruckFehler, pruefe_syntax
 from .regeln.monitor import ENDE, Monitor
 from .werkzeuge import Werkzeuge
 
-HYPOTHESEN = {"H3": ("fall3", "fall4"), "H4": ("fall1", "fall3", "fall4"), "H6": ("fall1", "fall3", "fall4")}
+HYPOTHESEN = {"H1": ("fall3", "fall4"), "H2": ("fall2", "fall3", "fall4"), "H3": ("fall3", "fall4"),
+              "H4": ("fall1", "fall3", "fall4"), "H6": ("fall1", "fall3", "fall4")}
+SAI_VERFAHREN = ("je_absatz", "je_task")
 
 
 def _jetzt() -> datetime:
@@ -117,7 +124,7 @@ class OrakelClient:
         print(text, flush=True)
 
     def frage(self, name, prompt, schema, max_werkzeuge=None):
-        (self.raw_dir / f"prompt_{name}.md").write_text(prompt, encoding="utf-8")
+        prompt = schreibe_prompt(self.raw_dir, name, prompt)
         self.tokens_input += len(prompt) // 3
         return self.orakel.pop(name)()
 
@@ -184,6 +191,124 @@ def verlauf_text(verlauf: list[dict]) -> str:
     if not verlauf:
         return "(keine)"
     return "\n".join(f"{i}. {e['aktivitaet']} {json.dumps(e['parameter'], ensure_ascii=False)}" for i, e in enumerate(verlauf, 1))
+
+
+# --------------------------------------------------------------------------- H1, H2 (Befehlsfälle 3/4)
+
+def lauf_h1(cfg, fall, daten, run_dir, trocken, clients):
+    """Das Modell bestimmt die maßgeblichen Dokumente selbst (wie Konfiguration A in Fall 1). Die Dokument-Werkzeuge
+    entfallen, weil suche_regelwerk die Dokumente des Falls aufzählen würde; bei Fall 4 stehen die Rechtsportale
+    bereit (DSGVO, BayDSG), bei Fall 3 gibt es keine Werkzeuge."""
+    werkzeuge = Werkzeuge() if daten.get("rechtsportale") else KeineWerkzeuge()
+    hinweis = ("- Für Rechtsvorschriften kannst du die Rechtsportale mit den Werkzeugen suche_regelwerk, "
+               "inhaltsverzeichnis, lade_norm und suche_volltext nutzen. Technische Normen und Handbücher sind dort "
+               "nicht abrufbar; nenne sie aus deinem Wissen." if daten.get("rechtsportale")
+               else "- Es stehen keine Werkzeuge zur Verfügung; nenne die Dokumente aus deinem Wissen.")
+    vorlage = lade_vorlage(cfg.prompts_dir, "h1_befehle")
+    prompt = vorlage.format(werkzeughinweis=hinweis, profil=profil_text(daten), beschreibung=daten["beschreibung"],
+                            befehlsfolge="\n".join(schritt_zeile(s) for s in daten["schritte"]))
+    client = neuer_client(cfg, run_dir / "raw", run_dir.name, trocken, werkzeuge)
+    clients.append(client)
+    if trocken:
+        ref, _ = befehle_referenz.referenz_regelwerke(daten)
+        client.orakel["h1_befehle"] = lambda: H1Dokumente(dokumente=[
+            {"regelwerk": r, "titel": r, "begruendung": "Orakel", "betroffene_schritte": [], "sicherheit": "sicher"}
+            for r in sorted(ref)])
+    max_w = cfg.max_werkzeugaufrufe_stufe1 if daten.get("rechtsportale") else 0
+    antwort = client.frage("h1_befehle", prompt, H1Dokumente, max_werkzeuge=max_w)
+    dokumente = [d.model_dump() for d in antwort.dokumente]
+    _json(run_dir / "h1_dokumente.json", {"dokumente": dokumente})
+    return befehle_referenz.werte_h1_aus(daten, [d["regelwerk"] for d in dokumente]), {"prompt_hash": hash_vorlage(vorlage)}
+
+
+def lauf_h2_befehle(cfg, fall, daten, run_dir, trocken, clients):
+    """Dokumente vorgegeben (wie Konfiguration B in Fall 1); ein Aufruf für die ganze Befehlsfolge."""
+    vorlage = lade_vorlage(cfg.prompts_dir, "h2_befehle")
+    ref, neutral = befehle_referenz.referenz_regelwerke(daten)
+    titel = {befehle_referenz.regelwerk_von(d["regelwerk"]): d["titel"] for d in daten.get("dokumente", [])}
+    regelwerke = "\n".join(f"- {r}" + (f" ({titel[r]})" if r in titel else "") for r in sorted(ref))
+    prompt = vorlage.format(regelwerke=regelwerke, profil=profil_text(daten), beschreibung=daten["beschreibung"],
+                            befehlsfolge="\n".join(schritt_zeile(s) for s in daten["schritte"]))
+    client = neuer_client(cfg, run_dir / "raw", run_dir.name, trocken, recherche_werkzeuge(fall, daten))
+    clients.append(client)
+    if trocken:
+        client.orakel["h2_befehle"] = lambda: H2BefehleAntwort(funde=[
+            {**f, "begruendung": "Orakel", "sicherheit": "sicher"} for f in befehle_referenz.orakel_funde(daten)])
+    antwort = client.frage("h2_befehle", prompt, H2BefehleAntwort, max_werkzeuge=cfg.max_werkzeugaufrufe_h2)
+    funde = [f.model_dump() for f in antwort.funde]
+    _json(run_dir / "h2_funde.json", {"funde": funde})
+    return befehle_referenz.werte_h2_aus(daten, funde), {"prompt_hash": hash_vorlage(vorlage)}
+
+
+# --------------------------------------------------------------------------- H2 Fall 2 (Sai et al.)
+
+def lauf_h2_sai(cfg, run_dir, trocken, clients, fallstudien: list[str], verfahren: str):
+    """Je Fallstudie alle Absätze (je_absatz) oder alle Tasks (je_task); ohne Werkzeuge, weil der Text vorliegt."""
+    if verfahren not in SAI_VERFAHREN:
+        raise SystemExit(f"sai_verfahren muss {' oder '.join(SAI_VERFAHREN)} sein")
+    vorlage = lade_vorlage(cfg.prompts_dir, f"h2_sai_{verfahren.split('_')[1]}")
+    teil2 = lade_vorlage(cfg.prompts_dir, f"h2_sai_{verfahren.split('_')[1]}_teil2")
+    auswertung, roh = {}, {}
+    for uc in fallstudien:
+        d = sai_fall.lade_sai(uc)
+        gold = d["gold"]["task"]
+        if verfahren == "je_absatz":
+            vorspann = vorlage.format(fallstudie=d["name"], prozess=sai_fall.prozess_text(d))
+            auftraege = [(f"h2_{uc}_{a['absatz_id']}", a, teil2.format(absatz=sai_fall.absatz_text(a))) for a in d["absaetze"]]
+        else:
+            vorspann = vorlage.format(fallstudie=d["name"], prozess=sai_fall.prozess_text(d), korpus=sai_fall.korpus_text(d))
+            auftraege = [(f"h2_{uc}_T{t['anfrage_id']}", t, teil2.format(task=sai_fall.task_text(t))) for t in d["tasks"]]
+        schema = H2SaiAbsatz if verfahren == "je_absatz" else H2SaiTask
+
+        def ein_aufruf(auftrag):
+            name, element, rest = auftrag
+            if cfg.budget_usd_lauf and sum(x.kosten_usd() for x in clients) > cfg.budget_usd_lauf:
+                raise kosten.LaufBudgetErreicht(f"Laufbudget {cfg.budget_usd_lauf} USD über alle Aufrufe des Laufs erreicht")
+            client = neuer_client(cfg, run_dir / "raw", run_dir.name, trocken, KeineWerkzeuge())
+            clients.append(client)
+            if trocken:
+                if verfahren == "je_absatz":
+                    tasks = sorted(t for t, a in gold if a == element["absatz_id"])
+                    client.orakel[name] = lambda: H2SaiAbsatz(prozess_relevant=bool(tasks), begruendung="Orakel",
+                                                              tasks=[{"task_id": t, "art": "compliance"} for t in tasks])
+                else:
+                    ids = sorted(a for t, a in gold if t == element["anfrage_id"])
+                    client.orakel[name] = lambda: H2SaiTask(begruendung="Orakel",
+                                                            absaetze=[{"absatz_id": a, "art": "compliance"} for a in ids])
+            fehler = None
+            try:
+                antwort = client.frage(name, [vorspann, rest], schema, max_werkzeuge=0).model_dump()
+            except kosten.ABBRUCH_FEHLER:
+                raise
+            except Exception as e:
+                antwort, fehler = None, f"{type(e).__name__}: {e}"
+            if antwort is None:
+                paare = []
+            elif verfahren == "je_absatz":
+                paare = [(t["task_id"], element["absatz_id"]) for t in antwort["tasks"]] if antwort["prozess_relevant"] else []
+            else:
+                paare = [(element["anfrage_id"], a["absatz_id"]) for a in antwort["absaetze"]]
+            return {"name": name, "antwort": antwort, "paare": paare, "fehler": fehler}
+
+        # erster Aufruf allein, damit der Vorspann im Cache liegt, bevor parallel weitergearbeitet wird
+        zeilen = [ein_aufruf(auftraege[0])]
+        if trocken or cfg.max_parallel <= 1:
+            zeilen += [ein_aufruf(a) for a in auftraege[1:]]
+        else:
+            with ThreadPoolExecutor(max_workers=cfg.max_parallel) as pool:
+                zeilen += list(pool.map(ein_aufruf, auftraege[1:]))
+        roh[uc] = zeilen
+        paare = {tuple(p) for z in zeilen for p in z["paare"]}
+        auswertung[uc] = sai_fall.werte_h2_sai_aus(d, paare)
+        auswertung[uc]["fehlgeschlagene_aufrufe"] = sum(1 for z in zeilen if z["fehler"])
+        with (run_dir / f"h2_{uc}_antworten.jsonl").open("w", encoding="utf-8") as f:
+            for z in zeilen:
+                f.write(json.dumps(z, ensure_ascii=False) + "\n")
+    flach = {"verfahren": verfahren, **auswertung}
+    for uc, a in auswertung.items():
+        flach[f"task_recall_{uc}"] = a["task_recall"]
+        flach[f"task_praezision_{uc}"] = a["task_praezision"]
+    return flach, {"prompt_hash": hash_vorlage(vorlage + teil2), "sai_verfahren": verfahren, "fallstudien": fallstudien}
 
 
 # --------------------------------------------------------------------------- H3
@@ -441,7 +566,7 @@ def ein_lauf(cfg: Config, fall: str, h: str, nr: int, trocken: bool, args) -> Pa
     run_dir = cfg.runs_dir / run_id
     (run_dir / "raw").mkdir(parents=True)
     print(f"== Lauf {run_id}{' (trocken, ohne API)' if trocken else ''} ==", flush=True)
-    daten = lade_fall(fall)
+    daten = lade_fall(fall) if fall != "fall2" else {}
     meta = {"run_id": run_id, "version": cfg.version, "phase": cfg.phase, "fall": fall, "hypothese": h, "lauf_nr": nr,
             "modell": cfg.model, "anbieter": cfg.anbieter, "reasoning_effort": cfg.reasoning_effort,
             "start": start.isoformat(), "trocken": trocken}
@@ -450,7 +575,13 @@ def ein_lauf(cfg: Config, fall: str, h: str, nr: int, trocken: bool, args) -> Pa
     abgebrochen = None
     auswertung = None
     try:
-        if h == "H3":
+        if fall == "fall2":
+            auswertung, extra = lauf_h2_sai(cfg, run_dir, trocken, clients, args.fallstudien, args.sai_verfahren)
+        elif h == "H1":
+            auswertung, extra = lauf_h1(cfg, fall, daten, run_dir, trocken, clients)
+        elif h == "H2":
+            auswertung, extra = lauf_h2_befehle(cfg, fall, daten, run_dir, trocken, clients)
+        elif h == "H3":
             auswertung, extra = lauf_h3(cfg, fall, daten, run_dir, trocken, clients)
         elif h == "H4":
             auswertung, extra = lauf_h4(cfg, fall, daten, run_dir, trocken, clients, saat=args.saat or (1000 * nr + 7))
@@ -487,11 +618,13 @@ def ein_lauf(cfg: Config, fall: str, h: str, nr: int, trocken: bool, args) -> Pa
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Experimente H3 (Fall 3/4), H4 (Fall 1/3/4), H6 (Fall 1/3/4)")
+    p = argparse.ArgumentParser(description="Experimente H1/H3 (Fall 3/4), H2 (Fall 2/3/4), H4 und H6 (Fall 1/3/4)")
     p.add_argument("--config", required=True, help="z. B. phasen/phase_c.yaml")
-    p.add_argument("--fall", required=True, choices=["fall1", "fall3", "fall4"])
+    p.add_argument("--fall", required=True, choices=["fall1", "fall2", "fall3", "fall4"])
     p.add_argument("--hypothese", required=True, choices=sorted(HYPOTHESEN))
-    p.add_argument("--laeufe", type=int, default=None, help="Standard: laeufe_h3/laeufe_h4/laeufe_h6 der Konfiguration")
+    p.add_argument("--laeufe", type=int, default=None, help="Standard: laeufe_h1 … laeufe_h6 der Konfiguration")
+    p.add_argument("--fallstudie", choices=sorted(sai_fall.FALLSTUDIEN), default=None,
+                   help="H2 Fall 2: nur eine Fallstudie (Standard: beide)")
     p.add_argument("--trocken", action="store_true", help="ohne API, Orakel-Antworten aus der Referenz")
     p.add_argument("--saat", type=int, default=None, help="H4: feste Saat für das Mischen (Standard 1000·Lauf + 7)")
     p.add_argument("--referenzregeln", action="store_true", help="H6: Monitor mit den Referenzregeln (Kontrolle)")
@@ -501,8 +634,12 @@ def main() -> None:
         raise SystemExit(f"{args.hypothese} ist für {args.fall} nicht vorgesehen (Fälle: {', '.join(HYPOTHESEN[args.hypothese])})")
     cfg = lade_config(args.config)
     roh = yaml.safe_load((BASIS / args.config).read_text(encoding="utf-8"))
-    cfg.input_dir = fall_dir(args.fall)
+    if args.fall != "fall2":
+        cfg.input_dir = fall_dir(args.fall)
     cfg.max_werkzeugaufrufe_h6 = int(roh.get("max_werkzeugaufrufe_h6", 5))
+    cfg.max_werkzeugaufrufe_h2 = int(roh.get("max_werkzeugaufrufe_h2_befehle", 60))
+    args.sai_verfahren = roh.get("sai_verfahren", "je_absatz")
+    args.fallstudien = [args.fallstudie] if args.fallstudie else sorted(sai_fall.FALLSTUDIEN)
     laeufe = args.laeufe or int(roh.get(f"laeufe_{args.hypothese.lower()}", 1))
     if args.trocken:
         cfg.runs_dir = cfg.runs_dir.parent / f"{cfg.runs_dir.name}_trocken"
