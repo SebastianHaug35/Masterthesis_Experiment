@@ -53,4 +53,3 @@ Prüfsumme der Testschritte in allen Läufen: 488ad6e26373a18277506f5fee310338b7
 | B30 | 1 | 5 | 1 | 1 | 1 |
 | B31 | 6 | 10 | 25 | 11 | 11 |
 | B32 | 3 | 2 | 1 | 2 | 2 |
-
