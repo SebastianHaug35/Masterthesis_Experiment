@@ -12,6 +12,7 @@ Ablauf:
 Fall 1 dient nur dem Test, nie dem Training oder der Wahl von Einstellungen.
 
 Aufruf: python -m src.h5.training_gerlayqa --saat 42 [--json GerLayQA.json] [--modell BAAI/bge-reranker-v2-m3]
+Mit --test fall1_tasks: 23 Tasks wie bei H2, Ausgabe unter laeufe_tasks/ (DECISIONS 128).
 Ausgabe: results/h5/gerlayqa/laeufe/<lauf>/ (ergebnis.json, werte_fall1.npz); untrainiert unter .../untrainiert__<modell>/
 """
 from __future__ import annotations
@@ -44,10 +45,12 @@ def frage(q: dict) -> str:
     return t[:MAX_FRAGE]
 
 
-def fall1():
-    schritte = [s for s in _csv(F1 / "schritte.csv")]
+def fall1(test: str = "fall1"):
+    """test = fall1 (34 Schritte der alten Ablauftabelle) oder fall1_tasks (23 Tasks wie bei H2, DECISIONS 128)."""
+    T = WURZEL / "results" / "h5" / test
+    schritte = [s for s in _csv(T / "schritte.csv")]
     absaetze = _csv(F1 / "absaetze.csv")
-    ref = _csv(F1 / "referenz.csv")
+    ref = _csv(T / "referenz.csv")
     normen = sorted({(a["regelwerk"], a["norm"]) for a in absaetze})
     nidx = {n: i for i, n in enumerate(normen)}
     abs_norm = np.array([nidx[(a["regelwerk"], a["norm"])] for a in absaetze])
@@ -70,13 +73,17 @@ def norm_werte(w_abs: np.ndarray, abs_norm: np.ndarray, n_normen: int) -> np.nda
 def kennzahlen(w_norm: np.ndarray, gold: np.ndarray) -> dict:
     zeilen = np.flatnonzero(gold.any(axis=1))
     je = {f"recall@{k}": [] for k in KS}
+    je.update({f"treffer@{k}": [] for k in KS})   # mindestens eine Referenz unter den ersten k (Vorauswahl)
     je["mrr"] = []
+    je["rang_erste"] = []
     for i in zeilen:
         rang = np.argsort(-w_norm[i], kind="stable")
         pos = np.flatnonzero(gold[i][rang])
         for k in KS:
             je[f"recall@{k}"].append(float((pos < k).sum() / gold[i].sum()))
+            je[f"treffer@{k}"].append(float(pos[0] < k))
         je["mrr"].append(1.0 / (pos[0] + 1))
+        je["rang_erste"].append(int(pos[0] + 1))
     return {"mittel": {k: float(np.mean(v)) for k, v in je.items()}, "je_schritt": je,
             "schritte": int(len(zeilen))}
 
@@ -115,6 +122,7 @@ def main():
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--max_len", type=int, default=512)
     ap.add_argument("--nur_untrainiert", action="store_true")
+    ap.add_argument("--test", default="fall1", choices=["fall1", "fall1_tasks"])
     ap.add_argument("--schnelltest", action="store_true", help="kleiner Probelauf (wenige Paare), Ausgabe unter laeufe_test/")
     a = ap.parse_args()
 
@@ -127,8 +135,8 @@ def main():
     p_train = [{"anfrage": frage(fragen[int(p["frage_nr"])]), "absatz": normen[p["norm"]], "label": p["label"]}
                for p in paare if p["teil"] == "train"]
     p_val = [p for p in paare if p["teil"] == "val"]
-    schritte, absaetze, norm_liste, abs_norm, gold = fall1()
-    laeufe = G / ("laeufe_test" if a.schnelltest else "laeufe")
+    schritte, absaetze, norm_liste, abs_norm, gold = fall1(a.test)
+    laeufe = G / (("laeufe_test" if a.schnelltest else "laeufe") + ("" if a.test == "fall1" else "_tasks"))
     if a.schnelltest:
         schritte, gold = schritte[:3], gold[:3]
         keep = np.flatnonzero((np.arange(len(absaetze)) < 200) | gold.any(axis=0)[abs_norm])
@@ -174,7 +182,10 @@ def main():
     try:
         from scipy.stats import wilcoxon
         for k in e_t["je_schritt"]:
-            d = np.array(e_t["je_schritt"][k]) - np.array(e_u["fall1"]["je_schritt"][k])
+            if k not in e_u["fall1"]["je_schritt"]:
+                continue
+            vz = -1 if k == "rang_erste" else 1   # beim Rang ist kleiner besser
+            d = vz * (np.array(e_t["je_schritt"][k]) - np.array(e_u["fall1"]["je_schritt"][k]))
             test[k] = {"differenz_mittel": float(d.mean()), "besser": int((d > 0).sum()), "schlechter": int((d < 0).sum()),
                        "p_wilcoxon": float(wilcoxon(d, alternative="greater").pvalue) if np.any(d) else 1.0}
     except ImportError:
