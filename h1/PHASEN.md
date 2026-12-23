@@ -51,3 +51,6 @@ Ablauf `probelauf.sh`. H2 Fall 2 läuft im Probelauf nur für die Bank (`--falls
 Kosten des Verfahrens `je_absatz` zu messen. Ausführender Agent in H6 bleibt Claude Opus 5.5, solange kein anderes
 Modell beschlossen ist. Vorher muss `budget.yaml` auf mindestens 36 USD stehen (5,16 USD sind seit dem Stichtag
 verbraucht); diese Datei ändert nur der Autor bzw. der Planungs-Assistent. Die Ergebnisse entscheiden keine Hypothese.
+
+**Zeitplan (Sebastian, 23.12.2026):** Probelauf bis 07.01.2027 auf Sebastians PC. Phase C (finale Läufe H1–H4 und H6)
+startet erst nach Zustimmung von Prof. Böhm (Termin geplant 20.01.2027); davor wird Fall 1 nur bei Bedarf angepasst.
