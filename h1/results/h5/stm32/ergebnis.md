@@ -48,3 +48,9 @@ Ergebnis: In allen drei Saaten rückt die richtige Stelle signifikant nach vorn 
 Referenz unter den ersten 10 steigt von 0,38 auf 0,53–0,66. Der MRR ändert sich kaum, weil Schritte, die untrainiert
 schon auf Rang 1–5 standen, teils etwas zurückfallen (z. B. A12 3 → 28, A13 2 → 14 in Saat 42), während weit hinten
 stehende stark aufholen (A05 238 → 29, A07 25 → 4, A10 57 → 16).
+
+## Hinweis zu den Recall-Kennzahlen (23.12.2026)
+
+- `r10` in den Lauf-JSONs und in allen bisherigen Tabellen = Anteil der Referenzabschnitte eines Schritts unter den ersten 10, gemittelt über die Schritte (16 Schritte: 0,38 → 0,53–0,66).
+- Für den Vergleich mit H2 (Vorauswahl) zusätzlich: Anteil der Schritte, bei denen mindestens eine Referenz unter den ersten k steht (aus der Rangliste nachgerechnet). 16 Schritte, k = 10: 0,38 → 0,56 / 0,56 / 0,69; k = 20: 0,62 → 0,94 / 0,81 / 0,81 (Saaten 42 / 1 / 2).
+- In der Thesis werden beide Kennzahlen getrennt benannt.
