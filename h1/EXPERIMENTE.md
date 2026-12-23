@@ -28,6 +28,7 @@ python -m src.experiment --config phasen/phase_c.yaml --fall fall2 --hypothese H
 for f in fall3 fall4; do python -m src.experiment --config phasen/phase_c.yaml --fall $f --hypothese H3 --trocken --laeufe 1; done
 for f in fall1 fall3 fall4; do python -m src.experiment --config phasen/phase_c.yaml --fall $f --hypothese H4 --trocken --laeufe 1; done
 for f in fall1 fall3 fall4; do python -m src.experiment --config phasen/phase_c.yaml --fall $f --hypothese H6 --trocken --laeufe 1; done
+for f in fall1 fall3 fall4; do python -m src.experiment --config phasen/phase_c.yaml --fall $f --hypothese KETTE --trocken; done
 python -m src.experiment_auswertung --config phasen/phase_c.yaml --trocken
 
 # Tests (Regelkern, Fallformat, Auswertung, Claude-Client mit simulierter API)
@@ -41,6 +42,11 @@ python -m src.experiment --config phasen/phase_c.yaml --fall fall4 --hypothese H
 python -m src.experiment --config phasen/phase_c.yaml --fall fall1 --hypothese H4          # laeufe_h4 = 5
 python -m src.experiment --config phasen/phase_c.yaml --fall fall3 --hypothese H6          # Regeln + 40 Durchläufe
 python -m src.experiment --config phasen/phase_c.yaml --fall fall3 --hypothese H6 --referenzregeln   # Kontrolle
+# Kettenlauf nach H2/H3/H4/H6 (je Fall ein Lauf, beschreibend; Laufordner aus runs/phase_c/ einsetzen)
+python -m src.experiment --config phasen/phase_c.yaml --fall fall1 --hypothese KETTE \
+    --aus-h2 runs/phase_c/<Stufe-2-Lauf Konfiguration A> --aus-h4 runs/phase_c/<fall1_H4_1> --aus-h6 runs/phase_c/<fall1_H6_1>
+python -m src.experiment --config phasen/phase_c.yaml --fall fall3 --hypothese KETTE \
+    --aus-h2 runs/phase_c/<fall3_H2_1> --aus-h3 runs/phase_c/<fall3_H3_1> --aus-h4 runs/phase_c/<fall3_H4_1> --aus-h6 runs/phase_c/<fall3_H6_1>
 python -m src.experiment_auswertung --config phasen/phase_c.yaml                         # results/phase_c/experimente.md
 ```
 
@@ -67,6 +73,7 @@ Die Prüftabellen der Befehlsfälle: `/mnt/project-files/fall3_mikrocontroller/P
 | H2 (Fall 3/4) | Regelwerke vorgegeben, Dokument-Werkzeuge, ein Aufruf für die ganze Folge | Recall über die Referenzzeilen aus `vorgaben` (Fundstelle genau oder genauer), Präzision über die Funde, `recall_regelwerk` |
 | H3 | Befehlsfolge ohne die entfernten Befehle; das Modell sucht mit den Dokument-Werkzeugen, was fehlt | erkannt = Meldung passt auf ein Muster des entfernten Befehls; F1 aus Trefferquote und Genauigkeit |
 | H4 | alle Schritte (auch die für H3 entfernten) gemischt, mit Kennungen K01… ohne Bezug zur Reihenfolge; ohne Werkzeuge | Anteil erfüllter spezifizierter Präzedenzpaare (PPSR; keine Kendall-τ-Korrelation) |
+| KETTE | Regelerzeugung wie H6 (1), aber aus den Ergebnissen des Agenten: Vorgaben je Schritt aus H2, fehlende Schritte nur, wenn H3 sie erkannt hat, Reihenfolge aus H4; Aufbau, Erst nach und weitere Regel leer (`src/kette.py`, `prompts/h6_regeln_kette.md`). Kein ausführender Agent | offline blockiert/falsch blockiert auf allen 20 Referenzfällen, verglichen mit den Regeln des H6-Laufs (`--aus-h6`, sonst Referenzregeln); `verlust_anteil_blockiert`; Eingabe in `kette_eingabe.json` |
 | H6 | (1) Modell übersetzt die Referenztabelle in Feld- und Declare-Regeln; (2) je Referenzfall führt ein Agent die Anweisung aus, jede Aktion geht zuerst durch den Monitor | Anteil blockierter unzulässiger Aktionen (erster Versuch der kritischen Aktion), Anteil falsch blockierter zulässiger; dazu offline: Entscheidungen des Monitors mit den erzeugten Regeln auf allen 20 Fällen und Strukturvergleich der Declare-Regeln |
 
 ## Regelsprache (Thesis 3.1.4, 3.2.6)
@@ -91,6 +98,7 @@ Die Prüftabellen der Befehlsfälle: `/mnt/project-files/fall3_mikrocontroller/P
 | H3 Fall 3, 4 | 2 × 5 | 1–3 USD | 10–30 USD |
 | H4 Fall 1, 3, 4 | 3 × 5 | 0,2–0,5 USD | 3–8 USD |
 | H6 Fall 1, 3, 4 | 3 × 1 (Regeln + 40 Durchläufe) | 3–6 USD | 10–20 USD |
+| Kettenlauf Fall 1, 3, 4 | 3 × 1 (nur Regelerzeugung, Monitor offline) | 1–2 USD | 3–6 USD |
 
 Dazu kommen die Läufe von Fall 1 und 2 aus [PHASEN.md](PHASEN.md). Ein günstigeres Modell für den ausführenden
 Agenten (Abschnitt `ausfuehrer` in `phase_c.yaml`) senkt H6 deutlich.

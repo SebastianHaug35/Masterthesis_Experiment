@@ -6,6 +6,8 @@ und H6 (Laufzeitmonitor, Fälle 1/3/4).
     python -m src.experiment --config phasen/phase_c.yaml --fall fall4 --hypothese H3 [--laeufe 5] [--trocken]
     python -m src.experiment --config phasen/phase_c.yaml --fall fall1 --hypothese H4
     python -m src.experiment --config phasen/phase_c.yaml --fall fall3 --hypothese H6 [--referenzregeln | --regeln-aus <lauf>]
+    python -m src.experiment --config phasen/phase_c.yaml --fall fall3 --hypothese KETTE --aus-h2 <lauf> --aus-h3 <lauf> \
+        --aus-h4 <lauf> [--aus-h6 <lauf>]          (Fall 1: --aus-h2 = Stufe-2-Lauf Konfiguration A, ohne --aus-h3)
 
 H1, H2 und H3 von Fall 1 laufen weiter über src.run (Stufe 1/2). Übersicht aller Läufe: EXPERIMENTE.md.
 Jeder Lauf legt unter runs/<phase>/<zeit>_<fall>_<H>_<nr>/ ab: meta.json, raw/ (Prompts, API-Antworten,
@@ -30,7 +32,7 @@ from . import kosten
 from .config import BASIS, Config, lade_config
 from .dokument_werkzeuge import DokumentWerkzeuge
 from .faelle import fall_dir, h4_schritte_und_paare, lade_fall, verlauf_fuer
-from . import befehle_referenz, sai_fall
+from . import befehle_referenz, kette, sai_fall
 from .models_experimente import (H1Dokumente, H2BefehleAntwort, H2SaiAbsatz, H2SaiTask, H3BefehleAntwort,
                                  H4Reihenfolge, H6Bericht, H6Regeln)
 from .prompts import hash_vorlage, lade_vorlage, schreibe_prompt
@@ -39,7 +41,7 @@ from .regeln.monitor import ENDE, Monitor
 from .werkzeuge import Werkzeuge
 
 HYPOTHESEN = {"H1": ("fall3", "fall4"), "H2": ("fall2", "fall3", "fall4"), "H3": ("fall3", "fall4"),
-              "H4": ("fall1", "fall3", "fall4"), "H6": ("fall1", "fall3", "fall4")}
+              "H4": ("fall1", "fall3", "fall4"), "H6": ("fall1", "fall3", "fall4"), "KETTE": ("fall1", "fall3", "fall4")}
 SAI_VERFAHREN = ("je_absatz", "je_task")
 
 
@@ -553,6 +555,60 @@ def lauf_h6(cfg, fall, daten, run_dir, trocken, clients, args):
     return auswertung, meta_extra
 
 
+# --------------------------------------------------------------------------- Kettenlauf
+
+def lauf_kette(cfg, fall, daten, run_dir, trocken, clients, args):
+    """H6-Regeln aus den Ergebnissen des Agenten (H2/H3 Vorgaben, H4 Reihenfolge) statt aus der Referenz erzeugen und
+    offline auf allen Referenzfällen entscheiden. Kein ausführender Agent (siehe src/kette.py)."""
+    if trocken and not args.aus_h2:
+        vorgaben, erkannt, reihenfolge = kette.orakel_kette(fall, daten)
+        herkunft = {"h2": "orakel", "h3": "orakel", "h4": "orakel"}
+    else:
+        if not (args.aus_h2 and args.aus_h4) or (fall != "fall1" and not args.aus_h3):
+            raise SystemExit("KETTE braucht --aus-h2 und --aus-h4, für Fall 3/4 auch --aus-h3")
+        if fall == "fall1":
+            vorgaben, erkannt = kette.ergebnisse_fall1(daten, Path(args.aus_h2))
+        else:
+            vorgaben, erkannt = kette.ergebnisse_befehle(daten, Path(args.aus_h2), Path(args.aus_h3))
+        reihenfolge = kette.reihenfolge_h4(Path(args.aus_h4))
+        herkunft = {"h2": args.aus_h2, "h3": args.aus_h3 or args.aus_h2, "h4": args.aus_h4}
+    zeilen, info = kette.kette_schritte(fall, daten, vorgaben, erkannt, reihenfolge)
+    _json(run_dir / "kette_eingabe.json", {"herkunft": herkunft, "info": info, "schritte": zeilen})
+
+    vorlage = lade_vorlage(cfg.prompts_dir, "h6_regeln_kette")
+    prompt = vorlage.format(quellen=quellen_text(fall, daten, cfg), profil=profil_text(daten),
+                            kontext=json.dumps(daten["kontext"], ensure_ascii=False, indent=1),
+                            katalog=katalog_text(daten["katalog"]), referenz=kette.kette_text(zeilen))
+    client = neuer_client(cfg, run_dir / "raw", run_dir.name, trocken, recherche_werkzeuge(fall, daten))
+    clients.append(client)
+    if trocken:
+        client.orakel["h6_regeln_kette"] = lambda: H6Regeln(**daten["regeln"])
+    regeln = client.frage("h6_regeln_kette", prompt, H6Regeln, max_werkzeuge=cfg.max_werkzeugaufrufe_stufe2).model_dump()
+    hinweise = pruefe_regeln(regeln, daten["katalog"])
+    offline = entscheide_offline(daten, regeln)
+    _json(run_dir / "h6_regeln.json", {"quelle": "kette", "regeln": regeln, "formale_hinweise": hinweise})
+    _json(run_dir / "kette_offline.json", offline)
+
+    # Vergleich: Regeln des H6-Laufs (gleiches Modell, Eingabe Referenz), sonst die Referenzregeln
+    if args.aus_h6:
+        regeln_h6 = json.loads((Path(args.aus_h6) / "h6_regeln.json").read_text(encoding="utf-8"))["regeln"]
+        vergleich_quelle = f"H6-Lauf {args.aus_h6}"
+    else:
+        regeln_h6, vergleich_quelle = daten["regeln"], "Referenzregeln"
+    w_kette = kette.offline_werte(offline)
+    w_vergleich = kette.offline_werte(entscheide_offline(daten, regeln_h6))
+    verlust = (round(w_vergleich["anteil_blockiert"] - w_kette["anteil_blockiert"], 4)
+               if w_kette["anteil_blockiert"] is not None and w_vergleich["anteil_blockiert"] is not None else None)
+    auswertung = {"anteil_blockiert_kette": w_kette["anteil_blockiert"],
+                  "anteil_falsch_blockiert_kette": w_kette["anteil_falsch_blockiert"],
+                  "anteil_blockiert_vergleich": w_vergleich["anteil_blockiert"],
+                  "anteil_falsch_blockiert_vergleich": w_vergleich["anteil_falsch_blockiert"],
+                  "kette": w_kette, "vergleich": w_vergleich, "vergleich_quelle": vergleich_quelle,
+                  "verlust_anteil_blockiert": verlust, "formale_hinweise": len(hinweise), "eingabe": info,
+                  "abdeckung": regel_abdeckung(daten["regeln"], regeln)}
+    return auswertung, {"prompt_hash_regeln": hash_vorlage(vorlage), "kette_herkunft": herkunft}
+
+
 # --------------------------------------------------------------------------- Lauf
 
 def naechste_nr(runs_dir: Path, fall: str, h: str) -> int:
@@ -585,6 +641,8 @@ def ein_lauf(cfg: Config, fall: str, h: str, nr: int, trocken: bool, args) -> Pa
             auswertung, extra = lauf_h3(cfg, fall, daten, run_dir, trocken, clients)
         elif h == "H4":
             auswertung, extra = lauf_h4(cfg, fall, daten, run_dir, trocken, clients, saat=args.saat or (1000 * nr + 7))
+        elif h == "KETTE":
+            auswertung, extra = lauf_kette(cfg, fall, daten, run_dir, trocken, clients, args)
         else:
             auswertung, extra = lauf_h6(cfg, fall, daten, run_dir, trocken, clients, args)
         meta.update(extra)
@@ -629,6 +687,10 @@ def main() -> None:
     p.add_argument("--saat", type=int, default=None, help="H4: feste Saat für das Mischen (Standard 1000·Lauf + 7)")
     p.add_argument("--referenzregeln", action="store_true", help="H6: Monitor mit den Referenzregeln (Kontrolle)")
     p.add_argument("--regeln-aus", default=None, help="H6: Regeln aus einem früheren Lauf übernehmen")
+    p.add_argument("--aus-h2", default=None, help="KETTE: Laufordner H2 (Fall 1: Stufe-2-Lauf Konfiguration A)")
+    p.add_argument("--aus-h3", default=None, help="KETTE: Laufordner H3 (nur Fall 3/4)")
+    p.add_argument("--aus-h4", default=None, help="KETTE: Laufordner H4")
+    p.add_argument("--aus-h6", default=None, help="KETTE: H6-Lauf zum Vergleich (Standard: Referenzregeln)")
     args = p.parse_args()
     if args.fall not in HYPOTHESEN[args.hypothese]:
         raise SystemExit(f"{args.hypothese} ist für {args.fall} nicht vorgesehen (Fälle: {', '.join(HYPOTHESEN[args.hypothese])})")

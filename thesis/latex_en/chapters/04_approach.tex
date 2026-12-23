@@ -8,19 +8,22 @@ To achieve this, the thesis pursues five research questions.
 \begin{enumerate}
   \item \textbf{Determine and map the applicable provisions:} How completely and how accurately does an LLM agent with its own research determine the regulations that apply to a business process and map their provisions to the individual tasks? This is examined in the \hyperref[sec:h1]{first} and \hyperref[sec:h2]{second hypothesis}.
   \item \textbf{Detect missing steps and order processes:} Does the agent detect required steps that are missing from the process, and can it bring the steps of a process into an admissible order? This is examined in the \hyperref[sec:h3]{third} and \hyperref[sec:h4]{fourth hypothesis}.
-  \item \textbf{Influence of prompt and research tool:} How do the design of the prompt and the research tool influence completeness, accuracy, the share of invented provisions and the costs? This question is answered across all hypotheses.
-  \item \textbf{Compare with a trained model:} Does a small model that has learned from expert mappings map provisions better than the same model without training? This is examined in the \hyperref[sec:h5]{fifth hypothesis}.
+  \item \textbf{Influence of the given regulations:} How does it change completeness, accuracy, the share of invented provisions and the costs if the agent receives the applicable regulations from the reference (configuration~B) instead of determining them itself (configuration~A)? This question is answered with the first three hypotheses.
+  \item \textbf{Compare with a trained model:} Does a small model that is trained on publicly available or generated pairs of questions and provisions rank the provisions for the tasks better than the same model without training? This is examined in the \hyperref[sec:h5]{fifth hypothesis}.
   \item \textbf{Enforce the provisions at runtime:} Can the mapped provisions be enforced while an AI agent executes the process, by a monitor that checks every action beforehand? This is examined in the \hyperref[sec:h6]{sixth hypothesis}.
 \end{enumerate}
 
 Figure~\ref{fig:hypotheses} shows how the hypotheses build on each other.
-Each step processes the result of the previous step.
-The fourth hypothesis lets the agent bring the steps of the process into an order, and the fifth hypothesis compares the mapping of the agent with a trained cross-encoder.
+The rules that the monitor enforces need four kinds of information for every step, namely its provisions, the steps that must precede it, the structure of a valid action and further conditions (Section~\ref{sec:enforceable_rules}).
+The second and third hypothesis provide the provisions, including those of missing steps, and the fourth hypothesis provides the order.
+Every hypothesis receives its input from the reviewed reference, so that each result measures one link of the chain and the later results stay independent of errors in earlier steps.
+A chain run then connects the links and generates the rules of the monitor from the results of the agent instead of the reference (Section~\ref{sec:chain}).
+The fifth hypothesis tests a trained cross-encoder that could preselect the provisions for the second stage.
 
 \begin{figure}[H]
   \centering
   \input{figures/fig_hypotheses}
-  \caption[Chain of hypotheses]{\textbf{Chain of hypotheses.} Starting from process $P$ and profile $\pi$, the agent determines the regulations (H1), maps provisions to tasks (H2) and detects missing steps (H3), and a monitor enforces the result at runtime (H6). H4 and H5 are comparisons.}
+  \caption[Chain of hypotheses]{\textbf{Chain of hypotheses.} Starting from process $P$ and profile $\pi$, the agent determines the regulations (H1), maps provisions to tasks (H2), detects missing steps (H3) and orders the steps (H4), and a monitor enforces the resulting rules at runtime (H6). The arrows show the chain run. In the tests of the hypotheses, every step starts from the reviewed reference. H5 is a comparison for H2.}
   \label{fig:hypotheses}
 \end{figure}
 
@@ -43,6 +46,7 @@ Table~\ref{tab:hypotheses} summarises the hypotheses, cases, metrics and thresho
     H4 & Ordering the given steps & 1, 3, 4 & precedence-pair satisfaction rate & provisional; calibration required \\
     H5 & Trained cross-encoder & 1 (2) & MRR, recall@$k$ & higher than untrained ($p<0.05$) \\
     H6 & Runtime monitor with generated rules & 1, 3, 4 & share of blocked inadmissible actions & $\geq 0.71$~\cite{wang2026agentspec} \\
+    Chain & Rules generated from the results of H2 to H4 & 1, 3, 4 & share of blocked inadmissible actions compared with H6 & descriptive \\
     \bottomrule
   \end{tabularx}
   \caption{Overview of hypotheses, cases, metrics and thresholds}
@@ -81,7 +85,8 @@ Code, inputs, logs and results are available in the repository of this thesis~\c
 
 In stage~1, the agent receives the process $P$ and the profile $\pi$ of the organisation and returns the set $\hat{\mathcal{G}}$ of regulations it considers applicable (Figure~\ref{fig:h1}).
 The profile names the features on which the applicable law depends, such as seat, legal form, size and committees.
-A regulation belongs to the reference set $\mathcal{G}^{*}$ if the reference mapping assigns at least one row to it, which gives ten regulations for case~1.
+A regulation belongs to the reference set $\mathcal{G}^{*}$ if the reference mapping assigns at least one required provision or missing step to it.
+This gives ten of the twelve regulations for case~1, because the Bavarian Equal Opportunities Act and the appointment regulations of the university appear only in neutral rows, which the evaluation leaves aside.
 The recall is $|\hat{\mathcal{G}} \cap \mathcal{G}^{*}| / |\mathcal{G}^{*}|$, and precision is reported in addition.
 Recall matters more than precision, because a missing regulation removes all its provisions from stage~2.
 The threshold is strict, because Etezadi et al.\ search single provisions, whereas the agent searches whole regulations.
@@ -252,3 +257,16 @@ An inadmissible command is, for example, a location request to a radio whose ide
 {"aktion": "shortlist_festlegen", "entscheidung": "blockiert",
  "regel_id": "R07", "verlauf": ["ranking_erzeugen"]}
 \end{jsonbox}
+
+\subsection{Chain Run: Connecting the Hypotheses}\label{sec:chain}
+The hypotheses measure the links of the chain separately, because each of them starts from the reviewed reference.
+The chain run shows how much of the procedure reaches the runtime monitor if every step starts from the result of the previous step instead.
+It repeats the first step of the sixth hypothesis and generates the rules of the monitor from a list of steps that contains only results of the agent.
+The provisions of every step come from the second stage in configuration~A, in which the agent also determines the regulations itself, so that the first hypothesis is part of the chain.
+A missing step appears in the list only if the agent detected it in the third hypothesis, together with the provision that the agent named for it.
+The steps appear in the order that the agent returned in the fourth hypothesis.
+The structure of a valid action and further conditions stay empty, because the hypotheses ask the agent only for provisions, missing steps and the order, and the language model derives them from the wording of the provisions.
+The monitor then decides with these rules on the 20 reference cases of the sixth hypothesis without an executing agent, and the same decision is made with the rules of the sixth hypothesis, which the same model generated from the reference.
+The difference between the two shares of blocked inadmissible actions shows the loss along the chain, and the share of wrongly blocked admissible actions is reported in addition.
+The chain run uses the first run of every hypothesis and takes place once for each of the cases~1, 3 and~4.
+It is reported descriptively, because the studies in the literature report values only for single steps of such a chain.

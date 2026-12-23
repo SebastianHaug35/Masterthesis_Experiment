@@ -22,6 +22,10 @@ KENNZAHLEN = {
     "H4": [("precedence_pair_satisfaction_rate", "PPSR (Anteil erfüllter Paare)")],
     "H6": [("anteil_blockiert", "Anteil blockiert (unzulässig)"), ("anteil_falsch_blockiert", "Anteil falsch blockiert (zulässig)"),
            ("offline_richtig", "Monitor offline richtig (von 20)"), ("nicht_versucht", "nicht versucht")],
+    "KETTE": [("anteil_blockiert_kette", "offline blockiert, Regeln aus der Kette"),
+              ("anteil_blockiert_vergleich", "offline blockiert, Regeln aus H6 (Eingabe Referenz)"),
+              ("verlust_anteil_blockiert", "Verlust durch die Kette"),
+              ("anteil_falsch_blockiert_kette", "offline falsch blockiert, Kette")],
 }
 # (Hypothese, Fall) -> [(Kennzahl, Schwelle, Quelle)]; alle übrigen Kombinationen sind beschreibend (Thesis 4)
 SCHWELLEN = {
@@ -60,8 +64,9 @@ def zusammenfassen(gruppen: dict) -> list[dict]:
 
 def als_md(zeilen: list[dict]) -> str:
     out = ["# Experimente (src.experiment)", "",
-           "Fall 1 entscheidet H1, H3, H4, H6; H2 entscheiden Fall 1 (src.run) und Fall 2; Fall 3 und 4 sind beschreibend.", ""]
-    for h in ("H1", "H2", "H3", "H4", "H6"):
+           "Fall 1 entscheidet H1, H3, H4, H6; H2 entscheiden Fall 1 (src.run) und Fall 2; Fall 3 und 4 sind beschreibend. "
+           "Der Kettenlauf (KETTE) ist in allen Fällen beschreibend.", ""]
+    for h in ("H1", "H2", "H3", "H4", "H6", "KETTE"):
         teil = [z for z in zeilen if z["hypothese"] == h]
         if not teil:
             continue
