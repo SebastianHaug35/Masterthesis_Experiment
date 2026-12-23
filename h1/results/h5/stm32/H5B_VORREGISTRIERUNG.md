@@ -77,3 +77,7 @@ Die 16 Schritte aus Fall 3 und die 42 erzeugten Testanweisungen (Läufe vom 19. 
 ## Durchführung
 
 Kaggle-Notebook `h1/colab/h5b_stm32_kaggle.ipynb` (Basislinie + 3 Saaten, nur Testmenge h5b, ~4–5 h), danach `python -m src.h5.stm32.auswertung_h5b --ordner <ergebnisse_h5b>`.
+
+## Ergebnis (Kaggle-Lauf 22./23.12.2026, Commit a0eca70, Prüfsumme stimmt)
+
+H5b gestützt: Median-Rang 5,5 → 2, 18 Schritte besser, 9 gleich, 5 schlechter, einseitiger Wilcoxon p = 0,0041. Je Saat p = 0,003 / 0,039 / 0,014; MRR 0,37 → 0,48–0,56; R@10 0,45 → 0,58–0,65. Einzelheiten: `laeufe_h5b/auswertung_h5b.md`.
