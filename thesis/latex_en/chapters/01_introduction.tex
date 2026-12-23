@@ -31,6 +31,7 @@ An LLM agent determines the regulations that apply to a process, maps their prov
 The agent also brings the steps of a process into an order, and the thesis checks whether the required steps appear at an admissible position.
 As a comparison, the thesis trains a small cross-encoder on public legal data and tests whether it preselects the provisions for the tasks of the main case better than the same model without training.
 Finally, a language model translates the mapped provisions into rules that a runtime monitor enforces while an AI agent executes the process.
+A chain run generates these rules once more from the results of the agent instead of the reviewed reference and shows how much of the procedure reaches the runtime monitor.
 
 The main case is the appointment of a professor at a Bavarian university that uses an AI tool to pre-select applications.
 The case spans several levels of law, from the GDPR\gls{GDPR} and the AI Act\gls{AIAct} to state law and the appointment regulations of the university.
@@ -46,7 +47,7 @@ reviews the studies on which this thesis builds, from the mapping of regulations
 explains how requirements, processes and enforceable rules are structured and how language, meaning and formal languages are represented in a computer.
 
 \textbf{\hyperref[ch:approach]{Chapter 4: Approach}}
-states the six hypotheses and describes for each hypothesis the setup, the input, the expected output and the threshold.
+states the six hypotheses and the chain run that connects them and describes for each the setup, the input, the expected output and the threshold.
 
 \textbf{\hyperref[ch:results]{Chapter 5: Results}}
 presents the results for each hypothesis.
