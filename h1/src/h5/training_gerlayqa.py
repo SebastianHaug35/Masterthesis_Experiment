@@ -12,7 +12,7 @@ Ablauf:
 Fall 1 dient nur dem Test, nie dem Training oder der Wahl von Einstellungen.
 
 Aufruf: python -m src.h5.training_gerlayqa --saat 42 [--json GerLayQA.json] [--modell BAAI/bge-reranker-v2-m3]
-Mit --test fall1_tasks: 23 Tasks wie bei H2, Ausgabe unter laeufe_tasks/ (DECISIONS 128).
+Mit --test fall1_tasks: 23 Tasks wie bei H2, Ausgabe unter laeufe_tasks/ (DECISIONS 129).
 Ausgabe: results/h5/gerlayqa/laeufe/<lauf>/ (ergebnis.json, werte_fall1.npz); untrainiert unter .../untrainiert__<modell>/
 """
 from __future__ import annotations
@@ -46,7 +46,7 @@ def frage(q: dict) -> str:
 
 
 def fall1(test: str = "fall1"):
-    """test = fall1 (34 Schritte der alten Ablauftabelle) oder fall1_tasks (23 Tasks wie bei H2, DECISIONS 128)."""
+    """test = fall1 (34 Schritte der alten Ablauftabelle) oder fall1_tasks (23 Tasks wie bei H2, DECISIONS 129)."""
     T = WURZEL / "results" / "h5" / test
     schritte = [s for s in _csv(T / "schritte.csv")]
     absaetze = _csv(F1 / "absaetze.csv")
