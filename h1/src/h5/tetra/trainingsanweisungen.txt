@@ -1,0 +1,665 @@
+PEI 1|Die Anwendung auf dem PC steuert ein TETRA-Funkgerät über die serielle Peripherieschnittstelle zwischen Endgerät und Mobilteil.
+PEI 3.2|Die Anwendung erkennt optionale Parameter eines Befehls an den eckigen Klammern in der Syntaxbeschreibung.
+PEI 4.1|Die Anwendung auf einem Datenterminal nutzt über die PEI die Dienste des angeschlossenen TETRA-Funkgeräts.
+PEI 4.2|Die Anwendung verbindet sich über eine serielle V.24-Leitung mit dem Funkgerät und nutzt darauf AT-Befehle oder TNP1.
+PEI 4.3|Die Anwendung ordnet ein, welche Teile von Endgerät, Mobilteil und Netz an der Schnittstelle RT beteiligt sind.
+PEI 4.5.0|Die Anwendung legt eingehende und ausgehende SDS-Nachrichten im Nachrichtenspeicher des Funkgeräts ab.
+PEI 4.5.1|Die Anwendung liest den programmierten Text zu einem Statuswert aus dem Speicher des Funkgeräts.
+PEI 4.5.2|Die Anwendung liest den hinterlegten Text zu einer SDS-1-Nachricht aus dem Speicher.
+PEI 4.5.3|Die Anwendung wertet Nachrichtenindex, Adresse und Lesestatus gespeicherter Status- und SDS-Nachrichten der Typen 1 bis 3 aus.
+PEI 4.5.4|Die Anwendung verwaltet gespeicherte SDS-Nachrichten vom Typ 4 mit Index, Adresse und Sendestatus.
+PEI 4.6|Die Anwendung greift über AT-Befehle auf die Telefonbücher des Funkgeräts für TETRA- und Gruppennummern zu.
+PEI 4.7|Die Anwendung leitet auch reservierte Statuswerte wie den Notrufstatus 0 gemäß dem eingestellten Dienstprofil weiter.
+PEI 4.8|Die Anwendung setzt im Kopf einer SDS-TL-Nachricht Protokollkennung, Zustellbericht und Dienstauswahl.
+PEI 4.8|Die Anwendung nutzt die Transportschicht SDS-TL über SDS-Typ-4-Nachrichten.
+PEI 4.9.1|Die Anwendung steuert das Funkgerät mit AT-Befehlen wie ein Modem.
+PEI 4.9.2|Die Anwendung befindet sich nach dem Aufbau der PEI-Verbindung im AT-Befehlszustand und kann Befehle senden.
+PEI 4.9.3|Die Anwendung überträgt während eines Datenrufs im leitungsvermittelten Modus Nutzdaten transparent über die Schnittstelle.
+PEI 4.9.4|Die Anwendung tauscht während einer TNP1- oder Paketdatensitzung Daten über UDP/IP mit dem Funkgerät aus.
+PEI 4.9.5.1|Die Anwendung startet mit ATD einen ausgehenden Datenruf und wechselt damit in den Datenzustand.
+PEI 4.9.5.2|Die Anwendung verlässt den Datenruf mit einer Escape-Sequenz und kehrt in den AT-Befehlszustand zurück.
+PEI 4.9.5.3|Die Anwendung baut eine PPP-Verbindung auf, um in den TNP1- oder Paketdatenzustand zu wechseln.
+PEI 4.9.5.4|Die Anwendung beendet die TNP1-Sitzung, indem sie DTR abschaltet oder die PPP-Verbindung schließt.
+PEI 4.10.1|Die Anwendung überträgt TNP1-Nachrichten über UDP/IP und PPP auf der seriellen Schnittstelle.
+PEI 4.10.2|Die Anwendung verwendet die festen IP-Adressen für Endgerät und Mobilteil auf der PEI.
+PEI 4.10.3|Die Anwendung nutzt TNP1 im lokalen Modus nur zur Steuerung des Funkgeräts ohne Paketdaten ins Netz.
+PEI 4.10.4|Die Anwendung überträgt im Wide-Modus Paketdaten mit der vom Netz zugeteilten IP-Adresse.
+PEI 4.11|Die Anwendung steuert Mobilitätsverwaltung, Rufsteuerung und SDS des Funkgeräts über das Protokoll TNP1.
+PEI 4.12|Die Anwendung beginnt nach dem Einschalten mit einer einzigen logischen Verbindung im AT-Modus.
+PEI 5.1|Die Anwendung behandelt den PC als DTE und das Funkgerät als DCE an der Bitübertragungsschicht.
+PEI 5.2.1|Die Anwendung nutzt die elektrischen Pegel nach V.28 für die serielle Leitung.
+PEI 5.2.2|Die Anwendung schließt das Funkgerät über einen DB-9- oder RJ45-Stecker an.
+PEI 5.2.3|Die Anwendung stellt die serielle Schnittstelle auf 8 Datenbits, 1 Stoppbit und keine Parität ein.
+PEI 5.2.4|Die Anwendung wählt eine Übertragungsrate bis 115 kbit/s und das Funkgerät erkennt sie automatisch.
+PEI 5.3.1|Die Anwendung nutzt eine leitungsgebundene Verbindung mit hoher Datenrate für Multimediadienste.
+PEI 5.3.2|Die Anwendung verbindet das Funkgerät über USB mit dem PC.
+PEI 5.3.3|Die Anwendung verbindet zwei Geräte direkt über USB On-The-Go ohne PC als Host.
+PEI 5.4.1|Die Anwendung ersetzt das Kabel zur PEI durch eine Funkverbindung.
+PEI 5.4.2|Die Anwendung sichert eine drahtlose PEI-Verbindung gegen Mithören ab.
+PEI 5.4.3|Die Anwendung verbindet sich über Certified Wireless USB mit dem Funkgerät.
+PEI 5.4.4|Die Anwendung koppelt sich über Bluetooth mit dem Funkgerät.
+PEI 6.1|Die Anwendung prüft, welche AT-Befehle als verpflichtend oder optional implementiert gelten.
+PEI 6.2|Die Anwendung beachtet, dass eine Befehlszeile höchstens so lang wie der längste SDS-TL-Befehl sein darf.
+PEI 6.3|Die Anwendung gibt die Länge der SDS-Nutzdaten in Bit an und sendet die Daten nach CR LF als Hexadezimalzeichen.
+PEI 6.3|Die Anwendung kodiert die Nutzdaten einer Kurznachricht als hexadezimale Zeichenkette mit Längenangabe.
+PEI 6.4.1|Die Anwendung liest Syntaxelemente in spitzen Klammern als Platzhalter für Parameter.
+PEI 6.4.2.0|Die Anwendung baut eine Befehlszeile aus Präfix, Befehlsrumpf und Abschlusszeichen auf.
+PEI 6.4.2.1|Die Anwendung beginnt jede Befehlszeile mit AT und wiederholt die letzte Zeile mit A/.
+PEI 6.4.2.2|Die Anwendung schreibt mehrere Befehle in den Rumpf einer Befehlszeile, Leerzeichen werden ignoriert.
+PEI 6.4.2.3|Die Anwendung schließt jede Befehlszeile mit dem Wagenrücklauf CR ab, der im Register S3 eingestellt ist.
+PEI 6.4.2.4|Die Anwendung verkettet erweiterte Befehle mit Semikolon, sofern das Funkgerät dies unterstützt.
+PEI 6.4.2.5|Die Anwendung sendet einen zweizeiligen Befehl, dessen zweite Zeile die Nutzdaten enthält und mit Ctrl-Z endet.
+PEI 6.4.3|Die Anwendung unterscheidet Ausführungs-, Setz-, Lese- und Testbefehle.
+PEI 6.4.3|Die Anwendung fragt mit =? ab, welche Parameterwerte ein Befehl unterstützt.
+PEI 6.4.4|Die Anwendung lässt optionale Parameter leer, behält aber die Kommas für die Reihenfolge bei.
+PEI 6.4.5|Die Anwendung sendet einen erweiterten Lesebefehl mit Fragezeichen, etwa AT+CMD2?.
+PEI 6.4.6.1|Die Anwendung wertet die Antworten des Funkgeräts im Klartext- oder Zahlenformat aus.
+PEI 6.4.6.2|Die Anwendung liest eine Informationsantwort, die nach dem Kopf nur Text enthält.
+PEI 6.4.6.3|Die Anwendung erkennt am Endergebniscode OK oder ERROR, ob ein Befehl angenommen wurde.
+PEI 6.4.6.3|Die Anwendung unterscheidet finale, vorläufige und unaufgeforderte Ergebniscodes.
+PEI 6.4.6.4|Die Anwendung verarbeitet Antworten im Klartextmodus, auch mit Sonderzeichen in Gruppennamen.
+PEI 6.4.6.5|Die Anwendung verarbeitet Antworten im numerischen Modus, bei dem 0 für OK steht.
+PEI 6.4.6.6|Die Anwendung bricht eine laufende Antwort des Funkgeräts durch Senden eines beliebigen Zeichens ab.
+PEI 6.4.6.7|Die Anwendung verarbeitet unaufgeforderte Meldungen, die mitten in einer Befehlsantwort eintreffen.
+PEI 6.4.7|Die Anwendung behandelt die Antwort ERROR oder +CME ERROR bei einem unbekannten Parameter.
+PEI 6.5.1|Die Anwendung baut mit den V.250-Befehlen D und A Rufe auf und nimmt sie an.
+PEI 6.5.1|Die Anwendung legt mit ATH auf.
+PEI 6.5.2|Die Anwendung verfolgt den Fortschritt eines ausgehenden Rufs über die TETRA-Ergebniscodes statt über CONNECT.
+PEI 6.5.3|Die Anwendung wählt eine Teilnehmernummer mit den Ziffern 0 bis 9, Stern, Raute und Plus.
+PEI 6.6|Die Anwendung schaltet mit ATE das Echo der Befehle aus.
+PEI 6.6|Die Anwendung stellt mit ATV das Antwortformat auf Klartext oder Zahlen ein.
+PEI 6.6|Die Anwendung legt mit AT&D fest, wie das Funkgerät auf das Abschalten von DTR reagiert.
+PEI 6.6|Die Anwendung setzt die Einstellungen der Schnittstelle mit ATZ auf die gespeicherten Werte zurück.
+PEI 6.7|Die Anwendung liest Hersteller, Modell und Softwarestand des Funkgeräts mit +GMI, +GMM und +GMR.
+PEI 6.7|Die Anwendung liest die Seriennummer des Funkgeräts aus.
+PEI 6.8|Die Anwendung stellt das Escape-Zeichen im Register S2 ein.
+PEI 6.9|Die Anwendung fragt den Ladezustand des Akkus mit +CBC ab.
+PEI 6.9|Die Anwendung stellt die Echtzeituhr des Funkgeräts mit +CCLK.
+PEI 6.9|Die Anwendung liest die Signalqualität mit +CSQ.
+PEI 6.10|Die Anwendung schaltet mit +WS46 die UDP/IP-Verbindung in den lokalen oder weiten Modus für TNP1.
+PEI 6.10|Die Anwendung wählt mit +WS45 den Protokollstapel auf der PEI-Seite.
+PEI 6.15.1|Die Anwendung baut leitungsvermittelte Sprach- oder Datenrufe auf, nachdem sie den Dienst mit +CTSDC festgelegt hat.
+PEI 6.15.2.1|Die Anwendung erwartet die Meldung +CTCC, wenn das Funkgerät Sprach- oder Datenrufe unterstützt.
+PEI 6.15.2.2|Die Anwendung erkennt an der Meldung +CTCC, dass der Rufaufbau abgeschlossen ist.
+PEI 6.15.2.3|Die Anwendung liest aus +CTCC die Rufinstanz, Simplex-Kennung und den Luftschnittstellendienst.
+PEI 6.15.3.1|Die Anwendung erwartet die Meldung +CTCR beim Abbau eines Rufs.
+PEI 6.15.3.2|Die Anwendung erkennt an +CTCR, dass der Ruf abgebaut ist, etwa nach einem D-RELEASE.
+PEI 6.15.4.1|Die Anwendung verarbeitet die unaufgeforderte Meldung +CTICN für eingehende Rufe.
+PEI 6.15.4.2|Die Anwendung erkennt an +CTICN einen eingehenden Ruf und dessen Fortschritt.
+PEI 6.15.4.3|Die Anwendung liest aus +CTICN die Kennung des Anrufers und den Rufstatus.
+PEI 6.15.5.1|Die Anwendung verarbeitet die Meldung +CTOCP für ausgehende Rufe.
+PEI 6.15.5.2|Die Anwendung verfolgt mit +CTOCP den Fortschritt eines ausgehenden Rufs, etwa das Klingeln beim Gegenüber.
+PEI 6.15.5.3|Die Anwendung liest aus +CTOCP Rufinstanz und Rufstatus.
+PEI 6.15.6.1|Die Anwendung übergibt mit einem Befehl die vollständige Auswahl der Gesprächsgruppen und der gescannten Gruppen.
+PEI 6.15.6.2|Die Anwendung wählt mit +CTGS eine Gesprächsgruppe aus und gibt dazu Gruppentyp und Gruppenkennung an.
+PEI 6.15.6.3|Die Anwendung stellt im Netzbetrieb Gruppen als ausgewählt oder gescannt ein.
+PEI 6.15.6.4|Die Anwendung liest mit AT+CTGS? die eingestellten Gruppen aus.
+PEI 6.15.6.5|Die Anwendung wertet die Liste der aktiven Gruppen in der Antwort auf +CTGS aus.
+PEI 6.15.6.6|Die Anwendung fragt mit AT+CTGS=? die unterstützten Gruppentypen ab.
+PEI 6.15.6.7|Die Anwendung liest aus der Testantwort von +CTGS die unterstützten Gruppenkennungen.
+PEI 6.15.8.1|Die Anwendung nutzt den Befehl +CTXD, wenn das Funkgerät halbduplexe Sprachrufe unterstützt.
+PEI 6.15.8.2|Die Anwendung fordert mit +CTXD und der Rufinstanz das Senderecht im laufenden Ruf an.
+PEI 6.15.8.3|Die Anwendung fordert im Gruppenruf das Senderecht an, entsprechend einer U-TX DEMAND im Netz.
+PEI 6.15.8.4|Die Anwendung fragt mit AT+CTXD=? ab, ob die Sendeanforderung unterstützt wird.
+PEI 6.15.8.5|Die Anwendung liest die unterstützten Prioritäten der Sendeanforderung aus der Testantwort.
+PEI 6.15.9.1|Die Anwendung nutzt +CUTXC in halbduplexen Rufen.
+PEI 6.15.9.2|Die Anwendung gibt nach dem Sprechen mit +CUTXC das Senderecht für die Rufinstanz zurück.
+PEI 6.15.9.3|Die Anwendung meldet das Loslassen der Sprechtaste, entsprechend einer U-TX CEASED.
+PEI 6.15.10.1|Die Anwendung erkennt an +CTXG, dass der Rufaufbau beendet ist und die Gesprächsphase beginnt.
+PEI 6.15.10.2|Die Anwendung erkennt an +CTXG, dass ihr das Senderecht erteilt wurde.
+PEI 6.15.10.3|Die Anwendung liest aus +CTXG, ob gesendet werden darf und ob eine Sendeanforderung erlaubt ist.
+PEI 6.15.11.1|Die Anwendung verarbeitet die Meldung +CDTXC im halbduplexen Ruf.
+PEI 6.15.11.2|Die Anwendung erkennt an +CDTXC, dass der sprechende Teilnehmer aufgehört hat zu senden.
+PEI 6.15.12.1|Die Anwendung verarbeitet die Meldung +CTXN.
+PEI 6.15.12.2|Die Anwendung erkennt an +CTXN, dass ein unterbrochener Sprechbeitrag fortgesetzt werden darf.
+PEI 6.15.13.1|Die Anwendung verarbeitet die Meldung +CTXI.
+PEI 6.15.13.2|Die Anwendung erkennt an +CTXI, dass ihr das Senderecht entzogen wurde.
+PEI 6.15.13.3|Die Anwendung liest aus +CTXI den neuen Zustand des Senderechts.
+PEI 6.15.14.1|Die Anwendung verarbeitet die Meldung +CTXW.
+PEI 6.15.14.2|Die Anwendung erkennt an +CTXW, dass der Ruf unterbrochen wird und sie warten muss.
+PEI 6.15.15.1|Die Anwendung meldet mit dem optionalen Befehl +CTKST den Zustand einer Taste.
+PEI 6.15.15.3|Die Anwendung meldet dem Funkgerät den Zustand eines externen Schalters, etwa einer Fußtaste.
+PEI 6.18.1|Die Anwendung bricht den Aufbau eines ausgehenden Rufs ab, wenn ein Schritt mit Fehler beantwortet wird.
+PEI 6.18.2|Die Anwendung baut einen Sprachruf auf, indem sie zuerst mit +CTSDC den Dienst festlegt und dann mit ATD wählt.
+PEI 6.18.3|Die Anwendung baut einen Datenruf auf, indem sie mit +CTSDC die Datenparameter setzt und dann wählt.
+PEI 6.18.4.1|Die Anwendung entscheidet, ob sie eine Kurznachricht direkt oder über den Nachrichtenspeicher sendet.
+PEI 6.18.4.2|Die Anwendung schreibt eine Kurznachricht mit +CMGW in den Speicher und sendet sie später.
+PEI 6.18.4.3|Die Anwendung sendet eine Kurznachricht direkt mit +CMGS, nachdem der SDS-Dienst gewählt wurde.
+PEI 6.19.1|Die Anwendung wird über eine unaufgeforderte Meldung über eingehende Rufe informiert.
+PEI 6.19.2|Die Anwendung nimmt einen eingehenden Sprachruf an, nachdem sie +CTICN erhalten hat.
+PEI 6.19.3|Die Anwendung nimmt einen eingehenden Datenruf an, den +CTICN gemeldet hat.
+PEI 6.19.4.1|Die Anwendung liest nach der Meldung +CMTI eine neu gespeicherte Kurznachricht aus dem Speicher.
+PEI 6.19.4.2|Die Anwendung empfängt eine Kurznachricht direkt über +CTSDSR und bestätigt SDS-TL-Nachrichten.
+PEI 6.20|Die Anwendung signalisiert während eines Rufs über die Datenleitungen und beendet ihn darüber.
+PEI 6.21.1|Die Anwendung baut Rufe und Paketdatensitzungen je nach Art und auslösender Seite unterschiedlich ab.
+PEI 6.21.2|Die Anwendung beendet einen Sprachruf mit dem Befehl ATH.
+PEI 6.21.2|Die Anwendung beendet einen Datenruf durch Abschalten von DTR.
+PEI 6.21.3|Die Anwendung erkennt, dass das Netz oder die Gegenseite den Ruf beendet hat.
+PEI 6.22.0|Die Anwendung nutzt optional die Befehle der MEX-Schicht für Paketdaten mit Dienstgüte.
+PEI 6.22.1.1|Die Anwendung fragt ab, ob für eine MEX-Kennung Vorrangstufen unterstützt werden.
+PEI 6.22.1.2|Die Anwendung sendet +CTMCAP mit der MEX-Kennung.
+PEI 6.22.1.3|Die Anwendung liest aus der Antwort auf +CTMCAP die MEX-Fähigkeit.
+PEI 6.22.2.1|Die Anwendung baut einen PDP-Kontext mit festgelegter Dienstgüte über eine MEX-Kennung auf.
+PEI 6.22.2.2|Die Anwendung sendet +CTMCON mit MEX-Kennung, Filter und Dienstgüteklassen für Hin- und Rückrichtung.
+PEI 6.22.2.3|Die Anwendung liest aus der Antwort auf +CTMCON, ob der Verbindungsaufbau gelang, und die MTU.
+PEI 6.22.3.1|Die Anwendung beendet einen PDP-Kontext.
+PEI 6.22.3.2|Die Anwendung beendet mit +CTMEND den Paketdatenkontext einer MEX-Kennung.
+PEI 6.22.3.3|Die Anwendung erkennt an einer unaufgeforderten +CTMEND-Meldung, dass das Funkgerät den Kontext beendet.
+PEI 6.22.4.1|Die Anwendung fordert eine neue MEX-Kennung für einen Paketdatenkontext an.
+PEI 6.22.4.2|Die Anwendung sendet +CTMHDL mit Kennung 0, um eine neue MEX-Kennung zu erhalten.
+PEI 6.22.4.3|Die Anwendung erkennt am Wert 255, dass keine MEX-Kennung vergeben werden konnte.
+PEI 6.22.5.1|Die Anwendung ändert die Dienstgüte eines bestehenden PDP-Kontexts.
+PEI 6.22.5.2|Die Anwendung sendet +CTMMOD mit neuem Filter und neuen Dienstgüteklassen.
+PEI 6.22.5.3|Die Anwendung liest aus der Antwort auf +CTMMOD, ob die Änderung angenommen wurde.
+PEI 6.22.5.4|Die Anwendung verarbeitet eine unaufgeforderte +CTMMOD-Meldung über geänderte Dienstgüte.
+PEI 6.22.6.1|Die Anwendung legt einen Satz Dienstgüteparameter für eine MEX-Kennung fest.
+PEI 6.22.6.2|Die Anwendung setzt mit +CTMQC Dienstgüteklasse, Vorrang und Datenpriorität.
+PEI 6.22.6.3|Die Anwendung liest die aktuellen Dienstgüteeinstellungen einer MEX-Kennung.
+PEI 6.22.7.1|Die Anwendung fordert über eine schnelle Verbindung eine weitere logische PEI-Verbindung an.
+PEI 6.22.7.2|Die Anwendung sendet +CTPCON und legt fest, ob Antworten auch an die ursprüngliche Verbindung gehen.
+PEI 6.22.7.3|Die Anwendung liest Geräteadresse und Endpunktadresse der neuen logischen Verbindung.
+PEI 6.22.8.1|Die Anwendung stellt den SNDCP-Zeitgeber CONTEXT_READY ein.
+PEI 6.22.8.2|Die Anwendung wählt für eine MEX-Kennung die Echtzeit-Datenklasse.
+PEI 6.22.8.3|Die Anwendung legt fest, welche Pakete bei Überlast zuerst verworfen werden.
+PEI 6.22.8.4|Die Anwendung setzt die Datenpriorität für die Reihenfolge der Übertragung.
+PEI 6.22.8.5|Die Anwendung handelt die Datenkompression V.42bis auf der SNDCP-Ebene aus.
+PEI 6.22.8.6|Die Anwendung gibt an, wie viel Verzögerung ein Datenstrom verträgt.
+PEI 6.22.8.7|Die Anwendung erhält die Geräteadresse der neu angelegten logischen Verbindung.
+PEI 6.22.8.8|Die Anwendung erhält die vom Funkgerät vergebene Endpunktadresse.
+PEI 6.22.8.9|Die Anwendung begrenzt die Größe eines IP-Pakets auf die maximale Übertragungseinheit.
+PEI 6.22.8.10|Die Anwendung gibt den mittleren Durchsatz bei aktivem Kontext an.
+PEI 6.22.8.11|Die Anwendung gibt den über die Lebensdauer des Kontexts gemittelten Durchsatz an.
+PEI 6.22.8.12|Die Anwendung erkennt, ob MEX-Vorrangstufen unterstützt werden.
+PEI 6.22.8.13|Die Anwendung wertet den Grund für einen abgelehnten MEX-Verbindungsaufbau aus.
+PEI 6.22.8.14|Die Anwendung wertet aus, ob der MEX-Verbindungsaufbau erfolgreich war oder die Dienstgüte geändert wurde.
+PEI 6.22.8.16|Die Anwendung setzt die MEX-Datenpriorität zwischen 0 und 7.
+PEI 6.22.8.17|Die Anwendung gibt an, ob alle NSAPIs oder nur ein Kontext deaktiviert werden.
+PEI 6.22.8.18|Die Anwendung nutzt Bit 5 des DSCP-Felds zur vorübergehenden Erhöhung der Paketpriorität.
+PEI 6.22.8.19|Die Anwendung lässt Bit 5 des DSCP-Felds vor dem Senden zurücksetzen.
+PEI 6.22.8.20|Die Anwendung legt einen Bereich von TCP- oder UDP-Ports fest, für den eine Dienstgüte gilt.
+PEI 6.22.8.21|Die Anwendung ersetzt einen bestehenden Dienstgütefilter oder fügt einen neuen hinzu.
+PEI 6.22.8.22|Die Anwendung filtert nur UDP- oder nur TCP-Pakete.
+PEI 6.22.8.23|Die Anwendung verwendet eine MEX-Kennung zwischen 1 und 254 für eine Verbindung.
+PEI 6.22.8.24|Die Anwendung umgeht MEX und leitet Daten direkt an SNDCP.
+PEI 6.22.8.25|Die Anwendung wertet den Grund für eine abgelehnte Änderung der Dienstgüte aus.
+PEI 6.22.8.26|Die Anwendung wertet das Ergebnis einer Änderungsanfrage der Dienstgüte aus.
+PEI 6.22.8.27|Die Anwendung pausiert den Zeitplan einer NSAPI.
+PEI 6.22.8.28|Die Anwendung gibt die IPv4-Adresse eines primären PDP-Kontexts in Punktschreibweise an.
+PEI 6.22.8.29|Die Anwendung fordert eine dynamische IPv4-Adresse an.
+PEI 6.22.8.30|Die Anwendung setzt die höchste zulässige PDU-Priorität.
+PEI 6.22.8.31|Die Anwendung legt fest, wie häufig Pakete einer MEX-Kennung gesendet werden.
+PEI 6.22.8.32|Die Anwendung liest den Rang der Vorrangstufe in Prozent.
+PEI 6.22.8.33|Die Anwendung erkennt, ob Vorrangstufen unterstützt werden.
+PEI 6.22.8.34|Die Anwendung gibt die IP-Adresse der Gegenstelle an, für die eine Dienstgüte gilt.
+PEI 6.22.8.35|Die Anwendung setzt die vollständige Dienstgüte aus Vorrang, Priorität und Wichtigkeit zusammen.
+PEI 6.22.8.36|Die Anwendung wählt eine vordefinierte Dienstgüteklasse über einen Index.
+PEI 6.22.8.37|Die Anwendung sperrt einen Eintrag der Dienstgüteklassen gegen Änderungen.
+PEI 6.22.8.38|Die Anwendung begrenzt die nutzbaren Dienstgüteklassen in Abwärtsrichtung.
+PEI 6.22.8.39|Die Anwendung begrenzt die nutzbaren Dienstgüteklassen in Aufwärtsrichtung.
+PEI 6.22.8.40|Die Anwendung setzt den Dienstgütefilter aus Filtertyp, Filter und Transaktionsart zusammen.
+PEI 6.22.8.41|Die Anwendung legt fest, ob ein Filter für die Aufwärts- oder Abwärtsrichtung gilt.
+PEI 6.22.8.42|Die Anwendung fordert einen minimalen Spitzendurchsatz für einen PDP-Kontext an.
+PEI 6.22.8.43|Die Anwendung richtet einen PDP-Kontext für Mobile IPv4 ein.
+PEI 6.22.8.44|Die Anwendung gibt im Bypass-Modus die NSAPI direkt an.
+PEI 6.22.8.45|Die Anwendung setzt im Bypass-Modus die Datenpriorität einer NSAPI.
+PEI 6.22.8.46|Die Anwendung handelt Durchsatz, Datenklasse und Verzögerung einer NSAPI aus.
+PEI 6.22.8.47|Die Anwendung handelt die Van-Jacobson-Kompression der TCP/IP-Köpfe aus.
+PEI 6.22.8.48|Die Anwendung erkennt, ob eine neue logische Verbindung angelegt wurde.
+PEI 6.22.8.49|Die Anwendung setzt die PDU-Priorität für SNDCP.
+PEI 6.22.8.50|Die Anwendung begrenzt die PDU-Priorität nach oben.
+PEI 6.22.8.51|Die Anwendung verlangt eine bestätigte Übertragung mit Prüfsumme für hohe Zuverlässigkeit.
+PEI 6.22.8.52|Die Anwendung erkennt, ob ein Sendezeitplan verfügbar, aufgehoben oder ausgesetzt ist.
+PEI 6.22.8.53|Die Anwendung fordert eine geplante Dienstgüte mit festem Wiederholungsabstand der Sendeschlitze an.
+PEI 6.22.8.54|Die Anwendung legt fest, wie viele Pakete in einem geplanten Zeitschlitz gesendet werden.
+PEI 6.22.8.55|Die Anwendung begrenzt die Paketgröße in einem geplanten Zeitschlitz.
+PEI 6.22.8.56|Die Anwendung stellt den Abstand der geplanten Zeitschlitze in Schlitzdauern ein.
+PEI 6.22.8.57|Die Anwendung gibt an, welche zeitliche Abweichung einer geplanten Übertragung zulässig ist.
+PEI 6.22.8.58|Die Anwendung legt fest, ob Antworten der neuen logischen Verbindung auch an die ursprüngliche gehen.
+PEI 7.1|Die Anwendung greift über TNP1 auf Rufsteuerung und Mobilitätsverwaltung des Funkgeräts zu.
+PEI 7.2|Die Anwendung fragt über TNP1 die SDS-TL-Fähigkeiten des Funkgeräts ab.
+PEI 7.3|Die Anwendung öffnet und schließt die Verbindung zwischen den TNP1-Instanzen.
+PEI 7.4.1|Die Anwendung fordert über TNP1 Informationen über die Fähigkeiten des Funkgeräts an.
+PEI 7.4.2|Die Anwendung fragt über TNP1 die SDS-TL-Fähigkeiten ab.
+PEI 7.4.3|Die Anwendung fragt über TNP1 Hersteller und Modell des Funkgeräts ab.
+PEI 7.4.4|Die Anwendung fragt über TNP1 die Funkkennungen des Geräts ab.
+PEI 7.4.5|Die Anwendung erhält über TNP1-REPORT Meldungen über Fehler in TNP1 und der Sicherungsschicht.
+PEI 7.4.6|Die Anwendung sendet über TNP1-SERVICE ACCESS eine TNP1-PDU an die Gegenstelle.
+PEI 7.4.7.1|Die Anwendung legt mit TNP1-Dienstprofilen fest, welche Dienste Endgerät und Funkgerät gleichzeitig bedienen.
+PEI 7.4.7.2|Die Anwendung setzt über TNP1 das Dienstprofil für den SDS-Zugriff.
+PEI 7.4.7.3|Die Anwendung setzt über TNP1 das Dienstprofil für die Rufsteuerung.
+PEI 7.4.7.4|Die Anwendung setzt über TNP1 das Dienstprofil für die Mobilitätsverwaltung.
+PEI 7.4.7.5|Die Anwendung setzt über TNP1 das Dienstprofil für SDS-TL.
+PEI 7.4.8|Die Anwendung fragt über TNP1 den Betriebszustand des Funkgeräts ab.
+PEI 7.4.9|Die Anwendung überträgt leitungsvermittelte Nutzdaten über TNP1-UNITDATA.
+PEI 7.4.10|Die Anwendung ordnet TNP1-PDUs den Dienstprimitiven des Funkgeräts zu.
+PEI 7.5|Die Anwendung verwendet die Parameter der TNP1-Primitive wie Ursache und PDU-Parameter.
+PEI 7.6|Die Anwendung beachtet die Zustände CLOSED, IDLE und aktiv am TNP1A-Zugangspunkt.
+PEI 7.7|Die Anwendung beachtet die Zustände CLOSED und IDLE am TNP1B-Zugangspunkt.
+PEI 8.1.1|Die Anwendung kann TNP1 nutzen, sobald die IP-Verbindung zum Funkgerät besteht.
+PEI 8.1.2|Die Anwendung erkennt an TNP1-CLOSE, dass die IP-Verbindung getrennt wurde.
+PEI 8.1.3|Die Anwendung verarbeitet TNP1-REPORT-Meldungen über ungewöhnliche Ereignisse.
+PEI 8.1.4|Die Anwendung fragt mit einer TNP1-IDENTIFICATION-Anfrage die Kennung des Funkgeräts ab.
+PEI 8.1.5|Die Anwendung fragt mit einer TNP1-CAPABILITY-Anfrage die Fähigkeiten ab.
+PEI 8.1.6|Die Anwendung fragt mit einer TNP1-STATE-Anfrage den aktuellen Zustand ab.
+PEI 8.1.7|Die Anwendung liest oder setzt über TNP1 ein Dienstprofil.
+PEI 8.1.8|Die Anwendung greift mit TNP1-SERVICE ACCESS auf Ruf- und Mobilitätsdienste zu.
+PEI 8.1.9|Die Anwendung überträgt Datenrufe über TNP1 mit TEMAC-UNITDATA und steuert den Fluss.
+PEI 8.1.10|Die Anwendung fordert über TNP1 eine weitere logische PEI-Verbindung an.
+PEI 8.3.1|Die Anwendung richtet TNP1-PDUs an Bytegrenzen aus.
+PEI 8.3.2|Die Anwendung kodiert ein TNP1-Element vom Typ 1 mit fester Länge.
+PEI 8.3.3|Die Anwendung kodiert ein TNP1-Element vom Typ 2 mit Anwesenheitsbit.
+PEI 8.3.4|Die Anwendung kodiert ein TNP1-Element vom Typ 3 mit M-Bit, Kennung und Längenangabe.
+PEI 8.3.5|Die Anwendung kodiert beispielhaft eine TECC-MODIFY-IND-PDU.
+PEI 8.4.1|Die Anwendung nutzt die TNP1-PDUs, die den Primitiven von Rufsteuerung und SDS entsprechen.
+PEI 8.4.2.1|Die Anwendung erhält mit TECC-ALERT IND die Meldung, dass beim Gerufenen geklingelt wird.
+PEI 8.4.2.2|Die Anwendung erhält mit TECC-COMPLETE CON die Bestätigung des Rufabschlusses.
+PEI 8.4.2.3|Die Anwendung erhält mit TECC-COMPLETE IND die Meldung, dass der Ruf vollständig aufgebaut ist.
+PEI 8.4.2.4|Die Anwendung sendet TECC-COMPLETE REQ, um einen eingehenden Ruf anzunehmen.
+PEI 8.4.2.5|Die Anwendung empfängt DTMF-Ziffern mit TECC-DTMF IND.
+PEI 8.4.2.6|Die Anwendung sendet DTMF-Ziffern mit TECC-DTMF REQ.
+PEI 8.4.2.7|Die Anwendung erhält mit TECC-MODIFY IND die Änderung eines laufenden Rufs.
+PEI 8.4.2.8|Die Anwendung ändert mit TECC-MODIFY REQ den Dienst eines laufenden Rufs.
+PEI 8.4.2.9|Die Anwendung erhält Hinweise zum Ruf mit TECC-NOTIFY IND.
+PEI 8.4.2.10|Die Anwendung erhält mit TECC-PROCEED IND die Meldung, dass das Netz den Ruf bearbeitet.
+PEI 8.4.2.11|Die Anwendung erhält mit TECC-RELEASE CON die Bestätigung des Rufabbaus.
+PEI 8.4.2.12|Die Anwendung erhält mit TECC-RELEASE IND die Meldung, dass der Ruf abgebaut wurde.
+PEI 8.4.2.13|Die Anwendung beendet einen Ruf über TNP1 mit TECC-RELEASE REQ.
+PEI 8.4.2.14|Die Anwendung erhält mit TECC-SETUP CON die Bestätigung des Rufaufbaus.
+PEI 8.4.2.15|Die Anwendung erhält mit TECC-SETUP IND einen eingehenden Ruf über TNP1.
+PEI 8.4.2.16|Die Anwendung baut über TNP1 mit TECC-SETUP REQ einen Ruf auf.
+PEI 8.4.2.17|Die Anwendung beantwortet einen eingehenden Ruf mit TECC-SETUP RES.
+PEI 8.4.2.18|Die Anwendung erhält mit TECC-TX CON die Bestätigung einer Sendeanforderung.
+PEI 8.4.2.19|Die Anwendung erhält mit TECC-TX IND Änderungen des Senderechts.
+PEI 8.4.2.20|Die Anwendung fordert über TNP1 mit TECC-TX REQ das Senderecht an.
+PEI 8.4.3.1|Die Anwendung begrenzt mit TEMAC-FLOW CONTROL die Datenrate eines Datenrufs.
+PEI 8.4.3.2|Die Anwendung überträgt Daten eines Datenrufs mit TEMAC-UNITDATA.
+PEI 8.4.4.1|Die Anwendung überlässt die Registrierung im Netz dem Funkgerät.
+PEI 8.4.4.2|Die Anwendung erhält die Bestätigung, dass Gruppenkennungen angemeldet oder abgemeldet wurden.
+PEI 8.4.4.3|Die Anwendung erhält die Meldung, dass das Netz Gruppenkennungen zugewiesen oder entfernt hat.
+PEI 8.4.4.4|Die Anwendung meldet über TNP1 Gruppenkennungen an oder ab.
+PEI 8.4.4.5|Die Anwendung erhält die Meldung, dass das Funkgerät vom Netz gesperrt wurde.
+PEI 8.4.4.6|Die Anwendung meldet das Funkgerät über TNP1 vom Netz ab.
+PEI 8.4.4.7|Die Anwendung erhält die Meldung, dass das Funkgerät wieder freigeschaltet wurde.
+PEI 8.4.4.8|Die Anwendung erhält die Bestätigung des Energiesparmodus.
+PEI 8.4.4.9|Die Anwendung erhält eine Meldung zum Energiesparmodus.
+PEI 8.4.4.10|Die Anwendung fordert über TNP1 einen Energiesparmodus an.
+PEI 8.4.4.11|Die Anwendung erhält mit TEMM-REPORT IND Meldungen der Mobilitätsverwaltung.
+PEI 8.4.4.12|Die Anwendung erhält die Bestätigung der Registrierung im Netz.
+PEI 8.4.4.13|Die Anwendung erhält die Meldung, dass sich das Funkgerät im Netz registriert hat.
+PEI 8.4.4.14|Die Anwendung fordert über TNP1 die Registrierung im Netz an.
+PEI 8.4.4.15|Die Anwendung erhält mit TEMM-SERVICE IND den Dienststatus des Funkgeräts.
+PEI 8.4.4.16|Die Anwendung fragt über TNP1 den Dienststatus ab.
+PEI 8.4.4.17|Die Anwendung erhält eine Statusmeldung der Mobilitätsverwaltung.
+PEI 8.4.4.18|Die Anwendung erhält die Bestätigung einer Statusanfrage der Mobilitätsverwaltung.
+PEI 8.4.4.19|Die Anwendung fragt den Status der Mobilitätsverwaltung ab.
+PEI 8.4.5.1|Die Anwendung erhält die Antwort mit den Fähigkeiten des Funkgeräts.
+PEI 8.4.5.2|Die Anwendung erhält die Antwort mit den SDS-TL-Fähigkeiten.
+PEI 8.4.5.3|Die Anwendung fragt mit einer TNP1-PDU die Fähigkeiten des Funkgeräts ab.
+PEI 8.4.5.4|Die Anwendung fragt mit einer TNP1-PDU die SDS-TL-Fähigkeiten ab.
+PEI 8.4.5.5|Die Anwendung erhält über TNP1 die Funkkennungen des Geräts.
+PEI 8.4.5.6|Die Anwendung fordert über TNP1 die Funkkennungen an.
+PEI 8.4.5.7|Die Anwendung stellt über TNP1 die Lautstärke des Funkgeräts ein.
+PEI 8.4.5.8|Die Anwendung schaltet über TNP1 Lautsprecher und Mikrofon.
+PEI 8.4.5.9|Die Anwendung erhält über TNP1 die Systeminformationen der Funkzelle.
+PEI 8.4.5.10|Die Anwendung fordert über TNP1 die Systeminformationen an.
+PEI 8.4.5.11|Die Anwendung erhält über TNP1 Hersteller und Modell.
+PEI 8.4.5.12|Die Anwendung fragt über TNP1 Hersteller und Modell ab.
+PEI 8.4.5.13.1|Die Anwendung verwaltet über TNP1 den Nachrichtenspeicher mit 255 Einträgen.
+PEI 8.4.5.13.2|Die Anwendung löscht über TNP1 eine Liste von Nachrichten im Speicher.
+PEI 8.4.5.13.3|Die Anwendung erhält eine Fehlermeldung zum Nachrichtenspeicher.
+PEI 8.4.5.13.4|Die Anwendung erhält über TNP1 eine Nachricht aus dem Speicher.
+PEI 8.4.5.13.5|Die Anwendung fordert über TNP1 eine Nachricht aus dem Speicher an.
+PEI 8.4.5.13.6|Die Anwendung sucht über TNP1 Nachrichten im Speicher nach Schlüsseln.
+PEI 8.4.5.13.7|Die Anwendung erhält über TNP1 die Liste der gelöschten oder gefundenen Nachrichten.
+PEI 8.4.5.13.8|Die Anwendung erhält eine Meldung, dass der Nachrichtenspeicher voll ist.
+PEI 8.4.5.14|Die Anwendung erhält über TNP1 die Einstellungen eines Dienstprofils.
+PEI 8.4.5.15|Die Anwendung fragt über TNP1 die Einstellungen eines Dienstprofils ab.
+PEI 8.4.5.16|Die Anwendung setzt über TNP1 ein Dienstprofil.
+PEI 8.4.5.17|Die Anwendung erhält über TNP1 den Betriebszustand.
+PEI 8.4.5.18|Die Anwendung fragt über TNP1 den Betriebszustand ab.
+PEI 8.4.5.19|Die Anwendung meldet über TNP1 einen Fehler an die Gegenseite.
+PEI 8.4.5.20|Die Anwendung fordert über TNP1 eine neue logische Verbindung an.
+PEI 8.4.5.21|Die Anwendung erhält die Bestätigung der neuen logischen Verbindung.
+PEI 8.4.5.22|Die Anwendung fragt über TNP1 den Modus für funksensible Bereiche ab.
+PEI 8.4.5.23|Die Anwendung erhält über TNP1 den Modus für funksensible Bereiche.
+PEI 8.4.5.24|Die Anwendung setzt über TNP1 den Modus für funksensible Bereiche.
+PEI 8.4.6.1|Die Anwendung überträgt Kurznachrichten über die SDS-PDUs von TNP1.
+PEI 8.4.6.2|Die Anwendung erhält über TNP1 einen Bericht zu einer gesendeten Kurznachricht.
+PEI 8.4.6.3|Die Anwendung empfängt über TNP1 eine Statusnachricht.
+PEI 8.4.6.4|Die Anwendung sendet über TNP1 eine Statusnachricht.
+PEI 8.4.6.5|Die Anwendung empfängt über TNP1 eine Kurznachricht.
+PEI 8.4.6.6|Die Anwendung sendet über TNP1 eine Kurznachricht.
+PEI 8.4.7.1|Die Anwendung erhält über TNP1 eine SDS-TL-Quittung.
+PEI 8.4.7.2|Die Anwendung sendet über TNP1 eine SDS-TL-Quittung.
+PEI 8.4.7.3|Die Anwendung erhält über TNP1 einen SDS-TL-Zustellbericht.
+PEI 8.4.7.4|Die Anwendung sendet über TNP1 einen SDS-TL-Bericht.
+PEI 8.4.7.5|Die Anwendung empfängt über TNP1 eine SDS-TL-Übertragung mit Protokollkennung.
+PEI 8.4.7.6|Die Anwendung sendet über TNP1 eine SDS-TL-Nachricht mit Zustellbericht-Anforderung.
+PEI 8.4.7.7|Die Anwendung erhält über TNP1 den Bericht der SDS-Schicht zu einer SDS-TL-Nachricht.
+PEI 8.4.7.8|Die Anwendung empfängt über TNP1 SDS-TL-Daten ohne Quittung.
+PEI 8.4.7.9|Die Anwendung sendet über TNP1 SDS-TL-Daten ohne Quittung.
+PEI 8.4.8.1|Die Anwendung erhält über TNP1 die Bestätigung eines Zusatzdienstes.
+PEI 8.4.8.2|Die Anwendung erhält über TNP1 eine Meldung zu einem Zusatzdienst.
+PEI 8.4.8.3|Die Anwendung fordert über TNP1 einen Zusatzdienst an.
+PEI 8.4.8.4|Die Anwendung beantwortet über TNP1 eine Anfrage zu einem Zusatzdienst.
+PEI 8.4.9.1|Die Anwendung fragt über TNP1 die MEX-Fähigkeiten ab.
+PEI 8.4.9.2|Die Anwendung erhält über TNP1 die MEX-Fähigkeiten.
+PEI 8.4.9.3|Die Anwendung baut über TNP1 eine MEX-Verbindung auf.
+PEI 8.4.9.4|Die Anwendung erhält die Bestätigung des MEX-Verbindungsaufbaus.
+PEI 8.4.9.5|Die Anwendung sendet Paketdaten über TNP1 im Bypass-Modus direkt an SNDCP.
+PEI 8.4.9.6|Die Anwendung empfängt Paketdaten über TNP1 im Bypass-Modus.
+PEI 8.4.9.7|Die Anwendung erhält über TNP1 einen Zustellbericht für Paketdaten.
+PEI 8.4.9.8|Die Anwendung beendet über TNP1 eine MEX-Verbindung.
+PEI 8.4.9.9|Die Anwendung erhält die Bestätigung, dass die MEX-Verbindung beendet wurde.
+PEI 8.4.9.10|Die Anwendung erhält die Meldung, dass das Funkgerät die MEX-Verbindung beendet hat.
+PEI 8.4.9.11|Die Anwendung fordert über TNP1 eine MEX-Kennung an.
+PEI 8.4.9.12|Die Anwendung erhält über TNP1 die vergebene MEX-Kennung.
+PEI 8.4.9.13|Die Anwendung ändert über TNP1 die Dienstgüte einer MEX-Verbindung.
+PEI 8.4.9.14|Die Anwendung erhält die Bestätigung der geänderten Dienstgüte.
+PEI 8.4.9.15|Die Anwendung erhält die Meldung über eine geänderte Dienstgüte.
+PEI 8.4.9.16|Die Anwendung setzt über TNP1 eine Dienstgüteklasse.
+PEI 8.4.9.17|Die Anwendung erhält über TNP1 die Bestätigung der Dienstgüteklasse.
+PEI 8.5.1|Die Anwendung kodiert ein Informationselement je nach PDU als Typ 1, 2 oder 3.
+PEI 8.5.2|Die Anwendung setzt die Zugriffspriorität einer Dienstanforderung.
+PEI 8.5.3|Die Anwendung fordert für eine Nachricht eine Quittung an.
+PEI 8.5.4|Die Anwendung gibt die Adresserweiterung mit Ländercode und Netzcode einer TSI an.
+PEI 8.5.5|Die Anwendung legt mit der Bereichsauswahl fest, in welchem Gebiet ein Ruf verteilt wird.
+PEI 8.5.6|Die Anwendung wertet den Status einer Anmeldung von Gruppenkennungen aus.
+PEI 8.5.7|Die Anwendung gibt den gewünschten Grunddienst eines Rufs an, etwa Sprache oder Daten.
+PEI 8.5.8|Die Anwendung liest den Ladezustand des Akkus über TNP1.
+PEI 8.5.9|Die Anwendung liest die Bitfehlerrate auf der Luftschnittstelle.
+PEI 8.5.10|Die Anwendung gibt die Einzelheiten des Grunddienstes an.
+PEI 8.5.11|Die Anwendung erkennt, dass zwei Rufe zusammengelegt wurden.
+PEI 8.5.12|Die Anwendung unterscheidet gleichzeitige Rufe über die Rufkennung.
+PEI 8.5.13|Die Anwendung gibt die Adresserweiterung des Gerufenen an.
+PEI 8.5.14|Die Anwendung gibt die Art der eigenen Adresse des Gerufenen an.
+PEI 8.5.15|Die Anwendung ruft einen Teilnehmer über eine Kurzwahlnummer an.
+PEI 8.5.16|Die Anwendung gibt die kurze Teilnehmerkennung SSI des Gerufenen an.
+PEI 8.5.17|Die Anwendung gibt an, welche Adressart für den Gerufenen folgt.
+PEI 8.5.18|Die Anwendung liest die Adresserweiterung des Anrufers.
+PEI 8.5.19|Die Anwendung liest die kurze Teilnehmerkennung SSI des Anrufers.
+PEI 8.5.20|Die Anwendung erkennt, welche Adressart für den Anrufer folgt.
+PEI 8.5.21|Die Anwendung erkennt, ob sie einen Gruppenruf beenden darf.
+PEI 8.5.22|Die Anwendung setzt die Rufpriorität.
+PEI 8.5.23|Die Anwendung erkennt, dass ihr Ruf in eine Warteschlange gestellt wurde.
+PEI 8.5.24|Die Anwendung wertet den Rufstatus aus.
+PEI 8.5.25|Die Anwendung setzt die maximale Rufdauer über den Zeitgeber T310.
+PEI 8.5.26|Die Anwendung setzt die maximale Dauer des Rufaufbaus.
+PEI 8.5.27|Die Anwendung legt im Rufsteuerungsprofil fest, wie Signalisierung weitergeleitet wird.
+PEI 8.5.28|Die Anwendung liest die leitungsvermittelten Fähigkeiten des Funkgeräts.
+PEI 8.5.29|Die Anwendung überträgt Nutzdaten eines Datenrufs im Informationselement.
+PEI 8.5.30|Die Anwendung gibt die Nutzungsklasse eines Rufs an.
+PEI 8.5.31|Die Anwendung unterdrückt die Anzeige der eigenen Kennung beim Gerufenen.
+PEI 8.5.32|Die Anwendung kodiert den Zeitgeber CONTEXT_READY in einer TNP1-PDU.
+PEI 8.5.33|Die Anwendung kodiert die Datenklasse in einer TNP1-PDU.
+PEI 8.5.34|Die Anwendung kodiert die Datenkennung in einer TNP1-PDU.
+PEI 8.5.35|Die Anwendung kodiert die Datenwichtigkeit in einer TNP1-PDU.
+PEI 8.5.36|Die Anwendung kodiert die Datenpriorität in einer TNP1-PDU.
+PEI 8.5.37|Die Anwendung kodiert die Datenkompression in einer TNP1-PDU.
+PEI 8.5.38|Die Anwendung kodiert die Verzögerungsklasse in einer TNP1-PDU.
+PEI 8.5.39|Die Anwendung fordert über TNP1 einen Zustellbericht für eine Kurznachricht an.
+PEI 8.5.40|Die Anwendung wertet den Zustellstatus einer Kurznachricht aus.
+PEI 8.5.41|Die Anwendung kodiert die Geräteadresse einer logischen Verbindung.
+PEI 8.5.42|Die Anwendung erkennt über TNP1, ob das Funkgerät im Direktmodus arbeitet.
+PEI 8.5.43|Die Anwendung gibt die Art des Rufabbaus an.
+PEI 8.5.44|Die Anwendung wertet das Ergebnis einer DTMF-Übertragung aus.
+PEI 8.5.45|Die Anwendung liest den Grund für den Abbau eines Rufs.
+PEI 8.5.46|Die Anwendung wertet den Status eines Rufabbaus aus.
+PEI 8.5.47|Die Anwendung überträgt bis zu 255 DTMF-Ziffern.
+PEI 8.5.48|Die Anwendung kennzeichnet Anfang und Ende eines DTMF-Tons.
+PEI 8.5.49|Die Anwendung erkennt, ob Dual Watch aktiv ist.
+PEI 8.5.50|Die Anwendung erkennt, ob das Funkgerät vorübergehend oder dauerhaft gesperrt ist.
+PEI 8.5.51|Die Anwendung fordert eine Ende-zu-Ende-Verschlüsselung des Rufs an.
+PEI 8.5.52|Die Anwendung kodiert die Endpunktadresse einer logischen Verbindung.
+PEI 8.5.53|Die Anwendung fordert ein bestimmtes Energiesparverfahren an.
+PEI 8.5.54|Die Anwendung wertet den Status des Energiesparmodus aus.
+PEI 8.5.55|Die Anwendung gibt eine externe Teilnehmernummer mit Länge und Ziffern an.
+PEI 8.5.56|Die Anwendung kodiert die Ziffern einer externen Teilnehmernummer.
+PEI 8.5.57|Die Anwendung überträgt Informationen zu Zusatzdiensten im Facility-Element.
+PEI 8.5.58|Die Anwendung liest die aktuelle Feldstärke.
+PEI 8.5.59|Die Anwendung gibt die Adressart für eine Rufweiterleitung an.
+PEI 8.5.60|Die Anwendung ordnet einer PDU eine vordefinierte Funktion zu.
+PEI 8.5.61|Die Anwendung gibt die Adressart einer Gruppenkennung bei der Anmeldung an.
+PEI 8.5.62|Die Anwendung legt fest, ob Gruppenkennungen ergänzt oder ersetzt werden.
+PEI 8.5.63|Die Anwendung kennzeichnet, ob eine Gruppe angemeldet oder abgemeldet wird.
+PEI 8.5.64|Die Anwendung kodiert die Anmeldung einer Gruppenkennung.
+PEI 8.5.65|Die Anwendung gibt die Gültigkeitsdauer der Anmeldung einer Gruppe an.
+PEI 8.5.66|Die Anwendung wertet aus, warum das Netz eine Gruppe abgemeldet hat.
+PEI 8.5.67|Die Anwendung gibt den Grund für das Abmelden einer Gruppe an.
+PEI 8.5.68|Die Anwendung verarbeitet die Gruppenkennungen in Abwärtsrichtung.
+PEI 8.5.69|Die Anwendung fordert einen Bericht über alle aktiven Gruppenkennungen an.
+PEI 8.5.70|Die Anwendung übergibt die Gruppenkennungen in Aufwärtsrichtung.
+PEI 8.5.71|Die Anwendung verwendet die kurze Gruppenkennung GSSI.
+PEI 8.5.72|Die Anwendung gibt eine vollständige Gruppenkennung GTSI an.
+PEI 8.5.73|Die Anwendung liest die Hardwareversion des Funkgeräts.
+PEI 8.5.74|Die Anwendung wählt das bevorzugte Annahmeverfahren eines Rufs.
+PEI 8.5.75|Die Anwendung liest die Innentemperatur des Funkgeräts.
+PEI 8.5.76|Die Anwendung liest die global eindeutige ISO-Objektkennung des Funkgeräts.
+PEI 8.5.77|Die Anwendung liest über TNP1 die ITSI des Funkgeräts.
+PEI 8.5.78|Die Anwendung legt fest, nach welchen Schlüsseln Nachrichten im Speicher gesucht werden.
+PEI 8.5.79|Die Anwendung liest den Ortsbereich der aktuellen Funkzelle.
+PEI 8.5.80|Die Anwendung gibt die Länge der folgenden Nutzdaten an.
+PEI 8.5.81|Die Anwendung liest die Herstellerkennung des Funkgeräts.
+PEI 8.5.82|Die Anwendung erfährt, wie viele Daten das Funkgerät aufnehmen kann.
+PEI 8.5.83|Die Anwendung kodiert die maximale Übertragungseinheit in einer TNP1-PDU.
+PEI 8.5.84|Die Anwendung liest den Ländercode MCC des Netzes.
+PEI 8.5.85|Die Anwendung kodiert den mittleren aktiven Durchsatz.
+PEI 8.5.86|Die Anwendung kodiert den mittleren Durchsatz über die Lebensdauer des Kontexts.
+PEI 8.5.87|Die Anwendung verweist über den Nachrichtenindex auf eine Nachricht im Speicher.
+PEI 8.5.88|Die Anwendung ordnet über die Nachrichtenreferenz Quittungen den gesendeten Nachrichten zu.
+PEI 8.5.89|Die Anwendung verwendet eine Kennung für die Nachrichtenreferenz.
+PEI 8.5.90|Die Anwendung kodiert die MEX-Fähigkeit.
+PEI 8.5.91|Die Anwendung kodiert den Ablehnungsgrund eines MEX-Verbindungsaufbaus.
+PEI 8.5.92|Die Anwendung kodiert das Ergebnis eines MEX-Verbindungsaufbaus.
+PEI 8.5.93|Die Anwendung kodiert die Art der MEX-Deaktivierung.
+PEI 8.5.94|Die Anwendung wertet den Kopf eines MEX-Zustellberichts aus.
+PEI 8.5.95|Die Anwendung wertet den MEX-Zustellbericht aus.
+PEI 8.5.96|Die Anwendung kodiert, ob Bit 5 des DSCP zur Priorisierung genutzt wird.
+PEI 8.5.97|Die Anwendung kodiert, ob Bit 5 des DSCP zurückgesetzt wird.
+PEI 8.5.98|Die Anwendung filtert Pakete nach dem Diffserv-Feld.
+PEI 8.5.99|Die Anwendung filtert Pakete nach einem Portbereich.
+PEI F.1|Die Anwendung betreibt mehrere Sitzungen gleichzeitig über eine serielle Schnittstelle mit Multiplexer.
+PEI F.2|Die Anwendung schaltet mit +CMUX den Multiplexer-Modus ein.
+PEI F.3|Die Anwendung legt im Multiplexer-Modus Dienste auf verschiedene Datenkanäle.
+PEI F.4|Die Anwendung beendet den Multiplexer-Modus.
+PEI G.1|Die Anwendung folgt den Beispielabläufen zwischen Endgerät und Funkgerät im Direktmodus.
+PEI G.2.1|Die Anwendung schaltet das Funkgerät mit +CTOM in den Direktmodus DMO.
+PEI G.2.2|Die Anwendung wählt mit +CTDCT den Betrieb über ein DMO-Gateway.
+PEI G.2.3|Die Anwendung wählt ein bekanntes DMO-Gateway mit +CTDGR aus.
+PEI G.2.4|Die Anwendung überlässt dem Funkgerät die Wahl des DMO-Gateways.
+PEI G.3.1|Die Anwendung nimmt im Direktmodus einen eingehenden Gruppenruf an.
+PEI G.3.2|Die Anwendung nimmt im Direktmodus einen Einzelruf mit Anwesenheitsprüfung an.
+PEI G.3.3|Die Anwendung erfährt, dass das Funkgerät einen Einzelruf mit Anwesenheitsprüfung abgelehnt hat.
+PEI G.3.4|Die Anwendung lehnt im Direktmodus einen eingehenden Einzelruf ab.
+PEI G.3.5|Die Anwendung baut im Direktmodus einen Gruppenruf mit +CTSDC und ATD auf.
+PEI G.3.6|Die Anwendung baut im Direktmodus einen Einzelruf mit Anwesenheitsprüfung auf.
+PEI G.3.7|Die Anwendung baut einen Gruppenruf über ein DMO-Gateway auf.
+PEI G.3.8|Die Anwendung baut einen Einzelruf über ein DMO-Gateway auf.
+PEI G.3.9|Die Anwendung erhält +CME ERROR, weil das Funkgerät den Rufaufbau ablehnt.
+PEI G.3.10|Die Anwendung erfährt, dass ein Einzelruf mit Anwesenheitsprüfung gescheitert ist.
+PEI G.4.1|Die Anwendung beendet im Direktmodus das eigene Senden mit +CUTXC.
+PEI G.4.2|Die Anwendung erfährt über +CDTXC, dass ein anderer Teilnehmer das Senden beendet hat.
+PEI G.4.3|Die Anwendung fordert im Direktmodus mit +CTXD das Senderecht an und erhält es.
+PEI G.4.4|Die Anwendung fordert das Senderecht über ein DMO-Gateway an.
+PEI G.4.5|Die Anwendung fordert als Master in Reservierung das Senderecht an.
+PEI G.4.6|Die Anwendung erfährt, dass ein anderer Teilnehmer erfolgreich das Senderecht angefordert hat.
+PEI G.4.7|Die Anwendung erfährt, dass das Senderecht einem anderen erteilt wurde.
+PEI G.4.8|Die Anwendung unterbricht mit Vorrang eine laufende Sendung.
+PEI G.4.9|Die Anwendung erfährt über +CTXI, dass ihre Sendung mit Vorrang unterbrochen wurde.
+PEI G.4.10|Die Anwendung erfährt über +CTCR, dass ihr Ruf für einen neuen Ruf verdrängt wurde.
+PEI G.5.1|Die Anwendung erfährt, dass der Ruf durch Zeitablauf beendet wurde.
+PEI G.5.2|Die Anwendung beendet im Direktmodus den Ruf mit ATH.
+PEI G.5.3|Die Anwendung erfährt, dass der Gegenüber den Ruf beendet hat.
+PEI G.5.4|Die Anwendung erfährt als Slave, dass der Ruf durch Zeitablauf endete.
+PEI G.6.1|Die Anwendung führt einen Direktruf im Betrieb mit DMO-Gateway.
+PEI G.6.2|Die Anwendung führt einen Direktruf, während sie im Netzbetrieb mit Dual Watch arbeitet.
+PEI H.1|Die Anwendung nutzt herstellerspezifische AT-Befehle.
+PEI H.2|Die Anwendung verwendet für herstellerspezifische Befehle Namen, die mit +CT beginnen.
+PEI H.3|Die Anwendung beantragt einen eigenen Namen für herstellerspezifische AT-Befehle.
+LIP 1|Die Anwendung nutzt das Location Information Protocol, um Positionsmeldungen über TETRA zu übertragen.
+LIP 3.1|Die Anwendung arbeitet als Ortungsserver, der Positionsmeldungen sammelt und speichert.
+LIP 3.2|Die Anwendung verwendet die Symbole für Genauigkeit und Unsicherheit von Ortsangaben.
+LIP 4.1|Die Anwendung nutzt LIP als Anwendungsprotokoll, das über SDS-TL oder Paketdaten transportiert wird.
+LIP 4.2|Die Anwendung ordnet ein, welche Einheiten im Netz Ortsinformationen senden und empfangen.
+LIP 4.3.1|Die Anwendung nutzt Dienste wie unaufgeforderte Ortsmeldungen und Ortsabfragen.
+LIP 4.3.2|Die Anwendung empfängt vorprogrammierte Ortsmeldungen eines Funkgeräts.
+LIP 4.3.3|Die Anwendung greift über die Dienstprimitive am LIP-Zugangspunkt auf die Ortung zu.
+LIP 4.3.4|Die Anwendung verwendet die Parameter der Dienstprimitive am LIP-Zugangspunkt.
+LIP 4.3.5|Die Anwendung beachtet, dass LIP Anfrage und Antwort nicht über Zustände verknüpft.
+LIP 5.1.1|Die Anwendung bewertet, mit welcher Wahrscheinlichkeit der echte Wert im angegebenen Bereich liegt.
+LIP 5.1.2|Die Anwendung legt fest, ob für eine Ortungsnachricht eine Bestätigung erwartet wird.
+LIP 5.1.3|Die Anwendung legt fest, welche Angaben jede Ortsmeldung mindestens enthält.
+LIP 5.1.4|Die Anwendung gibt das Vertrauensniveau für die Ortsangabe an.
+LIP 5.1.5|Die Anwendung fordert die Bewegungsrichtung mit einer bestimmten Genauigkeit an.
+LIP 5.1.6|Die Anwendung fordert die horizontale Position mit einer bestimmten Genauigkeit an.
+LIP 5.1.7|Die Anwendung fordert die horizontale Geschwindigkeit mit einer bestimmten Genauigkeit an.
+LIP 5.1.8|Die Anwendung fordert die Höhe mit einer bestimmten Genauigkeit an.
+LIP 5.1.9|Die Anwendung legt fest, an welche Adresse das Funkgerät seine Ortsmeldungen schickt.
+LIP 5.1.10|Die Anwendung nummeriert Ortsmeldungen über eine Nachrichtenreferenz.
+LIP 5.1.11|Die Anwendung wählt eine vordefinierte Form der Ortsangabe, etwa Punkt oder Ellipse.
+LIP 5.1.12|Die Anwendung legt fest, wie alt eine gemeldete Position höchstens sein darf.
+LIP 5.1.13|Die Anwendung legt fest, nach welcher zurückgelegten Strecke das Funkgerät erneut meldet.
+LIP 5.1.14|Die Anwendung legt fest, nach welcher Zeit das Funkgerät spätestens wieder seine Position meldet.
+LIP 5.1.15|Die Anwendung begrenzt die Zeit für die Positionsbestimmung vor der Antwort.
+LIP 5.1.16|Die Anwendung begrenzt, wie oft das Funkgerät höchstens Ortsmeldungen sendet.
+LIP 5.1.17|Die Anwendung wertet aus, aus welchem Grund das Funkgerät eine Ortsmeldung sendet.
+LIP 5.1.18|Die Anwendung wählt den Inhalt der Ortsmeldung einschließlich Zeitangabe.
+LIP 5.1.19|Die Anwendung setzt die Priorität einer Ortsanfrage.
+LIP 5.1.20|Die Anwendung legt fest, ob eine Genauigkeit nur gewünscht oder verpflichtend ist.
+LIP 5.1.21|Die Anwendung legt den Startzeitpunkt der ausgelösten Ortsmeldungen fest.
+LIP 5.1.22|Die Anwendung legt den Endzeitpunkt der ausgelösten Ortsmeldungen fest.
+LIP 5.1.23|Die Anwendung gibt das Zielgerät einer Ortsanfrage über seine Kennung an.
+LIP 5.1.24|Die Anwendung legt fest, ob ein Auslöser einmalig oder wiederkehrend ist.
+LIP 5.1.25|Die Anwendung wählt die Ereignisse, bei denen das Funkgerät seine Position meldet.
+LIP 5.1.26|Die Anwendung wählt eine vordefinierte Kombination von Geschwindigkeitsangaben.
+LIP 5.1.27|Die Anwendung fordert die vertikale Geschwindigkeit mit einer bestimmten Genauigkeit an.
+LIP 5.4|Die Anwendung verwendet für alle Zeitangaben der Ortung die koordinierte Weltzeit UTC.
+LIP 6.1|Die Anwendung kodiert LIP-PDUs möglichst kompakt, damit sie in eine Kurznachricht passen.
+LIP 6.4.1|Die Anwendung kodiert ein Informationselement vom Typ 5.
+LIP 6.4.2|Die Anwendung kodiert die Länge eines Typ-5-Elements.
+LIP 6.4.3|Die Anwendung kodiert die Längenerweiterung eines Typ-5-Elements.
+LIP 6.4.4|Die Anwendung kodiert die Kennung eines Typ-5-Informationselements.
+LIP 7|Die Anwendung prüft, welche LIP-PDUs ein Funkgerät mindestens unterstützen muss.
+LIP A.1|Die Anwendung legt die Rangfolge gleichzeitig ausgelöster Ortsmeldungen fest.
+LIP B.1|Die Anwendung nutzt die Nachrichtenreferenz, um Ortsmeldungen zu nummerieren.
+PEI 6.6|Die Anwendung schaltet das automatische Annehmen von Rufen mit ATS0=0 ab.
+PEI 6.6|Die Anwendung stellt die Flusskontrolle zwischen PC und Funkgerät mit +IFC auf RTS/CTS.
+PEI 6.6|Die Anwendung stellt mit +ICF das Zeichenformat auf acht Datenbits ohne Parität ein.
+PEI 6.6|Die Anwendung setzt das Zeilenendezeichen im Register S3.
+PEI 6.7|Die Anwendung setzt alle Schnittstellenparameter und Dienstprofile mit ATZ auf Werkseinstellungen zurück.
+PEI 6.7|Die Anwendung fragt mit AT+GMM das Modell des Funkgeräts ab.
+PEI 6.7|Die Anwendung liest mit AT+GSN die Seriennummer des Funkgeräts.
+PEI 6.7|Die Anwendung wählt mit +GCI das Land der Installation.
+PEI 6.9|Die Anwendung sendet mit +CPIN die PIN an das Funkgerät, bevor es benutzt werden kann.
+PEI 6.9|Die Anwendung wählt mit +CSCS den Zeichensatz für Textparameter.
+PEI 6.9|Die Anwendung fragt mit +CPAS den Aktivitätszustand des Funkgeräts ab.
+PEI 6.9|Die Anwendung liest mit +CLCC die Liste der laufenden Rufe.
+PEI 6.9|Die Anwendung stellt mit +CLVL die Lautstärke des Lautsprechers ein.
+PEI 6.9|Die Anwendung fragt mit +CEER den Grund für den letzten gescheiterten Rufaufbau ab.
+PEI 6.10|Die Anwendung wählt mit AT+WS46=252 den lokalen Datendienst des Funkgeräts.
+PEI 6.10|Die Anwendung stellt mit AT+WS45=4 die PPP-Kapselung auf der Schnittstelle ein.
+PEI 4.9.2|Die Anwendung sendet nach dem Verbindungsaufbau AT und erwartet OK, bevor sie weitere Befehle schickt.
+PEI 4.9.2|Die Anwendung kehrt nach dem Ende eines Rufs in den Befehlszustand zurück.
+PEI 4.12|Die Anwendung stellt nach dem Start zuerst die AT-Verbindung her und fordert erst dann weitere logische Verbindungen an.
+PEI 4.8|Die Anwendung setzt die Protokollkennung im SDS-TL-Kopf, damit das Ziel die Nachricht der richtigen Anwendung zuordnet.
+PEI 4.8|Die Anwendung fordert im SDS-TL-Kopf einen Zustellbericht an.
+PEI 4.5.0|Die Anwendung nutzt die Nachrichtenspeicher, wie sie in der SIM-Spezifikation festgelegt sind.
+PEI 4.10.2|Die Anwendung verwendet die feste IP-Adresse des Endgeräts für TNP1.
+PEI 4.10.3|Die Anwendung steuert im lokalen Modus das Funkgerät über TNP1, ohne Paketdaten ins Netz zu senden.
+PEI 4.10.4|Die Anwendung aktiviert einen Paketdatenkontext und nutzt dann die vom Netz vergebene Adresse.
+PEI 4.11|Die Anwendung nutzt TNP1 statt AT-Befehlen, um Rufe, Kurznachrichten und Zusatzdienste zu steuern.
+PEI 4.9.5.1|Die Anwendung nimmt einen eingehenden Datenruf mit ATA an und wechselt in den Datenzustand.
+PEI 4.9.5.2|Die Anwendung beendet den Datenzustand, indem sie DTR abschaltet.
+PEI 4.9.5.3|Die Anwendung legt vor dem Aufbau der PPP-Verbindung mit +WS46 die Adressierung fest.
+PEI 5.2.3|Die Anwendung überträgt Zeichen asynchron mit einem Startbit und einem Stoppbit.
+PEI 5.2.4|Die Anwendung stellt die Baudrate der seriellen Schnittstelle auf 9600 oder höher ein.
+PEI 5.3.2|Die Anwendung erkennt das Funkgerät als USB-Gerät am PC.
+PEI 5.4.4|Die Anwendung verbindet sich drahtlos über Bluetooth mit der PEI des Funkgeräts.
+PEI 6.1|Die Anwendung prüft, ob ein AT-Befehl im Funkgerät verpflichtend implementiert sein muss.
+PEI 6.2|Die Anwendung nutzt AT-Befehle nur, wenn Endgerät und Funkgerät im Befehlszustand sind.
+PEI 6.3|Die Anwendung gibt bei einer Kurznachricht die Länge der Nutzdaten in Bit vor den Daten an.
+PEI 6.4.2.0|Die Anwendung bildet eine Befehlszeile aus AT, dem Befehl und dem Wagenrücklauf.
+PEI 6.4.2.5|Die Anwendung trennt bei einem zweizeiligen Befehl die Nutzdaten durch CR LF von der Befehlszeile.
+PEI 6.4.3|Die Anwendung liest mit einem Lesebefehl den aktuellen Wert eines Parameters aus.
+PEI 6.4.3|Die Anwendung setzt mit einem Setzbefehl einen Parameter des Funkgeräts.
+PEI 6.4.4|Die Anwendung gibt Parameter durch Kommas getrennt in der vorgeschriebenen Reihenfolge an.
+PEI 6.4.6.3|Die Anwendung wartet nach jedem Befehl auf den Endergebniscode, bevor sie den nächsten sendet.
+PEI 6.4.6.3|Die Anwendung erkennt am Ergebniscode 4 im numerischen Modus einen Fehler.
+PEI 6.4.6.7|Die Anwendung verarbeitet unaufgeforderte Meldungen, auch während sie auf eine Antwort wartet.
+PEI 6.4.7|Die Anwendung erhält ERROR, weil sie einen Parameter verwendet, den das Funkgerät nicht kennt.
+PEI 6.5.1|Die Anwendung nimmt einen eingehenden Ruf mit ATA an.
+PEI 6.5.1|Die Anwendung wählt mit ATD die Nummer des Zielgeräts.
+PEI 6.5.3|Die Anwendung wählt eine ISSI als Rufnummer im Wählbefehl.
+PEI 6.15.1|Die Anwendung verarbeitet eingehende Kurznachrichten, die nicht im Speicher abgelegt werden.
+PEI 6.15.2.2|Die Anwendung beginnt mit der Gesprächsphase, nachdem +CTCC und +CTXG eingetroffen sind.
+PEI 6.15.3.2|Die Anwendung liest den Grund für den Rufabbau aus der Meldung +CTCR.
+PEI 6.15.4.2|Die Anwendung entscheidet anhand der Parameter von +CTICN, ob sie den Ruf annimmt.
+PEI 6.15.5.2|Die Anwendung zeigt an, dass das Netz einen ausgehenden Ruf bearbeitet.
+PEI 6.15.6.2|Die Anwendung wählt mehrere Gesprächsgruppen gleichzeitig aus.
+PEI 6.15.6.3|Die Anwendung stellt im Direktmodus die Gruppe für ausgehende Rufe ein.
+PEI 6.15.8.2|Die Anwendung drückt im Gruppenruf die Sprechtaste und fordert dazu das Senderecht an.
+PEI 6.15.9.2|Die Anwendung lässt die Sprechtaste los und meldet das Ende der Sendung.
+PEI 6.15.10.2|Die Anwendung beginnt zu senden, nachdem ihr mit +CTXG das Senderecht erteilt wurde.
+PEI 6.15.11.2|Die Anwendung darf erneut das Senderecht anfordern, nachdem +CDTXC eingetroffen ist.
+PEI 6.15.13.2|Die Anwendung beendet die eigene Sendung, weil ihr das Senderecht entzogen wurde.
+PEI 6.15.15.3|Die Anwendung meldet über die Hilfsgerätekennung, welcher externe Schalter betätigt wurde.
+PEI 6.18.2|Die Anwendung legt mit +CTSDC Sprachdienst, Simplex und Verschlüsselung fest und wählt danach.
+PEI 6.18.3|Die Anwendung startet einen Datenruf und überträgt danach Daten im Datenzustand.
+PEI 6.18.4.1|Die Anwendung sendet eine Kurznachricht in zwei Befehlen, erst die Dienstauswahl und dann den Sendebefehl.
+PEI 6.18.4.2|Die Anwendung sendet eine gespeicherte Kurznachricht später mit +CMSS.
+PEI 6.18.4.3|Die Anwendung sendet eine SDS-TL-Nachricht direkt, nachdem sie einen SDS-Dienst gewählt hat.
+PEI 6.19.2|Die Anwendung nimmt einen Simplex-Sprachruf je nach Hook-Parameter automatisch oder manuell an.
+PEI 6.19.4.1|Die Anwendung liest eine gespeicherte Nachricht mit +CMGR, nachdem +CMTI gemeldet wurde.
+PEI 6.19.4.2|Die Anwendung sendet nach dem Empfang einer SDS-TL-Nachricht über +CTSDSR einen Empfangsbericht.
+PEI 6.20|Die Anwendung erkennt am Simplex-Parameter, ob sie für jeden Sprechbeitrag das Senderecht anfordern muss.
+PEI 6.21.2|Die Anwendung beendet einen Datenruf mit Escape-Sequenz und ATH.
+PEI 6.21.3|Die Anwendung erkennt den Rufabbau durch das Netz an der Meldung +CTCR.
+PEI 6.22.2.1|Die Anwendung baut eine Paketdatenverbindung mit Dienstgüte auf, nachdem sie eine MEX-Kennung erhalten hat.
+PEI 6.22.4.2|Die Anwendung gibt eine MEX-Kennung frei, indem sie den MEX-Modus auf Freigeben setzt.
+PEI 7.1|Die Anwendung setzt über TNP1 das SDS-Dienstprofil.
+PEI 7.3|Die Anwendung erhält TNP1-OPEN, sobald die Verbindung zwischen den TNP1-Instanzen steht.
+PEI 7.4.6|Die Anwendung wählt über den Parameter PDU-Typ, welche TNP1-PDU gesendet wird.
+PEI 7.4.7.1|Die Anwendung legt im Dienstprofil fest, ob Kurznachrichten an das Endgerät, das Funkgerät oder beide gehen.
+PEI 7.6|Die Anwendung sendet keine Dienstanforderungen, solange der Zugangspunkt im Zustand CLOSED ist.
+PEI 8.1.1|Die Anwendung beginnt mit TNP1, sobald die UDP/IP-Verbindung aufgebaut ist.
+PEI 8.1.7|Die Anwendung wählt über den Parameter Operation, ob ein Dienstprofil gelesen oder gesetzt wird.
+PEI 8.1.9|Die Anwendung drosselt den Datenfluss eines Datenrufs mit TEMAC-FLOW CONTROL.
+PEI 8.3.1|Die Anwendung berechnet die Länge eines TNP1-Elements in Bytes aus der Länge in Bit.
+PEI 8.3.4|Die Anwendung kennzeichnet mit dem M-Bit, ob weitere Typ-3-Elemente folgen.
+PEI 8.4.2.16|Die Anwendung gibt in TECC-SETUP REQ Grunddienst, Priorität und Gerufenen an.
+PEI 8.4.6.6|Die Anwendung sendet über TNP1 eine SDS-Nachricht vom Typ 4 an einen Teilnehmer.
+PEI 8.4.7.6|Die Anwendung überträgt über TNP1 eine SDS-TL-Nachricht und fordert einen Empfangsbericht an.
+PEI 8.5.7|Die Anwendung gibt an, ob ein Ruf als Sprachruf oder als Datenruf aufgebaut wird.
+PEI 8.5.22|Die Anwendung baut einen Ruf mit erhöhter Priorität auf.
+PEI 8.5.45|Die Anwendung erkennt, dass der Gerufene besetzt war.
+PEI 8.5.77|Die Anwendung erhält ITSI mit Ländercode, Netzcode und SSI des Funkgeräts.
+PEI 8.5.84|Die Anwendung liest den Netzcode und den Ländercode der Zelle.
+PEI 8.5.87|Die Anwendung greift mit einem Index auf eine bestimmte Nachricht im Speicher zu.
+PEI F.2|Die Anwendung startet den Multiplexer-Betrieb nach 3GPP TS 27.010.
+PEI G.2.1|Die Anwendung wechselt aus dem Netzbetrieb in den Direktmodus.
+PEI G.3.5|Die Anwendung baut einen Gruppenruf im Direktmodus auf und erhält +CTCC.
+PEI G.5.2|Die Anwendung legt im Direktmodus auf und erhält die Meldung +CTCR.
+LIP 1|Die Anwendung fordert die Position eines Funkgeräts an und empfängt seine Ortsmeldungen.
+LIP 4.1|Die Anwendung transportiert LIP-Nachrichten in SDS-TL mit der Protokollkennung für Ortung.
+LIP 4.2|Die Anwendung arbeitet als Ortungsanwendung, die Positionen von Funkgeräten anfordert.
+LIP 4.3.1|Die Anwendung nutzt die Ortsabfrage und die ausgelösten Ortsmeldungen als Dienste.
+LIP 4.3.2|Die Anwendung bestätigt den Empfang einer vorprogrammierten Ortsmeldung.
+LIP 5.1.1|Die Anwendung bewertet die Unsicherheit einer gemeldeten Position.
+LIP 5.1.3|Die Anwendung legt die Grundparameter für alle künftigen Ortsmeldungen eines Funkgeräts fest.
+LIP 5.1.6|Die Anwendung verlangt eine horizontale Genauigkeit von wenigen Metern.
+LIP 5.1.9|Die Anwendung lässt Ortsmeldungen an eine andere Leitstelle senden.
+LIP 5.1.12|Die Anwendung verwirft Positionen, die älter als das erlaubte Alter sind.
+LIP 5.1.13|Die Anwendung lässt das Funkgerät nach 100 Metern Bewegung seine Position melden.
+LIP 5.1.14|Die Anwendung lässt das Funkgerät alle 30 Sekunden seine Position melden.
+LIP 5.1.15|Die Anwendung gibt dem Funkgerät höchstens 10 Sekunden für die Positionsbestimmung.
+LIP 5.1.16|Die Anwendung verhindert eine Überlastung der Luftschnittstelle durch zu häufige Ortsmeldungen.
+LIP 5.1.17|Die Anwendung erkennt, dass eine Ortsmeldung wegen eines Notrufs gesendet wurde.
+LIP 5.1.21|Die Anwendung lässt die Ortsmeldungen zu einem späteren Zeitpunkt beginnen.
+LIP 5.1.22|Die Anwendung lässt die Ortsmeldungen zu einem festen Zeitpunkt enden.
+LIP 5.1.24|Die Anwendung richtet einen wiederkehrenden Auslöser für Ortsmeldungen ein.
+LIP 5.1.25|Die Anwendung lässt das Funkgerät beim Einschalten seine Position melden.
+LIP 5.1.25|Die Anwendung lässt das Funkgerät beim Drücken der Sprechtaste seine Position melden.
+LIP 5.4|Die Anwendung rechnet die Zeitangaben der Ortsmeldungen von UTC in Ortszeit um.
+LIP 6.1|Die Anwendung kodiert die Informationselemente einer LIP-PDU bitgenau ohne Füllbits.
+LIP 7|Die Anwendung setzt voraus, dass jedes Funkgerät die kurze Ortsmeldung unterstützt.
+LIP A.1|Die Anwendung entscheidet, welcher Grund gemeldet wird, wenn mehrere Auslöser gleichzeitig zutreffen.
