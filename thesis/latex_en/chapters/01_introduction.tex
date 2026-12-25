@@ -29,7 +29,7 @@ The third step enforces these rules at runtime, while an AI agent executes the p
 The objective of this thesis is to bring existing workflows and the requirements that apply to them into a uniform, controllable process format.
 An LLM agent determines the regulations that apply to a process, maps their provisions to the individual tasks and detects steps that the requirements demand but the process lacks.
 The agent also brings the steps of a process into an order, and the thesis checks whether the required steps appear at an admissible position.
-As a comparison, the thesis trains a small cross-encoder on public legal data and tests whether it preselects the provisions for the tasks of the main case better than the same model without training.
+As a comparison, the thesis trains a small cross-encoder and tests whether it preselects the provisions for the steps of a process better than the same model without training, once with public legal data from another domain and once with generated data from the same technical reference manual.
 Finally, a language model translates the mapped provisions into rules that a runtime monitor enforces while an AI agent executes the process.
 
 The main case is the appointment of a professor at a Bavarian university that uses an AI tool to pre-select applications.

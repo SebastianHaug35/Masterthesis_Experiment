@@ -1,0 +1,376 @@
+{
+ "zweck": "H5b-Wiederholung mit TETRA (Fall 4, EN 300 392-5 und TS 100 392-18-1). Neue Schritte aus den fürs Training gesperrten Abschnitten (PEI 6.11–6.14, 6.16, 6.17; LIP 5.2, 5.3, 6.2, 6.3), abgeleitet aus offenen PEI-Umsetzungen auf GitHub. Abfrage = name + '. ' + beschreibung; Referenz = Abschnitte in vorgaben.",
+ "stand": "2026-12-23, Entwurf zur Freigabe",
+ "schritte": [
+  {
+   "id": "C01",
+   "name": "Einbuchung im Netz prüfen",
+   "beschreibung": "Die Anwendung fragt ab, ob das Funkgerät im Netz eingebucht ist und in welchem Ortsbereich es sich befindet.",
+   "befehl": "AT+CREG?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.11.3.4, 6.11.3.5"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „Einbuchung – Verbindungsstatus (TMO)“"
+  },
+  {
+   "id": "C02",
+   "name": "Feste Gesprächsgruppen lesen",
+   "beschreibung": "Die Anwendung liest die Liste der fest im Funkgerät programmierten Gesprächsgruppen.",
+   "befehl": "AT+CNUMS?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.11.5.2.4, 6.11.5.2.5"
+   ],
+   "quelle": "ftl/tetra-pei (github.com/ftl/tetra-pei), ctrl/command.go: RequestTalkgroups()"
+  },
+  {
+   "id": "C03",
+   "name": "Anzahl der Gesprächsgruppen ermitteln",
+   "beschreibung": "Die Anwendung fragt ab, wie viele feste Gesprächsgruppen im Funkgerät gespeichert sind, um sie danach abschnittsweise zu lesen.",
+   "befehl": "AT+CNUMS=?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.11.5.2.6, 6.11.5.2.7"
+   ],
+   "quelle": "ftl/tetra-pei (github.com/ftl/tetra-pei), ctrl/command.go: RequestTalkgroupRange()"
+  },
+  {
+   "id": "C04",
+   "name": "Dynamisch zugewiesene Gruppen lesen",
+   "beschreibung": "Die Anwendung liest die Gesprächsgruppen, die das Netz dem Funkgerät während des Betriebs zugewiesen hat.",
+   "befehl": "AT+CNUMD?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.11.5.3.4, 6.11.5.3.5, 6.11.5.3.2"
+   ],
+   "quelle": "gagarinlg/pei_test (github.com/gagarinlg/pei_test), tetra_pei_test/simulator/radio_simulator.py: AT+CNUMD?"
+  },
+  {
+   "id": "C05",
+   "name": "Maximale Länge einer Kurznachricht ermitteln",
+   "beschreibung": "Die Anwendung fragt ab, wie viele Bit die Nutzdaten einer direkt gesendeten Kurznachricht höchstens haben dürfen.",
+   "befehl": "AT+CMGS=?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.13.2.5"
+   ],
+   "quelle": "ftl/tetra-pei (github.com/ftl/tetra-pei), sds/command.go: RequestMaxMessagePDUBits()"
+  },
+  {
+   "id": "C06",
+   "name": "Textnachricht senden",
+   "beschreibung": "Die Anwendung sendet eine Textnachricht an eine ISSI, gibt dazu die Länge in Bit an und überträgt die Nutzdaten hexadezimal bis Ctrl-Z.",
+   "befehl": "AT+CMGS=<ISSI>,<Bits><CR><LF><Hex><Ctrl-Z>",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.13.2.2, 6.13.2.3"
+   ],
+   "quelle": "ftl/tetra-pei (github.com/ftl/tetra-pei), sds/command.go: SendMessage()"
+  },
+  {
+   "id": "C07",
+   "name": "Statusnachricht senden",
+   "beschreibung": "Die Anwendung wählt den Dienst für Statusnachrichten mit Einzeladressierung und sendet einen vorcodierten Statuswert mit 16 Bit.",
+   "befehl": "AT+CTSDS=13,0; AT+CMGS=<ISSI>,16",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.6.2, 6.17.3, 6.13.2.2"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), commands.go: SendStatus()"
+  },
+  {
+   "id": "C08",
+   "name": "Kurznachricht verschlüsselt senden",
+   "beschreibung": "Die Anwendung wählt für Kurznachrichten den Dienst SDS-TL mit Einzeladressierung und schaltet die Ende-zu-Ende-Verschlüsselung ein.",
+   "befehl": "AT+CTSDS=12,0,0,0,1",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.6.2, 6.17.21"
+   ],
+   "quelle": "ftl/tetra-pei (github.com/ftl/tetra-pei), sds/command.go: SwitchToSDSTL"
+  },
+  {
+   "id": "C09",
+   "name": "Kurznachricht mit vollständiger Kennung adressieren",
+   "beschreibung": "Die Anwendung stellt den SDS-Dienst so ein, dass die Zieladresse als vollständige TETRA-Teilnehmerkennung TSI angegeben wird.",
+   "befehl": "AT+CTSDS=12,1",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.6.2, 6.17.11"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), commands.go: sendText(…, group=true)"
+  },
+  {
+   "id": "C10",
+   "name": "Eingestellten SDS-Dienst auslesen",
+   "beschreibung": "Die Anwendung liest aus, welcher Dienst und welche Adressart für Kurznachrichten gerade eingestellt sind.",
+   "befehl": "AT+CTSDS?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.6.4, 6.14.6.5"
+   ],
+   "quelle": "gagarinlg/pei_test (github.com/gagarinlg/pei_test), tetra_pei_test/simulator/radio_simulator.py: AT+CTSDS?"
+  },
+  {
+   "id": "C11",
+   "name": "Statusnachrichten an die Anwendung leiten",
+   "beschreibung": "Die Anwendung meldet sich beim Funkgerät an, damit eingehende Statusnachrichten an den PC weitergegeben werden.",
+   "befehl": "AT+CTSP=1,2,20",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.4.2, 6.14.4.3, 6.17.55"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), commands.go: EnableSDSRouting()"
+  },
+  {
+   "id": "C12",
+   "name": "Textnachrichten an die Anwendung leiten",
+   "beschreibung": "Die Anwendung lässt eingehende SDS-TL-Textnachrichten an den PC statt an das Funkgerät weiterleiten.",
+   "befehl": "AT+CTSP=1,3,130",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.4.2, 6.14.4.3, 6.17.53"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „SDS an PEI aktivieren“"
+  },
+  {
+   "id": "C13",
+   "name": "Textnachrichten wieder dem Funkgerät überlassen",
+   "beschreibung": "Die Anwendung gibt die Weiterleitung der Textnachrichten zurück, sodass nur noch das Funkgerät sie erhält.",
+   "befehl": "AT+CTSP=0,3,130",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.4.2, 6.17.53"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „SDS an PEI deaktivieren“"
+  },
+  {
+   "id": "C14",
+   "name": "Rufsteuerung an Funkgerät und Anwendung melden",
+   "beschreibung": "Die Anwendung lässt sich die Signalisierung von Sprachrufen sowohl am Funkgerät als auch am PC melden.",
+   "befehl": "AT+CTSP=2,0,0",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.4.2, 6.17.53, 6.17.54"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „Call-Control-Registrierung“"
+  },
+  {
+   "id": "C15",
+   "name": "Gruppenverwaltung an die Anwendung leiten",
+   "beschreibung": "Die Anwendung lässt die Meldungen der Mobilitätsverwaltung zur Gruppenverwaltung an den PC weiterleiten.",
+   "befehl": "AT+CTSP=1,1,11",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.4.2, 6.17.54, 6.17.55"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „Mobility-Management“"
+  },
+  {
+   "id": "C16",
+   "name": "Dienstprofile auslesen",
+   "beschreibung": "Die Anwendung liest aus, welche Dienste das Funkgerät derzeit an den PC weiterleitet.",
+   "befehl": "AT+CTSP?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.4.4, 6.14.4.5"
+   ],
+   "quelle": "gagarinlg/pei_test (github.com/gagarinlg/pei_test), tetra_pei_test/simulator/radio_simulator.py: AT+CTSP?"
+  },
+  {
+   "id": "C17",
+   "name": "Betriebsart auslesen",
+   "beschreibung": "Die Anwendung liest aus, ob das Funkgerät im Netzbetrieb oder im Direktmodus arbeitet.",
+   "befehl": "AT+CTOM?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.7.4, 6.14.7.5"
+   ],
+   "quelle": "ftl/tetra-pei (github.com/ftl/tetra-pei), ctrl/command.go: RequestOperatingMode()"
+  },
+  {
+   "id": "C18",
+   "name": "Repeaterbetrieb einschalten",
+   "beschreibung": "Die Anwendung schaltet das Funkgerät in den Betrieb als DMO-Repeater.",
+   "befehl": "AT+CTOM=6",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.7.2, 6.17.4"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „Auf DMO (Repeater) schalten“"
+  },
+  {
+   "id": "C19",
+   "name": "Statustexte auslesen",
+   "beschreibung": "Die Anwendung liest die im Funkgerät gespeicherten Texte zu den Statuswerten, um empfangene Statusnachrichten im Klartext anzuzeigen.",
+   "befehl": "AT+CTSTR=<AI-Dienst> (MTPControl: AT+CTSTR?)",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.3.2, 6.14.3.3"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „TETRA Status Text lesen“"
+  },
+  {
+   "id": "C20",
+   "name": "Rundsendeinformationen der Zelle lesen",
+   "beschreibung": "Die Anwendung liest die Systeminformationen, die die aktuelle Funkzelle ausstrahlt, um die verfügbaren Netzfunktionen zu erkennen.",
+   "befehl": "AT+CTBCT?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.2.2, 6.14.2.4"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „TETRA Broadcast abfragen“"
+  },
+  {
+   "id": "C21",
+   "name": "Kommunikationsart im Direktmodus lesen",
+   "beschreibung": "Die Anwendung liest aus, ob Direktmodus-Rufe direkt, über einen Repeater oder über ein Gateway geführt werden.",
+   "befehl": "AT+CTDCT?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.8.3, 6.14.8.4"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „Direct Mode Communication Type“"
+  },
+  {
+   "id": "C22",
+   "name": "Sichtbare Gateways und Repeater lesen",
+   "beschreibung": "Die Anwendung liest die Liste der DMO-Gateways und Repeater, deren Präsenzsignal das Funkgerät empfängt.",
+   "befehl": "AT+CTDGR?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.10.3, 6.14.10.5"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „Sichtbare Gateways/Repeater (DMO)“"
+  },
+  {
+   "id": "C23",
+   "name": "Trägerfrequenz im Direktmodus lesen",
+   "beschreibung": "Die Anwendung liest aus, auf welchen Direktmodus-Trägern das Funkgerät Rufe aufbaut und empfängt.",
+   "befehl": "AT+CTDCS?",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.11.3, 6.14.11.5"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „Direct Mode Carrier Selection“"
+  },
+  {
+   "id": "C24",
+   "name": "Funkgerät neu starten",
+   "beschreibung": "Die Anwendung startet das angeschlossene Funkgerät über die Schnittstelle neu.",
+   "befehl": "R (MTPControl: AT+R)",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.12.2, 6.14.12.3"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/model/AtCommand.kt: „Funkgerät neu starten“"
+  },
+  {
+   "id": "C25",
+   "name": "Dienst für Sprachrufe festlegen",
+   "beschreibung": "Die Anwendung legt vor dem Wählen Dienst, Adressart, Simplex und Verschlüsselung für folgende Sprachrufe fest.",
+   "befehl": "AT+CTSDC=<AI-Dienst>,<Adressart>,…",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.14.5.2, 6.14.5.3"
+   ],
+   "quelle": "gagarinlg/pei_test (github.com/gagarinlg/pei_test), tetra_pei_test/simulator/radio_simulator.py: AT+CTSDC="
+  },
+  {
+   "id": "C26",
+   "name": "Ausführliche Fehlermeldungen einschalten",
+   "beschreibung": "Die Anwendung schaltet ein, dass das Funkgerät Fehler mit einem erklärenden Fehlercode statt nur mit ERROR meldet.",
+   "befehl": "AT+CMEE=2",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.16.2.2, 6.16.2.3, 6.17.22"
+   ],
+   "quelle": "PhilTec-Philip/MTPControl (github.com/PhilTec-Philip/MTPControl), app/src/main/java/com/mtpcontrol/service/SdsService.kt: AT+CMEE=2"
+  },
+  {
+   "id": "C27",
+   "name": "Fehlercode auswerten",
+   "beschreibung": "Die Anwendung übersetzt den Fehlercode einer Fehlermeldung, etwa „Operation nicht erlaubt“ oder „nicht unterstützt“.",
+   "befehl": "+CME ERROR: 3 / +CME ERROR: 4",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.16.3.3, 6.17.23"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), commands.go: cmeText()"
+  },
+  {
+   "id": "C28",
+   "name": "Gespeicherte Nachricht lesen",
+   "beschreibung": "Die Anwendung liest eine Kurznachricht mit einem bestimmten Index aus dem Nachrichtenspeicher des Funkgeräts.",
+   "befehl": "AT+CMGR=<AI-Dienst>,<Index>",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.12.4.2, 6.12.4.3"
+   ],
+   "quelle": "gagarinlg/pei_test (github.com/gagarinlg/pei_test), tetra_pei_test/simulator/radio_simulator.py: AT+CMGR="
+  },
+  {
+   "id": "C29",
+   "name": "Gespeicherte Nachricht löschen",
+   "beschreibung": "Die Anwendung löscht eine Kurznachricht mit einem bestimmten Index aus dem Nachrichtenspeicher.",
+   "befehl": "AT+CMGD=<AI-Dienst>,<Index>",
+   "vorgaben": [
+    "EN 300 392-5 Abschn. 6.12.2.2, 6.12.2.3"
+   ],
+   "quelle": "gagarinlg/pei_test (github.com/gagarinlg/pei_test), tetra_pei_test/simulator/radio_simulator.py: AT+CMGD="
+  },
+  {
+   "id": "C30",
+   "name": "Kurze Ortsmeldung erkennen",
+   "beschreibung": "Die Anwendung erkennt am Typfeld zu Beginn einer empfangenen Ortungsnachricht, dass es sich um eine kurze Ortsmeldung handelt.",
+   "befehl": "PDU-Typ = 0",
+   "vorgaben": [
+    "TS 100 392-18-1 Abschn. 6.3.61, 6.2.1"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), sds.go: DecodeLIP()"
+  },
+  {
+   "id": "C31",
+   "name": "Längengrad dekodieren",
+   "beschreibung": "Die Anwendung liest den Längengrad als 25-Bit-Zweierkomplement und rechnet ihn mit 360/2^25 Grad je Schritt in Grad um.",
+   "befehl": "lon = raw · 360 / 2^25",
+   "vorgaben": [
+    "TS 100 392-18-1 Abschn. 6.3.50, 6.2.1"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), sds.go: DecodeLIP()"
+  },
+  {
+   "id": "C32",
+   "name": "Breitengrad dekodieren",
+   "beschreibung": "Die Anwendung liest den Breitengrad als 24-Bit-Zweierkomplement und rechnet ihn mit 180/2^24 Grad je Schritt in Grad um.",
+   "befehl": "lat = raw · 180 / 2^24",
+   "vorgaben": [
+    "TS 100 392-18-1 Abschn. 6.3.30, 6.2.1"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), sds.go: DecodeLIP()"
+  },
+  {
+   "id": "C33",
+   "name": "Positionsfehler auswerten",
+   "beschreibung": "Die Anwendung übersetzt das 3-Bit-Feld zur Genauigkeit der Position in eine Obergrenze in Metern.",
+   "befehl": "2 m, 20 m, 200 m, …",
+   "vorgaben": [
+    "TS 100 392-18-1 Abschn. 6.3.63"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), sds.go: posErrorTable"
+  },
+  {
+   "id": "C34",
+   "name": "Alter der Position auswerten",
+   "beschreibung": "Die Anwendung wertet aus, wie lange die Positionsbestimmung vor dem Senden der Meldung zurückliegt.",
+   "befehl": "Time elapsed (2 Bit)",
+   "vorgaben": [
+    "TS 100 392-18-1 Abschn. 6.3.78"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), sds.go: Location.TimeElapsed"
+  },
+  {
+   "id": "C35",
+   "name": "Geschwindigkeit auswerten",
+   "beschreibung": "Die Anwendung rechnet den 7-Bit-Wert der horizontalen Geschwindigkeit in Kilometer je Stunde um.",
+   "befehl": "v = 16 · 1,038^(K−13)",
+   "vorgaben": [
+    "TS 100 392-18-1 Abschn. 6.3.17"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), sds.go: decodeLIPVelocity()"
+  },
+  {
+   "id": "C36",
+   "name": "Bewegungsrichtung auswerten",
+   "beschreibung": "Die Anwendung rechnet den 4-Bit-Wert der Bewegungsrichtung in Grad in Schritten von 22,5 Grad um.",
+   "befehl": "Richtung = K · 22,5°",
+   "vorgaben": [
+    "TS 100 392-18-1 Abschn. 6.3.5"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), sds.go: DecodeLIP()"
+  },
+  {
+   "id": "C37",
+   "name": "Grund der Ortsmeldung auswerten",
+   "beschreibung": "Die Anwendung liest aus der Ortsmeldung, warum das Funkgerät sie gesendet hat, etwa beim Einschalten oder bei einem Notruf.",
+   "befehl": "Reason for sending (8 Bit)",
+   "vorgaben": [
+    "TS 100 392-18-1 Abschn. 6.3.64, 6.3.87"
+   ],
+   "quelle": "Techwolf12/tetra_pei (github.com/Techwolf12/tetra_pei), sds.go: Location.Reason"
+  }
+ ]
+}
