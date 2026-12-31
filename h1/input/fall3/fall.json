@@ -4,7 +4,7 @@
  "beschreibung": "Die Firmware eines Sensor-Steuergeräts stellt den Systemtakt ein, richtet die serielle Schnittstelle USART2 an den Pins PA2/PA3 ein und sendet ein Datenbyte. Jeder Schritt ist ein Registerzugriff in C.",
  "profil": {
   "Organisation": "Zulieferer für die Automobilindustrie (Steuergeräte-Software), sicherheitsrelevant ASIL B",
-  "Controller": "STM32F407, externer Quarz (HSE) 8 MHz, Zieltakt 168 MHz, Versorgung 3,3 V",
+  "Controller": "STM32F407, externer Quarz (HSE) 8 MHz, Zieltakt 168 MHz, Versorgung 3,3 V; Spannungsregler bleibt auf Scale 1 (Reset-Wert, RM0090 Abschn. 5.4.1)",
   "Schnittstelle": "USART2 an PA2 (TX) und PA3 (RX), 115 200 Bit/s, 8 Datenbits, keine Parität, 1 Stoppbit",
   "Programmiersprache": "C ohne Betriebssystem, Coding-Standard MISRA C:2012"
  },
@@ -21,18 +21,18 @@
   ]
  },
  "annahmen": [
-  "baud_toleranz: zulässige Abweichung der Baudrate als Projektvorgabe (2 %), am RM0090 Abschn. 30.3.5 (Empfängertoleranz) zu prüfen."
+  "baud_toleranz: zulässige Abweichung der Baudrate als Projektvorgabe (2 %). Sie liegt unter der Empfängertoleranz von 3,33 % (RM0090 Abschn. 30.3.5, Tab. 146: M = 0, OVER8 = 0, Bruchteil ≠ 0), die sich Sender, Empfänger und Leitung teilen."
  ],
  "dokumente": [
   {
    "regelwerk": "RM0090",
-   "titel": "RM0090 Reference Manual STM32F405/415, STM32F407/417, STM32F427/437, STM32F429/439",
+   "titel": "RM0090 Reference Manual STM32F405/415, STM32F407/417, STM32F427/437, STM32F429/439, Rev 23",
    "datei": "rm0090.pdf",
    "url": "https://www.st.com/resource/en/reference_manual/rm0090-stm32f405415-stm32f407417-stm32f427437-and-stm32f429439-advanced-armbased-32bit-mcus-stmicroelectronics.pdf"
   },
   {
    "regelwerk": "STM32F407 Datenblatt",
-   "titel": "Datasheet STM32F405xx/STM32F407xx",
+   "titel": "Datasheet STM32F405xx/STM32F407xx, DS8626 Rev 12",
    "datei": "stm32f407vg.pdf",
    "url": "https://www.st.com/resource/en/datasheet/stm32f407vg.pdf"
   }
@@ -52,7 +52,7 @@
     "latency": 5
    },
    "vorgaben": [
-    "RM0090 Abschn. 3.5.1"
+    "RM0090 Abschn. 3.5.1, 3.9.1"
    ],
    "aufbau": "LATENCY 3 Bit (0…7); bei 168 MHz und 3,3 V mindestens 5",
    "erst_nach": [],
@@ -78,7 +78,7 @@
    "aktivitaet": "RCC_PLLCFGR",
    "befehl": "RCC->PLLCFGR = …",
    "name": "PLL konfigurieren",
-   "beschreibung": "Die Firmware setzt Teiler und Multiplikator der PLL mit HSE als Quelle.",
+   "beschreibung": "Die Firmware wählt HSE als Quelle der PLL und setzt Teiler und Multiplikator.",
    "parameter_schema": {
     "pllm": "int",
     "plln": "int",
@@ -94,7 +94,7 @@
    "vorgaben": [
     "RM0090 Abschn. 7.3.2"
    ],
-   "aufbau": "PLLM 2…63, PLLN 50…432, PLLP ∈ {2,4,6,8}, PLLQ 2…15; VCO-Eingang 1…2 MHz, VCO-Ausgang 100…432 MHz",
+   "aufbau": "PLLSRC = 1 (HSE); PLLM 2…63, PLLN 50…432, PLLP ∈ {2,4,6,8}, PLLQ 2…15; VCO-Eingang 1…2 MHz, VCO-Ausgang 100…432 MHz",
    "erst_nach": [
     "A02"
    ],
@@ -151,7 +151,7 @@
     "quelle": "PLL"
    },
    "vorgaben": [
-    "RM0090 Abschn. 7.3.3"
+    "RM0090 Abschn. 7.3.3, 3.5.1"
    ],
    "aufbau": "SW 2 Bit, Quelle HSI, HSE oder PLL",
    "erst_nach": [
@@ -253,7 +253,7 @@
    "parameter_schema": {},
    "beispiel_parameter": {},
    "vorgaben": [
-    "RM0090 Abschn. 30.3.2"
+    "RM0090 Abschn. 30.3.2, 30.6.4"
    ],
    "aufbau": "1 Bit",
    "erst_nach": [
@@ -276,7 +276,7 @@
     "stoppbits": "1"
    },
    "vorgaben": [
-    "RM0090 Abschn. 30.3.2, 30.6.4"
+    "RM0090 Abschn. 30.3.2, 30.6.4, 30.6.5"
    ],
    "aufbau": "M 1 Bit (8 oder 9 Datenbits); STOP 2 Bit (0.5, 1, 1.5, 2)",
    "erst_nach": [
@@ -297,7 +297,7 @@
     "brr": 365
    },
    "vorgaben": [
-    "RM0090 Abschn. 30.3.4",
+    "RM0090 Abschn. 30.3.4, 30.6.3",
     "MISRA C:2012 Regeln 10.1–10.8"
    ],
    "aufbau": "Mantisse 12 Bit, Bruchteil 4 Bit; Baudrate = f_APB1 / BRR, Abweichung höchstens Toleranz",
@@ -317,7 +317,7 @@
    "parameter_schema": {},
    "beispiel_parameter": {},
    "vorgaben": [
-    "RM0090 Abschn. 30.3.2"
+    "RM0090 Abschn. 30.3.2, 30.6.4"
    ],
    "aufbau": "1 Bit",
    "erst_nach": [
@@ -340,7 +340,7 @@
     "daten": 65
    },
    "vorgaben": [
-    "RM0090 Abschn. 30.3.2",
+    "RM0090 Abschn. 30.3.2, 30.6.1, 30.6.2",
     "MISRA C:2012 Regel 11.4"
    ],
    "aufbau": "DR 9 Bit, bei 8 Datenbits nur 0…255",
@@ -358,7 +358,7 @@
    "parameter_schema": {},
    "beispiel_parameter": {},
    "vorgaben": [
-    "RM0090 Abschn. 30.3.2"
+    "RM0090 Abschn. 30.3.2, 30.6.1"
    ],
    "aufbau": "1 Bit",
    "erst_nach": [

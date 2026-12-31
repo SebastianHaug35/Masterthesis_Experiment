@@ -4,7 +4,7 @@
    "id": "F01",
    "aktivitaet": "FLASH_ACR_LATENCY",
    "bedingung": "0 <= p.latency <= 7",
-   "vorschrift": "RM0090 Abschn. 3.5.1",
+   "vorschrift": "RM0090 Abschn. 3.5.1 (Tab. 11)",
    "beschreibung": "LATENCY 3 Bit"
   },
   {
