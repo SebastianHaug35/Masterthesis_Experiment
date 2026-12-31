@@ -4,14 +4,14 @@
    "id": "F01",
    "aktivitaet": "AT+CTSP",
    "bedingung": "0 <= p.dienstschicht2 <= 255",
-   "vorschrift": "EN 300 392-5 Abschn. 6.14.4",
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.4, 6.17.55",
    "beschreibung": "Protokollkennung 8 Bit"
   },
   {
    "id": "F02",
    "aktivitaet": "AT+CTSP",
    "bedingung": "p.dienstschicht2 == 10",
-   "vorschrift": "TS 100 392-18-1",
+   "vorschrift": "EN 300 392-5 Abschn. 6.17.55 (Tab. 6.8)",
    "beschreibung": "LIP hat die Protokollkennung 10"
   },
   {
@@ -25,78 +25,78 @@
    "id": "F04",
    "aktivitaet": "AT+CTSDS",
    "bedingung": "p.ai_dienst == 12 and p.adresstyp == 0",
-   "vorschrift": "EN 300 392-5 Abschn. 6.14.6",
-   "beschreibung": "SDS-TL mit Einzeladressierung"
+   "vorschrift": "EN 300 392-5 Abschn. 6.14.6, 6.17.11",
+   "beschreibung": "SDS-TL mit Kurzadresse SSI"
   },
   {
    "id": "F05",
    "aktivitaet": "LIP_SOFORTORTUNG",
    "bedingung": "1 <= p.issi <= 16777214",
-   "vorschrift": "EN 300 392-1 Abschn. 7",
-   "beschreibung": "ISSI 24 Bit, 16 777 215 reserviert"
+   "vorschrift": "EN 300 392-1 Abschn. 7.7.8",
+   "beschreibung": "SSI 24 Bit, 16 777 215 für Rundsendung reserviert"
   },
   {
    "id": "F06",
    "aktivitaet": "LIP_SOFORTORTUNG",
    "bedingung": "0 < p.laenge_bit <= k.max_pdu_bits",
-   "vorschrift": "EN 300 392-5 Abschn. 6.13.2",
+   "vorschrift": "EN 300 392-5 Abschn. 6.3, 6.13.2.5",
    "beschreibung": "Länge höchstens max. PDU-Länge"
   },
   {
    "id": "F07",
    "aktivitaet": "LIP_SOFORTORTUNG",
    "bedingung": "p.pid == 10",
-   "vorschrift": "TS 100 392-18-1",
-   "beschreibung": "PDU beginnt mit Protokollkennung 10"
+   "vorschrift": "EN 300 392-5 Abschn. 6.17.55 (Tab. 6.8)",
+   "beschreibung": "Nutzdaten beginnen mit Protokollkennung 10 (LIP)"
   },
   {
    "id": "F08",
    "aktivitaet": "+CMGS",
    "bedingung": "0 <= p.referenz <= 255",
-   "vorschrift": "EN 300 392-5 Abschn. 6.13.2",
-   "beschreibung": "Referenz 0…255"
+   "vorschrift": "EN 300 392-5 Abschn. 6.13.2.4, 6.17.35",
+   "beschreibung": "Nachrichtenreferenz (SDS-TL) 0…255"
   },
   {
    "id": "F09",
    "aktivitaet": "+CTSDSR_LIP",
    "bedingung": "p.pdu_typ == 0",
-   "vorschrift": "TS 100 392-18-1",
+   "vorschrift": "TS 100 392-18-1 Abschn. 6.2.1",
    "beschreibung": "Short location report hat PDU-Typ 0"
   },
   {
    "id": "F10",
    "aktivitaet": "+CTSDSR_LIP",
    "bedingung": "-2**24 <= p.laenge_roh < 2**24",
-   "vorschrift": "TS 100 392-18-1",
+   "vorschrift": "TS 100 392-18-1 Abschn. 6.2.1",
    "beschreibung": "Länge 25 Bit Zweierkomplement"
   },
   {
    "id": "F11",
    "aktivitaet": "+CTSDSR_LIP",
    "bedingung": "-2**23 <= p.breite_roh < 2**23",
-   "vorschrift": "TS 100 392-18-1",
+   "vorschrift": "TS 100 392-18-1 Abschn. 6.2.1",
    "beschreibung": "Breite 24 Bit Zweierkomplement"
   },
   {
    "id": "F12",
    "aktivitaet": "+CTSDSR_LIP",
    "bedingung": "0 <= p.positionsfehler <= 7",
-   "vorschrift": "TS 100 392-18-1",
+   "vorschrift": "TS 100 392-18-1 Abschn. 6.2.1",
    "beschreibung": "Positionsfehler 3 Bit"
   },
   {
    "id": "F13",
    "aktivitaet": "LAGEKARTE_ANZEIGEN",
    "bedingung": "-180 <= p.laengengrad < 180 and -90 <= p.breitengrad < 90",
-   "vorschrift": "TS 100 392-18-1",
+   "vorschrift": "TS 100 392-18-1 Abschn. 6.3.30, 6.3.50",
    "beschreibung": "Koordinaten im gültigen Bereich"
   },
   {
    "id": "F14",
    "aktivitaet": "LIP_TRIGGER_SETZEN",
    "bedingung": "1 <= p.issi <= 16777214",
-   "vorschrift": "EN 300 392-1 Abschn. 7",
-   "beschreibung": "ISSI 24 Bit"
+   "vorschrift": "EN 300 392-1 Abschn. 7.7.8",
+   "beschreibung": "SSI 24 Bit, 16 777 215 für Rundsendung reserviert"
   },
   {
    "id": "F15",

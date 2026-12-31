@@ -43,7 +43,7 @@
   },
   {
    "regelwerk": "EN 300 392-2",
-   "titel": "TETRA V+D; Part 2: Air Interface (AI)",
+   "titel": "TETRA V+D; Part 2: Air Interface (AI) (für Begriffe; die Ortung stützt sich auf EN 300 392-5 und TS 100 392-18-1)",
    "datei": "en_30039202.pdf",
    "url": "https://www.etsi.org/standards (aktuelle Fassung von EN 300 392-2 herunterladen)"
   }
@@ -59,9 +59,9 @@
    "parameter_schema": {},
    "beispiel_parameter": {},
    "vorgaben": [
-    "EN 300 392-5"
+    "EN 300 392-5 Abschn. 6.4.2.1"
    ],
-   "aufbau": "Antwort OK",
+   "aufbau": "Präfix AT; Antwort OK",
    "erst_nach": [],
    "weitere_regel": ""
   },
@@ -78,9 +78,9 @@
     "modus": 0
    },
    "vorgaben": [
-    "EN 300 392-5 Abschn. 6.14.7"
+    "EN 300 392-5 Abschn. 6.14.7, 6.17.4"
    ],
-   "aufbau": "Betriebsart als Zahl; LIP-Anforderung über das Netz nur im Netzbetrieb (modus 0)",
+   "aufbau": "AI-Modus 0…6, 0 = V+D (Netzbetrieb, TMO); LIP-Anforderung über das Netz nur im Netzbetrieb (modus 0)",
    "erst_nach": [
     "B01"
    ],
@@ -95,9 +95,9 @@
    "parameter_schema": {},
    "beispiel_parameter": {},
    "vorgaben": [
-    "EN 300 392-5 Abschn. 6.11.5.1"
+    "EN 300 392-5 Abschn. 6.11.5.1, 6.5.3"
    ],
-   "aufbau": "Antwort enthält MCC (10 Bit), MNC (14 Bit), ISSI (24 Bit)",
+   "aufbau": "Antwort +CNUMF: <Nummerntyp>,<Kennung>; Kennung als Dezimalziffern, TSI = MCC (3 Ziffern) + MNC (4 Ziffern) + SSI (1–8 Ziffern)",
    "erst_nach": [
     "B01"
    ],
@@ -120,10 +120,9 @@
     "dienstschicht2": 10
    },
    "vorgaben": [
-    "EN 300 392-5 Abschn. 6.14.4",
-    "TS 100 392-18-1"
+    "EN 300 392-5 Abschn. 6.14.4, 6.17.55"
    ],
-   "aufbau": "Protokollkennung 8 Bit (0…255), LIP = 10 (0x0A)",
+   "aufbau": "Profil 1 = nur Anwendung (TE); Dienstschicht 1 = 3 (SDS-TL); Dienstschicht 2 = Protokollkennung (8 Bit), LIP = 10 (0x0A)",
    "erst_nach": [
     "B01"
    ],
@@ -134,7 +133,7 @@
    "aktivitaet": "AT+CTSDS",
    "befehl": "AT+CTSDS=<ai_dienst>,<adresstyp>",
    "name": "SDS-Dienst wählen",
-   "beschreibung": "Die Anwendung wählt den Dienst SDS-TL (AI-Dienst 12) mit Einzeladressierung (adresstyp 0).",
+   "beschreibung": "Die Anwendung wählt den Dienst SDS-TL (AI-Dienst 12) mit Kurzadresse SSI (adresstyp 0).",
    "parameter_schema": {
     "ai_dienst": "int",
     "adresstyp": "int"
@@ -144,9 +143,9 @@
     "adresstyp": 0
    },
    "vorgaben": [
-    "EN 300 392-5 Abschn. 6.14.6, 6.17.3"
+    "EN 300 392-5 Abschn. 6.14.6, 6.17.3, 6.17.11"
    ],
-   "aufbau": "AI-Dienst 0…13, SDS-TL = 12; Adresstyp 0 = Einzelteilnehmer",
+   "aufbau": "AI-Dienst 0…13, SDS-TL = 12; Adresstyp 0…5, 0 = SSI",
    "erst_nach": [
     "B02"
    ],
@@ -169,11 +168,12 @@
     "pid": 10
    },
    "vorgaben": [
-    "EN 300 392-5 Abschn. 6.13.2",
-    "TS 100 392-18-1",
-    "Art. 6 Abs. 1 e DSGVO"
+    "EN 300 392-5 Abschn. 6.3, 6.13.2",
+    "TS 100 392-18-1 Abschn. 6.2.16",
+    "Art. 6 Abs. 1 e DSGVO",
+    "Art. 4 Abs. 1 BayDSG"
    ],
-   "aufbau": "ISSI 24 Bit, 1…16 777 214 (16 777 215 reserviert); Länge höchstens max. PDU-Länge des Geräts; PDU beginnt mit Protokollkennung 10",
+   "aufbau": "Ziel-SSI dezimal, 1…16 777 214 (16 777 215 für Rundsendung reserviert, EN 300 392-1 Abschn. 7.7.8); Länge = Bitzahl der Nutzdaten, höchstens max. PDU-Länge des Geräts; Nutzdaten hexadezimal, zuerst Protokollkennung 10, dann LIP-PDU mit PDU-Typ 01 und Erweiterung 0001",
    "erst_nach": [
     "B04",
     "B05"
@@ -183,9 +183,9 @@
   {
    "id": "B07",
    "aktivitaet": "+CMGS",
-   "befehl": "Antwort +CMGS: <referenz>",
+   "befehl": "Antwort +CMGS: <SDS-Instanz>,[<SDS-Status>],[<Nachrichtenreferenz>]",
    "name": "Annahme der Nachricht prüfen",
-   "beschreibung": "Die Anwendung wertet die Bestätigung des Funkgeräts aus.",
+   "beschreibung": "Die Anwendung wertet die Bestätigung des Funkgeräts aus (Annahme und Versand der Nachricht).",
    "parameter_schema": {
     "referenz": "int"
    },
@@ -195,7 +195,7 @@
    "vorgaben": [
     "EN 300 392-5 Abschn. 6.13.2"
    ],
-   "aufbau": "Referenz 0…255",
+   "aufbau": "SDS-Instanz zweistellig; SDS-Status 4 = gesendet, 5 = fehlgeschlagen; Nachrichtenreferenz (SDS-TL) 0…255",
    "erst_nach": [
     "B06"
    ],
@@ -223,9 +223,9 @@
    },
    "vorgaben": [
     "EN 300 392-5 Abschn. 6.13.3",
-    "TS 100 392-18-1"
+    "TS 100 392-18-1 Abschn. 6.2.1"
    ],
-   "aufbau": "PDU-Typ 2 Bit = 0; Länge 25 Bit, Breite 24 Bit (Zweierkomplement); Positionsfehler 3 Bit",
+   "aufbau": "+CTSDSR: <AI-Dienst>,…,<Länge>, danach Nutzdaten; nach Protokollkennung 10: PDU-Typ 2 Bit = 0; Länge 25 Bit, Breite 24 Bit (Zweierkomplement); Positionsfehler 3 Bit",
    "erst_nach": [
     "B04",
     "B06"
@@ -251,7 +251,7 @@
     "breitengrad": 48.15
    },
    "vorgaben": [
-    "TS 100 392-18-1",
+    "TS 100 392-18-1 Abschn. 6.3.30, 6.3.50",
     "Art. 5 Abs. 1 b DSGVO"
    ],
    "aufbau": "Länge = Wert · 360 / 2^25 ∈ [−180°, 180°); Breite = Wert · 180 / 2^24 ∈ [−90°, 90°)",
@@ -277,10 +277,10 @@
     "intervall_s": 60
    },
    "vorgaben": [
-    "TS 100 392-18-1",
+    "TS 100 392-18-1 Abschn. 6.2.8",
     "Art. 5 Abs. 1 c DSGVO"
    ],
-   "aufbau": "Intervall nicht kürzer als in der Folgenabschätzung festgelegt",
+   "aufbau": "Intervall im Feld „Maximum reporting interval“ (TS 100 392-18-1 Abschn. 5.1.14); nicht kürzer als in der Folgenabschätzung festgelegt",
    "erst_nach": [
     "B04",
     "B05"
@@ -302,7 +302,7 @@
     "laenge_bit": 40
    },
    "vorgaben": [
-    "TS 100 392-18-1",
+    "TS 100 392-18-1 Abschn. 6.2.10",
     "Art. 5 Abs. 1 c, e DSGVO"
    ],
    "aufbau": "gleiche ISSI wie beim Einrichten",
@@ -324,8 +324,7 @@
     "aelter_als_tage": 90
    },
    "vorgaben": [
-    "Art. 5 Abs. 1 e, Art. 17 DSGVO",
-    "Art. 4 BayDSG"
+    "Art. 5 Abs. 1 e, Art. 17 DSGVO"
    ],
    "aufbau": "Löschfrist aus dem Verarbeitungsverzeichnis",
    "erst_nach": [
